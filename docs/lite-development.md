@@ -56,6 +56,8 @@ python3 build/lite/benchmark.py /path/to/original /path/to/lite \
 
 往返工具使用合成设置、模型、headers、多 key、插件选项及 OAuth 凭据，通过真实加密备份和恢复命令双向往返。它目前没有覆盖全部历史数据、同步后端、真实供应商登录或插件组合。资源工具保持本地请求用量功能的默认配置，三轮、5/30 并发、本地 fixture 插件、三个账号、每请求 4 MiB 流及慢消费者，逐流验证内容 hash 和结束标记。`noStats` 是匿名遥测偏好，**不是本地用量统计开关**；`--no-stats` 可显式设定该偏好，而所有实验都通过 `DO_NOT_TRACK` 禁用外部遥测。记录完整进程树 RSS/PSS、CPU、启动与各请求延迟。它测量无原生窗口的配置，不能推断桌面 WebView 或其他操作系统的数据。已有数据与限制见 [Linux 开发报告](benchmarks/2026-12-03-linux/README.md)。
 
+`--settle-seconds 60` 另外记录负载结束后每十秒内的空闲指标。`bun-memory.mjs` 是可选的诊断 preload，仅向显式 `LITE_BUN_MEMORY_LOG` 路径写计数；可用 `LITE_BUN_FORCE_GC_AFTER_MS` 做一次强制 GC 实验。它不进入发布包，也不应在未声明插桩的性能对照中启用。宿主已有 preload 必须保留，新 preload 放在 `bun run` 之后；先做小程序预检，确认日志确实产生，再采集应用数据。
+
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。工作流写好不等于执行成功，发布前必须检查对应提交的实际运行结果。
 
 ## 跟进上游

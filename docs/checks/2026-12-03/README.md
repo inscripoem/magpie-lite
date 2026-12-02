@@ -30,4 +30,14 @@ Go 测试的原始 JSON 日志与 stderr 保存在本次工作区 `/workspace/sc
 
 ## 尚未执行或完成
 
-本机缺少 Linux 原生 GTK/WebKitGTK 开发依赖；WebKit 引擎下载遭环境网络策略 403 拒绝。macOS/Windows 原生程序尚未实际运行，三平台 CI 尚未触发执行。真实供应商、多种不同插件的组合、完整桌面进程树、全部同步后端/历史格式、独立 Lite 发布与自更新链路仍未完成验收。工作流配置、交叉编译及保留源码均不能将这些项目计为通过。
+Playwright 的 WebKit 引擎下载遭环境网络策略 403 拒绝。macOS/Windows 原生程序尚未实际运行，三平台 CI 尚无执行结果。真实供应商、多种不同插件的组合、原版/候选完整桌面进程树配对、全部同步后端/历史格式、独立 Lite 发布与自更新链路仍未完成验收。工作流配置、交叉编译及保留源码均不能将这些项目计为通过。
+
+## 后续补充：Linux 原生构建与窗口
+
+通过任务的 rootless Docker，使用 Debian bookworm 的 GTK 3/WebKitGTK 4.1 开发包与已有 Go 1.26.8，运行上游 `release-linux` 配方（Lite `ASSET_FLAGS=--lite`）完成原生构建。未修改默认运行时代码或关闭 WebKit sandbox。构建先遇到容器 UID 的 Git ownership 检查，改用与工作区一致的 UID 1000 后通过；只读模块缓存的一条 stat-cache 写入警告未阻止构建。
+
+程序随后在 UID 1000、独立 Xvfb 和 D-Bus 会话、临时 HOME 内运行 `app providers`，网关就绪，实际 WebKit 页面已显示提供商列表。[原生窗口截图](native-linux.png)与[进程快照](native-linux-processes.json)已保存。快照中 Go 主进程、两个 WebKit WebProcess 和 NetworkProcess 合计约 492 MiB。这是启动早期的一次空配置快照，不是同负载性能对照，也未验证托盘点击：Xvfb 会话没有 KDE StatusNotifierWatcher，日志明确记录了缺失。
+
+验证分支 `work` 已推送到 `inscripoem/magpie-lite`；首次推送因浅克隆缺少父提交被拒，补齐上游历史后成功。已将继承的发布、镜像发布、发行说明和 PR 预览写入流程限制到 `yetone/magpie`，避免 Lite 验证触发那些写入。当前 GitHub 返回 0 个工作流/运行；读取 Actions 权限设置返回 HTTP 403，尚不能据此判断其启用状态。未将这些配置计作云端通过。
+
+采样工具增加了线程失败传播：若子进程内存读取失败，不能发布此前的部分数据。新增检查在旧工具上真实失败（采样线程已异常退出，但结果仍被返回），修复后 Python 工具共 5 项通过。修改的工作流通过 actionlint v1.7.12 检查，但保留了一个明确的上游字段例外：工具尚不识别原有 `actions/checkout@v4` 的 `allow-unsafe-pr-checkout` 输入。该字段未改动，且其整个预览写入工作流在 Lite 中被仓库条件禁用。

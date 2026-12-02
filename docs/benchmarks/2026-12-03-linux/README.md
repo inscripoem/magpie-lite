@@ -74,3 +74,20 @@
 组件回归 `TestReplyQueueRetainsOnePayload` 在原版实现上确实失败（仍保留 61,336 B 冗余文本），修复后通过。打包浏览器回归在删除共享 `xqd` 变量的错误变体上也确实出现 `ReferenceError`，正确变体在 Chromium 下五种语言、两种宽度共 11 项通过。本机 WebKit 下载被网络策略拒绝，原生 Linux 依赖未安装，macOS/Windows 原生验证未执行；三平台 CI 的配置不计为已执行结果。
 
 下一轮测量应加入不同插件类型及完整桌面进程树、长时间空闲与取消负载，并核对实际执行的本地用量和后台功能。任何运行时替换（Go、Rust 或其他）都必须在相同兼容用例和负载下对比；当前数据既没有证明 Go 已足够轻，也没有证明 Rust 全量重写能满足完整兼容且值得其跟进成本。
+
+## 请求结束后的内存回收诊断
+
+[进程树数据](idle-diagnostic.json)、[Bun 对照计数](idle-bun-control.jsonl)、[Bun 强制 GC 计数](idle-bun-forced.jsonl)。两组是同一个 Lite 二进制和 Bun 1.4.2，在一次 30 并发负载结束后观察 60 秒；实验组在 Bun 进程 uptime 50 秒时额外调用一次 `Bun.gc(true)`。通过可选 preload 记录计数，属于诊断，不能当作未插桩的性能对照；没有修改应用默认行为。
+
+| 负载结束后窗口 | 对照总 PSS MiB | 额外 GC 组总 PSS MiB |
+| --- | ---: | ---: |
+| 0–10 秒 | 214.9 | 253.9 |
+| 20–30 秒 | 208.2 | 188.1 |
+| 30–40 秒 | 168.3 | 169.6 |
+| 50–60 秒 | 169.3 | 169.1 |
+
+Go 已有 30 秒空闲后 `debug.FreeOSMemory` 的机制（`internal/gateway/idle_memory.go`）。Bun 的外部缓冲也在请求结束后数秒至十余秒自行回落。额外 GC 的这一组调用约用 22 ms，前后 RSS 只减少约 0.17 MiB；目前没有默认添加这项工作的理由。
+
+Bun 还报告了数百 MiB 的 allocator committed 计数与约 1 GiB 的 reserved 地址空间，同时实际 RSS 约 72 MiB。它们不是同一个指标，不能将 reserved/committed 直接当作常驻物理内存。`--settle-seconds 60` 可让工具记录这些空闲窗口；preload 必须放在 `bun run --preload ...` 的 run 之后，并保留原宿主的 preload。探针也确认 Bun 1.4.2 的原生 fetch 响应不支持 BYOB reader，因此没有用更改读取模式的方式接管默认数据通路。
+
+Linux 原生窗口已在独立 Xvfb/D-Bus 会话内实际渲染，见 [验证记录](../../checks/2026-12-03/README.md)。一次启动早期快照约 492 MiB，其中两个 WebKit WebProcess 及 NetworkProcess 合计约 322 MiB；该快照没有插件或推理负载，尚未做原版/候选配对与长时观察。它不能与上面的网关负载直接比较，但说明原生窗口运行时应成为后续重点。

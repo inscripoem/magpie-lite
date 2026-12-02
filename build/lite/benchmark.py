@@ -115,23 +115,30 @@ def snapshot(root_pid):
 class Sampler:
     def __init__(self, pid):
         self.pid, self.stage, self.rows, self.known = pid, "startup", [], {}
+        self.failure = None
         self.stop = threading.Event()
         self.thread = threading.Thread(target=self.sample, daemon=True)
         self.thread.start()
 
     def sample(self):
-        while not self.stop.is_set():
-            processes = snapshot(self.pid)
-            for p in processes:
-                self.known[p["pid"]] = p["born"]
-            self.rows.append({"time": time.monotonic(), "stage": self.stage, "processes": processes})
-            self.stop.wait(0.1)
+        try:
+            while not self.stop.is_set():
+                processes = snapshot(self.pid)
+                for p in processes:
+                    self.known[p["pid"]] = p["born"]
+                self.rows.append({"time": time.monotonic(), "stage": self.stage, "processes": processes})
+                self.stop.wait(0.1)
+        except Exception as error:
+            self.failure = error
+            self.stop.set()
 
     def finish(self):
         self.stop.set()
         self.thread.join()
 
     def metrics(self, stage):
+        if self.failure is not None:
+            raise RuntimeError("could not sample the complete process tree") from self.failure
         rows = [r for r in self.rows if r["stage"] == stage and r["processes"]]
         if not rows:
             raise RuntimeError(f"no process measurements for {stage}")
@@ -218,7 +225,7 @@ def request(base, model, barrier=None, pause=0):
     return {"first_byte_ms": first_byte * 1000, "total_ms": (time.monotonic() - start) * 1000}
 
 
-def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False):
+def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_seconds=0):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Vendor)
     server.daemon_threads = True
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -265,6 +272,17 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False):
                     result = {"concurrency": concurrency, "startup_to_plugin_ready_ms": startup * 1000,
                               "idle": sampler.metrics("idle"), "load": sampler.metrics("load"),
                               "requests": latencies, "all_streams_verified": True}
+                    if settle_seconds:
+                        result["post_load_idle"] = []
+                        elapsed = 0
+                        while elapsed < settle_seconds:
+                            duration = min(10, settle_seconds - elapsed)
+                            stage = f"settle-{elapsed}-{elapsed + duration}"
+                            sampler.stage = stage
+                            time.sleep(duration)
+                            elapsed += duration
+                            result["post_load_idle"].append({"elapsed_seconds": elapsed,
+                                                           **sampler.metrics(stage)})
                     if result["load"]["max_processes"] < 2:
                         raise RuntimeError("Bun child was not measured")
                     if heap_path:
@@ -317,10 +335,11 @@ if __name__ == "__main__":
     parser.add_argument("--pause-ms", type=float, default=5, help="consumer pause per 16 KiB read")
     parser.add_argument("--heap-dir", type=Path, help="collect Go profiles after each measured load")
     parser.add_argument("--no-stats", action="store_true", help="set the noStats privacy preference; DO_NOT_TRACK always disables telemetry")
+    parser.add_argument("--settle-seconds", type=int, default=0, help="also observe post-load idle in windows of up to 10 seconds")
     args = parser.parse_args()
     if sys.platform != "linux":
         parser.error("this collector requires Linux /proc; other platforms need native collectors")
-    if args.trials < 1 or any(n < 1 for n in args.concurrency) or args.pause_ms < 0:
+    if args.trials < 1 or any(n < 1 for n in args.concurrency) or args.pause_ms < 0 or args.settle_seconds < 0:
         parser.error("trials/concurrency must be positive, pause must be non-negative")
     binaries = {"upstream": args.upstream.resolve(), "lite": args.lite.resolve()}
     runtimes = {"upstream": args.bun.resolve(), "lite": (args.lite_bun or args.bun).resolve()}
@@ -328,6 +347,7 @@ if __name__ == "__main__":
               "collected_at_utc": datetime.now(timezone.utc).isoformat(),
               "no_stats_setting": args.no_stats, "telemetry_enabled": False,
               "local_usage_settings": "upstream defaults, unchanged on both variants",
+              "post_load_idle_seconds": args.settle_seconds,
               "limits": "No desktop/WebView measurement. RSS sums shared pages; PSS apportions them. CPU is sampled.",
               "python": platform.python_version(), "comparison": args.note,
               "runtimes": {name: {"version": subprocess.check_output([str(p), "--version"], text=True).strip(),
@@ -344,7 +364,8 @@ if __name__ == "__main__":
             for name in names:
                 print(f"{name}: trial {trial + 1}, concurrency {concurrency}", flush=True)
                 heap_path = args.heap_dir / f"{name}-{concurrency}-{trial + 1}.pb.gz" if args.heap_dir else None
-                row = run(binaries[name], runtimes[name], concurrency, args.pause_ms / 1000, heap_path, args.no_stats)
+                row = run(binaries[name], runtimes[name], concurrency, args.pause_ms / 1000,
+                          heap_path, args.no_stats, args.settle_seconds)
                 result["runs"].append({"variant": name, "trial": trial + 1, **row})
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 args.out.write_text(json.dumps(result, indent=2) + "\n")

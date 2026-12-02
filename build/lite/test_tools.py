@@ -85,6 +85,21 @@ class ContractTests(unittest.TestCase):
 
 
 class ResultsTests(unittest.TestCase):
+    def test_a_late_sampling_failure_cannot_publish_partial_measurements(self):
+        from benchmark import Sampler
+        process = {"pid": 123, "born": 1, "cpu_s": 0, "name": "fixture",
+                   "rss_bytes": 4096, "pss_bytes": 4096}
+        with patch("benchmark.snapshot", side_effect=[[process], PermissionError("child memory denied")]):
+            sampler = Sampler(123)
+            try:
+                sampler.thread.join(timeout=2)
+                self.assertFalse(sampler.thread.is_alive())
+                self.assertTrue(sampler.rows, "a partial measurement existed before the child became unreadable")
+                with self.assertRaisesRegex(RuntimeError, "complete process tree"):
+                    sampler.metrics("startup")
+            finally:
+                sampler.finish()
+
     def test_skips_and_failed_subtests_are_not_counted_as_passes(self):
         events = [{"Action": "pass", "Package": "p", "Test": "Good"},
                   {"Action": "skip", "Package": "p", "Test": "NeedsNativeOS"},
