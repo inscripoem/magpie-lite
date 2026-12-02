@@ -15,7 +15,7 @@ def env(home):
 
 def run(binary, e, *args):
     result = subprocess.run([str(binary), *map(str, args)], input="fixture-passphrase\n",
-                            text=True, capture_output=True, env=e, timeout=120)
+                            text=True, encoding="utf-8", capture_output=True, env=e, timeout=120)
     if result.returncode:
         raise RuntimeError(f"{binary.name} {args}: {result.stdout}\n{result.stderr}")
 
@@ -29,27 +29,29 @@ def seed(e):
     d = Path(e["XDG_CONFIG_HOME"]) / "magpie"
     d.mkdir(parents=True)
     (d / "settings.json").write_text(json.dumps({"theme": "dark", "lang": "zh", "noStats": True,
-        "pluginOptions": {"fixture-provider": {"testOption": True}}}))
-    (d / "providers.json").write_text(json.dumps({"providers": [{"id": "fixture", "name": "Fixture",
+        "pluginOptions": {"fixture-provider": {"testOption": True, "迁移テスト": True}}}, ensure_ascii=False), encoding="utf-8")
+    (d / "providers.json").write_text(json.dumps({"providers": [{"id": "fixture", "name": "Fixture 北京 日本語 🐦",
         "chat": "http://127.0.0.1:1/v1", "key": "synthetic-primary",
         "models": ["fixture-model"], "headers": {"X-Fixture": "kept"},
-        "keys": [{"key": "synthetic-second", "name": "second"}]}]}))
+        "keys": [{"key": "synthetic-second", "name": "second"}]}]}, ensure_ascii=False), encoding="utf-8")
     (d / "plugin-auth.json").write_text(json.dumps({"fixture-provider": {
-        "type": "oauth", "access": "synthetic-access", "refresh": "synthetic-refresh", "expires": 4102444800000}}))
+        "type": "oauth", "access": "synthetic-access", "refresh": "synthetic-refresh", "expires": 4102444800000}}), encoding="utf-8")
 
 
 def verify(e):
     d = Path(e["XDG_CONFIG_HOME"]) / "magpie"
-    providers = json.loads((d / "providers.json").read_text())["providers"]
+    providers = json.loads((d / "providers.json").read_text(encoding="utf-8"))["providers"]
     p = next(p for p in providers if p["id"] == "fixture")
+    require(p["name"] == "Fixture 北京 日本語 🐦", "Unicode provider name changed")
     require(p["key"] == "synthetic-primary", "primary credential changed")
     require(p["keys"][0]["key"] == "synthetic-second", "second credential changed")
     require(p["headers"]["X-Fixture"] == "kept", "provider headers changed")
     require(p["models"] == ["fixture-model"], "model selection changed")
-    s = json.loads((d / "settings.json").read_text())
+    s = json.loads((d / "settings.json").read_text(encoding="utf-8"))
     require(s["theme"] == "dark" and s["lang"] == "zh", "settings changed")
     require(s["pluginOptions"]["fixture-provider"]["testOption"] is True, "plugin options changed")
-    auth = json.loads((d / "plugin-auth.json").read_text())["fixture-provider"]
+    require(s["pluginOptions"]["fixture-provider"]["迁移テスト"] is True, "Unicode plugin option changed")
+    auth = json.loads((d / "plugin-auth.json").read_text(encoding="utf-8"))["fixture-provider"]
     require(auth["refresh"] == "synthetic-refresh" and auth["access"] == "synthetic-access", "plugin sign-in changed")
 
 
@@ -63,7 +65,9 @@ def direction(first, second, root):
     run(second, b, "backup", "--no-library", "--no-usage", "--sign-ins", two)
     run(first, c, "restore", "--no-agents", "--no-library", "--no-usage", two)
     verify(c)
-    print(f"PASS: {first.name} → {second.name} → {first.name}: settings, provider keys/models/headers, plugin options and OAuth credentials")
+    # Console code pages must not turn a completed migration into a failed
+    # check. Keep Unicode in the data, with ASCII-safe progress messages.
+    print(f"PASS: {first.name!a} -> {second.name!a} -> {first.name!a}: settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)")
 
 
 if __name__ == "__main__":
