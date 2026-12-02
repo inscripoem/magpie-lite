@@ -22,6 +22,7 @@ TAGS     = production
 # serves the /debug pages the tracing registers (lean_test.go).
 LEAN     = grpcnotrace
 TARGETS  = darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64 windows/arm64 android/arm64
+ASSET_FLAGS ?=
 
 # The GUI links the platform webview through cgo, so it is built natively.
 # `nogui` builds the terminal-only magpie, which cross-compiles anywhere.
@@ -48,7 +49,7 @@ endif
 # binary, and the scripts, styles and svgs are a quarter of their size packed.
 # The zip is not kept in git; every release target makes it first.
 assets-pack:
-	@go run ./build/assetpack internal/gui/assets internal/gui/assets.zip
+	@go run ./build/assetpack internal/gui/assets internal/gui/assets.zip $(ASSET_FLAGS)
 
 # The ConPTY a Windows release carries for Windows 10 (internal/conptypair,
 # #5205): Microsoft's, from nuget.org, checked against its pinned hashes and

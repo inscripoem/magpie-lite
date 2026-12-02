@@ -31,6 +31,11 @@ func TestUpdateNotWritableSaysWhy(t *testing.T) {
 	defer func() { Version = old }()
 	was := canElevate
 	defer func() { canElevate = was }()
+	// This case checks a native install's permission fallback; container
+	// image updates have their own test and can take priority on this host.
+	wasContainer := inContainer
+	inContainer = func() bool { return false }
+	t.Cleanup(func() { inContainer = wasContainer })
 
 	dir := t.TempDir()
 	exe := filepath.Join(dir, "magpie.exe")

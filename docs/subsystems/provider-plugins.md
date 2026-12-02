@@ -486,6 +486,17 @@ The GUI's plugin integration includes `subOf`, `pluginSubs`, and `startPluginSig
 
 A plugin provider's editor names its credential field Keys, with an Add another key row, only when the plugin has at least one saved account and every one has type `api` (`pluginSubJSON.Keys`, #7819, zwenooo). OAuth, mixed, untyped and empty account lists keep Accounts. The plugin's routing note says the gateway tries the ticked accounts that list the model first, in order, and moves on to the next when one is out of quota or fails, as `provider.AccountsFor` orders them. Switch-only, single-account and Routing notes keep their own words. `TestPluginSubscriptionsNameOnlyActualKeys` and `tests/plugin-account-words.test.cjs` cover the field and the note.
 
+## Reply buffer ownership
+
+The Go host decodes a reply chunk once before queuing it. A queued chunk
+keeps its decoded bytes only; it releases the Base64 string used on the
+wire. The body reader uses those decoded bytes, so the host protocol,
+charged credit, ordering, cancellation and concurrent-call limits stay
+the same. `TestReplyQueueRetainsOnePayload` guards that ownership and
+`BenchmarkReplyBacklog` measures the live Go heap behind 5 or 30 slow
+readers. These component measurements are separate from total process
+tree RSS/PSS, which includes the Bun host and plugin children.
+
 ## Verification
 
 Plugins may also declare a provider-independent `magpie.hooks` entry, including pure gateway packages and mixed provider/Pi packages. Its asynchronous request contract and verification are documented in [Gateway request hooks](gateway-request-hooks.md). Existing provider hooks still use their normal entry path.

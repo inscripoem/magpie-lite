@@ -1,0 +1,34 @@
+name: Lite upstream change report
+
+# Deliberately read-only: detecting a new version does not certify it.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Upstream ref to compare with the tested baseline
+        default: refs/heads/main
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and classify changes without merging
+        env:
+          UPSTREAM_REF: ${{ inputs.ref }}
+        run: |
+          git check-ref-format "$UPSTREAM_REF"
+          git fetch --depth=1 https://github.com/yetone/magpie.git "$UPSTREAM_REF"
+          python3 build/lite/compat.py changes FETCH_HEAD > upstream-changes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-changes
+          path: upstream-changes.json

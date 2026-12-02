@@ -19,17 +19,21 @@ import (
 var stored = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".webm": true, ".mp4": true, ".woff": true, ".woff2": true, ".ico": true}
 
 func main() {
-	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: assetpack <assets dir> <out.zip>")
+	if len(os.Args) != 3 && (len(os.Args) != 4 || os.Args[3] != "--lite") {
+		fmt.Fprintln(os.Stderr, "usage: assetpack <assets dir> <out.zip> [--lite]")
 		os.Exit(2)
 	}
-	if err := pack(os.Args[1], os.Args[2]); err != nil {
+	if err := packProfile(os.Args[1], os.Args[2], len(os.Args) == 4); err != nil {
 		fmt.Fprintln(os.Stderr, "assetpack:", err)
 		os.Exit(1)
 	}
 }
 
 func pack(dir, out string) error {
+	return packProfile(dir, out, false)
+}
+
+func packProfile(dir, out string, lite bool) error {
 	var names []string
 	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -62,10 +66,21 @@ func pack(dir, out string) error {
 	}
 	zw := zip.NewWriter(f)
 	for _, n := range names {
+		if lite && liteOmit[n] {
+			continue
+		}
 		b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(n)))
 		if err != nil {
 			f.Close()
 			return err
+		}
+		if lite {
+			b, err = liteAsset(n, b)
+			if err != nil {
+				f.Close()
+				os.Remove(tmp)
+				return err
+			}
 		}
 		h := &zip.FileHeader{Name: "assets/" + n, Method: zip.Deflate}
 		if stored[strings.ToLower(path.Ext(n))] {

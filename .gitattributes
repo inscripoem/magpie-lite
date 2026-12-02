@@ -4,3 +4,7 @@
 # checkout with autocrlf on gave them CRLF and four went red (#1827).
 # internal/agent/testdata/.gitattributes keeps its real CRLF bytes.
 * text=auto eol=lf
+
+# A unified patch's context marker is a space before the original Go tab.
+# Keep all other whitespace checks for these reviewable experiment patches.
+build/lite/experiments/*.patch whitespace=-space-before-tab

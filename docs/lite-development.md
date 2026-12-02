@@ -1,0 +1,72 @@
+# 构建与维护 Magpie Lite
+
+这是开发中的低资源发行版，还没有完成三平台、全功能及全部插件的兼容验收。实现战略与参考项目见 [lite-strategy.md](lite-strategy.md)。当前兼容基线和允许的源码差异在 [`lite-upstream.json`](../lite-upstream.json)；测量结果单独记录，不能用源码相同代替行为验证。
+
+## 构建
+
+需要 `go.mod` 指定的 Go、Python 3 和 GNU Make。插件验证使用 `internal/plugin/bun.go` 的 `BunVersion`，当前为 Bun 1.4.2。不要将系统中的同名程序误认为 Go 编译器，可通过 `GO=/absolute/path/to/go` 指定。
+
+```sh
+# 默认是完整原生程序。在对应操作系统上构建。
+make -f Makefile.lite GO=go
+
+# 明确选择无原生窗口的 CLI + 网关 + 浏览器 UI。
+make -f Makefile.lite GO=go lite-cli
+```
+
+原生目标委托给上游的 macOS app、Linux release-linux、Windows release-windows 配方，保留 macOS Go 页释放 overlay、Windows console launcher、ConPTY、原生窗口和托盘等构建行为。CLI 也保留 macOS runtime overlay，Windows CLI 同样打包 ConPTY。Linux 需要 GTK 3 与 WebKitGTK 4.1 的开发包。原生产物名仍沿用上游；CLI 产物是 `dist/magpie-lite-cli`，Windows 带 `.exe` 后缀。默认开发版本不用于发布。
+
+Lite 仅在生成 `internal/gui/assets.zip` 时移除装饰性演示媒体和播放器，原始资源树保留。直接 `go build` 或上游普通配方仍使用原版资源，不能称作已验证的 Lite 发布构建。
+
+## 验证
+
+```sh
+go mod download
+python3 build/lite/compat.py check
+python3 -m unittest discover -s build/lite -p 'test_*.py'
+python3 build/lite/verify.py --go /path/to/go --bun /path/to/bun
+```
+
+测试 runner 使用临时 HOME，固定原有 Go 缓存，移除继承的凭据、代理、agent 路径和 npm 配置，设定文件创建权限；Linux 下回收 fixture 遗留的孤儿进程。完整 JSON 日志、失败及跳过清单位于 `dist/checks/go/`。跳过不计为通过。完整测试一次只运行一份；性能测试在正确性测试结束后单独运行。
+
+Linux 上若隔离后的 Pi 安装无法联网，可以先运行 `python3 build/lite/prepare_pi.py --bun /path/to/bun`。它在单独的临时 HOME 内使用上游冻结的 `bun.lock`、禁用安装脚本，只为上游私有测试缓存准备依赖；仅此准备步骤继承网络代理，不继承服务商凭据或 npm 配置。之后再运行隔离测试，Pi 检查应实际执行，不能将安装超时导致的 skip 计作插件兼容通过。
+
+`--production-flow` 额外执行上游真实宿主的 100 MiB 普通流、SSE 及暂停后继续读取检查；`make -f Makefile.lite lite-check` 包含这些检查并要求找到 Bun。`--race` 可与 `--run` 配合检查插件的并发、流控与取消。显式 `--overlay /path/to/overlay.json` 用于隔离的 Go 热点实验，报告记录实际命令；overlay 通过不代表默认源码已采用该候选。
+
+打包资源需要两种浏览器引擎、五种语言及桌面/窄屏验证：
+
+```sh
+make -f Makefile.lite lite-assets
+npm ci --ignore-scripts --prefix build/lite
+(cd build/lite && npx --no-install playwright install --with-deps chromium webkit)
+python3 -c 'import zipfile; zipfile.ZipFile("internal/gui/assets.zip").extractall("dist/lite-assets")'
+export LITE_ASSETS="$PWD/dist/lite-assets/assets"
+node --test build/lite/package-browser.test.cjs
+BROWSER=webkit node --test build/lite/package-browser.test.cjs
+```
+
+原版二进制必须来自锁定提交，使用相同 Go、tags、编译参数及平台。分别构建原版和 Lite 后：
+
+```sh
+python3 build/lite/roundtrip.py /path/to/original /path/to/lite
+# Linux 的真实进程树对照；包含 Go 与真正的 Bun 插件宿主。
+python3 build/lite/benchmark.py /path/to/original /path/to/lite \
+  --bun /path/to/bun --out dist/checks/resources.json
+```
+
+往返工具使用合成设置、模型、headers、多 key、插件选项及 OAuth 凭据，通过真实加密备份和恢复命令双向往返。它目前没有覆盖全部历史数据、同步后端、真实供应商登录或插件组合。资源工具保持本地请求用量功能的默认配置，三轮、5/30 并发、本地 fixture 插件、三个账号、每请求 4 MiB 流及慢消费者，逐流验证内容 hash 和结束标记。`noStats` 是匿名遥测偏好，**不是本地用量统计开关**；`--no-stats` 可显式设定该偏好，而所有实验都通过 `DO_NOT_TRACK` 禁用外部遥测。记录完整进程树 RSS/PSS、CPU、启动与各请求延迟。它测量无原生窗口的配置，不能推断桌面 WebView 或其他操作系统的数据。已有数据与限制见 [Linux 开发报告](benchmarks/2026-12-03-linux/README.md)。
+
+CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。工作流写好不等于执行成功，发布前必须检查对应提交的实际运行结果。
+
+## 跟进上游
+
+```sh
+git fetch --depth=1 upstream main
+python3 build/lite/compat.py changes upstream/main > upstream-changes.json
+```
+
+`Lite upstream change report` 手动工作流也执行这个只读检查。报告以锁定提交为起点，分别列出运行时契约和其他文件变化。它不会合并代码、改兼容版本、发布版本或向上游发送消息。
+
+移植在隔离分支中进行：记录当前锁定提交与候选提交，先审查候选的契约变化，再合入上游与必要的 Lite 改动。重新检查装饰资源变换的锚点、插件流控和持久化语义；更新 lock 时逐项审查每个允许差异及其 SHA-256，不能批量将新差异全部列为例外。之后重新构建两侧二进制并执行完整测试、平台检查、往返和同负载性能回归，完成后才宣称兼容候选版本。任何红项保留在报告中。
+
+macOS/Windows 的原生行为必须在对应系统运行；交叉编译仅证明能编译。真实供应商及额外插件的检查需要隔离的测试账号与 fixture，当前工具不能替代它们。发布前还需落实 Lite 发行渠道、自更新来源、签名、完整产物及回滚流程；开发版本不代表已有独立发布渠道。

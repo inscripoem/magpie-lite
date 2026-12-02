@@ -173,8 +173,8 @@ type call struct {
 // call's windows together, so the host admits at most streamBudget/streamWindow
 // streaming calls at once (see begin). Both count charged bytes: a frame's
 // payload plus frameOverhead, so the window bounds a backlog's frame metadata
-// as well as its bytes (the base64 on the wire, about 4/3 of the payload, is
-// held besides). The child splits its frames to maxFrame and spends its window
+// as well as its bytes. The base64 on the wire is decoded transiently; a
+// queued chunk retains only its decoded payload. The child splits its frames to maxFrame and spends its window
 // frame by frame, so a compliant child never sends past the window. callLimit
 // bounds every live or retiring call together, so the control backlog (at most
 // one entry a call) is bounded too. Tests lower them.
@@ -266,6 +266,10 @@ func (c *call) push(m message) bool {
 			return c.rejectFrameLocked()
 		}
 		m.raw = raw
+		// The body's reader uses raw alone. Keeping the base64 string as
+		// well retained a second copy (4/3 of the payload) for every chunk
+		// waiting on a slow client, across every concurrent plugin call.
+		m.Data = ""
 		cost = len(raw) + frameOverhead
 	default:
 		// an event the host does not know: refuse it rather than queue it for

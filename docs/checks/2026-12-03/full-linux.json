@@ -1,0 +1,574 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "./..."
+  ],
+  "exit_code": 1,
+  "bun": true,
+  "passed_tests": 35208,
+  "skipped_tests": 134,
+  "passed_packages": 116,
+  "failed_packages": 1,
+  "failures": [
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestTaggedReposFromTheBuiltList"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestReadmeFromTheKeptCopyBeforeNPM"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": null
+    }
+  ],
+  "skipped": [
+    {
+      "package": "github.com/yetone/magpie/internal/appdir",
+      "test": "TestRootedOnWindows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/appdir",
+      "test": "TestMiniMaxDirIn"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMiseShimWindows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMiseShimWindowsFiveAgents"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestHowInstalledWindowsShim"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/davsync",
+      "test": "TestLockHolder"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestCodexAsyncConfigLoadsInRealCodex"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/davsync",
+      "test": "TestS3Live"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/cursor"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/devin"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/astrbot"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/qwenpaw"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/craft-agents"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/obsidian"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/newmax"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/popagent"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestEveryAgentFollowsContextCap/pi-desktop"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/cursor"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/devin"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/astrbot"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/qwenpaw"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/craft-agents"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/obsidian"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/newmax"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/popagent"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/pi-desktop"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDisconnectStaysThroughSync/kirocrew"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/edit",
+      "test": "TestWriteAtomicKeepsGroupAndMode"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/dirent",
+      "test": "TestStatsAfterDone"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/dirent",
+      "test": "TestListingKeptAcrossCollections"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/dirent",
+      "test": "TestListingsOfDifferentSizesMadeOnce"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/dirent",
+      "test": "TestForgetLetsListingsGo"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/filelock",
+      "test": "TestLockHolder"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/fonts",
+      "test": "TestInstalledFonts"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/cursor"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/devin"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/astrbot"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/qwenpaw"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/craft-agents"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/obsidian"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/newmax"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/popagent"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/pi-desktop"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/kirocrew"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMarkedLinesEveryAgent/hanako"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestMiniMaxCodeMovedByDesktop"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gui",
+      "test": "TestCLIBehindIsLstatOnlyAndDismissible"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestPluggedPowerShellFunctionArgsAndPlain"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestReasonixStudioCLIIntegration"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gui",
+      "test": "TestHandoverSuccessor"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestStepCodeRealCLISandbox"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDshRunningOnWindows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDshAndCodexAdviceOnWindows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestDshClineAdviceOnWindows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestWSLLinksLive"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/agent",
+      "test": "TestZedCredentialCommand"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserFramesAndFailuresInARealBrowser"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserToolsInARealBrowser"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserSessionsApartInARealBrowser"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserToolActionsInARealBrowser"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserLeavesTheUsersTabAlone"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserLetsATabGoAfterItsCalls"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserOlderExtensionsFolderWritten"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserActsLikeAPerson"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserTypesALongTextAtAPersonsPace"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestBrowserRecordsAVideo"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestClaudeMagpieIsItsOwnLibraryAgent"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestClaudeMagpieKeepsWhatDesktopWasGiven"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/masking",
+      "test": "TestLiveHistoryCost"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gui",
+      "test": "TestOpenInRexReal"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestFakeMCPServer"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestFakeRunServer"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gui",
+      "test": "TestUsageScale"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gui",
+      "test": "TestTightGCNarrowsProcs"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii",
+      "test": "TestMoveAcrossDisks"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii",
+      "test": "TestRealLatencyOfALongSession"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii",
+      "test": "TestRealServeOnTheCPUMapsTheModel"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestCoreMLWeights"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestCoreMLMatchesGo"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestCoreMLFailureFallsBack"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestFailedCoreMLReadIsSaid"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestCoreMLPlanNamesADevice"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestFindsAtOnceReadAsOneAtATime"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestFindCarriesAWindowsPanic"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestEmbedderMatchesONNXRuntime"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestTokenizerMatchesHF"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestModelFinds"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestModelFindsAroundMalformedBytes"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestWindowsAtOnceReadAsOneByOne"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestModelSameWithoutAVX2"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestNPUMatchesGo"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestNPUFindsAtOnce"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestNPUFailureFallsBack"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestFailedNPUReadIsSaid"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestNPUOpenUnderGC"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/pii/guard",
+      "test": "TestNPUCheckReadsTheProbe"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/proc",
+      "test": "TestCombinedOutputOwnAnswersForItself"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/proc",
+      "test": "TestShellEnvNushell"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/proc",
+      "test": "TestShellEnvRealFish"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/proc",
+      "test": "TestAskShellRealFishAutostart"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestJunction"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestRestartedCodexDaemonIsNotMagpies"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/library",
+      "test": "TestWSLSkillsLinkedLive"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestComputerUseTurnTiming"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestCopilotLongTurnTiming"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestWindowsInstallerNotOnCommandLine"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestDeniedCursorKeychainReadIsNotAskedAgain"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestDeniedClaudeKeychainReadIsNotAskedAgain"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/sessions",
+      "test": "TestUnchangedListingsAreTheLast/codex"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestLoginsOtherMagpie"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/sessions",
+      "test": "TestListedRolloutsKeepTheirNames"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "test": "TestRetiredBuiltinIsThePlugins"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/sqlitedb",
+      "test": "TestOpenInChild"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/testenv",
+      "test": "TestBunOlderThanMinSkips/1.3.0"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/testenv",
+      "test": "TestBunOlderThanMinSkips/1.4.1"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/testenv",
+      "test": "TestBunOlderThanMinSkips/0.9.9"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/tuidrive",
+      "test": "TestDrivesAgy"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestAsAdmin"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestFindCLIPrefersCom"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestStaleCLI"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestRetiredHelper"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestRetiredKeptWhileRunFrom"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestRetiredKeptWhenUnknown"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestRosettaStagesAppleSiliconsApp"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestInstallAsAdminAsideIsNoApp"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestStageUnpacksNoApp"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/update",
+      "test": "TestForgetOldStaging"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestEmbeddingsWithAStrayByteUnderAstrLinkGuard"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/usage",
+      "test": "TestRequestDiskNamesTheCodeOfItsRows"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestGatewayHookMixedPiPackage"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestFlowBigReplyProd"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestPiPackage"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "test": "TestRenewOtherHost"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestLiveCodexSealedAgentGuidance"
+    }
+  ]
+}

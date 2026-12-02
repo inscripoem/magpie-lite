@@ -20,9 +20,11 @@ func TestKeyNote(t *testing.T) {
 		{"127.0.0.1:3426", "only listens on localhost"},
 		{"localhost:3426", "only listens on localhost"},
 		{"[::1]:3426", "only listens on localhost"},
-		{"0.0.0.0:3425", "from others, an enabled gateway key"},
-		{":3425", "from others, an enabled gateway key"},
-		{"192.168.1.5:3425", "from others, an enabled gateway key"},
+		// In a container, "this machine" is the container and the host
+		// is remote too. Both banners must require an enabled gateway key.
+		{"0.0.0.0:3425", "an enabled gateway key"},
+		{":3425", "an enabled gateway key"},
+		{"192.168.1.5:3425", "an enabled gateway key"},
 	} {
 		t.Setenv("MAGPIE_ADDR", c.addr)
 		if n := keyNote(); !strings.Contains(n, c.want) || strings.Contains(n, "anyone") {
@@ -77,7 +79,9 @@ func TestShareLines(t *testing.T) {
 	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-magpie-k"}); err != nil {
 		t.Fatal(err)
 	}
-	if l := strings.Join(shareLines(), "\n"); !strings.Contains(l, "http://192.168.1.20:3425") || strings.Contains(l, "container") {
+	// A known public URL suppresses the warning about addresses inside
+	// the container. The separate bridge address can still be useful.
+	if l := strings.Join(shareLines(), "\n"); !strings.Contains(l, "http://192.168.1.20:3425") || strings.Contains(l, containerNote) {
 		t.Error("shared:", l)
 	}
 }

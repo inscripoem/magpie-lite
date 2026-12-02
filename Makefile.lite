@@ -1,0 +1,52 @@
+# Extend upstream's recipes with a separate profile and its release flags.
+GO ?= go
+BUN ?= bun
+.DEFAULT_GOAL := lite
+LITE_VERSION ?= dev-lite
+LITE_FLAGS = -trimpath -ldflags="-s -w -X main.version=$(LITE_VERSION)"
+LITE_TAGS = packedassets,grpcnotrace
+LITE_EXE = $(if $(filter windows,$(shell $(GO) env GOOS)),.exe,)
+ifeq ($(shell $(GO) env GOOS),windows)
+LITE_TAGS += conptypair
+LITE_CLI_DEPS = lite-conpty
+endif
+LITE_NATIVE_TARGET = release-windows
+LITE_OVERLAY = lite_overlay_flag=;
+ifeq ($(shell uname -s),Linux)
+LITE_NATIVE_TARGET = release-linux
+endif
+ifeq ($(shell uname -s),Darwin)
+LITE_NATIVE_TARGET = app
+export CGO_CFLAGS = -mmacosx-version-min=12.0
+export CGO_LDFLAGS = -mmacosx-version-min=12.0
+# Match upstream's treatment of pages Go returns to macOS. Without it,
+# a smaller Go heap can still leave Activity Monitor's footprint high.
+LITE_OVERLAY = lite_overlay_flag=$$(PATH="$(dir $(GO)):$$PATH" sh build/darwin/footprint-overlay.sh .overlay) || exit 1;
+endif
+
+.PHONY: lite lite-cli lite-desktop lite-assets lite-conpty lite-check
+
+# The default retains the native features. Headless is an explicit
+# profile, compared with upstream's equivalent headless build.
+lite: lite-desktop
+
+lite-assets:
+	$(GO) run ./build/assetpack internal/gui/assets internal/gui/assets.zip --lite
+
+# Full gateway, CLI and browser UI. Native tray/window builds are separate,
+# as they are upstream; using this target does not prove desktop compatibility.
+lite-cli: lite-assets $(LITE_CLI_DEPS)
+	@mkdir -p dist
+	$(LITE_OVERLAY) CGO_ENABLED=0 $(GO) build $$lite_overlay_flag -tags nogui,$(LITE_TAGS) $(LITE_FLAGS) -o dist/magpie-lite-cli$(LITE_EXE) .
+
+lite-conpty:
+	PATH="$(dir $(GO)):$$PATH" $(MAKE) --no-print-directory -f Makefile conpty-pair
+
+# Retains the native tray/window integration on its native build platform.
+lite-desktop:
+	PATH="$(dir $(GO)):$$PATH" $(MAKE) --no-print-directory -f Makefile $(LITE_NATIVE_TARGET) ASSET_FLAGS=--lite VERSION="$(LITE_VERSION)"
+
+lite-check:
+	python3 build/lite/compat.py check
+	python3 -m unittest discover -s build/lite -p 'test_*.py'
+	python3 build/lite/verify.py --go "$(GO)" --bun "$(BUN)" --production-flow

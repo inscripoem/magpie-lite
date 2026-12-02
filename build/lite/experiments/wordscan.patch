@@ -1,0 +1,89 @@
+diff --git a/internal/gateway/loop_guard.go b/internal/gateway/loop_guard.go
+--- a/internal/gateway/loop_guard.go
++++ b/internal/gateway/loop_guard.go
+@@ -471,7 +471,7 @@
+ // in it (Now, Writing, 好), not 0x00, v2 or a hash.
+ func hasWord(s string) bool {
+ 	letters, digits := false, false
+-	for _, c := range s + " " {
++	for _, c := range s {
+ 		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
+ 			letters = letters || unicode.IsLetter(c)
+ 			digits = digits || unicode.IsDigit(c)
+@@ -482,5 +482,5 @@
+ 		}
+ 		letters, digits = false, false
+ 	}
+-	return false
+-}
++	return letters && !digits
++}
+diff --git a/internal/gateway/lite_copy_test.go b/internal/gateway/lite_copy_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_copy_test.go
+@@ -0,0 +1,64 @@
++package gateway
++
++import (
++	"math/rand"
++	"strings"
++	"testing"
++	"unicode"
++)
++
++func liteLegacyHasWord(s string) bool {
++	letters, digits := false, false
++	for _, c := range s + " " {
++		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
++			letters = letters || unicode.IsLetter(c)
++			digits = digits || unicode.IsDigit(c)
++			continue
++		}
++		if letters && !digits {
++			return true
++		}
++		letters, digits = false, false
++	}
++	return false
++}
++func TestLiteHasWordEquivalence(t *testing.T) {
++	cases := []string{"", "abc", "abc1", "abc1 def", "_", "é", "你好", "λ9", "𐀀", "abc\x00", "x\xff", "\xe2\x82", "a_", "２a", "a²", "a𝟠", "\u0301x", "a\u200d9"}
++	r := rand.New(rand.NewSource(42))
++	for i := 0; i < 10000; i++ {
++		b := make([]byte, r.Intn(160))
++		r.Read(b)
++		cases = append(cases, string(b))
++	}
++	alphabet := []rune("ab_09é中λ２𝟠. \n\t\u200d\u0301")
++	for i := 0; i < 10000; i++ {
++		s := make([]rune, r.Intn(80))
++		for j := range s {
++			s[j] = alphabet[r.Intn(len(alphabet))]
++		}
++		cases = append(cases, string(s))
++	}
++	for _, s := range cases {
++		if got, want := hasWord(s), liteLegacyHasWord(s); got != want {
++			t.Fatalf("%q: got %v, want %v", s, got, want)
++		}
++	}
++}
++
++var liteWordSink bool
++
++func TestLiteHasWordAvoidsPayloadCopy(t *testing.T) {
++	s := strings.Repeat("abcdef012345_", 1024)
++	n := testing.AllocsPerRun(100, func() { liteWordSink = hasWord(s) })
++	if n != 0 {
++		t.Fatalf("word scan copied its payload: %.0f allocations", n)
++	}
++}
++func BenchmarkLiteHasWord(b *testing.B) {
++	s := strings.Repeat("abcdef012345_", 1024)
++	b.SetBytes(int64(len(s)))
++	b.ReportAllocs()
++	for b.Loop() {
++		liteWordSink = hasWord(s)
++	}
++}

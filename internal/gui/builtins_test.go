@@ -152,27 +152,45 @@ func TestBootSaysWhereItsGatewayListens(t *testing.T) {
 		h.ServeHTTP(rec, httptest.NewRequest("GET", "/boot.js", nil))
 		return rec.Body.String()
 	}
+	// The same gateway can additionally name container/bridge metadata.
+	// Check its contract as JSON rather than assuming adjacent sorted keys.
+	side := func() map[string]any {
+		t.Helper()
+		b := boot()
+		const prefix = "window.bootPrefs = "
+		if !strings.HasPrefix(b, prefix) {
+			t.Fatal("boot preferences were not written")
+		}
+		var prefs map[string]any
+		if err := json.NewDecoder(strings.NewReader(strings.TrimPrefix(b, prefix))).Decode(&prefs); err != nil {
+			t.Fatal(err)
+		}
+		g, _ := prefs["sideGateway"].(map[string]any)
+		return g
+	}
 	prev := served.Swap(nil)
 	t.Cleanup(func() { served.Store(prev) })
 	if b := boot(); strings.Contains(b, "sideGateway") {
 		t.Fatalf("no gateway served here: %s", b)
 	}
 	served.Store(gateway.New())
-	if b := boot(); !strings.Contains(b, `"sideGateway":{"boot":true,"running":true,"url":"http://127.0.0.1:3481"}`) {
-		t.Fatalf("served here: %s", b)
+	if g := side(); g["boot"] != true || g["running"] != true || g["url"] != "http://127.0.0.1:3481" {
+		t.Fatalf("served here: %v", g)
 	}
 	t.Setenv("MAGPIE_ADDR", "0.0.0.0:3483")
 	// on the network, it says so, with the addresses other machines use,
 	// for the window's line to name them (coeo91 on Discord)
-	if b := boot(); !strings.Contains(b, `"sideGateway":{"boot":true,"lan":true,`) || !strings.Contains(b, `"running":true,"url":"http://127.0.0.1:3483"}`) {
-		t.Fatalf("every interface, reached on loopback: %s", b)
+	if g := side(); g["boot"] != true || g["lan"] != true || g["running"] != true || g["url"] != "http://127.0.0.1:3483" {
+		t.Fatalf("every interface, reached on loopback: %v", g)
 	}
 	// MAGPIE_PUBLIC_URL goes with it while other machines are let in, for
 	// magpie web's page to show (noahhrreion on Discord, in Docker), and
 	// not while the gateway is this computer's alone
 	t.Setenv("MAGPIE_PUBLIC_URL", "http://nas.local:3425")
-	if b := boot(); !strings.Contains(b, `"sideGateway":{"boot":true,"lan":true,"lanURLs":["http://nas.local:3425"],"publicURL":"http://nas.local:3425","running":true,"url":"http://127.0.0.1:3483"}`) {
-		t.Fatalf("on the network, with MAGPIE_PUBLIC_URL: %s", b)
+	if g := side(); g["boot"] != true || g["lan"] != true || g["running"] != true || g["url"] != "http://127.0.0.1:3483" || g["publicURL"] != "http://nas.local:3425" {
+		t.Fatalf("on the network, with MAGPIE_PUBLIC_URL: %v", g)
+	} else if urls, ok := g["lanURLs"].([]any); !ok || len(urls) != 1 || urls[0] != "http://nas.local:3425" {
+		t.Fatalf("the public address was not advertised: %v", g)
 	}
 	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3483")
 	if b := boot(); strings.Contains(b, "nas.local") || strings.Contains(b, `"lan"`) {
