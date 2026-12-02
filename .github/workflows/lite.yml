@@ -59,12 +59,17 @@ jobs:
           make -f Makefile.lite LITE_VERSION=dev lite-cli
           cd ../magpie-baseline
           extra=""
+          platform_args=()
           if [ "$RUNNER_OS" = Windows ]; then
             make conpty-pair
             extra=conptypair
+            # The pinned script writes an unescaped Windows GOROOT into
+            # JSON. Its replacement is Darwin-only; Windows uses neither
+            # that file nor the runtime change. Keep the pristine source.
+            platform_args+=(OVERLAY=)
           fi
           # Preserve upstream's platform runtime overlay and flags too.
-          CGO_ENABLED=0 make build-release TAGS="nogui $extra" VERSION=dev
+          CGO_ENABLED=0 make build-release TAGS="nogui $extra" VERSION=dev "${platform_args[@]}"
           cp magpie ../magpie-lite-baseline.exe
       - name: Round-trip real encrypted backups
         run: |
