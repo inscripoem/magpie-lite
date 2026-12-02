@@ -4,7 +4,7 @@ BUN ?= bun
 .DEFAULT_GOAL := lite
 LITE_VERSION ?= dev-lite
 LITE_FLAGS = -trimpath -ldflags="-s -w -X main.version=$(LITE_VERSION)"
-LITE_TAGS = packedassets,grpcnotrace
+LITE_TAGS = packedassets grpcnotrace
 LITE_EXE = $(if $(filter windows,$(shell $(GO) env GOOS)),.exe,)
 ifeq ($(shell $(GO) env GOOS),windows)
 LITE_TAGS += conptypair
@@ -37,7 +37,7 @@ lite-assets:
 # as they are upstream; using this target does not prove desktop compatibility.
 lite-cli: lite-assets $(LITE_CLI_DEPS)
 	@mkdir -p dist
-	$(LITE_OVERLAY) CGO_ENABLED=0 $(GO) build $$lite_overlay_flag -tags nogui,$(LITE_TAGS) $(LITE_FLAGS) -o dist/magpie-lite-cli$(LITE_EXE) .
+	$(LITE_OVERLAY) CGO_ENABLED=0 $(GO) build $$lite_overlay_flag -tags "nogui $(LITE_TAGS)" $(LITE_FLAGS) -o dist/magpie-lite-cli$(LITE_EXE) .
 
 lite-conpty:
 	PATH="$(dir $(GO)):$$PATH" $(MAKE) --no-print-directory -f Makefile conpty-pair
