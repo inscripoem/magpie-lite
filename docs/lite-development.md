@@ -58,7 +58,9 @@ python3 build/lite/benchmark.py /path/to/original /path/to/lite \
 
 `--settle-seconds 60` 另外记录负载结束后每十秒内的空闲指标。`bun-memory.mjs` 是可选的诊断 preload，仅向显式 `LITE_BUN_MEMORY_LOG` 路径写计数；可用 `LITE_BUN_FORCE_GC_AFTER_MS` 做一次强制 GC 实验。它不进入发布包，也不应在未声明插桩的性能对照中启用。宿主已有 preload 必须保留，新 preload 放在 `bun run` 之后；先做小程序预检，确认日志确实产生，再采集应用数据。
 
-CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。工作流写好不等于执行成功，发布前必须检查对应提交的实际运行结果。
+CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。
+
+首次创建原生窗口的改动目前只保存在[实验补丁](../build/lite/experiments/native-first-open.patch)，默认构建不会使用。阶段性资源结果见[原生调查](lite-native-investigation.md)。不要将无原生窗口的默认采样脚本当作桌面采样；本轮原生数据使用另外的[采样变换](../build/lite/experiments/native-benchmark.patch)，原生夹具尚待整理为可移植验收工具。
 
 ## 跟进上游
 

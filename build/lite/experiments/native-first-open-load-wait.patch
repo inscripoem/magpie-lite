@@ -1,0 +1,26 @@
+diff --git a/internal/gui/lightweight.go b/internal/gui/lightweight.go
+--- a/internal/gui/lightweight.go
++++ b/internal/gui/lightweight.go
+@@ -213,6 +213,22 @@
+ // Windows only once its page has come, since Wails shows a WebView2 window
+ // 3 s after Show whether or not its controller is made (see markReady).
+ func (h *host) whenLoaded(w *application.WebviewWindow, fn func()) {
++	if runtime.GOOS == "linux" {
++		if h.loading == nil {
++			h.loading = map[*application.WebviewWindow]bool{}
++		}
++		h.loading[w] = true
++		var once sync.Once
++		w.OnWindowEvent(events.Linux.WindowLoadFinished, func(*application.WindowEvent) {
++			once.Do(func() {
++				application.InvokeAsync(func() {
++					delete(h.loading, w)
++					fn()
++				})
++			})
++		})
++		return
++	}
+ 	if runtime.GOOS != "windows" {
+ 		fn()
+ 		return

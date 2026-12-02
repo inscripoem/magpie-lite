@@ -1,0 +1,845 @@
+{
+  "status": "UNADOPTED; native Linux investigation only",
+  "comparison": "current Lite native versus same runtime with first-open overlay; neither side is pristine upstream",
+  "baseline_commit": "b521c04075cd368a410186c47bfd8dc64e91251f",
+  "candidate_build_commit": "c2fcecd979d96b364fdda4ca6727f9e07ca4414f",
+  "source_sha256": {
+    "internal/gui/lightweight_rule.go": "694ccd27c5dec5ccc9d1286177b713fe6be0f8c406d049f03c11c7f3ead198af",
+    "internal/gui/app.go": "ae8c8a3b60e1334a976cddeac7f885cac1a5379aea304762b918ac376f728f48",
+    "internal/gui/lightweight.go": "02c528e9ec896b14bd863e1cd43fd2d02ff54d9bd61ea07b4866afcaec285f8b"
+  },
+  "environment": "Debian bookworm, GTK3/WebKitGTK4.1, rootless Docker UID1000, Xvfb, Openbox, fixture StatusNotifierWatcher, empty temporary HOME, GOMAXPROCS4, telemetry off",
+  "limitations": [
+    "One trial of empty-config interaction snapshots, not steady-state medians",
+    "Screenshots taken 3s after tray activation, not first-render latency",
+    "D-Bus Activate exercises the actual tray handler, not a physical panel click",
+    "No real accounts, no Bun host in these snapshots",
+    "No macOS/Windows native behavior check",
+    "No close/destroy/recreate or Wayland acceptance yet"
+  ],
+  "failures": [
+    "First changing the first-open predicates alone caused a real nil main-window startup panic in Linux plainTitlebar. No memory from that failed process is accepted."
+  ],
+  "variants": {
+    "current-wm": {
+      "snapshots": {
+        "main-providers-idle": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.81,
+            "name": "magpie-linux-am",
+            "rss_bytes": 278261760,
+            "pss_bytes": 178432000
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 1.7,
+            "name": "WebKitWebProces",
+            "rss_bytes": 299765760,
+            "pss_bytes": 180719616
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.36,
+            "name": "WebKitWebProces",
+            "rss_bytes": 250273792,
+            "pss_bytes": 132284416
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.06,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70942720,
+            "pss_bytes": 27406336
+          }
+        ],
+        "main-providers": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.56,
+            "name": "magpie-linux-am",
+            "rss_bytes": 281493504,
+            "pss_bytes": 181744640
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 1.54,
+            "name": "WebKitWebProces",
+            "rss_bytes": 313122816,
+            "pss_bytes": 194079744
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.25,
+            "name": "WebKitWebProces",
+            "rss_bytes": 254361600,
+            "pss_bytes": 136354816
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.06,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70942720,
+            "pss_bytes": 27406336
+          }
+        ],
+        "panel-1-hidden": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.16,
+            "name": "magpie-linux-am",
+            "rss_bytes": 277884928,
+            "pss_bytes": 178238464
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.78,
+            "name": "WebKitWebProces",
+            "rss_bytes": 251031552,
+            "pss_bytes": 132683776
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 0.95,
+            "name": "WebKitWebProces",
+            "rss_bytes": 257703936,
+            "pss_bytes": 140357632
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.05,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70877184,
+            "pss_bytes": 27439104
+          }
+        ],
+        "panel-1-open": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.14,
+            "name": "magpie-linux-am",
+            "rss_bytes": 277733376,
+            "pss_bytes": 178130944
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.78,
+            "name": "WebKitWebProces",
+            "rss_bytes": 251031552,
+            "pss_bytes": 132695040
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 0.94,
+            "name": "WebKitWebProces",
+            "rss_bytes": 257794048,
+            "pss_bytes": 140457984
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.05,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70889472,
+            "pss_bytes": 27451392
+          }
+        ],
+        "panel-2-hidden": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.27,
+            "name": "magpie-linux-am",
+            "rss_bytes": 277286912,
+            "pss_bytes": 177638400
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.84,
+            "name": "WebKitWebProces",
+            "rss_bytes": 255672320,
+            "pss_bytes": 137322496
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.11,
+            "name": "WebKitWebProces",
+            "rss_bytes": 257785856,
+            "pss_bytes": 140436480
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.06,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70946816,
+            "pss_bytes": 27454464
+          }
+        ],
+        "panel-2-open": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.24,
+            "name": "magpie-linux-am",
+            "rss_bytes": 277286912,
+            "pss_bytes": 177638400
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.83,
+            "name": "WebKitWebProces",
+            "rss_bytes": 255672320,
+            "pss_bytes": 137322496
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.1,
+            "name": "WebKitWebProces",
+            "rss_bytes": 257789952,
+            "pss_bytes": 140440576
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.05,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70942720,
+            "pss_bytes": 27450368
+          }
+        ],
+        "panel-3-hidden": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.38,
+            "name": "magpie-linux-am",
+            "rss_bytes": 276926464,
+            "pss_bytes": 177277952
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.84,
+            "name": "WebKitWebProces",
+            "rss_bytes": 255844352,
+            "pss_bytes": 137494528
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.25,
+            "name": "WebKitWebProces",
+            "rss_bytes": 254357504,
+            "pss_bytes": 137008128
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.06,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70950912,
+            "pss_bytes": 27458560
+          }
+        ],
+        "panel-3-open": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.37,
+            "name": "magpie-linux-am",
+            "rss_bytes": 276914176,
+            "pss_bytes": 177265664
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.84,
+            "name": "WebKitWebProces",
+            "rss_bytes": 255569920,
+            "pss_bytes": 137220096
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 1.24,
+            "name": "WebKitWebProces",
+            "rss_bytes": 257810432,
+            "pss_bytes": 140461056
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.06,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70946816,
+            "pss_bytes": 27454464
+          }
+        ],
+        "tray-initial": [
+          {
+            "pid": 49,
+            "born": 1279473,
+            "cpu_s": 1.02,
+            "name": "magpie-linux-am",
+            "rss_bytes": 264757248,
+            "pss_bytes": 170562560
+          },
+          {
+            "pid": 92,
+            "born": 1279498,
+            "cpu_s": 0.76,
+            "name": "WebKitWebProces",
+            "rss_bytes": 267538432,
+            "pss_bytes": 149820416
+          },
+          {
+            "pid": 80,
+            "born": 1279496,
+            "cpu_s": 0.66,
+            "name": "WebKitWebProces",
+            "rss_bytes": 261865472,
+            "pss_bytes": 145205248
+          },
+          {
+            "pid": 79,
+            "born": 1279496,
+            "cpu_s": 0.05,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 70889472,
+            "pss_bytes": 27465728
+          }
+        ]
+      },
+      "activation": {
+        "activate_rpc_seconds": [
+          0.15272033799919882,
+          0.0880851439997059,
+          0.05860807000135537
+        ],
+        "note": "RPC duration is not first-render latency; screenshots were taken 3s after each call"
+      }
+    },
+    "lazy-wm": {
+      "snapshots": {
+        "main-providers-idle": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.92,
+            "name": "magpie-lazy",
+            "rss_bytes": 278810624,
+            "pss_bytes": 178125824
+          },
+          {
+            "pid": 207,
+            "born": 1289120,
+            "cpu_s": 1.17,
+            "name": "WebKitWebProces",
+            "rss_bytes": 266366976,
+            "pss_bytes": 147861504
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.47,
+            "name": "WebKitWebProces",
+            "rss_bytes": 247582720,
+            "pss_bytes": 130200576
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.1,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69550080,
+            "pss_bytes": 27158528
+          }
+        ],
+        "main-providers": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.63,
+            "name": "magpie-lazy",
+            "rss_bytes": 279785472,
+            "pss_bytes": 179270656
+          },
+          {
+            "pid": 207,
+            "born": 1289120,
+            "cpu_s": 1.0,
+            "name": "WebKitWebProces",
+            "rss_bytes": 280260608,
+            "pss_bytes": 161875968
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.38,
+            "name": "WebKitWebProces",
+            "rss_bytes": 251482112,
+            "pss_bytes": 134138880
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.1,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69419008,
+            "pss_bytes": 27140096
+          }
+        ],
+        "panel-1-hidden": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.01,
+            "name": "magpie-lazy",
+            "rss_bytes": 282165248,
+            "pss_bytes": 193727488
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.04,
+            "name": "WebKitWebProces",
+            "rss_bytes": 264470528,
+            "pss_bytes": 180511744
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69283840,
+            "pss_bytes": 31284224
+          }
+        ],
+        "panel-1-open": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.01,
+            "name": "magpie-lazy",
+            "rss_bytes": 282136576,
+            "pss_bytes": 193733632
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.02,
+            "name": "WebKitWebProces",
+            "rss_bytes": 264478720,
+            "pss_bytes": 180554752
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69279744,
+            "pss_bytes": 31280128
+          }
+        ],
+        "panel-2-hidden": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.1,
+            "name": "magpie-lazy",
+            "rss_bytes": 275582976,
+            "pss_bytes": 187133952
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.23,
+            "name": "WebKitWebProces",
+            "rss_bytes": 264278016,
+            "pss_bytes": 180307968
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69341184,
+            "pss_bytes": 31298560
+          }
+        ],
+        "panel-2-open": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.07,
+            "name": "magpie-lazy",
+            "rss_bytes": 275550208,
+            "pss_bytes": 187101184
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.22,
+            "name": "WebKitWebProces",
+            "rss_bytes": 264359936,
+            "pss_bytes": 180389888
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69349376,
+            "pss_bytes": 31306752
+          }
+        ],
+        "panel-3-hidden": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.19,
+            "name": "magpie-lazy",
+            "rss_bytes": 275410944,
+            "pss_bytes": 186956800
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.38,
+            "name": "WebKitWebProces",
+            "rss_bytes": 255057920,
+            "pss_bytes": 171038720
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69341184,
+            "pss_bytes": 31298560
+          }
+        ],
+        "panel-3-open": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 1.17,
+            "name": "magpie-lazy",
+            "rss_bytes": 275398656,
+            "pss_bytes": 186949632
+          },
+          {
+            "pid": 90,
+            "born": 1287999,
+            "cpu_s": 1.36,
+            "name": "WebKitWebProces",
+            "rss_bytes": 263622656,
+            "pss_bytes": 179652608
+          },
+          {
+            "pid": 89,
+            "born": 1287999,
+            "cpu_s": 0.08,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 69341184,
+            "pss_bytes": 31298560
+          }
+        ],
+        "tray-initial": [
+          {
+            "pid": 49,
+            "born": 1286958,
+            "cpu_s": 0.45,
+            "name": "magpie-lazy",
+            "rss_bytes": 228634624,
+            "pss_bytes": 194512896
+          }
+        ]
+      },
+      "activation": {
+        "activate_rpc_seconds": [
+          0.14317768000000797,
+          0.07330890000048385,
+          0.052129296000202885
+        ],
+        "note": "RPC duration is not first-render latency; screenshots were taken 3s after each call"
+      }
+    },
+    "lazy-v2": {
+      "snapshots": {
+        "main-providers-idle": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 1.61,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 277073920,
+            "pss_bytes": 176443392
+          },
+          {
+            "pid": 212,
+            "born": 1312985,
+            "cpu_s": 1.47,
+            "name": "WebKitWebProces",
+            "rss_bytes": 267243520,
+            "pss_bytes": 148781056
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.68,
+            "name": "WebKitWebProces",
+            "rss_bytes": 249663488,
+            "pss_bytes": 132102144
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72654848,
+            "pss_bytes": 28137472
+          }
+        ],
+        "main-providers": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 1.44,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 278437888,
+            "pss_bytes": 177943552
+          },
+          {
+            "pid": 212,
+            "born": 1312985,
+            "cpu_s": 1.24,
+            "name": "WebKitWebProces",
+            "rss_bytes": 281604096,
+            "pss_bytes": 163228672
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.55,
+            "name": "WebKitWebProces",
+            "rss_bytes": 253759488,
+            "pss_bytes": 136236032
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72589312,
+            "pss_bytes": 28126208
+          }
+        ],
+        "panel-1-hidden": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 0.87,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 276529152,
+            "pss_bytes": 188478464
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.23,
+            "name": "WebKitWebProces",
+            "rss_bytes": 265646080,
+            "pss_bytes": 180916224
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72462336,
+            "pss_bytes": 32571392
+          }
+        ],
+        "panel-1-open": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 0.87,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 276406272,
+            "pss_bytes": 188421120
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.23,
+            "name": "WebKitWebProces",
+            "rss_bytes": 265756672,
+            "pss_bytes": 181092352
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72462336,
+            "pss_bytes": 32571392
+          }
+        ],
+        "panel-2-hidden": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 0.94,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 273547264,
+            "pss_bytes": 185488384
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.38,
+            "name": "WebKitWebProces",
+            "rss_bytes": 266121216,
+            "pss_bytes": 181382144
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72515584,
+            "pss_bytes": 32589824
+          }
+        ],
+        "panel-2-open": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 0.93,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 273567744,
+            "pss_bytes": 185508864
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.38,
+            "name": "WebKitWebProces",
+            "rss_bytes": 266285056,
+            "pss_bytes": 181545984
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72515584,
+            "pss_bytes": 32589824
+          }
+        ],
+        "panel-3-hidden": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 1.02,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 273457152,
+            "pss_bytes": 185398272
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.55,
+            "name": "WebKitWebProces",
+            "rss_bytes": 258805760,
+            "pss_bytes": 174066688
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72515584,
+            "pss_bytes": 32589824
+          }
+        ],
+        "panel-3-open": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 1.0,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 273440768,
+            "pss_bytes": 185381888
+          },
+          {
+            "pid": 92,
+            "born": 1311858,
+            "cpu_s": 1.5,
+            "name": "WebKitWebProces",
+            "rss_bytes": 265932800,
+            "pss_bytes": 181193728
+          },
+          {
+            "pid": 91,
+            "born": 1311857,
+            "cpu_s": 0.09,
+            "name": "WebKitNetworkPr",
+            "rss_bytes": 72515584,
+            "pss_bytes": 32589824
+          }
+        ],
+        "tray-initial": [
+          {
+            "pid": 49,
+            "born": 1310825,
+            "cpu_s": 0.41,
+            "name": "magpie-lazy-v2",
+            "rss_bytes": 228265984,
+            "pss_bytes": 195598336
+          }
+        ]
+      },
+      "activation": {
+        "activate_rpc_seconds": [
+          0.04436814400105504,
+          0.07326172799912456,
+          0.04412308700011636
+        ],
+        "note": "RPC duration is not first-render latency; screenshots were taken 3s after each call"
+      }
+    }
+  },
+  "visual_evidence_correction": "A partial-looking image preview was initially misread as a rendering failure in the nil-guarded candidate. Original PPM pixel data has a complete panel on first and third opens. Comparing its PNG with the load-wait v2 PNG gives 0 differing pixels, so no verified rendering fix can be attributed to the additional wait. This wait is not justified for adoption by that observation.",
+  "pixel_evidence": {
+    "current_first_open_lit_pixels": 296050,
+    "nil_guarded_first_open_lit_pixels": 282982,
+    "nil_guarded_third_open_lit_pixels": 282982,
+    "load_wait_v2_first_open_lit_pixels": 282982,
+    "load_wait_v2_third_open_lit_pixels": 282982,
+    "difference_nil_guarded_vs_v2_pixels": 0,
+    "criterion": "RGB pixel max > 100; counts diagnose visible painting, not complete functionality"
+  }
+}

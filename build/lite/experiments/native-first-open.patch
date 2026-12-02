@@ -1,0 +1,33 @@
+diff --git a/internal/gui/lightweight_rule.go b/internal/gui/lightweight_rule.go
+--- a/internal/gui/lightweight_rule.go
++++ b/internal/gui/lightweight_rule.go
+@@ -32,7 +32,7 @@
+ // panelOnFirstOpen says whether the tray panel is made the first time it is
+ // opened rather than as magpie starts: on the Mac, where a hidden panel's
+ // page kept a WebContent process of its own (~67 MB) for nothing.
+-func panelOnFirstOpen(goos string) bool { return goos == "darwin" }
++func panelOnFirstOpen(goos string) bool { return (goos == "darwin" || goos == "linux") }
+
+ // panelAhead says whether the Mac's panel is made a moment after magpie
+ // starts all the same, before the click that opens it: once it has been
+@@ -52,7 +52,7 @@
+ // mainOnFirstOpen says whether the main window is made the first time it is
+ // shown rather than as magpie starts: on the Mac, when it starts without the
+ // window (showMain false: at login, for the panel or a link).
+-func mainOnFirstOpen(goos string, showMain bool) bool { return goos == "darwin" && !showMain }
++func mainOnFirstOpen(goos string, showMain bool) bool { return (goos == "darwin" || goos == "linux") && !showMain }
+
+ // pendingMain merges re-entrant openMain calls that arrive while makeMain is
+ // still running. On Windows, Wails' NewWithOptions pumps Win32 messages inside
+diff --git a/internal/gui/app.go b/internal/gui/app.go
+--- a/internal/gui/app.go
++++ b/internal/gui/app.go
+@@ -770,7 +770,7 @@
+ 		h.startEfficiencyMode()
+ 	} else {
+ 		h.app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
+-			if runtime.GOOS != "darwin" {
++			if runtime.GOOS != "darwin" && h.main != nil {
+ 				plainTitlebar(h.main) // Linux: the page's header is the title bar
+ 			}
+ 			// The Mac's is done as the window is first shown (reveal): it

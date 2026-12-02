@@ -1,0 +1,50 @@
+diff --git a/build/lite/benchmark.py b/build/lite/benchmark.py
+--- a/build/lite/benchmark.py
++++ b/build/lite/benchmark.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+ """Compare real gateway + Bun process trees against the same local plugin/vendor.
+
+-Linux /proc provides RSS, PSS and CPU time. This measures the headless
+-gateway profile; it makes no claim about a desktop webview's footprint.
++UNADOPTED Linux native tray experiment; no window requested. This uses
++/proc to include Go, Bun and any WebKit children the native start creates.
++It does not measure first-render latency or an opened desktop window.
+ Run alone on the machine after correctness tests, not beside those tests.
+ """
+ import argparse
+@@ -235,6 +236,10 @@
+         with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temp:
+             home = Path(temp)
+             e = environment(home)
++            for name in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
++                if name in os.environ:
++                    e[name] = os.environ[name]
++            e["GSETTINGS_BACKEND"] = "memory"
+             if not no_stats:
+                 e.pop("MAGPIE_NO_STATS", None)
+             address = free_address()
+@@ -253,7 +258,7 @@
+                 for suffix in ("", "#second", "#third")}))
+             with (home / "gateway.log").open("w+") as log:
+                 start = time.monotonic()
+-                process = subprocess.Popen([str(binary), "serve"], env=e, stdout=log, stderr=log)
++                process = subprocess.Popen([str(binary), "tray"], env=e, stdout=log, stderr=log)
+                 sampler = Sampler(process.pid)
+                 try:
+                     base = "http://" + address
+@@ -343,12 +348,12 @@
+         parser.error("trials/concurrency must be positive, pause must be non-negative")
+     binaries = {"upstream": args.upstream.resolve(), "lite": args.lite.resolve()}
+     runtimes = {"upstream": args.bun.resolve(), "lite": (args.lite_bun or args.bun).resolve()}
+-    result = {"platform": platform.platform(), "profile": "headless gateway + real upstream Bun plugin host",
++    result = {"platform": platform.platform(), "profile": "native Linux tray, no window requested + real upstream Bun plugin host",
+               "collected_at_utc": datetime.now(timezone.utc).isoformat(),
+               "no_stats_setting": args.no_stats, "telemetry_enabled": False,
+               "local_usage_settings": "upstream defaults, unchanged on both variants",
+               "post_load_idle_seconds": args.settle_seconds,
+-              "limits": "No desktop/WebView measurement. RSS sums shared pages; PSS apportions them. CPU is sampled.",
++              "limits": "Includes native child WebKit processes if created; no requested window, no first-render measurement. RSS sums shared pages; PSS apportions them. CPU is sampled.",
+               "python": platform.python_version(), "comparison": args.note,
+               "runtimes": {name: {"version": subprocess.check_output([str(p), "--version"], text=True).strip(),
+                                    "launcher_sha256": digest_file(p)} for name, p in runtimes.items()},

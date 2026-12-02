@@ -30,7 +30,7 @@ Go 测试的原始 JSON 日志与 stderr 保存在本次工作区 `/workspace/sc
 
 ## 尚未执行或完成
 
-Playwright 的 WebKit 引擎下载遭环境网络策略 403 拒绝。macOS/Windows 原生程序尚未实际运行，三平台 CI 尚无执行结果。真实供应商、多种不同插件的组合、原版/候选完整桌面进程树配对、全部同步后端/历史格式、独立 Lite 发布与自更新链路仍未完成验收。工作流配置、交叉编译及保留源码均不能将这些项目计为通过。
+本机 Playwright 的 WebKit 引擎下载遭环境网络策略 403 拒绝；随后远程 CI 的实际结果见下文。macOS/Windows 原生程序尚未实际运行。真实供应商、多种不同插件的组合、原版/候选完整桌面进程树配对、全部同步后端/历史格式、独立 Lite 发布与自更新链路仍未完成验收。工作流配置、交叉编译及保留源码均不能将这些项目计为通过。
 
 ## 后续补充：Linux 原生构建与窗口
 
@@ -38,6 +38,32 @@ Playwright 的 WebKit 引擎下载遭环境网络策略 403 拒绝。macOS/Windo
 
 程序随后在 UID 1000、独立 Xvfb 和 D-Bus 会话、临时 HOME 内运行 `app providers`，网关就绪，实际 WebKit 页面已显示提供商列表。[原生窗口截图](native-linux.png)与[进程快照](native-linux-processes.json)已保存。快照中 Go 主进程、两个 WebKit WebProcess 和 NetworkProcess 合计约 492 MiB。这是启动早期的一次空配置快照，不是同负载性能对照，也未验证托盘点击：Xvfb 会话没有 KDE StatusNotifierWatcher，日志明确记录了缺失。
 
-验证分支 `work` 已推送到 `inscripoem/magpie-lite`；首次推送因浅克隆缺少父提交被拒，补齐上游历史后成功。已将继承的发布、镜像发布、发行说明和 PR 预览写入流程限制到 `yetone/magpie`，避免 Lite 验证触发那些写入。当前 GitHub 返回 0 个工作流/运行；读取 Actions 权限设置返回 HTTP 403，尚不能据此判断其启用状态。未将这些配置计作云端通过。
+验证分支 `work` 已推送到 `inscripoem/magpie-lite`；首次推送因浅克隆缺少父提交被拒，补齐上游历史后成功。已将继承的发布、镜像发布、发行说明和 PR 预览写入流程限制到 `yetone/magpie`，避免 Lite 验证触发那些写入。最初 GitHub 暂时返回 0 个工作流/运行，读取 Actions 权限设置返回 HTTP 403；后续真实运行已经出现，该权限错误没有阻止 CI。
 
 采样工具增加了线程失败传播：若子进程内存读取失败，不能发布此前的部分数据。新增检查在旧工具上真实失败（采样线程已异常退出，但结果仍被返回），修复后 Python 工具共 5 项通过。修改的工作流通过 actionlint v1.7.12 检查，但保留了一个明确的上游字段例外：工具尚不识别原有 `actions/checkout@v4` 的 `allow-unsafe-pr-checkout` 输入。该字段未改动，且其整个预览写入工作流在 Lite 中被仓库条件禁用。
+
+同一原生环境又完成一次较长空闲诊断，仍为空配置、没有 Bun 宿主、不启用额外回收。初始快照后第 10–60 秒，整棵进程树为 458–467 MiB PSS；末次约 459 MiB，其中 Go 约 172 MiB、WebKit 合计约 287 MiB。[原始采样及边界](native-linux-idle.json)。可见启动后的部分页面内存已经归还，但 WebKit 的主要占用在这一分钟仍然存在。该检查没有 StatusNotifierWatcher 或完整窗口管理器，也没有 5/30 并发，不是上游对照。
+
+## 真实远程 CI：首次跨平台结果
+
+[运行 46986728574](https://github.com/inscripoem/magpie-lite/actions/runs/46986728574) 的 macOS 与 Linux job 全部通过：固定源码检查、资源回归、原版/Lite CLI 编译、真实加密备份双向往返、Chromium 和 WebKit 打包 UI、委托上游配方的原生构建。Windows 的源码/回归通过，Lite CLI 编译时遇到 build tags 未整体引用，`conptypair` 被当作包名；已在 `b2b38c3da` 修正。
+
+[运行 46990961316](https://github.com/inscripoem/magpie-lite/actions/runs/46990961316) 的 macOS 与 Linux 再次全部通过。Windows 的 Lite CLI 已编译成功，但随后对照版使用的原始上游 `footprint-overlay.sh` 将 Windows GOROOT 直接写入 JSON，出现 `invalid character 'h' in string escape code`。此替换只涉及 Darwin 文件，在 Windows 不生效；`6cd1c95d5` 仅为 Windows 对照构建传入 `OVERLAY=`，Mac 保留原补丁。此失败运行的 Windows 备份、浏览器、桌面构建步骤未执行，不能记为通过。
+
+上述远程原生构建不是原生窗口/托盘运行检查，也不是全套上游 Go 测试。各 job 有意跳过不属于其系统的 Linux 依赖安装；Python 工具在非 Linux 系统跳过 Linux `/proc` 采样用例。
+
+## 三平台 CI：修正后全部通过
+
+[运行 46995013322](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)，提交 `c2fcecd979d96b364fdda4ca6727f9e07ca4414f`：macOS、Linux、Windows 的 job 均已结束且成功。实际完成源码检查、工具检查、3 项 buffer/asset 回归、原版/Lite CLI 编译、两个方向的加密备份往返、Chromium 与 WebKit 各 11 项打包 UI 检查、上游原生桌面构建配方。Windows 桌面配方同时构建 amd64/arm64，保留 ConPTY、console launcher 与原生资源；Mac/Linux 运行各自 runner 的原生架构。
+
+此前 Windows 对照编译修好后，旧往返脚本第一方向已经完成，却在输出进度的 Unicode 箭头时遇到 cp1252 `UnicodeEncodeError`，第二方向未执行。该错误在本机设置 cp1252 stdout 时也真实复现。`c2fcecd97` 使用 ASCII-safe 进度、显式 UTF-8 文件/子进程读写，并增加中文/日文/emoji 提供商名称、Unicode 布尔插件选项 key 的保留检查；两方向在本机 ASCII locale、cp1252 stdout、`python -O` 下通过，随后在三个原生 CI 系统上实际通过。没有修改产品存储格式。
+
+这不是完整原生交互或供应商/插件/同步后端验收。工作流测试的是默认候选；下述首次创建窗口补丁没有进入这些绿色构建。
+
+## 原生首次创建窗口：隔离实验
+
+在加入 Openbox 和本地 StatusNotifierWatcher 后，通过实际托盘 D-Bus Activate 接口执行三次显示/隐藏，再由第二次启动唤起 Providers 主窗口。原型第一次只改两个创建条件，在空主窗口的标题栏初始化处真实崩溃；补空指针保护后，已保存[当前版本面板](native-panel-current.png)、[原型首次打开](native-panel-first-open.png)及[全部进程快照](native-first-open.json)。未改默认源码或用户的 Lightweight 设置。
+
+截图预览曾被误判为只绘制页脚。复查原始 PPM/PNG 后，带空指针保护的原型和额外等待加载的 v2 首次面板逐像素一致，第三次打开也完整；没有得到额外等待必要性的证据。记录中已纠正，不将误判列为应用故障或修复成果。
+
+v2 又完成仅托盘、主窗口打开且面板未使用两种状态的真实 Bun/三个合成账号/5 与 30 并发测试，合计 24 轮，流内容全部校验。程序进程树 PSS 有与窗口状态相关的减少，详见[资源数据及限制](../../benchmarks/2026-12-03-linux/README.md)。首次绘制、销毁重建、未保存状态、Wayland、更多插件组合等尚未验收，补丁保持未采用。
