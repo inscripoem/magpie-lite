@@ -1,0 +1,139 @@
+--- a/main.rs
++++ b/main.rs
+@@ -4,17 +4,17 @@
+ mod upload;
+ mod chat_tail;
+ mod roster;
++mod platform;
+ 
+ const SOCKET_HOST: &[u8] = include_bytes!("socket-host.js");
+ 
+ use host::{Call, Event, Host, Wire};
+ use json::{quote, Document, Value};
+ use std::env;
+-use std::ffi::{c_int, c_void};
+ use std::fs;
+ use std::io::{self, BufRead, BufReader, Read, Write};
+ use std::net::{Ipv4Addr, SocketAddrV4, TcpListener, TcpStream};
+-use std::os::fd::AsRawFd;
++use platform::peer_closed;
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
+@@ -75,7 +75,7 @@
+             return Err(invalid("requires the isolated benchmark invocation"));
+         }
+         let home = PathBuf::from(variable("HOME")?);
+-        if !home.is_absolute() || home.canonicalize()? != home
++        if !platform::fixture_path(&home)?
+             || !home.file_name().and_then(|name| name.to_str()).is_some_and(|name| name.starts_with("magpie-lite-bench-")) {
+             return Err(invalid("requires the real fresh benchmark HOME"));
+         }
+@@ -84,7 +84,7 @@
+             if PathBuf::from(variable(key)?) != home.join(leaf) { return Err(invalid("fixture XDG layout mismatch")); }
+         }
+         let dir = home.join("config/magpie");
+-        if dir.canonicalize()? != dir { return Err(invalid("unexpected benchmark settings directory")); }
++        if !platform::fixture_path(&dir)? { return Err(invalid("unexpected benchmark settings directory")); }
+         let prefs = documents(&dir.join("settings.json"), 1024)?;
+         if prefs.value().entries() != Some(1) || prefs.value().get(c"noStats").and_then(|v| v.boolean()).is_none() {
+             return Err(invalid("expected the original fresh settings fixture"));
+@@ -96,7 +96,7 @@
+         for (index, original) in [FAKE, ALT].into_iter().enumerate() {
+             let path = plugins.at(index).and_then(|v| v.text(c"spec")).ok_or_else(|| invalid("missing fixture plugin"))?;
+             let path = Path::new(path);
+-            if !path.is_absolute() || path.canonicalize()? != path
++            if !platform::fixture_path(path)?
+                 || fs::metadata(path)?.len() != original.len() as u64 || fs::read(path)? != original {
+                 return Err(invalid("fixture provider plugin bytes changed"));
+             }
+@@ -145,7 +145,8 @@
+         cmd.args(["run", "--preload"]).arg(self.scripts.join("opens.js")).arg(self.scripts.join("host.js"))
+             .current_dir(&self.dir).env_clear();
+         for key in ["PATH", "HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME",
+-            "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "TMPDIR", "LANG", "LC_ALL"] {
++            "XDG_STATE_HOME", "XDG_RUNTIME_DIR", "TMPDIR", "LANG", "LC_ALL", "SystemRoot",
++            "WINDIR", "TMP", "TEMP", "COMSPEC", "USERPROFILE", "LOCALAPPDATA", "APPDATA"] {
+             if let Some(value) = env::var_os(key) { cmd.env(key, value); }
+         }
+         cmd.env("FAKE_BASE", &self.base).env("FAKE_API", &self.base)
+@@ -368,22 +369,9 @@
+     }
+ }
+ 
+-unsafe extern "C" {
+-    fn signal(number: c_int, handler: extern "C" fn(c_int)) -> usize;
+-    fn recv(fd: c_int, buf: *mut c_void, len: usize, flags: c_int) -> isize;
+-}
+-
+-extern "C" fn stop(_: c_int) { STOP.store(true, Relaxed); }
+-
+-fn peer_closed(stream: &TcpStream) -> bool {
+-    let mut byte = 0u8;
+-    let n = unsafe { recv(stream.as_raw_fd(), (&mut byte as *mut u8).cast(), 1, 0x2 | 0x40) }; // MSG_PEEK | MSG_DONTWAIT
+-    n == 0 || n < 0 && !matches!(io::Error::last_os_error().kind(), io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted)
+-}
+-
+ fn run() -> io::Result<()> {
+-    unsafe { signal(2, stop); signal(15, stop); }
+     let fixture = Fixture::read()?;
++    platform::start_shutdown()?;
+     let listener = TcpListener::bind(fixture.listen)?;
+     let host = fixture.start()?;
+     let routes = fixture.initialize(&host.wire)?;
+--- a/host.rs
++++ b/host.rs
+@@ -211,9 +211,19 @@
+     fn drop(&mut self) {
+         self.wire.input.lock().unwrap().take();
+         let deadline = Instant::now() + Duration::from_secs(3);
+-        while self.child.try_wait().ok().flatten().is_none() {
+-            if Instant::now() >= deadline { let _ = self.child.kill(); let _ = self.child.wait(); break; }
++        let mut forced = false;
++        let status = loop {
++            if let Some(status) = self.child.try_wait().ok().flatten() { break Some(status); }
++            if Instant::now() >= deadline {
++                forced = true;
++                let _ = self.child.kill();
++                break self.child.wait().ok();
++            }
+             thread::sleep(Duration::from_millis(10));
++        };
++        if std::env::var("MAGPIE_LITE_RUST_PARENT_PIPE").as_deref() == Ok("1") {
++            eprintln!("fixture Bun pid={} exited={} forced={forced}", self.child.id(),
++                status.is_some_and(|status| status.success()));
+         }
+         if let Some(reader) = self.reader.take() { let _ = reader.join(); }
+     }
+--- a/upload.rs
++++ b/upload.rs
+@@ -1,7 +1,7 @@
+ //! Fixture-only receiver for the original iterator/socket experiment sender.
+ use crate::{chat_tail::Output, invalid, json::quote, peer_closed, STOP, TIMEOUT};
+ use std::collections::HashMap;
+-use std::fs::{File, OpenOptions};
++use std::fs::OpenOptions;
+ use std::io::{self, BufRead, BufReader, Read, Write};
+ use std::net::{Ipv4Addr, TcpListener, TcpStream};
+ use std::path::PathBuf;
+@@ -91,7 +91,7 @@
+ fn random_token() -> io::Result<String> {
+     const BASE32: &[u8; 32] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+     let mut bytes = [0u8; 20];
+-    File::open("/dev/urandom")?.read_exact(&mut bytes)?;
++    crate::platform::fill_random(&mut bytes)?;
+     let mut out = String::with_capacity(32);
+     let mut bits = 0_u32;
+     let mut count = 0;
+--- a/json.rs
++++ b/json.rs
+@@ -5,7 +5,8 @@
+ use std::ptr::{self, NonNull};
+ use std::slice;
+ 
+-#[link(name = "libjson-c.so.5", kind = "dylib", modifiers = "+verbatim")]
++#[cfg_attr(all(target_os = "linux", not(portable_static_json)), link(name = "libjson-c.so.5", kind = "dylib", modifiers = "+verbatim"))]
++#[cfg_attr(any(portable_static_json, target_os = "macos", target_os = "windows"), link(name = "json-c", kind = "static"))]
+ unsafe extern "C" {
+     fn json_tokener_new_ex(depth: c_int) -> *mut c_void;
+     fn json_tokener_set_flags(tok: *mut c_void, flags: c_int);

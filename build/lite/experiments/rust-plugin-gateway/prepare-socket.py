@@ -92,11 +92,12 @@ def main():
             raise RuntimeError(f"pinned {name} content changed")
     args.out.mkdir(parents=True, exist_ok=False)
     for name, edits in (("main.rs", MAIN_EDITS), ("host.rs", HOST_EDITS)):
-        (args.out / name).write_text(changed(paths[name].read_text(), edits))
+        source = paths[name].read_text(encoding="utf-8")
+        (args.out / name).write_bytes(changed(source, edits).encode("utf-8"))
     for name in ("json.rs", "socket-host.js", "upload.rs"):
         shutil.copyfile(paths.get(name, base / name), args.out / name)
     hashes = {"source": SHA, "generated": {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(args.out.iterdir())}}
-    (args.out / "source-hashes.json").write_text(json.dumps(hashes, indent=2) + "\n")
+    (args.out / "source-hashes.json").write_text(json.dumps(hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

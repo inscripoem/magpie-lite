@@ -1,0 +1,104 @@
+name: Lite Rust native platform fixture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      RUST_VERSION: '1.100.1'
+    steps:
+      - name: Preserve the source bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Build and exercise native Rust with real Bun
+        run: |
+          set -euo pipefail
+          repo=$(python -c 'from pathlib import Path; print(Path.cwd().resolve().as_posix())')
+          work=$(python -c 'from pathlib import Path; import os; print((Path(os.environ["RUNNER_TEMP"]) / "rust-platform").resolve().as_posix())')
+          binary="$work/magpie-rust-platform"
+          exp="$repo/build/lite/experiments"
+          portable="$exp/rust-platform-fixture"
+          mkdir -p "$work/report"
+
+          if [ "$RUNNER_OS" = Windows ]; then
+            binary="$binary.exe"
+            generator=(-G "Visual Studio 17 2022" -A x64)
+            system_link=(-l advapi32)
+          else
+            generator=()
+            system_link=(-l m)
+          fi
+          bun_path=$(python -c 'from pathlib import Path; from shutil import which; print(Path(which("bun")).resolve(strict=True).as_posix())')
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          {
+            git rev-parse HEAD
+            rustup run "$RUST_VERSION" rustc --version --verbose
+            "$bun_path" --version
+          } | tee "$work/report/versions.txt"
+
+          curl -fLsS --retry 3 https://codeload.github.com/json-c/json-c/tar.gz/refs/tags/json-c-0.18-20240915 -o "$work/json-c.tar.gz"
+          python - "$work/json-c.tar.gz" <<'PY'
+          import hashlib
+          from pathlib import Path
+          import sys
+          actual = hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()
+          expected = "3112c1f25d39eca661fe3fc663431e130cc6e2f900c081738317fba49d29e298"
+          if actual != expected:
+              raise SystemExit("unexpected json-c archive: " + actual)
+          PY
+          tar -xzf "$work/json-c.tar.gz" -C "$work"
+          cmake -S "$work/json-c-json-c-0.18-20240915" -B "$work/json-c-build" "${generator[@]}" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$work/json-c" -DCMAKE_INSTALL_LIBDIR=lib \
+            -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_TESTING=OFF -DDISABLE_WERROR=ON \
+            -DHAVE_BSD_STDLIB_H=OFF
+          cmake --build "$work/json-c-build" --config Release --target install
+
+          python "$exp/plugin-socket-transport/prepare_socket.py" "$repo" "$work/socket-origin"
+          python "$exp/plugin-socket-transport/prepare_socket.py" "$repo" "$work/socket-graceful" --graceful-errors
+          python "$exp/rust-plugin-gateway/prepare-socket.py" "$work/socket-origin/source/internal/plugin/host.js" "$work/socket-rust"
+          python "$exp/rust-plugin-gateway/prepare-half-close.py" "$work/socket-rust" \
+            "$work/socket-graceful/source/internal/plugin/host.js" "$work/graceful-rust"
+          python "$exp/rust-native-roster/prepare.py" "$repo" "$work/graceful-rust" "$work/roster"
+          python "$portable/apply.py" "$work/roster/gateway" "$work/portable"
+          cp "$portable/source-inputs.json" "$work/report/source-inputs.json"
+
+          gzip -dc "$repo/internal/catalog/bundled/api.json.gz" > "$work/catalog.json"
+          MAGPIE_LITE_RUST_REPO="$repo" rustup run "$RUST_VERSION" rustc --edition=2024 -C opt-level=2 \
+            -C codegen-units=1 -C strip=symbols --cfg portable_static_json \
+            -L "native=$work/json-c/lib" "${system_link[@]}" "$work/portable/main.rs" -o "$binary"
+          smoke=(--repo "$repo" --binary "$binary" --bun "$bun_path" --catalog "$work/catalog.json")
+          status=0
+          python "$portable/smoke.py" "${smoke[@]}" --out "$work/report/socket" || status=1
+          python "$portable/smoke.py" "${smoke[@]}" --out "$work/report/framed" --framed || status=1
+          exit "$status"
+      - name: Preserve plugin stream and shutdown evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rust-platform-fixture-${{ runner.os }}
+          path: ${{ runner.temp }}/rust-platform/report
+          if-no-files-found: warn

@@ -25,8 +25,7 @@ def copy(source, destination):
 
 
 def apply(directory, name):
-    subprocess.run(["patch", "--batch", "--fuzz=0", "--forward", "-p1", "-i", str(HERE / name)],
-                   cwd=directory, check=True)
+    subprocess.run(["git", "apply", "--no-index", str(HERE / name)], cwd=directory, check=True)
 
 
 def main():

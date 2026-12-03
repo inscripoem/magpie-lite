@@ -104,7 +104,7 @@ def main():
         (args.out / name).write_bytes(data)
     hashes = {"frozen": FROZEN, "half_close_host": HALF_CLOSE,
               "generated": {name: sha256(data).hexdigest() for name, data in source.items()}}
-    (args.out / "source-hashes.json").write_text(json.dumps(hashes, indent=2) + "\n")
+    (args.out / "source-hashes.json").write_text(json.dumps(hashes, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
