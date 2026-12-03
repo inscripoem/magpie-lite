@@ -2,6 +2,15 @@ name: Lite native windows
 
 on:
   workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: Exact upstream commit for an isolated native trial
+        type: string
+        required: false
+      merged_tree:
+        description: Expected tree from the read-only merge preview
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -22,21 +31,57 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Resolve exact native source
+        id: source
+        env:
+          UPSTREAM_SHA: ${{ inputs.upstream_sha }}
+          MERGED_TREE: ${{ inputs.merged_tree }}
+        run: |
+          base=$(git rev-parse HEAD)
+          source="$GITHUB_WORKSPACE"
+          commit="$base"
+          tree=$(git rev-parse "$base^{tree}")
+          if [[ -n "$UPSTREAM_SHA" || -n "$MERGED_TREE" ]]; then
+            if [[ ! "$UPSTREAM_SHA" =~ ^[0-9a-f]{40}$ || ! "$MERGED_TREE" =~ ^[0-9a-f]{40}$ ]]; then
+              echo '::error::Provide both upstream_sha and merged_tree as full lowercase SHA-1 values.'
+              exit 1
+            fi
+            git fetch --no-tags --no-write-fetch-head https://github.com/yetone/magpie.git "$UPSTREAM_SHA"
+            test "$(git cat-file -t "$UPSTREAM_SHA")" = commit
+            if ! tree=$(git merge-tree --write-tree "$base" "$UPSTREAM_SHA") || [[ "$tree" != "$MERGED_TREE" ]]; then
+              printf '::error::Expected merge tree %s. Git returned:\n%s\n' "$MERGED_TREE" "$tree"
+              exit 1
+            fi
+            commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \
+              commit-tree "$tree" -p "$base" -p "$UPSTREAM_SHA" -m 'Isolated native trial')
+            source="$RUNNER_TEMP/magpie-native-trial"
+            git worktree add --detach "$source" "$commit"
+          fi
+          printf 'path=%s\n' "$source" >> "$GITHUB_OUTPUT"
+          mkdir -p dist/checks/native-platform
+          printf 'lite_base=%s\nupstream=%s\ntree=%s\ncommit=%s\n' \
+            "$base" "$UPSTREAM_SHA" "$tree" "$commit" | tee dist/checks/native-platform/source.txt
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: ${{ steps.source.outputs.path }}/go.mod
+          cache-dependency-path: ${{ steps.source.outputs.path }}/go.sum
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Download Go modules
+        working-directory: ${{ steps.source.outputs.path }}
         run: go mod download
       - name: Exercise AppKit or WebView2
         id: native
-        run: python build/lite/native_platform.py --report dist/checks/native-platform/lite
-      - name: Reproduce a Windows failure on the pinned Magpie source
+        env:
+          NATIVE_SOURCE: ${{ steps.source.outputs.path }}
+        run: python build/lite/native_platform.py --source "$NATIVE_SOURCE" --report dist/checks/native-platform/lite
+      - name: Reproduce a Windows failure on the matching upstream source
         if: ${{ failure() && runner.os == 'Windows' && steps.native.outcome == 'failure' }}
+        env:
+          UPSTREAM_SHA: ${{ inputs.upstream_sha }}
         run: |
-          pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')
+          pinned="${UPSTREAM_SHA:-$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')}"
           git worktree add --detach ../magpie-native-baseline "$pinned"
           (cd ../magpie-native-baseline && go mod download)
           python build/lite/native_platform.py --source ../magpie-native-baseline \

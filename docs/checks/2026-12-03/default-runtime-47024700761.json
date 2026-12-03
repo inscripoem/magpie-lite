@@ -1,0 +1,120 @@
+{
+  "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761",
+  "run_id": 47024700761,
+  "headSha": "ad728fb3b0605ee590c051c55ddfd78496b3fa45",
+  "status": "completed",
+  "conclusion": "success",
+  "upstream_pin": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "guarded_files": 2921,
+  "reviewed_changes": 5,
+  "jobs": {
+    "Linux": {
+      "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/job/143974636755",
+      "conclusion": "success",
+      "steps": {
+        "Modules and source contract": "success",
+        "Buffer, archive and window policy regressions": "success",
+        "Build equivalent CLI profiles": "success",
+        "Round-trip real encrypted backups": "success",
+        "Exchange encrypted changes through a local S3 fixture": "success",
+        "Exchange encrypted changes through a local GitHub fixture": "success",
+        "Install browser verification tools": "success",
+        "Verify the packaged UI in both engines": "success",
+        "Install native Linux dependencies": "success",
+        "Exchange encrypted changes over WebDAV": "success",
+        "Build native Lite using upstream platform recipes": "success",
+        "Check native Linux windows and retained drafts": "success"
+      },
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/artifacts/15681147053",
+      "artifact_digest": "sha256:6e7fb475a6da0bd8fa0a19061d7c218a3d3eb0a2f104fc93c5ee477f6bd3bd02",
+      "native_sessions": [
+        {
+          "lang": "en",
+          "binary_sha256": "c4ecc9cfa1d81b3713e98c7cacd411039438bf4a1db7b5498e2e32cc87ca7c25",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+          "passed": true,
+          "session_exit_code": 0,
+          "hidden_seconds": 65,
+          "checkpoints": [
+            "tray-ready",
+            "first-panel",
+            "panel-after-Escape",
+            "panel-after-alt-F4",
+            "panel-only",
+            "providers",
+            "unsaved-draft",
+            "retained-draft",
+            "unsaved-discard-prompt",
+            "lightweight-destroyed",
+            "lightweight-panel-rebuilt",
+            "lightweight-main-rebuilt"
+          ]
+        },
+        {
+          "lang": "zh",
+          "binary_sha256": "c4ecc9cfa1d81b3713e98c7cacd411039438bf4a1db7b5498e2e32cc87ca7c25",
+          "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+          "passed": true,
+          "session_exit_code": 0,
+          "hidden_seconds": 65,
+          "checkpoints": [
+            "tray-ready",
+            "first-panel",
+            "panel-after-Escape",
+            "panel-after-alt-F4",
+            "panel-only",
+            "providers",
+            "unsaved-draft",
+            "retained-draft",
+            "unsaved-discard-prompt",
+            "lightweight-destroyed",
+            "lightweight-panel-rebuilt",
+            "lightweight-main-rebuilt"
+          ]
+        }
+      ]
+    },
+    "macOS": {
+      "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/job/143974636894",
+      "conclusion": "success",
+      "steps": {
+        "Modules and source contract": "success",
+        "Buffer, archive and window policy regressions": "success",
+        "Build equivalent CLI profiles": "success",
+        "Round-trip real encrypted backups": "success",
+        "Exchange encrypted changes through a local S3 fixture": "success",
+        "Exchange encrypted changes through a local GitHub fixture": "skipped",
+        "Install browser verification tools": "success",
+        "Verify the packaged UI in both engines": "success",
+        "Install native Linux dependencies": "skipped",
+        "Exchange encrypted changes over WebDAV": "skipped",
+        "Build native Lite using upstream platform recipes": "success",
+        "Check native Linux windows and retained drafts": "skipped"
+      },
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/artifacts/15681066757",
+      "artifact_digest": "sha256:d0239a466393bf822c9d865ae44ea698c1f14b29df9add8c9e02116edc6de219"
+    },
+    "Windows": {
+      "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/job/143974637114",
+      "conclusion": "success",
+      "steps": {
+        "Modules and source contract": "success",
+        "Buffer, archive and window policy regressions": "success",
+        "Build equivalent CLI profiles": "success",
+        "Round-trip real encrypted backups": "success",
+        "Exchange encrypted changes through a local S3 fixture": "success",
+        "Exchange encrypted changes through a local GitHub fixture": "skipped",
+        "Install browser verification tools": "success",
+        "Verify the packaged UI in both engines": "success",
+        "Install native Linux dependencies": "skipped",
+        "Exchange encrypted changes over WebDAV": "skipped",
+        "Build native Lite using upstream platform recipes": "success",
+        "Check native Linux windows and retained drafts": "skipped"
+      },
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024700761/artifacts/15681212188",
+      "artifact_digest": "sha256:71134a8bfd28805f45546477bcaec80d31a3fe3d3d31c89c56e34362e87a0168"
+    }
+  },
+  "native_windows_workflow": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246",
+  "limitations": "Sync backends used isolated local fixtures. Native Linux used a private X11 session. This report is for the packaging workflow, with the inherited upstream suite tracked independently."
+}

@@ -67,6 +67,8 @@ CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检�
 
 Windows 从托盘启动时只预备面板，收到打开请求才建立主窗口。显式主窗口和最小化接力恢复走启动时创建路径。[Windows 资源对照](checks/2026-12-03/windows-main-startup-47022165123.json)记录了托盘启动时的峰值和请求耗时。Linux 从托盘启动时预备面板，主窗口按需创建。直接启动主窗口时，面板在需要时创建。设备已打开过面板、托盘点击打开面板且 Lightweight 关闭时，会在启动就绪后预热。[原生窗口验收与资源对照](../build/lite/README-native.md)使用独立 Xvfb/D-Bus，分别测量真实窗口行为、草稿生命周期和带 WebKit 的整进程树。`benchmark.py --mixed-plugins` 核对两个实际参与请求的提供商插件。AX 内容就绪时间与资源采样分开运行。
 
+合入 Windows 主窗口按需创建的 `ad728fb3` 已通过三平台打包验证和 AppKit、WebView2 窗口检查。三平台均通过加密备份与本地 S3 交换。Linux 另外覆盖 WebDAV、GitHub fixture 及中英文原生窗口。原生检查和保留的上游套件各有独立报告。[打包回归](checks/2026-12-03/default-runtime-47024700761.json) · [原生窗口](checks/2026-12-03/native-platform-47024734246.json)
+
 ## 跟进上游
 
 ```sh
@@ -78,6 +80,8 @@ python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 `Lite upstream change report` 手动工作流也生成这两份报告。变更报告列出锁定提交到目标提交的运行时契约和其他文件变化。试合并报告使用 Git 的 `merge-tree --write-tree` 对已提交的 Lite 与上游对象进行三方合并，记录输入提交 ID、两侧都改过的路径、冲突文件和候选树 ID。合并干净时，对照候选树内实际文件的 SHA-256，区分仍匹配已审查摘要的 Lite 补丁和需重新审查的差异。两个命令都可以离线运行，使用已获取的对象。
 
 试合并只读取已提交的快照，默认 `HEAD`，也可用 `--lite-ref` 指定。Git 将结果写成树对象，工作区、索引、分支及兼容基线均不变。若仓库是浅克隆，需先获取包含共同祖先的历史。`status: conflicts` 指示本次试合并有冲突，`status: clean` 表示可在隔离工作树复现候选合并。将报告的 `lite_commit` 和 `upstream_commit` 分别传给 `git worktree add --detach` 与 `git merge --no-commit --no-ff`，再用 `git write-tree` 核对候选树 ID。
+
+`Lite native windows` 接受试合并报告中的 `upstream_commit` 和 `merged_tree`，分别填入 `upstream_sha` 和 `merged_tree`。选择报告使用的 Lite 分支，并核对运行的 `lite_base`。GitHub runner 复算候选树，匹配后在临时工作树执行 AppKit 和 WebView2 测试，报告中记录实际的双亲提交与树 ID。两项留空时验证该工作流的检出提交。[原生工作流](../.github/workflows/lite-native-platform.yml)
 
 本机试合并 `d85a496253179dba639ebea091469b3cf5cc8987` 与 `e2e385c8fc3b7579e024654fcbbc7347b16fa113` 得到候选树 `2267ec91de76138fced97a15f9e0f867a5736cdd`。上游 9 个提交涉及 24 个运行时契约文件和 25 个其他文件。唯一两侧都改过的文件是插件文档，合并后仍保留插件宿主已审查的 `host.go` 修改。上游还改了账号与便携备份语义，升版前需用候选构建重新跑对应的插件和双向同步验证。本次记录仅覆盖 Git 合并及摘要检查。
 
