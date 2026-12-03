@@ -1,0 +1,21 @@
+{
+  "architecture": "arm64",
+  "bun_version": "1.4.2",
+  "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+  "sources": {
+    "build/lite/experiments/macos-process-sampler/sampler.c": "08630b3b3a1b959509962fb5ab6c76277eb8c324e67106a63f924175d7c762fd",
+    "build/lite/experiments/macos-process-sampler/sampler.py": "7a9cab94329327deef168774897807ccfa88307a31c535ca7140bbb9eaf459fa",
+    "build/lite/experiments/macos-process-sampler/fixture.c": "ebb10799accb3ab9e550150efa6fc20b4a98b851e58a2d8fe7b567ba4d2129ad",
+    "build/lite/experiments/macos-process-sampler/worker.js": "c3db002fc57a11d9394bd24e416750b17698e09f2e225e40e748be9fcc932fca",
+    "build/lite/experiments/macos-process-sampler/probe.py": "143d9cad28fd90f4cac99e004294a865b6072c0c961496533dcb4e0458af015c",
+    "build/lite/experiments/macos-process-sampler/test_probe.py": "c517e1f202798443b6ad4d4bac13a2fd6cc592cb81cee739c7c6856d09e2c6c8",
+    "build/lite/experiments/macos-process-sampler/test_validate.py": "1ef399ada75637931cbacdce9e1813550689e6775a1181dd11be0d98905740dd",
+    "build/lite/experiments/rust-macos-native30/run.py": "559f25a2ba919c2dd81ca2cbe664905d5f20ed8fce8a2b71c04c699288c38050",
+    "build/lite/experiments/rust-macos-native30/cpu_time.py": "ecf367e41efb395a44bae6bc235bc0e99a4c4306dbffc68b9d8646ed5b50c61d",
+    "build/lite/experiments/macos-footprint/compare.py": "6b03998ca3b71f212da78e0b7b2bb563fb951a2b2ef1bbf37ced81e531a88a96",
+    "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+    "build/lite/native_fixture.py": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+    "build/lite/sandbox.py": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82"
+  },
+  "scope": "native observer validation with synthetic C roots and an actual Bun, not Magpie or a UI memory benchmark"
+}

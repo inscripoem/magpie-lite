@@ -1,0 +1,40 @@
+{
+  "base_head": "1ca6e3dfb12b969e4c06f5242d01462f9e9ac970",
+  "scope": "preparation of independent native sampler smoke tests only; no application, original observer, or original benchmark changed",
+  "offline_tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "static_checks": {
+    "python_ast": true,
+    "source_input_digests": true,
+    "cli_help": true,
+    "linux_refused_before_output_creation": true,
+    "workflow_run_blocks_bash_syntax": 2,
+    "yaml": "parsed with PyYAML BaseLoader; manual trigger and read-only permissions checked",
+    "links_and_whitespace": true
+  },
+  "native_sdk_compile": "not run in Linux; workflow prepared for macOS",
+  "native_execution": "not run; no native ABI, cadence or performance result claimed",
+  "workflow": {
+    "manual_only": true,
+    "read_only": true,
+    "always_upload": true,
+    "failure_ignored": false,
+    "requested_period_ms": 100,
+    "positive_cases": 2,
+    "actual_rejection_cases": 7,
+    "automatic_retry": false
+  },
+  "source_sha256": {
+    "fixture.c": "ebb10799accb3ab9e550150efa6fc20b4a98b851e58a2d8fe7b567ba4d2129ad",
+    "worker.js": "c3db002fc57a11d9394bd24e416750b17698e09f2e225e40e748be9fcc932fca",
+    "probe.py": "143d9cad28fd90f4cac99e004294a865b6072c0c961496533dcb4e0458af015c",
+    "test_probe.py": "c517e1f202798443b6ad4d4bac13a2fd6cc592cb81cee739c7c6856d09e2c6c8",
+    "probe-inputs.json": "7d0c3757710af8169eccadc9374c27f3d23062ba8d562d7f9552f970a5bd5c95",
+    "README-native-probe.md": "6b7272be561184b40d44e4727febe90d87d3161f17d9f379c1ccc7f479c28ef4",
+    "probe-offline-green.log": "6a53eba6bdabedea2441f7f505f4482cb4157a98838117a5cc7a980a90eb3a81"
+  },
+  "workflow_sha256": "174cf8cacbebf6ebc794e7b6df1f0d4444692fef165f1c92bc7c52d7f73bdc1c",
+  "historical_prototype_evidence": "unchanged; original SHA256SUMS still applies only to its listed files"
+}
