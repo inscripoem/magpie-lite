@@ -87,7 +87,8 @@ func TestMainOnFirstOpen(t *testing.T) {
 		{"darwin", true, false},
 		{"linux", false, true},
 		{"linux", true, false},
-		{"windows", false, false},
+		{"windows", false, true},
+		{"windows", true, false},
 	} {
 		if got := mainOnFirstOpen(c.goos, c.showMain); got != c.want {
 			t.Errorf("mainOnFirstOpen(%q, %v) = %v, want %v", c.goos, c.showMain, got, c.want)

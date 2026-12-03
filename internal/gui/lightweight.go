@@ -235,6 +235,36 @@ func (h *host) whenLoaded(w *application.WebviewWindow, fn func()) {
 	})
 }
 
+// trayStartup keeps the requests that arrive before a Windows tray start
+// has a loaded panel. It is used only on the main thread.
+type trayStartup struct {
+	panel bool
+	main  bool
+	url   string
+}
+
+// windowsReady waits for the eager main window on a launch that asked
+// for it, or for the eager panel on a tray launch. This also keeps tray
+// input from asking Windows to show a controller still being made.
+func (h *host) windowsReady(ready func()) {
+	if h.main != nil {
+		h.main.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { ready() })
+		return
+	}
+	start := &trayStartup{}
+	h.trayStartup = start
+	h.whenLoaded(h.panel, func() {
+		h.trayStartup = nil
+		ready()
+		if start.main {
+			h.openMain(start.url)
+		}
+		if start.panel {
+			h.togglePanelNow()
+		}
+	})
+}
+
 // lighten looks at the closed windows every lightEvery and lets go of one
 // closed long enough while lightweight mode is on (#580).
 func (h *host) lighten() {
@@ -378,6 +408,14 @@ func (h *host) mainFullscreen() bool {
 // openMain shows the main window on url ("" where it is), making it again
 // if lightweight mode let it go; on the main thread.
 func (h *host) openMain(url string) {
+	if start := h.trayStartup; start != nil {
+		start.panel = false // opening main hides any earlier panel request
+		start.main = true
+		if url != "" {
+			start.url = url
+		}
+		return
+	}
 	h.closing.Store(false) // opened again while leaving full screen: it stays
 	hideWebview(h.panel)
 	// the window a restart by itself brings back: up, not in front

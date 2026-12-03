@@ -65,7 +65,7 @@ S3 和 GitHub 也用相同的原版/Lite 二进制在本机完成加密交换。
 
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。
 
-Linux 从托盘启动时预备面板，主窗口按需创建。直接启动主窗口时，面板在需要时创建。设备已打开过面板、托盘点击打开面板且 Lightweight 关闭时，会在启动就绪后预热。[原生窗口验收与资源对照](../build/lite/README-native.md)使用独立 Xvfb/D-Bus，分别测量真实窗口行为、草稿生命周期和带 WebKit 的整进程树。`benchmark.py --mixed-plugins` 核对两个实际参与请求的提供商插件。AX 内容就绪时间与资源采样分开运行。
+Windows 从托盘启动时只预备面板，收到打开请求才建立主窗口。显式主窗口和最小化接力恢复走启动时创建路径。[Windows 资源对照](checks/2026-12-03/windows-main-startup-47022165123.json)记录了托盘启动时的峰值和请求耗时。Linux 从托盘启动时预备面板，主窗口按需创建。直接启动主窗口时，面板在需要时创建。设备已打开过面板、托盘点击打开面板且 Lightweight 关闭时，会在启动就绪后预热。[原生窗口验收与资源对照](../build/lite/README-native.md)使用独立 Xvfb/D-Bus，分别测量真实窗口行为、草稿生命周期和带 WebKit 的整进程树。`benchmark.py --mixed-plugins` 核对两个实际参与请求的提供商插件。AX 内容就绪时间与资源采样分开运行。
 
 ## 跟进上游
 

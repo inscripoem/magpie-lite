@@ -54,9 +54,10 @@ See `internal/agent/install.go`, `loadInstalls` and `installNoteFor` in
 1. `magpie` with no arguments, `magpie app` or `magpie tray` calls `runGUI`, which starts the app's log (`startLog`, above) and calls `gui.Run`. A `nogui` build runs the TUI instead. A second launch hands over to the instance already running. On Windows, before any window is made, `webView2Check` asks Wails whether the WebView2 runtime is there (`Env.Info().PlatformInfo["WebView2"]`, "" when its lookup fails; a key Wails doesn't set counts as there). Without it Wails would exit on the first window with nothing on screen, so magpie logs it, shows a Windows message box in the reader's language naming the runtime, Microsoft's download page (`webView2Page`) and `magpie web` / `magpie tui`, opens the page on Yes, and `Run` ends (#1806, `webview2.go`, `TestWebView2MissingFromWails` on Windows). The box can't come from `ErrorHandler`, which runs on the thread Wails makes its windows on.
 2. `startBackend` brings up the gateway, or finds another magpie serving it.
 
-   On macOS and on Lite for Linux, a tray launch creates the main window
-   on request through `openMain` and `madeAgain`. A launch asking for the
-   main window creates it during startup. A Linux tray launch prepares the
+   A tray launch creates the main window on request through `openMain`
+   and `madeAgain`. On Windows the tray readies its panel during startup
+   and handles early requests after that panel loads. An explicit main-window
+   launch, including a minimized restart, creates the main window during startup. A Linux tray launch prepares the
    panel during startup. A launch showing the main window creates the panel
    on request. If this device has opened the panel before, the tray opens
    the panel, and Lightweight is off, it is prewarmed three seconds after

@@ -123,6 +123,7 @@ type host struct {
 	// nested message pump re-entering openMain / panelWin / OpenRemote; on
 	// the main thread
 	mainMake    pendingMain
+	trayStartup *trayStartup // before the first Windows tray panel loads
 	makingPanel bool
 	remoteMake  pendingRemote
 	// panelUsedOnce writes panelUsed once a run (usedPanel)
@@ -135,7 +136,7 @@ type host struct {
 	panelKey string
 }
 
-// whenReady runs fn once the main window can be shown safely.
+// whenReady runs fn once the startup windows can take requests.
 func (h *host) whenReady(fn func()) {
 	go func() {
 		<-h.ready
@@ -530,7 +531,7 @@ func Run(version string, showMain bool, link string) error {
 		// so the first click finds its page drawn, not loading (panelAhead)
 		h.makePanelAhead(panelAheadAfter)
 	}
-	// A Mac or Linux launch without the main window creates it in openMain,
+	// A tray launch without the main window creates it in openMain,
 	// along the same path as a window released by lightweight mode.
 	if !mainOnFirstOpen(runtime.GOOS, showMain) {
 		h.main = h.makeMain("/?" + theme)
@@ -761,7 +762,7 @@ func Run(version string, showMain bool, link string) error {
 	// the nil controller; there, wait for the first page.
 	markReady := func() { h.readyOnce.Do(func() { close(h.ready) }) }
 	if runtime.GOOS == "windows" {
-		h.main.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { markReady() })
+		h.windowsReady(markReady)
 		h.mendOnWake()
 		h.startEfficiencyMode()
 	} else {
@@ -1039,6 +1040,10 @@ func (h *host) setTrayInBar(inBar bool) {
 func (h *host) togglePanel() { application.InvokeSync(h.togglePanelNow) }
 
 func (h *host) togglePanelNow() {
+	if start := h.trayStartup; start != nil {
+		start.panel = !start.panel
+		return
+	}
 	if h.makingPanel || h.loading[h.panel] {
 		return // being made or loaded, it is shown once its page has come
 	}

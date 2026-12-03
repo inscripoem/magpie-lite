@@ -13,22 +13,24 @@
       ]
     },
     "internal/gui/app.go": {
-      "sha256": "b67a7900b91d1f62abf5c84a5c9c9620e6711ae8b7c56cc2f68168f2331a327b",
-      "reason": "Choose the initial Linux WebViews from the requested launch mode and record an actual panel open for the existing panel prewarm.",
+      "sha256": "d33aa592d52a26f3726e43ebf4307f3d728e538e9b09b0f94a1651a21d164b63",
+      "reason": "Choose initial Linux and Windows WebViews from the launch mode. A Windows tray launch uses the panel navigation event for readiness; later windows use the existing open path.",
       "tests": [
         "TestMainOnFirstOpen",
         "TestPanelOnFirstOpen",
-        "linux-panel-startup/run_checks.sh"
+        "linux-panel-startup/run_checks.sh",
+        "windows-main-startup/run_windows.sh"
       ]
     },
     "internal/gui/lightweight_rule.go": {
-      "sha256": "a4922eb0d09d4a4a7505b0a2a0adee4e5fb731f0010e0b07ce0a5b6e4c789419",
-      "reason": "A Linux tray launch creates the main WebView on request. A main-window launch defers the panel, with existing prewarm rules for prior panel use.",
+      "sha256": "e351e760f2026a5feade57ee3b60db2d993c35004057e8b63b98826096495226",
+      "reason": "A Linux or Windows tray launch creates the main WebView on request. Linux main-window launches defer the panel with prewarm for prior panel use.",
       "tests": [
         "TestMainOnFirstOpen",
         "TestPanelOnFirstOpen",
         "TestPanelAhead",
-        "linux-panel-startup/run_checks.sh"
+        "linux-panel-startup/run_checks.sh",
+        "windows-main-startup/run_windows.sh"
       ]
     },
     "internal/gui/minimised_windows.go": {
@@ -40,11 +42,12 @@
       ]
     },
     "internal/gui/lightweight.go": {
-      "sha256": "b8f8d7ad76d4a2253ed49c91e69b6cbc6edec645957028c0ba77bd8298846dc4",
-      "reason": "Use the existing prewarm for a Linux panel previously opened on this device and recheck lightweight mode and the tray preference before creating it.",
+      "sha256": "37293c70193a07973e7a33fc743caf8f85c1e06d37e54d8cb5f01120b3c08a80",
+      "reason": "Prewarm previously used Linux panels while the tray and Lightweight preferences permit it. On Windows, wait for the panel on a tray launch and hand early window requests to the existing opener.",
       "tests": [
         "TestPanelAhead",
-        "linux-panel-startup/run_checks.sh"
+        "linux-panel-startup/run_checks.sh",
+        "windows-main-startup/run_windows.sh"
       ]
     }
   }
