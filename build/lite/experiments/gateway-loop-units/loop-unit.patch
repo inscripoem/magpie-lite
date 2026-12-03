@@ -1,0 +1,113 @@
+diff --git a/internal/gateway/loop_guard.go b/internal/gateway/loop_guard.go
+index cecd1ee..4a04c80 100644
+--- a/internal/gateway/loop_guard.go
++++ b/internal/gateway/loop_guard.go
+@@ -59,8 +59,8 @@ const (
+ 
+ // unitRun is one channel's units: its reasoning's, or its text's.
+ type unitRun struct {
+-	cur  strings.Builder // the unit being written
+-	stop bool            // cur ends in a sentence's stop: a space after it ends the unit
++	cur  []byte // the unit being written, reused for the next one
++	stop bool   // cur ends in a sentence's stop: a space after it ends the unit
+ 	// lettered: cur has a letter in it, for a stop after it to end a
+ 	// sentence
+ 	lettered bool
+@@ -236,7 +236,7 @@ func (r *unitRun) add(s string) (loopTrip, bool) {
+ 			}
+ 			continue
+ 		}
+-		r.cur.WriteRune(c)
++		r.cur = utf8.AppendRune(r.cur, c)
+ 		switch c {
+ 		case '.', '!', '?':
+ 			// a sentence's stop, not a list's number (1.) or a decimal
+@@ -250,12 +250,16 @@ func (r *unitRun) add(s string) (loopTrip, bool) {
+ 			r.stop = false
+ 			r.lettered = r.lettered || unicode.IsLetter(c)
+ 		}
+-		if r.cur.Len() >= unitMost {
++		if len(r.cur) >= unitMost {
+ 			// a unit this long has had no break: a loop with none in it
+ 			// ("mcp mcp mcp …", #1489) is never 256 of them before the
+ 			// reply's limit, so it is read on its own
+-			if words, ok := runOnWords(r.cur.String()); ok {
++			if words, ok := runOnWords(bytesStr(r.cur)); ok {
+ 				if r.runOn++; r.runOn >= runOnUnits {
++					// The reported words can outlive this scratch buffer.
++					for i, word := range words {
++						words[i] = strings.Clone(word)
++					}
+ 					return loopTrip{units: words, window: r.runOn * unitMost, runOn: true}, true
+ 				}
+ 			} else {
+@@ -273,8 +277,9 @@ func (r *unitRun) add(s string) (loopTrip, bool) {
+ // end takes the unit written so far, and says whether the window has
+ // become a loop with it.
+ func (r *unitRun) end() (loopTrip, bool) {
+-	raw := r.cur.String()
+-	if r.cur.Len() < unitMost {
++	// raw is borrowed until add starts the next unit.
++	raw := bytesStr(r.cur)
++	if len(r.cur) < unitMost {
+ 		// a break; a long unit before it that still runs on keeps the count
+ 		// (a loop broken into lines longer than unitMost)
+ 		if len(raw) < unitMost/8 {
+@@ -283,7 +288,7 @@ func (r *unitRun) end() (loopTrip, bool) {
+ 			r.runOn = 0
+ 		}
+ 	}
+-	r.cur.Reset()
++	r.cur = r.cur[:0]
+ 	r.stop, r.lettered = false, false
+ 	key, ok := unitKey(raw)
+ 	r.cycle.add(raw, ok)
+@@ -308,11 +313,7 @@ func (r *unitRun) end() (loopTrip, bool) {
+ 	r.ring[slot] = sum
+ 	c := r.counts[sum]
+ 	if c == nil {
+-		text := strings.TrimSpace(raw)
+-		if utf8.RuneCountInString(text) > 40 {
+-			text = string([]rune(text)[:40]) + "…"
+-		}
+-		c = &unitCount{text: text, at: r.n}
++		c = &unitCount{text: loopQuote(raw), at: r.n}
+ 		r.counts[sum] = c
+ 	}
+ 	c.n++
+@@ -343,6 +344,19 @@ func (r *unitRun) end() (loopTrip, bool) {
+ 	return t, true
+ }
+ 
++// loopQuote owns the text that the error may quote after the unit is gone.
++func loopQuote(raw string) string {
++	text := strings.TrimSpace(raw)
++	runes := 0
++	for i := range text {
++		if runes == 40 {
++			return text[:i] + "…"
++		}
++		runes++
++	}
++	return strings.Clone(text)
++}
++
+ // unitCycle keeps full, case-sensitive units for an exact repeating
+ // block. The low-diversity check's shortened, case-folded keys aren't
+ // enough here: lines can share a prefix but change in their final cells.
+@@ -471,7 +485,7 @@ func unitKey(raw string) (string, bool) {
+ // in it (Now, Writing, 好), not 0x00, v2 or a hash.
+ func hasWord(s string) bool {
+ 	letters, digits := false, false
+-	for _, c := range s + " " {
++	for _, c := range s {
+ 		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
+ 			letters = letters || unicode.IsLetter(c)
+ 			digits = digits || unicode.IsDigit(c)
+@@ -482,5 +496,5 @@ func hasWord(s string) bool {
+ 		}
+ 		letters, digits = false, false
+ 	}
+-	return false
++	return letters && !digits
+ }

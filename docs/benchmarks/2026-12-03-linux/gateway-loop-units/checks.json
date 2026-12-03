@@ -1,0 +1,53 @@
+{
+  "source": "2729645f78048fd42cdf6e8b04d482f945aa9370",
+  "platform": "linux/amd64",
+  "go_version": "1.26.8",
+  "package": "github.com/yetone/magpie/internal/gateway",
+  "loop_unit_patch_sha256": "b54b36912de92df48c7d1d6745246c4aef3d44c0417dae0a35f52e86ce75dd87",
+  "allocation_test": {
+    "name": "TestLiteLoopUnitStorageAllocations",
+    "full_hex_units": 128,
+    "maximum_allocations": 20
+  },
+  "checks": {
+    "red": {
+      "package_outcome": "fail",
+      "package_seconds": 0.066,
+      "pass": 0,
+      "fail": 1,
+      "skip": 0,
+      "top_level_count": 1,
+      "allocations_for_128_hex_units": 1792,
+      "failed": [
+        "TestLiteLoopUnitStorageAllocations"
+      ]
+    },
+    "ordinary": {
+      "package_outcome": "pass",
+      "package_seconds": 25.355,
+      "pass": 99,
+      "fail": 0,
+      "skip": 0,
+      "top_level_count": 20,
+      "allocations_for_128_hex_units": 12,
+      "failed": []
+    },
+    "race": {
+      "package_outcome": "pass",
+      "package_seconds": 53.216,
+      "pass": 98,
+      "fail": 0,
+      "skip": 1,
+      "top_level_count": 20,
+      "allocations_for_128_hex_units": 12,
+      "failed": [],
+      "race_reports": 0,
+      "skipped": [
+        {
+          "test": "TestLoopGuardLeavesOrdinaryRepliesAlone",
+          "reason": "Upstream runs this single-goroutine corpus only in ordinary tests."
+        }
+      ]
+    }
+  }
+}
