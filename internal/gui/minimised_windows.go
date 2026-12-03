@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/events"
 	"github.com/wailsapp/wails/v3/pkg/w32"
 )
 
@@ -48,5 +49,21 @@ func showMinimised(w *application.WebviewWindow, maximise bool) {
 		if maximise {
 			w.Maximise()
 		}
+		return
 	}
+	// SetWindowPlacement shows the HWND on the taskbar without calling
+	// Wails's Show. Wails still considers the controller hidden when Windows
+	// restores it. Tell Wails once the real restore has happened, so the
+	// page appears and Wails handles later minimizes and restores normally.
+	var stop func()
+	stop = w.OnWindowEvent(events.Windows.WindowUnMinimise, func(*application.WindowEvent) {
+		application.InvokeAsync(func() {
+			if stop == nil || w32.HWND(uintptr(w.NativeWindow())) != hwnd || !windowOpen(w) {
+				return
+			}
+			stop()
+			stop = nil
+			showQuietly(w)
+		})
+	})
 }

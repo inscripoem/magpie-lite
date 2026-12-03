@@ -15,4 +15,4 @@ macOS 用 AppKit 打开真实的 WKWebView，检查托盘面板的按需创建�
 
 Windows 检查失败时，工作流会在同一个 runner 上以相同命令复测 `lite-upstream.json` 锁定的原版提交。两个记录分别位于 `lite` 和 `upstream` 子目录，都会记录实际执行的提交和退码。
 
-手动启用 `restore_experiment` 可检查旧版交接留下的最小化窗口。诊断在锁定的原版测试中记录窗口、WebView2 控制器和页面可见状态，修复候选在单独的 Lite 工作树运行。工作流保留失败的诊断，候选结果单独记录在 `restore-candidate/result.json`。报告附有实验工作树的差异摘要，可核对实际测试的代码。
+`270b178f5` 的 `restore_experiment` 工作流用于重现旧版交接留下的最小化窗口。它在锁定的原版和独立 Lite 工作树分别运行诊断与修复。现在默认原生检查覆盖这项恢复行为，[实验与合入记录](../../docs/checks/2026-12-03/README.md#macos-与-windows-原生专项)保留具体结果。

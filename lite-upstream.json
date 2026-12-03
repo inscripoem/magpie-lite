@@ -27,6 +27,14 @@
         "TestMainOnFirstOpen",
         "native_check.py --expect-main-on-first-open --exercise-lightweight"
       ]
+    },
+    "internal/gui/minimised_windows.go": {
+      "sha256": "0e545bab6c400fbe964532d2bc5d4f1493cadff3e679571a34661caedc3b673b",
+      "reason": "On the first real Windows restore after receiving a minimized window from an older app, synchronize Wails visibility so the WebView2 page is rendered.",
+      "tests": [
+        "TestRestartMinimisedComesBackMinimised",
+        "TestRestartWaitsForTheOldWebView"
+      ]
     }
   }
 }

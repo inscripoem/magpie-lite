@@ -1,0 +1,83 @@
+{
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "arch": "AMD64",
+  "command": [
+    "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+    "test",
+    "-json",
+    "-tags",
+    "production,grpcnotrace",
+    "-p",
+    "3",
+    "-parallel",
+    "1",
+    "-count",
+    "1",
+    "-timeout",
+    "12m",
+    "-run",
+    "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+    "./internal/gui"
+  ],
+  "commit": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+  "source_diff_sha256": "430022c29ef1ad91cfcf5e8d0a1bcf7e20e982118160e0cb87f594448417683b",
+  "go_version": "go1.26.8",
+  "status": "failed",
+  "package_status": "fail",
+  "go_exit_code": 1,
+  "tests": {
+    "TestRestartMinimisedComesBackMinimised/minimised": {
+      "status": "fail",
+      "seconds": 27.36,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised/minimised",
+        "    minimised_windows_test.go:55: minimised: exit status 1",
+        "        2026/12/03 01:55:16 [WebView2] Environment created successfully",
+        "        restore probe: visible HWND=true, minimised=false, controller visibility=0, windowShown=false, showRequested=false, navigationCompleted=true, renderer reports=10, last page state=\"hidden\"",
+        "        minimised: restored: the page isn't visible",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised/minimised (27.36s)"
+      ]
+    },
+    "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+      "status": "fail",
+      "seconds": 11.61,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised/minimised-maximised",
+        "    minimised_windows_test.go:55: minimised-maximised: exit status 1",
+        "        2026/12/03 01:55:39 [WebView2] Environment created successfully",
+        "        restore probe: visible HWND=true, minimised=false, controller visibility=0, windowShown=false, showRequested=false, navigationCompleted=true, renderer reports=10, last page state=\"hidden\"",
+        "        minimised: restored: the page isn't visible",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised/minimised-maximised (11.61s)"
+      ]
+    },
+    "TestRestartMinimisedComesBackMinimised/shown": {
+      "status": "pass",
+      "seconds": 0.61
+    },
+    "TestRestartMinimisedComesBackMinimised": {
+      "status": "fail",
+      "seconds": 39.58,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised (39.58s)"
+      ]
+    },
+    "TestRestartWaitsForTheOldWebView/quick": {
+      "status": "pass",
+      "seconds": 3.52
+    },
+    "TestRestartWaitsForTheOldWebView/slow": {
+      "status": "pass",
+      "seconds": 30.95
+    },
+    "TestRestartWaitsForTheOldWebView": {
+      "status": "pass",
+      "seconds": 34.48
+    }
+  },
+  "package_output": [
+    "FAIL",
+    "FAIL\tgithub.com/yetone/magpie/internal/gui\t74.354s"
+  ],
+  "stderr": []
+}
