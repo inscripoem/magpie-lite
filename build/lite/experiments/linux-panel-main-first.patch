@@ -1,0 +1,143 @@
+--- a/internal/gui/app.go
++++ b/internal/gui/app.go
+@@ -521,11 +521,9 @@
+ 		e.Cancel()
+ 	})
+
+-	// The Mac's panel is made the first time it is opened (panelWin): made
+-	// here, its page and WebContent process (~67 MB) sat hidden for as long
+-	// as magpie ran, for a user who never opens it too. Elsewhere it is made
+-	// now, as the made-again path hasn't been run in a real window there.
+-	if !panelOnFirstOpen(runtime.GOOS) {
++	// Start without a hidden panel when the desktop policy permits it.
++	// The first open uses panelWin, which also rebuilds a released panel.
++	if !panelOnFirstOpen(runtime.GOOS, showMain) {
+ 		h.panel = h.makePanel()
+ 	} else {
+ 		// unless it is opened here: then it is made a moment after start,
+@@ -1089,6 +1087,9 @@
+ 	}
+ 	h.tray.ToggleWindow()
+ 	if h.panel.IsVisible() {
++		if runtime.GOOS == "linux" {
++			h.usedPanel()
++		}
+ 		h.tellPanelSide()
+ 	}
+ }
+--- a/internal/gui/lightweight.go
++++ b/internal/gui/lightweight.go
+@@ -292,7 +292,7 @@
+ 	})
+ }
+
+-// makePanelAhead makes the Mac's panel, hidden, after magpie is ready and
++// makePanelAhead creates a deferred panel, hidden, after magpie is ready and
+ // waits after, so the click that opens it finds its page drawn
+ // (panelAhead). Nothing is made when a click made it first, or once this
+ // magpie has handed the gateway over: it is about to end.
+@@ -308,9 +308,18 @@
+ 			return
+ 		}
+ 		application.InvokeSync(func() {
+-			if h.panel == nil && !h.makingPanel {
+-				h.panelWin()
+-			}
++			if h.panel != nil || h.makingPanel || handedOver.Load() {
++				return
++			}
++			if runtime.GOOS == "linux" {
++				// The main window may have changed these preferences while
++				// the hidden panel was waiting to be prewarmed.
++				s, err := settings.SharedChecked()
++				if err != nil || !panelAhead(runtime.GOOS, true, s.Tray, s.LightweightOn()) {
++					return
++				}
++			}
++			h.panelWin()
+ 		})
+ 	})
+ }
+--- a/internal/gui/lightweight_rule.go
++++ b/internal/gui/lightweight_rule.go
+@@ -29,12 +29,12 @@
+ 	return ticks, ticks >= lightTicks
+ }
+
+-// panelOnFirstOpen says whether the tray panel is made the first time it is
+-// opened rather than as magpie starts: on the Mac, where a hidden panel's
+-// page kept a WebContent process of its own (~67 MB) for nothing.
+-func panelOnFirstOpen(goos string) bool { return goos == "darwin" }
++// panelOnFirstOpen says whether this launch can delay creating the panel.
++func panelOnFirstOpen(goos string, showMain bool) bool {
++	return goos == "darwin" || goos == "linux" && showMain
++}
+
+-// panelAhead says whether the Mac's panel is made a moment after magpie
++// panelAhead says whether a deferred panel is made a moment after magpie
+ // starts all the same, before the click that opens it: once it has been
+ // opened on this computer (used), while the icon opens the panel, not the
+ // window (tray), and lightweight mode is off (light). Made by the click,
+@@ -42,7 +42,7 @@
+ // first click after every start, which an update is (FakeshadowzZ on X:
+ // "现在总是要卡个3-4秒"). One who never opens it still has no page kept.
+ func panelAhead(goos string, used bool, tray string, light bool) bool {
+-	return panelOnFirstOpen(goos) && used && tray != "window" && !light
++	return (goos == "darwin" || goos == "linux") && used && tray != "window" && !light
+ }
+
+ // panelAheadAfter is how long after magpie is ready its panel is made
+--- a/internal/gui/lightweight_rule_test.go
++++ b/internal/gui/lightweight_rule_test.go
+@@ -34,20 +34,26 @@
+ 	}
+ }
+
+-// The Mac's tray panel is made when it is first opened, not at start: a
+-// hidden one kept a WebContent process of ~67 MB for a user who never
+-// opened it. Elsewhere it is still made at start.
+ func TestPanelOnFirstOpen(t *testing.T) {
+-	for goos, want := range map[string]bool{"darwin": true, "linux": false, "windows": false} {
+-		if got := panelOnFirstOpen(goos); got != want {
+-			t.Errorf("panelOnFirstOpen(%s) = %v, want %v", goos, got, want)
+-		}
+-	}
+-}
+-
+-// The Mac's panel is made ahead of its first click once it has been
+-// opened there, the icon opens it and lightweight mode is off; elsewhere it
+-// is made at start anyway.
++	for _, c := range []struct {
++		goos     string
++		showMain bool
++		want     bool
++	}{
++		{"darwin", false, true},
++		{"darwin", true, true},
++		{"linux", false, false},
++		{"linux", true, true},
++		{"windows", false, false},
++		{"windows", true, false},
++	} {
++		if got := panelOnFirstOpen(c.goos, c.showMain); got != c.want {
++			t.Errorf("panelOnFirstOpen for %+v = %v", c, got)
++		}
++	}
++}
++
++// A deferred panel is prewarmed if it is used and opens from the tray.
+ func TestPanelAhead(t *testing.T) {
+ 	for _, c := range []struct {
+ 		goos, tray  string
+@@ -59,7 +65,10 @@
+ 		{"darwin", "", false, false, false},
+ 		{"darwin", "window", true, false, false},
+ 		{"darwin", "", true, true, false},
+-		{"linux", "", true, false, false},
++		{"linux", "", true, false, true},
++		{"linux", "", false, false, false},
++		{"linux", "window", true, false, false},
++		{"linux", "", true, true, false},
+ 		{"windows", "", true, false, false},
+ 	} {
+ 		if got := panelAhead(c.goos, c.used, c.tray, c.light); got != c.want {

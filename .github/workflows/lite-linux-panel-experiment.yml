@@ -1,0 +1,88 @@
+name: Lite Linux panel startup experiment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lite-linux-panel-experiment-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      EXPERIMENT: build/lite/experiments/linux-panel-startup
+      CHECKS: dist/checks/linux-panel-experiment
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Install GTK3 and private desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev pkg-config \
+            xvfb xauth x11-utils dbus-x11 openbox xdotool python3-pyatspi python3-dbus \
+            at-spi2-core fonts-dejavu-core fonts-noto-cjk
+      - name: Verify source and prepare the exact overlay
+        run: |
+          mkdir -p "$CHECKS"
+          {
+            git rev-parse HEAD
+            go version
+            bun --version
+            /usr/bin/python3 --version
+            pkg-config --modversion gtk+-3.0 webkit2gtk-4.1
+          } | tee "$CHECKS/build-environment.log"
+          python3 build/lite/compat.py check
+          go mod download
+          python3 "$EXPERIMENT/prepare.py" "$PWD" "$RUNNER_TEMP/lite-panel"
+          cp "$RUNNER_TEMP/lite-panel/overlay.json" "$CHECKS/overlay.json"
+      - name: Verify the isolated launch policy
+        run: |
+          python3 build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \
+            --overlay "$RUNNER_TEMP/lite-panel/overlay.json" \
+            --run '^(TestLightStep|TestPanelOnFirstOpen|TestPanelAhead|TestMainOnFirstOpen)$' \
+            --report "$CHECKS/policy" ./internal/gui
+          python3 - "$CHECKS/policy/result.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if result["passed_tests"] != 4 or result["skipped_tests"] or result["failed_packages"]:
+              raise SystemExit("the four focused policy tests must all execute and pass")
+          PY
+      - name: Build equivalent native control and candidate
+        run: |
+          make assets-pack ASSET_FLAGS=--lite VERSION=dev
+          flags=(-buildvcs=false -trimpath -tags 'production gtk3 packedassets grpcnotrace' -ldflags '-s -w -X main.version=dev')
+          base="$RUNNER_TEMP/lite-panel"
+          CGO_ENABLED=1 go build "${flags[@]}" -o "$base/control" .
+          CGO_ENABLED=1 go build "${flags[@]}" -overlay "$base/overlay.json" -o "$base/candidate" .
+          sha256sum "$base/control" "$base/candidate" | tee "$CHECKS/binaries.sha256"
+      - name: Reproduce eager panel startup and check native interactions
+        run: |
+          base="$RUNNER_TEMP/lite-panel"
+          bash "$EXPERIMENT/run_checks.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-linux-panel-experiment
+          path: dist/checks/linux-panel-experiment
+          if-no-files-found: warn
