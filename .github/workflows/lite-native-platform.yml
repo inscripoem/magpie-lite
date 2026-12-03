@@ -14,9 +14,13 @@ jobs:
         os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
@@ -27,7 +31,16 @@ jobs:
       - name: Download Go modules
         run: go mod download
       - name: Exercise AppKit or WebView2
-        run: python build/lite/native_platform.py
+        id: native
+        run: python build/lite/native_platform.py --report dist/checks/native-platform/lite
+      - name: Reproduce a Windows failure on the pinned Magpie source
+        if: ${{ failure() && runner.os == 'Windows' && steps.native.outcome == 'failure' }}
+        run: |
+          pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')
+          git worktree add --detach ../magpie-native-baseline "$pinned"
+          (cd ../magpie-native-baseline && go mod download)
+          python build/lite/native_platform.py --source ../magpie-native-baseline \
+            --report dist/checks/native-platform/upstream
       - uses: actions/upload-artifact@v4
         if: always()
         with:

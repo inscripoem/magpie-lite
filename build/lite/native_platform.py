@@ -68,18 +68,18 @@ def results(log, required, exit_code):
             "tests": tests, "package_output": output.get(None, [])[-40:]}
 
 
-def run(go, report):
+def run(go, source, report):
     required = REQUIRED[sys.platform]
     top_level = [name for name in required if "/" not in name]
     command = [str(go), "test", "-json", "-tags", "production,grpcnotrace",
                "-p", "3", "-parallel", "1", "-count", "1", "-timeout", "12m",
                "-run", "^(" + "|".join(top_level) + ")$", "./internal/gui"]
-    result = {"platform": platform.platform(), "arch": platform.machine(),
-              "commit": os.environ.get("GITHUB_SHA"), "command": command}
+    result = {"platform": platform.platform(), "arch": platform.machine(), "command": command}
     log = report / "tests.jsonl"
     try:
+        result["commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, encoding="utf-8").strip()
         go_env = json.loads(subprocess.check_output([str(go), "env", "-json", "GOVERSION", "GOPATH",
-                                                    "GOMODCACHE", "GOCACHE"], cwd=ROOT, encoding="utf-8"))
+                                                    "GOMODCACHE", "GOCACHE"], cwd=source, encoding="utf-8"))
         result["go_version"] = go_env.pop("GOVERSION")
         with tempfile.TemporaryDirectory(prefix="magpie-lite-native-") as temp:
             env = environment(Path(temp))
@@ -92,7 +92,7 @@ def run(go, report):
             old_umask = os.umask(0o022)
             try:
                 with log.open("w", encoding="utf-8") as stdout, (report / "stderr.log").open("w", encoding="utf-8") as stderr:
-                    completed = subprocess.run(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr)
+                    completed = subprocess.run(command, cwd=source, env=env, stdout=stdout, stderr=stderr)
             finally:
                 os.umask(old_umask)
         result.update(results(log, required, completed.returncode))
@@ -109,10 +109,11 @@ def run(go, report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--go", default="go")
+    parser.add_argument("--source", type=Path, default=ROOT, help="Git checkout to test")
     parser.add_argument("--report", type=Path, default=ROOT / "dist/checks/native-platform")
     args = parser.parse_args()
     if sys.platform not in REQUIRED:
         parser.error("run on macOS or Windows in a desktop session")
     report = args.report.resolve()
     report.mkdir(parents=True, exist_ok=True)
-    sys.exit(run(Path(shutil.which(args.go) or args.go).resolve(), report))
+    sys.exit(run(Path(shutil.which(args.go) or args.go).resolve(), args.source.resolve(), report))
