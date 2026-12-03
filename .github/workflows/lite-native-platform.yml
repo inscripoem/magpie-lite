@@ -1,0 +1,36 @@
+name: Lite native windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gui:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download Go modules
+        run: go mod download
+      - name: Exercise AppKit or WebView2
+        run: python build/lite/native_platform.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-native-${{ runner.os }}
+          path: dist/checks/native-platform
+          if-no-files-found: ignore
