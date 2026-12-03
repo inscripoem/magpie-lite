@@ -4,7 +4,31 @@ import json
 from pathlib import Path
 import signal
 import struct
+import subprocess
 import zlib
+
+
+def command(*args, no_match=False):
+    result = subprocess.run(args, text=True, encoding="utf-8", capture_output=True, timeout=20)
+    # xdotool uses 1 for an empty search, and also for real X errors.
+    if no_match and result.returncode == 1 and not result.stdout and not result.stderr:
+        return ""
+    if result.returncode:
+        raise RuntimeError(f"{args[0]} failed: {result.stderr or result.stdout}")
+    return result.stdout
+
+
+def window_ids(pid, title, *, only_visible=True):
+    opts = ["--onlyvisible"] if only_visible else []
+    output = command("xdotool", "search", "--all", *opts, "--pid", str(pid),
+                     "--name", "^" + title + "$", no_match=True)
+    result = []
+    for xid in output.split():
+        geometry = dict(line.split("=", 1) for line in
+            command("xdotool", "getwindowgeometry", "--shell", xid).splitlines())
+        if int(geometry["WIDTH"]) > 200 and int(geometry["HEIGHT"]) > 200:
+            result.append(int(xid))
+    return result
 
 
 def png(path, width, height, rgb):

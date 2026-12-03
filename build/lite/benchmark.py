@@ -2,7 +2,7 @@
 """Compare real gateway + Bun process trees against the same local vendor.
 
 Linux /proc provides RSS, PSS and CPU time. By default this measures the
-headless gateway. The native tray profile also counts the WebKit children.
+headless gateway. The native profiles also count the WebKit children.
 Run alone on the machine after correctness tests, not beside those tests.
 """
 import argparse
@@ -24,6 +24,7 @@ import threading
 import time
 import urllib.request
 
+from native_fixture import window_ids
 from sandbox import ROOT, environment
 
 FAKE_PLUGIN = ROOT / "internal/plugin/testdata/fake/index.js"
@@ -32,6 +33,7 @@ ALT_KEY = "synthetic-alternate-key"
 FAKE_KEYS = ("synthetic-key", "synthetic-key#second", "synthetic-key#third")
 TEXT = "0123456789abcdef" * 256
 EVENTS = 1024
+MAIN_SETTLE_SECONDS = 5  # Beyond the panel's three-second prewarm.
 FRAME = ("data: " + json.dumps({"id": "fixture", "object": "chat.completion.chunk",
     "model": "fake-1", "choices": [{"index": 0, "delta": {"content": TEXT},
     "finish_reason": None}]}, separators=(",", ":")) + "\n\n").encode()
@@ -154,6 +156,9 @@ class Sampler:
         if not rows:
             raise RuntimeError(f"no process measurements for {stage}")
         result = {"samples": len(rows), "max_processes": max(len(r["processes"]) for r in rows)}
+        result["webkit_web_process_counts"] = [
+            sum(p["name"].startswith("WebKitWebProces") for p in r["processes"]) for r in rows
+        ]
         for metric in ("rss_bytes", "pss_bytes"):
             totals = [sum(p[metric] for p in r["processes"]) for r in rows]
             result["peak_" + metric] = max(totals)
@@ -194,6 +199,25 @@ def ready(process, base, model_names):
             pass
         time.sleep(0.1)
     raise RuntimeError(f"gateway/plugin not ready (exit={process.poll()})")
+
+
+def native_main_window(pid):
+    if window_ids(pid, "magpie panel"):
+        raise RuntimeError("an unrequested panel became visible")
+    windows = window_ids(pid, "magpie")
+    if len(windows) > 1:
+        raise RuntimeError("duplicate main windows in the native main profile")
+    return next(iter(windows), None)
+
+
+def wait_for_native_main(process):
+    deadline = time.monotonic() + 20
+    while process.poll() is None and time.monotonic() < deadline:
+        window = native_main_window(process.pid)
+        if window is not None:
+            return window
+        time.sleep(.1)
+    raise RuntimeError(f"native main window did not become visible (exit={process.poll()})")
 
 
 def request(base, model, barrier=None, pause=0):
@@ -237,7 +261,13 @@ def request(base, model, barrier=None, pause=0):
 
 
 def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_seconds=0,
-        *, native_tray=False, mixed_plugins=False):
+        *, native_tray=False, native_main=False, mixed_plugins=False):
+    if native_tray and native_main:
+        raise ValueError("select a single native launch mode")
+    native = native_tray or native_main
+    launch = ("tray",) if native_tray else ("serve",)
+    if native_main:
+        launch = ("app", "providers")
     server = ThreadingHTTPServer(("127.0.0.1", 0), Vendor)
     server.daemon_threads = True
     server.account_requests = {} if mixed_plugins else None
@@ -249,7 +279,7 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
         with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temp:
             home = Path(temp)
             e = environment(home)
-            if native_tray:
+            if native:
                 for key in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
                     e[key] = os.environ[key]
                 e["GSETTINGS_BACKEND"] = "memory"
@@ -277,7 +307,7 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
             (d / "plugin-auth.json").write_text(json.dumps(accounts))
             with (home / "gateway.log").open("w+") as log:
                 start = time.monotonic()
-                process = subprocess.Popen([str(binary), "tray" if native_tray else "serve"],
+                process = subprocess.Popen([str(binary), *launch],
                                            env=e, stdout=log, stderr=log)
                 sampler = Sampler(process.pid)
                 try:
@@ -285,8 +315,14 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
                     models = ready(process, base, model_names)
                     startup = time.monotonic() - start
                     sampler.stage = "warmup"
+                    if native_main:
+                        window = wait_for_native_main(process)
                     for model in models:
                         request(base, model)
+                    if native_main:
+                        time.sleep(MAIN_SETTLE_SECONDS)
+                        if native_main_window(process.pid) != window:
+                            raise RuntimeError("the main window changed before measurement")
                     if mixed_plugins:
                         with server.account_lock:
                             server.account_requests.clear()
@@ -320,10 +356,14 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
                             elapsed += duration
                             result["post_load_idle"].append({"elapsed_seconds": elapsed,
                                                            **sampler.metrics(stage)})
+                    if native_main:
+                        if native_main_window(process.pid) != window:
+                            raise RuntimeError("the main window changed during measurement")
+                        result.update(main_window_xid=window, pre_load_settle_seconds=MAIN_SETTLE_SECONDS)
                     roles = result["load"]["by_process_role"]
                     if not any(name == "bun" or name.startswith("bun-") for name in roles):
                         raise RuntimeError("Bun child was not measured")
-                    if native_tray and not any(name.startswith("WebKitWebProces") for name in roles):
+                    if native and not any(name.startswith("WebKitWebProces") for name in roles):
                         raise RuntimeError("native WebKit child was not measured")
                     if heap_path:
                         # Diagnostics run after measured load, so a forced
@@ -376,20 +416,26 @@ if __name__ == "__main__":
     parser.add_argument("--heap-dir", type=Path, help="collect Go profiles after each measured load")
     parser.add_argument("--no-stats", action="store_true", help="set the noStats privacy preference; DO_NOT_TRACK always disables telemetry")
     parser.add_argument("--settle-seconds", type=int, default=0, help="also observe post-load idle in windows of up to 10 seconds")
-    parser.add_argument("--native-tray", action="store_true", help="measure native tray with no window requested in a private display session")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--native-tray", action="store_true", help="measure native tray with no window requested in a private display session")
+    native.add_argument("--native-main", action="store_true", help="launch the native Providers window without requesting the panel in a private display session")
     parser.add_argument("--mixed-plugins", action="store_true", help="alternate requests across two provider plugins with synthetic accounts")
     args = parser.parse_args()
     if sys.platform != "linux":
         parser.error("this collector requires Linux /proc; other platforms need native collectors")
     if args.trials < 1 or any(n < 1 for n in args.concurrency) or args.pause_ms < 0 or args.settle_seconds < 0:
         parser.error("trials/concurrency must be positive, pause must be non-negative")
-    if args.native_tray and not all(os.environ.get(k) for k in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS")):
-        parser.error("native tray requires the private Xvfb and D-Bus session described in README-native.md")
+    if (args.native_tray or args.native_main) and not all(
+        os.environ.get(k) for k in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS")
+    ):
+        parser.error("native profiles require the private Xvfb and D-Bus session described in README-native.md")
     if args.mixed_plugins and min(args.concurrency) < 2:
         parser.error("mixed plugins need at least two concurrent requests")
     binaries = {"upstream": args.upstream.resolve(), "lite": args.lite.resolve()}
     runtimes = {"upstream": args.bun.resolve(), "lite": (args.lite_bun or args.bun).resolve()}
     profile = "native Linux tray without opening either window" if args.native_tray else "headless gateway"
+    if args.native_main:
+        profile = "native Linux with the Providers window visible and no panel requested"
     result = {"platform": platform.platform(), "profile": profile + " + real upstream Bun plugin host",
               "collected_at_utc": datetime.now(timezone.utc).isoformat(),
               "no_stats_setting": args.no_stats, "telemetry_enabled": False,
@@ -415,7 +461,7 @@ if __name__ == "__main__":
                 heap_path = args.heap_dir / f"{name}-{concurrency}-{trial + 1}.pb.gz" if args.heap_dir else None
                 row = run(binaries[name], runtimes[name], concurrency, args.pause_ms / 1000,
                           heap_path, args.no_stats, args.settle_seconds,
-                          native_tray=args.native_tray, mixed_plugins=args.mixed_plugins)
+                          native_tray=args.native_tray, native_main=args.native_main, mixed_plugins=args.mixed_plugins)
                 result["runs"].append({"variant": name, "trial": trial + 1, **row})
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 args.out.write_text(json.dumps(result, indent=2) + "\n")

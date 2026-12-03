@@ -61,11 +61,51 @@ if (status != 1 or report["passed"] is not False or checks != ["before-first-pan
 print("Confirmed the old-red fresh main launch after the real provider form was ready")
 PY
 
-for case in main-first default-tray direct-panel history-panel history-window-tray history-lightweight; do
+for trial in 1 2 3; do
+  variants=(control candidate)
+  if [ "$trial" = 2 ]; then
+    variants=(candidate control)
+  fi
+  for variant in "${variants[@]}"; do
+    if [ "$variant" = control ]; then
+      native "$control" "main-first-$variant-$trial" main-first 2 || failures=1
+    else
+      native "$candidate" "main-first-$variant-$trial" main-first 1 --expect-history-marker || failures=1
+    fi
+  done
+done
+
+for case in default-tray direct-panel history-panel history-window-tray history-lightweight; do
   renderers=1
   if [ "$case" = history-panel ]; then
     renderers=2
   fi
   native "$candidate" "$case" "$case" "$renderers" --expect-history-marker || failures=1
 done
+
+/usr/bin/python3 - "$checks" <<'PY' || failures=1
+import json
+from pathlib import Path
+from statistics import median
+import sys
+
+directory = Path(sys.argv[1])
+values = {"control": [], "candidate": []}
+for trial in (1, 2, 3):
+    for variant, measurements in values.items():
+        report = json.loads((directory / f"main-first-{variant}-{trial}" / "result.json").read_text())
+        if not report["passed"]:
+            raise SystemExit(f"main-first timing has a failed trial for {variant}")
+        measurements.append(report["times"]["first_panel_ax_content_ms"])
+summary = {
+    "scope": "tray activation to AX panel content, fresh profile, after Providers settled",
+    "first_panel_ax_content_ms": {
+        variant: {"values": measurements, "median": median(measurements)}
+        for variant, measurements in values.items()
+    },
+}
+report = json.dumps(summary, indent=2)
+(directory / "main-first-timing.json").write_text(report + "\n")
+print(report)
+PY
 exit "$failures"

@@ -22,10 +22,39 @@ verifies the four source fingerprints before producing the overlay.
 
 After opening the panel, each candidate run checks two hide-and-reopen cycles
 using Escape, Alt+F4 and a second `panel` command. The job requires the control
-to fail specifically because it started a second renderer. It uploads process
-snapshots with RSS and PSS, screenshots, native logs and the binary hashes in
-the `lite-linux-panel-experiment` artifact, including on failure.
+to fail specifically because it started a second renderer. It then alternates
+three fresh main-window pairs with the expected renderer count for each side.
+These pairs record the delay from a tray activation to visible panel content in
+`main-first-timing.json`. They include accessibility queries and use a main
+window that has already settled. The job uploads process snapshots with RSS
+and PSS, screenshots, native logs and the binary hashes in the
+`lite-linux-panel-experiment` artifact, including on failure.
 
 The experiment covers Linux X11 under Xvfb and synthetic settings. Accessibility
 content-ready times include fixture overhead. Wayland, changes to preferences
 during prewarm and representative first-paint latency need their own checks.
+
+## Paired process measurements
+
+After the interaction checks pass, the workflow measures the same two native
+binaries with `serve` and with only the Providers window opened through
+`app providers`. It uses three alternated pairs at each of 5 and 30 concurrent
+requests, two synthetic plugin providers, 4 MiB of verified SSE per request
+and a 10-second post-load sample. The main-window profile gives the app five
+seconds to settle after both plugins warm up and confirms the original main
+window remains visible. No panel activation occurs.
+
+Each sample includes a WebKit content process count. The headless pair
+requires zero. In the main-window profile the checkout requires two and the
+candidate one through idle, load and post-load. The `resources` directory
+inside the artifact holds raw measurements, the median PSS and CPU times, and
+request p95 latency. The collector uses the keys `upstream` and `lite` for
+this experiment's checkout and overlay.
+
+Run the same comparison on a Linux machine with the workflow's dependencies
+while other builds and tests are idle.
+
+```sh
+bash build/lite/experiments/linux-panel-startup/run_benchmark.sh \
+  /absolute/control /absolute/candidate /absolute/bun /absolute/results
+```

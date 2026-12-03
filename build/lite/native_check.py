@@ -20,7 +20,7 @@ import time
 import urllib.request
 
 from benchmark import Sampler, free_address, process_stat, snapshot
-from native_fixture import screenshot
+from native_fixture import command, screenshot, window_ids
 from sandbox import environment
 
 WORDS = {
@@ -37,16 +37,6 @@ def has_role(node, role):
     # AT-SPI role names can change between library versions (for example
     # "push button" versus "button"). The enum is the API contract.
     return node.getRole() == role
-
-
-def command(*args, no_match=False):
-    result = subprocess.run(args, text=True, encoding="utf-8", capture_output=True, timeout=20)
-    # xdotool uses 1 for an empty search, and also for real X errors.
-    if no_match and result.returncode == 1 and not result.stdout and not result.stderr:
-        return ""
-    if result.returncode:
-        raise RuntimeError(f"{args[0]} failed: {result.stderr or result.stdout}")
-    return result.stdout
 
 
 def walk(root, *, defunct_flag=None):
@@ -135,16 +125,7 @@ class Check:
         return False
 
     def windows(self, title, visible=True):
-        opts = ["--onlyvisible"] if visible else []
-        output = command("xdotool", "search", "--all", *opts, "--pid", str(self.app.pid),
-                         "--name", "^" + title + "$", no_match=True)
-        result = []
-        for xid in output.split():
-            geometry = dict(line.split("=", 1) for line in
-                command("xdotool", "getwindowgeometry", "--shell", xid).splitlines())
-            if int(geometry["WIDTH"]) > 200 and int(geometry["HEIGHT"]) > 200:
-                result.append(int(xid))
-        return result
+        return window_ids(self.app.pid, title, only_visible=visible)
 
     def gateway(self):
         with OPENER.open("http://" + self.address + "/v1/models", timeout=1) as response:

@@ -13,7 +13,7 @@ concurrency:
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -80,6 +80,11 @@ jobs:
         run: |
           base="$RUNNER_TEMP/lite-panel"
           bash "$EXPERIMENT/run_checks.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/native"
+      - name: Measure paired headless and main-window plugin workloads
+        run: |
+          base="$RUNNER_TEMP/lite-panel"
+          bash "$EXPERIMENT/run_benchmark.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/resources" \
+            2>&1 | tee "$CHECKS/resources.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
