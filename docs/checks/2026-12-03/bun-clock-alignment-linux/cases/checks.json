@@ -1,0 +1,58 @@
+{
+  "complete": true,
+  "scope": "small standalone real Linux Bun/Python clock mechanism checks only",
+  "positive_certificate": "positive/certificate.json",
+  "uncertainty_width_ns": 85357,
+  "real_protocol_negatives": [
+    {
+      "fault": "sequence",
+      "directory": "real-rejected-sequence",
+      "peer_reason": "invalid_ping_sequence_or_nonce"
+    },
+    {
+      "fault": "session",
+      "directory": "real-rejected-session",
+      "peer_reason": "invalid_session"
+    }
+  ],
+  "synthetic_rejections": [
+    {
+      "fault": "nonce",
+      "reason": "private capture and ACK disagree"
+    },
+    {
+      "fault": "ack_pid",
+      "reason": "ACK identity or nonce differs"
+    },
+    {
+      "fault": "birth",
+      "reason": "actual Bun ownership/image changed"
+    },
+    {
+      "fault": "source",
+      "reason": "private report subject/source differs"
+    },
+    {
+      "fault": "disjoint",
+      "reason": "pre/post intervals have no common offset; do not fit or discard captures"
+    },
+    {
+      "fault": "wide",
+      "reason": "clock uncertainty exceeds the declared maximum"
+    },
+    {
+      "fault": "missing",
+      "reason": "[Errno 2] No such file or directory: '/workspace/scratch/lite-bun-clock-alignment/first-check/synthetic-rejected-missing/peer-output/clock-peer-381736.json'"
+    },
+    {
+      "fault": "incomplete",
+      "reason": "six complete pre/post captures required"
+    }
+  ],
+  "outside_span_rejected": true,
+  "different_event_subject_rejected": true,
+  "all_six_captures_used": true,
+  "formal_workload_ran": false,
+  "mach_sampler_ran": false,
+  "macos_precision_measured": false
+}

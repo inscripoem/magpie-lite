@@ -1,0 +1,357 @@
+{
+  "scope": "post-capture original evidence-tree Unix modes; collection source enforces private output at runtime",
+  "modes": {
+    "checks.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "positive/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive/certificate.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "positive/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "positive/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "real-rejected-sequence": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "real-rejected-sequence/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-sequence/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-sequence/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "real-rejected-sequence/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-sequence/peer-output/clock-peer-381744.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-sequence/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "real-rejected-sequence/rejection.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-session": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "real-rejected-session/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-session/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-session/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "real-rejected-session/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-session/peer-output/clock-peer-381752.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "real-rejected-session/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "real-rejected-session/rejection.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-ack_pid/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-ack_pid/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-ack_pid/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-birth/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-birth/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-birth/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-disjoint/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-disjoint/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-disjoint/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-incomplete/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-incomplete/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-incomplete/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-missing": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-missing/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-missing/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-missing/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-missing/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-missing/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-missing/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-nonce/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-nonce/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-nonce/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-source": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-source/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-source/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-source/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-source/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-source/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-source/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-source/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-wide/capture.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide/manifest.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide/peer-output": {
+      "mode": "0o700",
+      "kind": "directory"
+    },
+    "synthetic-rejected-wide/peer-output/.clock-fixture": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide/peer-output/clock-peer-381736.json": {
+      "mode": "0o600",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide/peer.mjs": {
+      "mode": "0o400",
+      "kind": "file"
+    },
+    "synthetic-rejected-wide/synthetic-case.json": {
+      "mode": "0o600",
+      "kind": "file"
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "format": 1,
+  "complete": true,
+  "failure": null,
+  "session": "86523816e79897f9c1000ca53d66e36e",
+  "execution_platform": "linux",
+  "architecture": "x86_64",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "python_before": {
+    "pid": 381733,
+    "ppid": 621,
+    "start_ticks": 5563394,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "device": 27,
+    "inode": 9223372036854863460,
+    "image_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "python_after": {
+    "pid": 381733,
+    "ppid": 621,
+    "start_ticks": 5563394,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "device": 27,
+    "inode": 9223372036854863460,
+    "image_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "bun_before": {
+    "pid": 381736,
+    "ppid": 381733,
+    "start_ticks": 5563459,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+    "device": 27,
+    "inode": 1050511,
+    "image_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+  },
+  "bun_after": {
+    "pid": 381736,
+    "ppid": 381733,
+    "start_ticks": 5563460,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+    "device": 27,
+    "inode": 1050511,
+    "image_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+  },
+  "ready": {
+    "type": "ready",
+    "session": "86523816e79897f9c1000ca53d66e36e",
+    "pid": 381736,
+    "ppid": 381733,
+    "sourceSha256": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+    "bunVersion": "1.4.2",
+    "bunRevision": "744846f844374847c902b5e7fd59b4342a51ef99"
+  },
+  "exchanges": [
+    {
+      "phase": "pre",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 0,
+        "nonce": "99374cad8b6c3b5f2b1422bf58043530"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634691173546,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 0,
+        "nonce": "99374cad8b6c3b5f2b1422bf58043530",
+        "pid": 381736
+      },
+      "after_ns": 55634692363275,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    },
+    {
+      "phase": "pre",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 1,
+        "nonce": "2843ba87ce981bf77cf444b1782ce059"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634692707755,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 1,
+        "nonce": "2843ba87ce981bf77cf444b1782ce059",
+        "pid": 381736
+      },
+      "after_ns": 55634692856705,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    },
+    {
+      "phase": "pre",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 2,
+        "nonce": "dcc9c7846cbef81960d8a6d7c246e419"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634693127966,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 2,
+        "nonce": "dcc9c7846cbef81960d8a6d7c246e419",
+        "pid": 381736
+      },
+      "after_ns": 55634693213412,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    },
+    {
+      "phase": "post",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 3,
+        "nonce": "48b670044d6c73af80396be35ec6dfd6"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634704072519,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 3,
+        "nonce": "48b670044d6c73af80396be35ec6dfd6",
+        "pid": 381736
+      },
+      "after_ns": 55634704419773,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    },
+    {
+      "phase": "post",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 4,
+        "nonce": "2fe31679985758f3f774bc7225598f4b"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634704759205,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 4,
+        "nonce": "2fe31679985758f3f774bc7225598f4b",
+        "pid": 381736
+      },
+      "after_ns": 55634704943888,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    },
+    {
+      "phase": "post",
+      "request": {
+        "op": "ping",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 5,
+        "nonce": "da5c629f627295787b5251bff90838d4"
+      },
+      "identity_before": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55634705143713,
+      "ack": {
+        "type": "ack",
+        "session": "86523816e79897f9c1000ca53d66e36e",
+        "seq": 5,
+        "nonce": "da5c629f627295787b5251bff90838d4",
+        "pid": 381736
+      },
+      "after_ns": 55634705239285,
+      "identity_after": {
+        "pid": 381736,
+        "ppid": 381733,
+        "start_ticks": 5563459,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      }
+    }
+  ],
+  "finish_ack": {
+    "type": "finished",
+    "session": "86523816e79897f9c1000ca53d66e36e",
+    "pid": 381736,
+    "count": 6,
+    "valid": true
+  },
+  "exit_code": 0,
+  "clock_info": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution_seconds": 1e-09
+  },
+  "ready_received_ns": 55634620617447,
+  "finish_received_ns": 55634780404088,
+  "stderr": "",
+  "stderr_truncated": false
+}

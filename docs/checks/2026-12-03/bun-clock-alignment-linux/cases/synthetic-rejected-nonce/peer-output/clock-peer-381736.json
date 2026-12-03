@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "valid": true,
+  "complete": true,
+  "invalidReason": null,
+  "session": "86523816e79897f9c1000ca53d66e36e",
+  "pid": 381736,
+  "ppid": 381733,
+  "platform": "linux",
+  "architecture": "x64",
+  "bunVersion": "1.4.2",
+  "bunRevision": "744846f844374847c902b5e7fd59b4342a51ef99",
+  "sourceSha256": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+  "clock": "same-VM Bun origin elapsed nanoseconds; not an absolute system epoch",
+  "limit": 32,
+  "expected": 6,
+  "preallocatedBytes": 2304,
+  "records": [
+    {
+      "seq": 0,
+      "nonce": "ffffffffffffffffffffffffffffffff",
+      "performanceBeforeMs": 91.118759,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 91120131,
+      "performanceAfterMs": 91.136786
+    },
+    {
+      "seq": 1,
+      "nonce": "2843ba87ce981bf77cf444b1782ce059",
+      "performanceBeforeMs": 91.674371,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 91675062,
+      "performanceAfterMs": 91.677305
+    },
+    {
+      "seq": 2,
+      "nonce": "dcc9c7846cbef81960d8a6d7c246e419",
+      "performanceBeforeMs": 92.040322,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 92040703,
+      "performanceAfterMs": 92.041724
+    },
+    {
+      "seq": 3,
+      "nonce": "48b670044d6c73af80396be35ec6dfd6",
+      "performanceBeforeMs": 103.229097,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 103230248,
+      "performanceAfterMs": 103.233413
+    },
+    {
+      "seq": 4,
+      "nonce": "2fe31679985758f3f774bc7225598f4b",
+      "performanceBeforeMs": 103.761464,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 103761724,
+      "performanceAfterMs": 103.764048
+    },
+    {
+      "seq": 5,
+      "nonce": "da5c629f627295787b5251bff90838d4",
+      "performanceBeforeMs": 104.066485,
+      "hrtimeHigh32": 0,
+      "hrtimeLow32": 104066665,
+      "performanceAfterMs": 104.067867
+    }
+  ]
+}

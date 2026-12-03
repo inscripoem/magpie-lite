@@ -1,0 +1,107 @@
+{
+  "verified": true,
+  "relation": "Python monotonic_ns = Bun same-VM origin ns + offset",
+  "offset_lower_ns": 55634601087263,
+  "offset_upper_ns": 55634601172620,
+  "uncertainty_width_ns": 85357,
+  "maximum_width_ns": 2500000,
+  "js_range_ns": [
+    91120131,
+    104066665
+  ],
+  "all_captures_used": true,
+  "exchanges": [
+    {
+      "seq": 0,
+      "phase": "pre",
+      "nonce": "99374cad8b6c3b5f2b1422bf58043530",
+      "js_ns": 91120131,
+      "offset_lower_ns": 55634600053415,
+      "offset_upper_ns": 55634601243144,
+      "round_trip_ns": 1189729,
+      "performance_read_span_ns": 18027.00000000357,
+      "performance_rounding_allowance_ns": 2
+    },
+    {
+      "seq": 1,
+      "phase": "pre",
+      "nonce": "2843ba87ce981bf77cf444b1782ce059",
+      "js_ns": 91675062,
+      "offset_lower_ns": 55634601032693,
+      "offset_upper_ns": 55634601181643,
+      "round_trip_ns": 148950,
+      "performance_read_span_ns": 2934.0000000104283,
+      "performance_rounding_allowance_ns": 2
+    },
+    {
+      "seq": 2,
+      "phase": "pre",
+      "nonce": "dcc9c7846cbef81960d8a6d7c246e419",
+      "js_ns": 92040703,
+      "offset_lower_ns": 55634601087263,
+      "offset_upper_ns": 55634601172709,
+      "round_trip_ns": 85446,
+      "performance_read_span_ns": 1401.999999998793,
+      "performance_rounding_allowance_ns": 2
+    },
+    {
+      "seq": 3,
+      "phase": "post",
+      "nonce": "48b670044d6c73af80396be35ec6dfd6",
+      "js_ns": 103230248,
+      "offset_lower_ns": 55634600842271,
+      "offset_upper_ns": 55634601189525,
+      "round_trip_ns": 347254,
+      "performance_read_span_ns": 4316.000000002873,
+      "performance_rounding_allowance_ns": 2
+    },
+    {
+      "seq": 4,
+      "phase": "post",
+      "nonce": "2fe31679985758f3f774bc7225598f4b",
+      "js_ns": 103761724,
+      "offset_lower_ns": 55634600997481,
+      "offset_upper_ns": 55634601182164,
+      "round_trip_ns": 184683,
+      "performance_read_span_ns": 2583.9999999988095,
+      "performance_rounding_allowance_ns": 2
+    },
+    {
+      "seq": 5,
+      "phase": "post",
+      "nonce": "da5c629f627295787b5251bff90838d4",
+      "js_ns": 104066665,
+      "offset_lower_ns": 55634601077048,
+      "offset_upper_ns": 55634601172620,
+      "round_trip_ns": 95572,
+      "performance_read_span_ns": 1382.0000000066557,
+      "performance_rounding_allowance_ns": 2
+    }
+  ],
+  "limitations": [
+    "Only this actual PID/birth/source/VM and bracketed span; never transfer to another Bun process",
+    "Constant-unit offset agreement is not a continuous drift/suspend proof",
+    "No Mach sampler was run; no macOS precision or 30-concurrency claim"
+  ],
+  "subject": {
+    "pid": 381736,
+    "ppid": 381733,
+    "start_ticks": 5563459,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+    "device": 27,
+    "inode": 1050511
+  },
+  "python_subject": {
+    "pid": 381733,
+    "ppid": 621,
+    "start_ticks": 5563394,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "device": 27,
+    "inode": 9223372036854863460
+  },
+  "source_sha256": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+  "bun_image_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "python_image_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+}

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "scope": "standalone Linux clock metadata only; no gateway/plugins/UI/Mach/30-request workload",
+  "bun_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "bun_device": 27,
+  "bun_inode": 1050511,
+  "peer_sha256": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+  "source_sha256": {
+    "peer.mjs": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+    "run.py": "2b729822a3c3c01f39fe4025acdc8d27ef448bc9a7f0859d4b38adfc6ea9f711",
+    "intervals.py": "49cf58bffaccfbcf922a0eb25bef2c8a69e4ffa640fbc858589a3ffd480c4a4a",
+    "verify.py": "835ce3b54260d9f5282f63e3d0e88c92e76687a213a108d1bbb5c663b6ebdbe4",
+    "check.py": "81f6c4014bcc92320c4e6338a2b206f6cf3f8456c203208ea991dab2b586f3eb",
+    "pins.json": "5a7292b131777d156928f490255cd929e4a3791d9a05a1aec66c78ca4b650b7d"
+  },
+  "maximum_width_ns": 2500000,
+  "fixed_upstream_source": {
+    "revision": "744846f844374847c902b5e7fd59b4342a51ef99",
+    "hrtime": "https://github.com/oven-sh/bun/blob/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/bindings/BunProcess.cpp#L1011",
+    "performance": "https://github.com/oven-sh/bun/blob/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/bindings/webcore/JSPerformance.cpp#L109",
+    "elapsed": "https://github.com/oven-sh/bun/blob/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/virtual_machine_exports.rs#L44",
+    "origin": "https://github.com/oven-sh/bun/blob/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/VirtualMachine.rs#L2644"
+  },
+  "macos_precision_measured": false
+}

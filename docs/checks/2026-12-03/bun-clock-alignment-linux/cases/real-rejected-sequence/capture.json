@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "complete": false,
+  "failure": {
+    "type": "ValueError",
+    "message": "clock peer rejected or mismatched the nonce ACK"
+  },
+  "session": "ccaf34591700f81a0ec6c28452a58967",
+  "execution_platform": "linux",
+  "architecture": "x86_64",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "python_before": {
+    "pid": 381733,
+    "ppid": 621,
+    "start_ticks": 5563394,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "device": 27,
+    "inode": 9223372036854863460,
+    "image_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "python_after": {
+    "pid": 381733,
+    "ppid": 621,
+    "start_ticks": 5563394,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "device": 27,
+    "inode": 9223372036854863460,
+    "image_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "bun_before": {
+    "pid": 381744,
+    "ppid": 381733,
+    "start_ticks": 5563497,
+    "start_ticks_per_second": 100,
+    "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+    "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+    "device": 27,
+    "inode": 1050511,
+    "image_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+  },
+  "bun_after": null,
+  "ready": {
+    "type": "ready",
+    "session": "ccaf34591700f81a0ec6c28452a58967",
+    "pid": 381744,
+    "ppid": 381733,
+    "sourceSha256": "cbf119d702ad67d866cc1c29c89d7553e29ce9d27761d8dd7756ce88cdf43f5a",
+    "bunVersion": "1.4.2",
+    "bunRevision": "744846f844374847c902b5e7fd59b4342a51ef99"
+  },
+  "exchanges": [
+    {
+      "phase": "pre",
+      "request": {
+        "op": "ping",
+        "session": "ccaf34591700f81a0ec6c28452a58967",
+        "seq": 1,
+        "nonce": "068a1e17ac929606ebd354ba2b95cb3b"
+      },
+      "identity_before": {
+        "pid": 381744,
+        "ppid": 381733,
+        "start_ticks": 5563497,
+        "start_ticks_per_second": 100,
+        "boot_id": "f32b4a18-7dee-4463-9b62-312d45d22ac5",
+        "image_path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+        "device": 27,
+        "inode": 1050511
+      },
+      "before_ns": 55635062076073,
+      "ack": {
+        "type": "finished",
+        "session": "ccaf34591700f81a0ec6c28452a58967",
+        "pid": 381744,
+        "count": 0,
+        "valid": false
+      },
+      "after_ns": 55635063917326
+    }
+  ],
+  "finish_ack": null,
+  "exit_code": 2,
+  "clock_info": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution_seconds": 1e-09
+  },
+  "ready_received_ns": 55634994373442,
+  "stderr": "",
+  "stderr_truncated": false
+}
