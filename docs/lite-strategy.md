@@ -41,7 +41,7 @@ Linux 的独立试验让新配置的托盘按需创建两个窗口。零 WebKit 
 
 保持真实网关和迭代器传输，逐级精简 Go 启动后，无原生窗口的三轮峰值中位数为 309.38、287.55、268.03 MiB。最薄入口省略了部分正式启动职责，峰值时的 Bun 仍占 105–137 MiB。保留正式 `serve` 的 SSE 缓冲复用在另一组配对中把峰值从 290.38 降至 269.09 MiB，同时首字节 P95 上升。继续比较直接写入内部连接的 Bun 宿主和 Rust 启动这一宿主的开支，两路都沿用现有负载。[精简入口对照](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#网关入口与驻留页) · [SSE 缓冲复用](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#sse-缓冲复用)
 
-Rust 窄网关直接启动 Bun 宿主，首版以原宿主帧在三轮 30 并发下测得整树峰值中位数 160.27 MiB，同组 Go `serve` 为 448.96 MiB。随后对齐账号选择，同一 Rust 二进制使用环回套接字时从 170.00 降到 104.81 MiB，另一个默认 Bun 配对中位数 98.63 MiB。中位峰值时 Rust 约 3 MiB，主要开支集中在 Bun。把 Rust 与原版插件宿主之间的低开支流式路径作为当前架构原型。正式采用仍需补齐截断语义，接回原生界面，以及用原版做路由、插件与双向数据的完整对照。[Rust 与真实插件的实测](benchmarks/2026-12-03-linux/rust-plugin-gateway/README.md)
+Rust 窄网关直接启动 Bun 宿主，首版用原宿主帧在三轮 30 并发测得整树峰值中位数 160.27 MiB，同组 Go `serve` 为 448.96 MiB。随后对齐账号选择并修正套接字截断，同一 Rust 二进制在新一组的峰值从 151.73 降至 100.79 MiB。中位峰值时 Rust 约 3 MiB，主要开支集中在 Bun。低开支流式路径是当前架构原型。正式采用还需接回原生界面，并用原版做路由、全插件与双向数据的完整对照。[Rust 与真实插件的实测](benchmarks/2026-12-03-linux/rust-plugin-gateway/README.md)
 
 ## 参考项目与可借鉴范围
 

@@ -1,0 +1,16 @@
+{
+  "upstream_complete_frames": 3,
+  "upstream_partial_bytes": 25,
+  "paused_ms": 300,
+  "events": 3,
+  "done_count": 1,
+  "errors": [
+    {
+      "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+      "type": "api_error"
+    }
+  ],
+  "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+  "post_error_verified_responses": 2,
+  "complete": true
+}

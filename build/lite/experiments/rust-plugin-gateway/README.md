@@ -37,3 +37,23 @@ python3 "$exp/compare-socket.py" --repo "$PWD" --binary "$work/magpie-rust-socke
 ```
 
 若需要复测 Bun 参数，额外传 `--smol-bun /absolute/bun-launcher`。该启动器在收到 `run` 子命令时运行同一个 Bun 的 `run --smol`，原样转发其余参数。两侧均启用套接字传输。
+
+## 截断时交付完整事件
+
+在上一节生成的 `$work/socket-src` 基础上，使用已经修正写半关闭的宿主脚本。Rust 候选等待原始 Bun 错误并保留完整 SSE，丢弃最后的半事件。128 KiB 残段上限及 10 秒的请求读等待都属于这个合成夹具。
+
+```sh
+python3 "$PWD/build/lite/experiments/plugin-socket-transport/prepare_socket.py" \
+  "$PWD" "$work/bun-fixed" --graceful-errors
+fixed_host="$work/bun-fixed/source/internal/plugin/host.js"
+python3 "$exp/prepare-half-close.py" "$work/socket-src" "$fixed_host" "$work/half-close-src"
+MAGPIE_LITE_RUST_REPO="$PWD" rustc --edition=2024 -C opt-level=2 \
+  -C codegen-units=1 -C strip=symbols "$work/half-close-src/main.rs" -o "$work/magpie-rust-fixed"
+python3 "$exp/smoke-half-close.py" --repo "$PWD" --binary "$work/magpie-rust-fixed" \
+  --bun "$bun_path" --catalog "$work/catalog.json" --out "$work/truncated-socket" --long
+python3 "$exp/smoke-half-close.py" --repo "$PWD" --binary "$work/magpie-rust-fixed" \
+  --bun "$bun_path" --catalog "$work/catalog.json" --out "$work/truncated-framed" --framed
+python3 "$exp/compare-socket.py" --repo "$PWD" --binary "$work/magpie-rust-fixed" \
+  --bun "$bun_path" --catalog "$work/catalog.json" --socket-host "$fixed_host" \
+  --out "$work/fixed-paired"
+```
