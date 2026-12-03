@@ -15,3 +15,5 @@
 | 等退出较慢的旧 WebView | 通过 | 通过，28.35 秒 |
 
 这些耗时取自该次测试的完整子用例，覆盖进程启动和等待条件。原生交互范围限于该 Windows runner 和本地测试页。工作流启动方式及失败处理见[复现说明](../../../build/lite/README-native-platform.md)。
+
+正式合入提交 `55899385a7b474408a3c99a4d427f7547f13bff3` 后，常规 Windows 原生流程再次通过五个子用例和两个父测试，零跳过，退出 0。普通和最大化窗口恢复用例分别用时 8.64 秒和 1.79 秒。原版对照步骤按条件跳过。同一提交的 macOS 26.7.2 arm64 原生检查通过全部五项，零跳过，退出 0。[正式验证运行](https://github.com/inscripoem/magpie-lite/actions/runs/47016130188) · [Windows 结果](windows-47016130188.json) · [macOS 结果](macos-47016130188.json)
