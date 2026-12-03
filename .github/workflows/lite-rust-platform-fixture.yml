@@ -44,12 +44,15 @@ jobs:
           portable="$exp/rust-platform-fixture"
           mkdir -p "$work/report"
 
+          cmake_args=(-S "$work/json-c-json-c-0.18-20240915" -B "$work/json-c-build"
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$work/json-c" -DCMAKE_INSTALL_LIBDIR=lib
+            -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_TESTING=OFF -DBUILD_APPS=OFF
+            -DDISABLE_WERROR=ON -DHAVE_BSD_STDLIB_H=OFF)
           if [ "$RUNNER_OS" = Windows ]; then
             binary="$binary.exe"
-            generator=(-G "Visual Studio 17 2022" -A x64)
+            cmake_args+=(-G "Visual Studio 17 2022" -A x64)
             system_link=(-l advapi32)
           else
-            generator=()
             system_link=(-l m)
           fi
           bun_path=$(python -c 'from pathlib import Path; from shutil import which; print(Path(which("bun")).resolve(strict=True).as_posix())')
@@ -65,16 +68,17 @@ jobs:
           import hashlib
           from pathlib import Path
           import sys
-          actual = hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()
+          import tarfile
+
+          bundle = Path(sys.argv[1])
+          actual = hashlib.sha256(bundle.read_bytes()).hexdigest()
           expected = "3112c1f25d39eca661fe3fc663431e130cc6e2f900c081738317fba49d29e298"
           if actual != expected:
               raise SystemExit("unexpected json-c archive: " + actual)
+          with tarfile.open(bundle, "r:gz") as archive:
+              archive.extractall(bundle.parent, filter="data")
           PY
-          tar -xzf "$work/json-c.tar.gz" -C "$work"
-          cmake -S "$work/json-c-json-c-0.18-20240915" -B "$work/json-c-build" "${generator[@]}" \
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$work/json-c" -DCMAKE_INSTALL_LIBDIR=lib \
-            -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_TESTING=OFF -DDISABLE_WERROR=ON \
-            -DHAVE_BSD_STDLIB_H=OFF
+          cmake "${cmake_args[@]}"
           cmake --build "$work/json-c-build" --config Release --target install
 
           python "$exp/plugin-socket-transport/prepare_socket.py" "$repo" "$work/socket-origin"
