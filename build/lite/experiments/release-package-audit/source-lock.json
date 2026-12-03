@@ -1,0 +1,28 @@
+{
+  "input_sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3",
+  "raw_build_head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+  "scope": "Linux CLI download artifact only; unchanged raw payload, installed size, default builds and updater path",
+  "source_hashes": {
+    "Makefile.lite": "447481984459040b7c1c9593adb7567af56df9088b9cfb46be295ef1492ca271",
+    "build/lite/package_cli.py": "f08640bd975a250fe5ee3b4d5aa31fa4241a337a7bc6aa6f82050ad8b2fa55c0",
+    "build/lite/test_package_cli.py": "4f6a32c1878399669400b02f7d96be3ef66ddbec8767a99765365fbd9d1a6ded",
+    "build/lite/README-cli-download.md": "2b41449cee67da666596d392604f65f2e0ee1fe91e0e013cc601cd11f6d1e323"
+  },
+  "observed_tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "build/lite",
+      "-p",
+      "test_package_cli.py",
+      "-v"
+    ],
+    "passed": 7,
+    "failed": 0
+  },
+  "executables_and_compressed_archives_excluded": true
+}

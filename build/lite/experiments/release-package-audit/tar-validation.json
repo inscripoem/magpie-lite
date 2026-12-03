@@ -1,0 +1,34 @@
+{
+  "binary": {
+    "path": "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889",
+    "bytes": 94015650,
+    "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3",
+    "mode": "0o700",
+    "go_version": "go1.26.8",
+    "architecture": "amd64",
+    "inspection_command": [
+      "/workspace/.tools/go/bin/go",
+      "version",
+      "-m",
+      "-json",
+      "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+    ],
+    "command_path": "github.com/yetone/magpie",
+    "module_path": "github.com/yetone/magpie"
+  },
+  "archive": {
+    "path": "/workspace/scratch/lite-release-package-audit/magpie-lite-cli-linux-amd64.tar.gz",
+    "bytes": 39601395,
+    "sha256": "73f6b78a65bc9319a025e5d259e4b42bfafd63f5fd4bd8de5a5a69e97446c5df",
+    "format": "tar.gz",
+    "gzip_level": 6
+  },
+  "member": {
+    "name": "magpie-lite-cli",
+    "mode": "0o700",
+    "uid": 0,
+    "gid": 0,
+    "mtime": 0
+  },
+  "roundtrip_verified": true
+}

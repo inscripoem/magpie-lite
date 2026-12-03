@@ -1,0 +1,218 @@
+{
+  "input": {
+    "path": "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889",
+    "bytes": 94015650,
+    "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3",
+    "build_head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a"
+  },
+  "scope": "additional download artifacts only; unchanged decompressed executable, installation size and application runtime memory; cannot replace canonical raw updater assets",
+  "tools": {
+    "gzip": {
+      "path": "/usr/bin/gzip",
+      "version": "gzip 1.13",
+      "sha256": "748e292cdaae29c1dbd3b6407086a27d5062331deb48d2da613d3912347cea5b"
+    },
+    "zstd": {
+      "path": "/usr/bin/zstd",
+      "version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+      "sha256": "3eb7744cf8fd1ecd46d617098ee870b3e7911fe570ffaba662c1c5b7d6456020"
+    }
+  },
+  "runs": [
+    {
+      "tool": "gzip",
+      "level": 1,
+      "argv": [
+        "/usr/bin/gzip",
+        "-n",
+        "-1",
+        "-c",
+        "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+      ],
+      "exit_code": 0,
+      "wall_ms": 1599.987487,
+      "cpu_ms": 1599.338,
+      "peak_rss_kib": 11008,
+      "file": "magpie-lite-cli-6edf1889-gzip-1.gz",
+      "bytes": 43315794,
+      "sha256": "ccef79c880002d9d5d823a4c9df903ee4c59f568358ff25051d107dd615c4758",
+      "free_bytes_after": 844341248,
+      "gzip_metadata": {
+        "mtime": 0,
+        "filename_present": false,
+        "header_hex": "1f8b0800000000000403"
+      },
+      "decode": {
+        "argv": [
+          "/usr/bin/gzip",
+          "-d",
+          "-c",
+          "/workspace/scratch/lite-release-package-audit/compression/magpie-lite-cli-6edf1889-gzip-1.gz"
+        ],
+        "exit_code": 0,
+        "wall_ms": 761.427296,
+        "cpu_ms": 754.5759999999999,
+        "peak_rss_kib": 11116,
+        "bytes": 94015650,
+        "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3"
+      },
+      "roundtrip_verified": true,
+      "download_reduction_percent": 53.92703874301779
+    },
+    {
+      "tool": "gzip",
+      "level": 6,
+      "argv": [
+        "/usr/bin/gzip",
+        "-n",
+        "-6",
+        "-c",
+        "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+      ],
+      "exit_code": 0,
+      "wall_ms": 5316.432449,
+      "cpu_ms": 5294.1669999999995,
+      "peak_rss_kib": 13164,
+      "file": "magpie-lite-cli-6edf1889-gzip-6.gz",
+      "bytes": 39683708,
+      "sha256": "51b35e686d2405010958c8202dcce10683d1a944564172a59d9cb44c2387458e",
+      "free_bytes_after": 804651008,
+      "gzip_metadata": {
+        "mtime": 0,
+        "filename_present": false,
+        "header_hex": "1f8b0800000000000003"
+      },
+      "decode": {
+        "argv": [
+          "/usr/bin/gzip",
+          "-d",
+          "-c",
+          "/workspace/scratch/lite-release-package-audit/compression/magpie-lite-cli-6edf1889-gzip-6.gz"
+        ],
+        "exit_code": 0,
+        "wall_ms": 667.65064,
+        "cpu_ms": 654.7199999999999,
+        "peak_rss_kib": 13164,
+        "bytes": 94015650,
+        "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3"
+      },
+      "roundtrip_verified": true,
+      "download_reduction_percent": 57.7903168249116
+    },
+    {
+      "tool": "gzip",
+      "level": 9,
+      "argv": [
+        "/usr/bin/gzip",
+        "-n",
+        "-9",
+        "-c",
+        "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+      ],
+      "exit_code": 0,
+      "wall_ms": 13899.65059,
+      "cpu_ms": 13895.178,
+      "peak_rss_kib": 13164,
+      "file": "magpie-lite-cli-6edf1889-gzip-9.gz",
+      "bytes": 39443821,
+      "sha256": "12492517ea95dc2b47d56e56518e0670c6edb3ae1f2641e653ee341eb3d69b26",
+      "free_bytes_after": 765206528,
+      "gzip_metadata": {
+        "mtime": 0,
+        "filename_present": false,
+        "header_hex": "1f8b0800000000000203"
+      },
+      "decode": {
+        "argv": [
+          "/usr/bin/gzip",
+          "-d",
+          "-c",
+          "/workspace/scratch/lite-release-package-audit/compression/magpie-lite-cli-6edf1889-gzip-9.gz"
+        ],
+        "exit_code": 0,
+        "wall_ms": 677.902912,
+        "cpu_ms": 668.0489999999999,
+        "peak_rss_kib": 13164,
+        "bytes": 94015650,
+        "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3"
+      },
+      "roundtrip_verified": true,
+      "download_reduction_percent": 58.045473280246426
+    },
+    {
+      "tool": "zstd",
+      "level": 3,
+      "argv": [
+        "/usr/bin/zstd",
+        "-q",
+        "-T1",
+        "-3",
+        "-c",
+        "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+      ],
+      "exit_code": 0,
+      "wall_ms": 567.101025,
+      "cpu_ms": 893.686,
+      "peak_rss_kib": 47872,
+      "file": "magpie-lite-cli-6edf1889-zstd-3.zst",
+      "bytes": 38927395,
+      "sha256": "1fdf1b5bfcc716bd35a3530efcb8bc05343250e2bf52037de5ebee33e9791c77",
+      "free_bytes_after": 726274048,
+      "decode": {
+        "argv": [
+          "/usr/bin/zstd",
+          "-q",
+          "-d",
+          "-c",
+          "/workspace/scratch/lite-release-package-audit/compression/magpie-lite-cli-6edf1889-zstd-3.zst"
+        ],
+        "exit_code": 0,
+        "wall_ms": 179.300278,
+        "cpu_ms": 222.95499999999998,
+        "peak_rss_kib": 13164,
+        "bytes": 94015650,
+        "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3"
+      },
+      "roundtrip_verified": true,
+      "download_reduction_percent": 58.594771189690235
+    },
+    {
+      "tool": "zstd",
+      "level": 9,
+      "argv": [
+        "/usr/bin/zstd",
+        "-q",
+        "-T1",
+        "-9",
+        "-c",
+        "/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889"
+      ],
+      "exit_code": 0,
+      "wall_ms": 2430.381421,
+      "cpu_ms": 2791.779,
+      "peak_rss_kib": 92672,
+      "file": "magpie-lite-cli-6edf1889-zstd-9.zst",
+      "bytes": 35801845,
+      "sha256": "52b2ab13ecfbf013ebe5123fdc044d74727553bb612c99f57685ef698c84a932",
+      "free_bytes_after": 690470912,
+      "decode": {
+        "argv": [
+          "/usr/bin/zstd",
+          "-q",
+          "-d",
+          "-c",
+          "/workspace/scratch/lite-release-package-audit/compression/magpie-lite-cli-6edf1889-zstd-9.zst"
+        ],
+        "exit_code": 0,
+        "wall_ms": 168.146408,
+        "cpu_ms": 223.722,
+        "peak_rss_kib": 13164,
+        "bytes": 94015650,
+        "sha256": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3"
+      },
+      "roundtrip_verified": true,
+      "download_reduction_percent": 61.91927088734695
+    }
+  ],
+  "input_unchanged": true
+}

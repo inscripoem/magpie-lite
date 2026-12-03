@@ -1,0 +1,35 @@
+{
+  "existing_output": {
+    "command": [
+      "make",
+      "--silent",
+      "--no-print-directory",
+      "-f",
+      "Makefile.lite",
+      "GO=/workspace/.tools/go/bin/go",
+      "LITE_PACKAGE_INPUT=/workspace/magpie-lite/dist/magpie-lite-cli-6edf1889",
+      "LITE_PACKAGE_ARCH=amd64",
+      "LITE_PACKAGE_OUTPUT=/workspace/scratch/lite-release-package-audit/magpie-lite-cli-linux-amd64.tar.gz",
+      "lite-cli-tar"
+    ],
+    "exit_code": 2,
+    "stderr": "package-cli: output already exists: /workspace/scratch/lite-release-package-audit/magpie-lite-cli-linux-amd64.tar.gz\nmake: *** [Makefile.lite:50: lite-cli-tar] Error 1\n",
+    "archive_sha256_unchanged": "73f6b78a65bc9319a025e5d259e4b42bfafd63f5fd4bd8de5a5a69e97446c5df"
+  },
+  "gnu_tar": {
+    "exit_code": 0,
+    "listing": "-rwx------ 0/0        94015650 1970-01-01 08:00 magpie-lite-cli\n"
+  },
+  "input_sha256_unchanged": "b5a3dc9256309e5cc79c86ea020b408cf53746452630959463413f5c4d8df1f3",
+  "toolchain": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "zlib": "1.3.2",
+    "zlib_runtime": "1.3.2"
+  },
+  "sources": {
+    "Makefile.lite": "447481984459040b7c1c9593adb7567af56df9088b9cfb46be295ef1492ca271",
+    "build/lite/package_cli.py": "f08640bd975a250fe5ee3b4d5aa31fa4241a337a7bc6aa6f82050ad8b2fa55c0",
+    "build/lite/test_package_cli.py": "4f6a32c1878399669400b02f7d96be3ef66ddbec8767a99765365fbd9d1a6ded"
+  },
+  "available_bytes": 845721600
+}

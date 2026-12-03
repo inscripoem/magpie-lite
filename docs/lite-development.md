@@ -12,9 +12,14 @@ make -f Makefile.lite GO=go
 
 # 明确选择无原生窗口的 CLI + 网关 + 浏览器 UI。
 make -f Makefile.lite GO=go lite-cli
+
+# Linux：可选地为已构建的 CLI 生成可重现下载包。
+make -f Makefile.lite GO=go lite-cli-tar
 ```
 
 原生目标委托给上游的 macOS app、Linux release-linux、Windows release-windows 配方，保留 macOS Go 页释放 overlay、Windows console launcher、ConPTY、原生窗口和托盘等构建行为。CLI 也保留 macOS runtime overlay，Windows CLI 同样打包 ConPTY。Linux 需要 GTK 3 与 WebKitGTK 4.1 的开发包。原生产物名仍沿用上游；CLI 产物是 `dist/magpie-lite-cli`，Windows 带 `.exe` 后缀。默认开发版本不用于发布。
+
+Linux 的 `lite-cli-tar` 仅生成额外的 `tar.gz` 下载格式，并在发布本地文件前验证解包内容和执行权限；它保留现有 raw 产物及更新方式，不减少解包后的安装大小或运行内存。[使用方式和实测](../build/lite/README-cli-download.md)
 
 Lite 在生成 `internal/gui/assets.zip` 时移除装饰性演示媒体和播放器，并对导航与会话索引使用小范围的动态效果变换。正式页面复用原版布局、静态插画和控件，会话索引走原版减弱动态的绘图分支，保留进度条等基础过渡。原始资源树保留，变换锚点变化时打包失败并要求重新审查。直接 `go build` 或上游普通配方仍使用原版资源，不能称作已验证的 Lite 发布构建。
 
