@@ -1,0 +1,227 @@
+// Replacement for main.go in a synthetic loopback gateway budget probe.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"net/netip"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/yetone/magpie/internal/appdir"
+	"github.com/yetone/magpie/internal/catalog"
+	"github.com/yetone/magpie/internal/gateway"
+	"github.com/yetone/magpie/internal/gwbudget"
+	"github.com/yetone/magpie/internal/gwmw"
+	"github.com/yetone/magpie/internal/gwtool"
+	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/yetone/magpie/internal/plugin"
+	"github.com/yetone/magpie/internal/pluginrt"
+	"github.com/yetone/magpie/internal/provider"
+	"github.com/yetone/magpie/internal/settings"
+	"github.com/yetone/magpie/internal/usage"
+	_ "github.com/yetone/magpie/plugins/all"
+)
+
+// prepare.py changes this constant for the listener control. Keep it a
+// compile-time constant so the handler entry does not link the listener path.
+const keepListenerLifecycle = false
+
+var version = "dev"
+
+func localAddress(raw string) bool {
+	addr, err := netip.ParseAddrPort(raw)
+	return err == nil && addr.Addr() == netip.MustParseAddr("127.0.0.1") && addr.Port() != 0
+}
+
+func decodeFixture(path string, dst any) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(b, dst)
+}
+
+func fixtureFiles(dir string) error {
+	var prefs map[string]bool
+	if err := decodeFixture(filepath.Join(dir, "settings.json"), &prefs); err != nil {
+		return err
+	}
+	if _, ok := prefs["noStats"]; !ok || len(prefs) != 1 {
+		return errors.New("expected the benchmark's fresh settings")
+	}
+	var list struct {
+		Plugins []struct{ Spec string }
+	}
+	if err := decodeFixture(filepath.Join(dir, "plugins.json"), &list); err != nil {
+		return err
+	}
+	if len(list.Plugins) != 2 {
+		return errors.New("expected exactly two synthetic providers")
+	}
+	for i, expected := range []string{
+		"24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+		"ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+	} {
+		path := list.Plugins[i].Spec
+		if !filepath.IsAbs(path) {
+			return errors.New("synthetic provider path must be absolute")
+		}
+		body, err := os.ReadFile(path)
+		if err != nil || fmt.Sprintf("%x", sha256.Sum256(body)) != expected {
+			return errors.New("synthetic provider bytes changed")
+		}
+	}
+	var auth map[string]map[string]string
+	if err := decodeFixture(filepath.Join(dir, "plugin-auth.json"), &auth); err != nil {
+		return err
+	}
+	want := map[string]string{
+		"fakeco": "synthetic-key", "fakeco#second": "synthetic-key#second",
+		"fakeco#third": "synthetic-key#third", "lite-fixture-alt": "synthetic-alternate-key",
+	}
+	if len(auth) != len(want) {
+		return errors.New("unexpected synthetic account count")
+	}
+	for name, key := range want {
+		a := auth[name]
+		if len(a) != 2 || a["type"] != "api" || a["key"] != key {
+			return errors.New("expected only the synthetic account credentials")
+		}
+	}
+	return nil
+}
+
+func fixtureAddress() (string, error) {
+	if len(os.Args) != 2 || os.Args[1] != "serve" {
+		return "", errors.New("use the synthetic benchmark's serve invocation")
+	}
+	home := os.Getenv("HOME")
+	if !filepath.IsAbs(home) || !strings.HasPrefix(filepath.Base(home), "magpie-lite-bench-") {
+		return "", errors.New("requires a fresh synthetic benchmark HOME")
+	}
+	for variable, leaf := range map[string]string{
+		"XDG_CONFIG_HOME": "config", "XDG_CACHE_HOME": "cache", "XDG_DATA_HOME": "share",
+		"XDG_STATE_HOME": "state", "XDG_RUNTIME_DIR": "run",
+	} {
+		if os.Getenv(variable) != filepath.Join(home, leaf) {
+			return "", fmt.Errorf("%s is outside the synthetic layout", variable)
+		}
+	}
+	if _, err := appdir.CheckEnv(); err != nil {
+		return "", err
+	}
+	dir := filepath.Join(home, "config", "magpie")
+	resolved, err := filepath.EvalSymlinks(dir)
+	if err != nil || resolved != dir || settings.Dir() != dir {
+		return "", errors.New("gateway config does not resolve inside the benchmark HOME")
+	}
+	if os.Getenv("DO_NOT_TRACK") != "1" || os.Getenv("MAGPIE_PLUGIN_CATALOG") != "off" ||
+		!filepath.IsAbs(os.Getenv("MAGPIE_BUN")) {
+		return "", errors.New("expected the benchmark's Bun, catalog and telemetry settings")
+	}
+	fake := os.Getenv("FAKE_BASE")
+	origin, hasAPI := strings.CutSuffix(fake, "/v1")
+	addr, hasScheme := strings.CutPrefix(origin, "http://")
+	if !hasAPI || !hasScheme || !localAddress(addr) || os.Getenv("FAKE_API") != fake {
+		return "", errors.New("expected the common synthetic loopback vendor")
+	}
+	for _, variable := range []string{"HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"} {
+		if os.Getenv(variable) != origin {
+			return "", errors.New("external traffic must go to the synthetic vendor proxy")
+		}
+	}
+	addr = os.Getenv("MAGPIE_ADDR")
+	if !localAddress(addr) {
+		return "", errors.New("probe requires a configured IPv4 loopback listener")
+	}
+	return addr, fixtureFiles(dir)
+}
+
+func run() error {
+	addr, err := fixtureAddress()
+	if err != nil {
+		return err
+	}
+	// Keep the production catalog, built-in registry, proxy setup and the
+	// actual Bun host's provider listing, settings and authorization.
+	netproxy.Install()
+	gateway.Version = version
+	gateway.Serves = "serve"
+	plugin.ListInBackground(true)
+	plugin.ServePages(true)
+	defer plugin.EndHosts()
+	if _, err := pluginrt.Settle(); err != nil {
+		return err
+	}
+	if _, err := pluginrt.Refresh(); err != nil {
+		return err
+	}
+	catalog.Seed()
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	s := gateway.New()
+	if keepListenerLifecycle {
+		log.Print("budget probe: stock gateway listener lifecycle")
+		return s.ListenAndServe(ctx)
+	}
+	log.Print("budget probe: gateway Front on isolated loopback HTTP")
+	return serveFixtureHandler(ctx, addr, s)
+}
+
+func serveFixtureHandler(ctx context.Context, addr string, s *gateway.Server) error {
+	// Same request-facing gates as gateway.ListenAndServe. The probe leaves
+	// its background services and production listener lifecycle out.
+	refresh := func() {
+		if _, err := pluginrt.Refresh(); err != nil {
+			log.Printf("plugins: %v", err)
+		}
+	}
+	defer usage.ServeObservers()()
+	defer provider.GateGroups(refresh)()
+	defer gwtool.Gate()()
+	defer gwmw.Refresh(refresh)()
+	defer gwbudget.Refresh(refresh)()
+
+	listener, err := net.Listen("tcp4", addr)
+	if err != nil {
+		return err
+	}
+	srv := &http.Server{Handler: s.Front(), ReadHeaderTimeout: 30 * time.Second, IdleTimeout: 5 * time.Minute}
+	ctx, quit := context.WithCancel(ctx)
+	defer quit()
+	stopped := make(chan struct{})
+	go func() {
+		defer close(stopped)
+		<-ctx.Done()
+		drain, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if err := srv.Shutdown(drain); err != nil {
+			_ = srv.Close()
+		}
+	}()
+	err = srv.Serve(listener)
+	quit()
+	<-stopped
+	if errors.Is(err, http.ErrServerClosed) {
+		return nil
+	}
+	return err
+}
+
+func main() {
+	if err := run(); err != nil {
+		log.Print(err)
+		os.Exit(1)
+	}
+}

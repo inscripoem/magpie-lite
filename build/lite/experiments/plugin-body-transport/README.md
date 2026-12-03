@@ -21,3 +21,5 @@ python3 "$exp/measure.py" "$work/magpie" --bun /absolute/bun \
 ```
 
 `--mode retain --settle 3 --concurrency 5 --trials 1` 验证插件在请求完成后观察的状态。`--mode clone` 和 `--mode repack` 验证另一插件继续走原来的正文传输。`--go-limit 48MiB --concurrency 30` 将同一个 `iterator` 模式在默认 Go 设置与软上限下配对。
+
+`--compare-to /absolute/baseline --transfer iterator` 在两个二进制上使用相同传输模式并交替运行。需要定位 Go 分配时可另外传入 `--heap-dir`。剖析在每轮采样结束后获取。

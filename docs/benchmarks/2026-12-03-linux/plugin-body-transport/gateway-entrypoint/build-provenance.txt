@@ -1,0 +1,9 @@
+go version go1.26.8 linux/amd64
+0108d32d5f3bd9860193691376faa2c1d78e2244
+06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26  internal/gui/assets.zip
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS= GOMAXPROCS=2
+-p=2 -trimpath -buildvcs=false -tags=nogui,packedassets,grpcnotrace -ldflags=-s -w -X main.version=dev
+2a6b258de486d28a9416ab026b1373c37fb579a57278a0b5886d69828c9bb00b  /dev/shm/lite-thin-gateway-v3.fbrnjP/combined/listener.json
+0aee4588196db77dde61c528013ccbd85988241f76a754c2565acd2d14505ad2  /dev/shm/lite-thin-gateway-v3.fbrnjP/bin/listener
+eef01b3ce8347ad00f5786f0071902dc2a6796c8119090fe41f24933aa38a45f  /dev/shm/lite-thin-gateway-v3.fbrnjP/combined/handler.json
+141d573e6b90ad3321a637d3ee9bd252834501a1962c0dc8956f6e7b9d26ce41  /dev/shm/lite-thin-gateway-v3.fbrnjP/bin/handler

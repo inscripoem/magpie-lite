@@ -1,0 +1,37 @@
+{
+  "base_overlay_sha256": "07f1cfc9493f4aca880fb2e14f8d8072e1350e21a35c4855ea9858d577f85b03",
+  "base_replacements": {
+    "internal/plugin/host.go": {
+      "after": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+      "before": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39"
+    },
+    "internal/plugin/host.js": {
+      "after": "bd8cb5b09eee152c99820603b80f38730446e209e40a89c5b1321799a34e72a3",
+      "before": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+    },
+    "internal/plugin/native_upload_probe.go": {
+      "after": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030",
+      "before": null
+    }
+  },
+  "entrypoints": {
+    "handler": "42c0707a6e9b236e78a4f248cdd2fedbeac14603449238811f06f9e60a493b47",
+    "listener": "cb2db027ef175d12681b5ff94289c29b8bf5befb7c716bb4519beec07246364d"
+  },
+  "input_sha256": {
+    "Makefile.lite": "2aee2b7a370aea1e046ede020f6033920c6f794fe26769c09f4133d5cb6622d1",
+    "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+    "build/lite/sandbox.py": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82",
+    "internal/cli/main.go": "1dfa7338089a12ca09a66bc4eba2b1aeaafcc357e66bd27941db9b4cbf6b700c",
+    "internal/cli/providers_cli.go": "28e6e364dd108fd69348b8bd9de1bf120f2bfb823eb1887865ae572fc52d8d37",
+    "internal/cli/web_cli.go": "09dc07c08d9d5a9d1e5bc805c5a883a3843fa9d5c14bc76631b7c4ac91d54ed1",
+    "internal/gateway/gateway.go": "e54de56620251530668c9e14a6e269f6db258a9ad60e1a2682a8cd60a582066e",
+    "internal/gateway/oneport.go": "1d1853acb137e126bc9df93b4a4757f64cb4d647298b90a5f6b879a89f2820d3",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "lite-upstream.json": "ee02a6a4399803603d77c0041e31157fa35b0bd62a9010a629d28054122a4160",
+    "main.go": "9cee3a560fdfe3d50fdcd2b7c90366e57e09c5fcc8a484e79a878f44c7ac2580",
+    "plugins/all/all.go": "8a0e587f631fb419a5c34ca6c4ad8b03b1e2fb58c9752271d1a4afa992af7b62"
+  },
+  "source_commit": "0108d32d5f3bd9860193691376faa2c1d78e2244"
+}

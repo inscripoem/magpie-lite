@@ -14,7 +14,7 @@
 
 ## 30 并发约 100 MB 的可行性
 
-采用门槛是同一平台、同一原生使用场景、同一插件和请求负载下，30 并发时整棵进程树接近 100 MB。对照还要验证完整响应、原生交互、插件功能和双向迁移，并记录请求延迟。Windows 的私有驻留工作集与 Linux 的 PSS 各自做同平台配对。
+采用门槛是现有基准中 30 并发时的整棵应用进程树接近 100 MB。各候选保持同一平台、原生场景、两个提供商插件、约 4 MiB SSE 响应、每读 16 KiB 暂停 5 ms，并校验完整响应、原生交互、插件功能和双向迁移。Windows 的私有驻留工作集与 Linux 的 PSS 各自做同平台配对，同时记录 CPU、首字节和完成延迟。
 
 固定上游 `18ce2cf1` 以 `app providers` 启动，在同一 Windows runner 完成三轮 30 并发测试，两个插件实际参与请求。峰值居中的一轮共 427,978,752 字节，也就是 408.15 MiB。以下占用来自同一个组峰值样本。[原始测量](checks/2026-12-03/windows-footprint/app-47020156700-paired.json)
 
@@ -38,6 +38,8 @@ Linux 的独立试验让新配置的托盘按需创建两个窗口。零 WebKit 
 原生 Providers 名单已接入真实 Magpie API。三组可见窗口配对合计验证 180 条负载流及 12 条预热流，组合的 Go、Bun 和前端进程树峰值约 396 → 297 MiB。这个阶段覆盖可用的名单与合成账号切换。原编辑器和原插件页在打开时的资源、三平台发布和完整兼容仍有独立验收要求。[组合数据](benchmarks/2026-12-03-linux/plugin-body-transport/native-roster-paired.json)
 
 网关的活堆样本约 19 MiB，30 并发运行累计分配约 4.49 GiB。进一步压缩 Go 开支需要减少 SSE 响应链上的重复临时分配，并实测既有网关逻辑与后台启动职责的驻留成本。48 MiB 软上限在同一新通路上节约约 48 MiB 峰值 PSS，CPU 却从 13.00 增至 35.93 秒。独立的双源转发探针给出 Go 4.13 MiB 与 Rust 1.59 MiB 的转发进程峰值预算，完整网关和插件运行时另有成本。[堆剖析](benchmarks/2026-12-03-linux/plugin-body-transport/stock-30.heap.pb.gz) · [软上限数据](benchmarks/2026-12-03-linux/plugin-body-transport/go-memory-limit.json) · [独立转发对照](benchmarks/2026-12-03-linux/plugin-body-transport/relay-budget.json)
+
+保持真实网关和迭代器传输，逐级精简 Go 启动后，无原生窗口的三轮峰值中位数为 309.38、287.55、268.03 MiB。最薄入口省略了部分正式启动职责，峰值时的 Bun 仍占 105–137 MiB。下一轮分别测量 SSE 缓冲复用及 Rust 启动同一个真实 Bun 宿主的开支。[精简入口对照](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#网关入口与驻留页)
 
 ## 参考项目与可借鉴范围
 

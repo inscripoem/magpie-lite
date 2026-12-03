@@ -99,6 +99,7 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--mode', choices=('clone', 'retain', 'repack'))
     p.add_argument('--candidate-only', action='store_true')
+    p.add_argument('--compare-to', type=Path, help='Compare two binaries using the same transfer')
     p.add_argument('--transfer', choices=('native', 'iterator'), default='iterator')
     p.add_argument('--go-limit', help='Compare two iterator transfers with and without this Go soft limit')
     p.add_argument('--heap-dir', type=Path, help='Collect Go profiles after each measured load')
@@ -107,11 +108,17 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     binary = a.binary.resolve()
     bun = a.bun.resolve()
-    variants = [a.transfer] if a.candidate_only else ['control', a.transfer]
+    if a.compare_to and (a.candidate_only or a.go_limit):
+        p.error('--compare-to uses the same transfer and Go settings for both binaries')
+    variants = {name: (binary, name) for name in ('control', a.transfer)}
+    if a.candidate_only:
+        del variants['control']
+    if a.compare_to:
+        variants = {'baseline': (a.compare_to.resolve(), a.transfer), 'candidate': (binary, a.transfer)}
     if a.go_limit:
         if a.transfer != 'iterator' or a.candidate_only or a.mode:
             p.error('--go-limit compares ordinary iterator runs')
-        variants = ['iterator', 'iterator-capped']
+        variants = {name: (binary, name) for name in ('iterator', 'iterator-capped')}
     report = {
         'utc': datetime.now(timezone.utc).isoformat(),
         'binary_sha256': bench.digest_file(binary),
@@ -121,14 +128,20 @@ def main():
         'go_memory_limit': a.go_limit,
         'all_streams_verified': True, 'runs': [],
     }
+    if a.compare_to:
+        report['baseline_binary_sha256'] = bench.digest_file(variants['baseline'][0])
+    names = list(variants)
     for trial in range(1, a.trials + 1):
-        order = variants if trial % 2 else variants[::-1]
+        order = names if trial % 2 else names[::-1]
         for concurrency in a.concurrency:
             for name in order:
                 print(f'{trial} {concurrency} {name}', flush=True)
                 log = path.parent / f'{path.stem}-{trial}-{concurrency}-{name}.log'
                 heap_path = a.heap_dir / (log.stem + '.pb.gz') if a.heap_dir else None
-                row = measured(binary, bun, concurrency, a.settle, a.mode, log, name, a.go_limit, heap_path)
+                binary_for_run, transfer = variants[name]
+                row = measured(binary_for_run, bun, concurrency, a.settle, a.mode, log, transfer, a.go_limit, heap_path)
+                if a.compare_to:
+                    row['binary'] = name
                 report['runs'].append({'trial': trial, **row})
                 path.write_text(json.dumps(report, indent=2) + '\n')
                 print('  verified', row['native_uploads'], 'native uploads, peak PSS',
