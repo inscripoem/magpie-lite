@@ -2,6 +2,14 @@ name: Lite Rust native platform fixture
 
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Rust fixture to build and test
+        type: choice
+        default: transport
+        options:
+          - transport
+          - composed
 
 permissions:
   contents: read
@@ -21,6 +29,7 @@ jobs:
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       RUST_VERSION: '1.100.1'
+      LITE_RUST_PROFILE: ${{ inputs.profile }}
     steps:
       - name: Preserve the source bytes on Windows
         if: runner.os == 'Windows'
@@ -89,15 +98,34 @@ jobs:
           python "$exp/rust-native-roster/prepare.py" "$repo" "$work/graceful-rust" "$work/roster"
           python "$portable/apply.py" "$work/roster/gateway" "$work/portable"
           cp "$portable/source-inputs.json" "$work/report/source-inputs.json"
+          gateway_source="$work/portable"
+          compound="$exp/rust-portable-combined"
+          if [ "$LITE_RUST_PROFILE" = composed ]; then
+            python "$exp/rust-account-selection/prepare.py" "$work/roster/gateway" "$work/account-rust"
+            python "$exp/rust-chat-contract/prepare-visible.py" "$work/graceful-rust" "$work/headers-rust"
+            python "$exp/rust-chat-contract/prepare-unary.py" "$work/headers-rust" "$work/chat-rust"
+            python "$exp/rust-native-roster/compose-chat.py" "$work/graceful-rust" "$work/account-rust" "$work/chat-rust" "$work/measured"
+            store_sha=0aecbfcddf791f7ccc90af8957b883317933e482ed1c9b45ec6443c25a69d822
+            python "$compound/compose.py" --base "$work/roster/gateway" --measured "$work/measured" \
+              --portable "$work/portable" --store "$compound/store.rs" --store-sha256 "$store_sha" \
+              --out "$work/compound"
+            cp "$work/compound/source-hashes.json" "$work/report/compound-sources.json"
+            gateway_source="$work/compound"
+          fi
 
           gzip -dc "$repo/internal/catalog/bundled/api.json.gz" > "$work/catalog.json"
           MAGPIE_LITE_RUST_REPO="$repo" rustup run "$RUST_VERSION" rustc --edition=2024 -C opt-level=2 \
             -C codegen-units=1 -C strip=symbols --cfg portable_static_json \
-            -L "native=$work/json-c/lib" "${system_link[@]}" "$work/portable/main.rs" -o "$binary"
+            -L "native=$work/json-c/lib" "${system_link[@]}" "$gateway_source/main.rs" -o "$binary"
           smoke=(--repo "$repo" --binary "$binary" --bun "$bun_path" --catalog "$work/catalog.json")
           status=0
           python "$portable/smoke.py" "${smoke[@]}" --out "$work/report/socket" || status=1
           python "$portable/smoke.py" "${smoke[@]}" --out "$work/report/framed" --framed || status=1
+          if [ "$LITE_RUST_PROFILE" = composed ]; then
+            reference="$repo/docs/benchmarks/2026-12-03-linux/rust-native-roster/persistence-paired/chat-differential.json"
+            python "$compound/smoke.py" "${smoke[@]}" --go-reference "$reference" --out "$work/report/compound-socket" || status=1
+            python "$compound/smoke.py" "${smoke[@]}" --go-reference "$reference" --out "$work/report/compound-framed" --framed || status=1
+          fi
           exit "$status"
       - name: Preserve plugin stream and shutdown evidence
         uses: actions/upload-artifact@v4
