@@ -63,7 +63,7 @@ WebDAV 工具在回环地址上启动临时 rclone 服务，使用真实 CLI 加
 
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。
 
-首次创建原生窗口的改动目前只保存在[实验补丁](../build/lite/experiments/native-first-open.patch)，默认构建不会使用。阶段性资源结果见[原生调查](lite-native-investigation.md)。不要将无原生窗口的默认采样脚本当作桌面采样；本轮原生数据使用另外的[采样变换](../build/lite/experiments/native-benchmark.patch)。[原生窗口验收工具](../build/lite/README-native.md)已支持独立 Xvfb/D-Bus、实际 WebKit 内容、草稿保留和原有轻量模式的销毁重建；它的 AX 时间及诊断快照不代替未插桩资源基准。
+默认 Linux 桌面构建仅在请求打开时创建主窗口，托盘面板随启动准备。进一步延后托盘面板的实验见[原生调查](lite-native-investigation.md)。[原生窗口验收与资源对照](../build/lite/README-native.md)使用独立 Xvfb/D-Bus，分别测量真实窗口行为、草稿生命周期和带 WebKit 的整进程树。`benchmark.py --mixed-plugins` 核对两个实际参与请求的提供商插件。AX 内容就绪时间与资源采样分开运行。
 
 ## 跟进上游
 

@@ -1,6 +1,12 @@
 # 开发验证记录
 
-上游基线：`f2bc054267f7e2ea024f1b327b09e99059d20f5c`。工作树的运行时改动由 `lite-upstream.json` 中的 SHA-256 固定；只允许插件回复解码后的重复文本释放。以下为已结束的运行，不是完整兼容或正式发布验收。
+上游基线为 `f2bc054267f7e2ea024f1b327b09e99059d20f5c`。`lite-upstream.json` 记录插件回复解码后的重复文本释放与 Linux 主窗口按需创建涉及的源码摘要。下列已结束的运行各自注明覆盖范围。
+
+## Linux 默认主窗口按需创建
+
+旧 Lite 的原生二进制运行新检查时，真实打开面板后仍有两个 WebKit 内容进程，检查因 `expected one panel renderer before opening main, found 2` 失败。[旧版失败记录](native-main-on-demand-red.json)。仅查 X11 窗口 ID 无法发现已加载但未显示的 GtkWindow，最终验证同时观察内容进程和实际窗口行为。
+
+新构建的 [英文](native-main-on-demand-en.json)和[中文](native-main-on-demand-zh.json)检查各 12 项通过、退出 0。操作包括托盘显示面板、Escape/Alt+F4 关闭与重开、此时仅一个 WebKit 内容进程，再由真实 CLI 打开 Providers，输入未保存草稿并隐藏 65 秒，随后验证草稿和窗口 ID 保留。显式开启 Lightweight 后，窗口确实销毁且可重建。网关贯穿各阶段可用。另有[三组首次打开配对](native-main-on-demand-timing.json)和[双插件 5/30 并发资源对照](../../benchmarks/2026-12-03-linux/README.md#默认-linux-桌面主窗口按需创建)。当前验证覆盖 Linux Xvfb 的 GTK 3，Wayland 实机行为仍待验证。
 
 ## Linux Go 测试
 

@@ -49,9 +49,9 @@ jobs:
           go mod download
           python build/lite/compat.py check
           python -m unittest discover -s build/lite -p 'test_*.py'
-      - name: Buffer and archive regressions
+      - name: Buffer, archive and window policy regressions
         run: |
-          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" --run '^(TestReplyQueueRetainsOnePayload|TestLite.*)$' --report dist/checks/lite ./internal/plugin ./build/assetpack
+          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" --run '^(TestReplyQueueRetainsOnePayload|TestLite.*|TestMainOnFirstOpen)$' --report dist/checks/lite ./internal/plugin ./build/assetpack ./internal/gui
       - name: Build equivalent CLI profiles
         run: |
           pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')
@@ -107,7 +107,7 @@ jobs:
             # pyatspi is installed for the system Python, not setup-python's.
             if /usr/bin/python3 build/lite/native_check.py dist/magpie-linux-amd64 \
               --bun "$(command -v bun)" --out "dist/checks/native-$lang" \
-              --lang "$lang" --hidden-seconds 65 --exercise-lightweight \
+              --lang "$lang" --hidden-seconds 65 --exercise-lightweight --expect-main-on-first-open \
               > "dist/checks/native-$lang.log" 2>&1; then
               cat "dist/checks/native-$lang/result.json"
             else

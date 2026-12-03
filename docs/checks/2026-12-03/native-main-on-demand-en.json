@@ -1,0 +1,411 @@
+{
+  "binary": "/workspace/scratch/lite-native-main-only/magpie-main-on-open",
+  "sha256": "781fed5526df3d79764761f4258888127891f80efeaae36b5162f6fc32c25a94",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "tool_sha256": "019880bf57c1fc6f1b1dff7774cf054a3c4017b63456ab8adde6e6d7215c716f",
+  "helper_sha256": "d56e98421de66eb39c888fa36ffc5a0560e22b5dd12d9bab71ae1a17adfde3dd",
+  "lang": "en",
+  "hidden_seconds": 65.0,
+  "exercise_lightweight": true,
+  "expect_main_on_first_open": true,
+  "fixture": "empty synthetic profile; no real provider or plugin workload",
+  "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+  "checks": [
+    {
+      "name": "tray-ready",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 0.84,
+          "name": "magpie-main-on-",
+          "rss_bytes": 269017088,
+          "pss_bytes": 185278464
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 0.98,
+          "name": "WebKitWebProces",
+          "rss_bytes": 290426880,
+          "pss_bytes": 207117312
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68071424,
+          "pss_bytes": 29963264
+        }
+      ]
+    },
+    {
+      "name": "first-panel",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 0.9,
+          "name": "magpie-main-on-",
+          "rss_bytes": 275587072,
+          "pss_bytes": 186816512
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.19,
+          "name": "WebKitWebProces",
+          "rss_bytes": 273182720,
+          "pss_bytes": 189006848
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68063232,
+          "pss_bytes": 29943808
+        }
+      ]
+    },
+    {
+      "name": "panel-after-Escape",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 0.95,
+          "name": "magpie-main-on-",
+          "rss_bytes": 274944000,
+          "pss_bytes": 185970688
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.33,
+          "name": "WebKitWebProces",
+          "rss_bytes": 268275712,
+          "pss_bytes": 183897088
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68063232,
+          "pss_bytes": 29943808
+        }
+      ]
+    },
+    {
+      "name": "panel-after-alt-F4",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 0.97,
+          "name": "magpie-main-on-",
+          "rss_bytes": 273686528,
+          "pss_bytes": 184624128
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.42,
+          "name": "WebKitWebProces",
+          "rss_bytes": 271204352,
+          "pss_bytes": 186664960
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68063232,
+          "pss_bytes": 29932544
+        }
+      ]
+    },
+    {
+      "name": "panel-only",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 0.97,
+          "name": "magpie-main-on-",
+          "rss_bytes": 273686528,
+          "pss_bytes": 184624128
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.42,
+          "name": "WebKitWebProces",
+          "rss_bytes": 271007744,
+          "pss_bytes": 186468352
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68063232,
+          "pss_bytes": 29932544
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 1.32,
+          "name": "magpie-main-on-",
+          "rss_bytes": 280113152,
+          "pss_bytes": 178621440
+        },
+        {
+          "pid": 210,
+          "born": 2004189,
+          "cpu_s": 1.19,
+          "name": "WebKitWebProces",
+          "rss_bytes": 311922688,
+          "pss_bytes": 192953344
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.43,
+          "name": "WebKitWebProces",
+          "rss_bytes": 269934592,
+          "pss_bytes": 151912448
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68124672,
+          "pss_bytes": 26077184
+        }
+      ]
+    },
+    {
+      "name": "unsaved-draft",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 1.41,
+          "name": "magpie-main-on-",
+          "rss_bytes": 281894912,
+          "pss_bytes": 180354048
+        },
+        {
+          "pid": 210,
+          "born": 2004189,
+          "cpu_s": 2.07,
+          "name": "WebKitWebProces",
+          "rss_bytes": 336531456,
+          "pss_bytes": 216225792
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.45,
+          "name": "WebKitWebProces",
+          "rss_bytes": 269934592,
+          "pss_bytes": 151013376
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68124672,
+          "pss_bytes": 26077184
+        }
+      ]
+    },
+    {
+      "name": "retained-draft",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 2.75,
+          "name": "magpie-main-on-",
+          "rss_bytes": 285515776,
+          "pss_bytes": 183747584
+        },
+        {
+          "pid": 210,
+          "born": 2004189,
+          "cpu_s": 2.83,
+          "name": "WebKitWebProces",
+          "rss_bytes": 329043968,
+          "pss_bytes": 208619520
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.73,
+          "name": "WebKitWebProces",
+          "rss_bytes": 252096512,
+          "pss_bytes": 133111808
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68259840,
+          "pss_bytes": 26103808
+        }
+      ]
+    },
+    {
+      "name": "unsaved-discard-prompt",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 2.77,
+          "name": "magpie-main-on-",
+          "rss_bytes": 285483008,
+          "pss_bytes": 183714816
+        },
+        {
+          "pid": 210,
+          "born": 2004189,
+          "cpu_s": 3.01,
+          "name": "WebKitWebProces",
+          "rss_bytes": 324009984,
+          "pss_bytes": 203585536
+        },
+        {
+          "pid": 88,
+          "born": 2003971,
+          "cpu_s": 1.73,
+          "name": "WebKitWebProces",
+          "rss_bytes": 252096512,
+          "pss_bytes": 133111808
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68259840,
+          "pss_bytes": 26103808
+        }
+      ]
+    },
+    {
+      "name": "lightweight-destroyed",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 3.19,
+          "name": "magpie-main-on-",
+          "rss_bytes": 280227840,
+          "pss_bytes": 178656256
+        },
+        {
+          "pid": 210,
+          "born": 2004189,
+          "cpu_s": 3.5,
+          "name": "WebKitWebProces",
+          "rss_bytes": 319066112,
+          "pss_bytes": 204413952
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.09,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68247552,
+          "pss_bytes": 27091968
+        }
+      ]
+    },
+    {
+      "name": "lightweight-panel-rebuilt",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 3.46,
+          "name": "magpie-main-on-",
+          "rss_bytes": 289185792,
+          "pss_bytes": 199874560
+        },
+        {
+          "pid": 2700,
+          "born": 2015985,
+          "cpu_s": 1.01,
+          "name": "WebKitWebProces",
+          "rss_bytes": 293560320,
+          "pss_bytes": 208796672
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.1,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68378624,
+          "pss_bytes": 29974528
+        }
+      ]
+    },
+    {
+      "name": "lightweight-main-rebuilt",
+      "processes": [
+        {
+          "pid": 45,
+          "born": 2003937,
+          "cpu_s": 3.8,
+          "name": "magpie-main-on-",
+          "rss_bytes": 284094464,
+          "pss_bytes": 182400000
+        },
+        {
+          "pid": 2740,
+          "born": 2016126,
+          "cpu_s": 1.03,
+          "name": "WebKitWebProces",
+          "rss_bytes": 311816192,
+          "pss_bytes": 192414720
+        },
+        {
+          "pid": 2700,
+          "born": 2015985,
+          "cpu_s": 1.18,
+          "name": "WebKitWebProces",
+          "rss_bytes": 266764288,
+          "pss_bytes": 148295680
+        },
+        {
+          "pid": 86,
+          "born": 2003971,
+          "cpu_s": 0.11,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68419584,
+          "pss_bytes": 26121216
+        }
+      ]
+    }
+  ],
+  "times": {
+    "first_panel_ax_content_ms": 273.60862699788413,
+    "first_main_ax_content_ms": 1321.7473030017572
+  },
+  "passed": true,
+  "session_exit_code": 0,
+  "fixture_image": "magpie-lite-native-check:cjk sha256:0090309951e6ec4d466a0ce116432f30177630d8d35f4cb72c4d1699510d80a2"
+}

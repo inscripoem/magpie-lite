@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compare real gateway + Bun process trees against the same local plugin/vendor.
+"""Compare real gateway + Bun process trees against the same local vendor.
 
-Linux /proc provides RSS, PSS and CPU time. This measures the headless
-gateway profile; it makes no claim about a desktop webview's footprint.
+Linux /proc provides RSS, PSS and CPU time. By default this measures the
+headless gateway. The native tray profile also counts the WebKit children.
 Run alone on the machine after correctness tests, not beside those tests.
 """
 import argparse
@@ -26,6 +26,10 @@ import urllib.request
 
 from sandbox import ROOT, environment
 
+FAKE_PLUGIN = ROOT / "internal/plugin/testdata/fake/index.js"
+SECOND_PLUGIN = Path(__file__).with_name("benchmark_provider.mjs")
+ALT_KEY = "synthetic-alternate-key"
+FAKE_KEYS = ("synthetic-key", "synthetic-key#second", "synthetic-key#third")
 TEXT = "0123456789abcdef" * 256
 EVENTS = 1024
 FRAME = ("data: " + json.dumps({"id": "fixture", "object": "chat.completion.chunk",
@@ -50,6 +54,13 @@ class Vendor(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        if self.server.account_requests is not None:
+            key = self.headers.get("Authorization", "").removeprefix("Bearer ")
+            if key not in (*FAKE_KEYS, ALT_KEY):
+                self.send_error(403, "expected a synthetic plugin account")
+                return
+            with self.server.account_lock:
+                self.server.account_requests[key] = self.server.account_requests.get(key, 0) + 1
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Content-Length", str(len(FRAME) * EVENTS + len(DONE)))
@@ -170,15 +181,15 @@ def free_address():
         return f"127.0.0.1:{sock.getsockname()[1]}"
 
 
-def ready(process, base):
+def ready(process, base, model_names):
     end = time.monotonic() + 60
     while process.poll() is None and time.monotonic() < end:
         try:
             with OPENER.open(base + "/v1/models", timeout=1) as response:
                 models = json.load(response)["data"]
-            found = next((m["id"] for m in models if m["id"].endswith("/fake-1")), None)
-            if found:
-                return found
+            found = {m["id"].rsplit("/", 1)[-1]: m["id"] for m in models}
+            if all(name in found for name in model_names):
+                return [found[name] for name in model_names]
         except (OSError, ValueError, KeyError):
             pass
         time.sleep(0.1)
@@ -225,9 +236,12 @@ def request(base, model, barrier=None, pause=0):
     return {"first_byte_ms": first_byte * 1000, "total_ms": (time.monotonic() - start) * 1000}
 
 
-def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_seconds=0):
+def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_seconds=0,
+        *, native_tray=False, mixed_plugins=False):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Vendor)
     server.daemon_threads = True
+    server.account_requests = {} if mixed_plugins else None
+    server.account_lock = threading.Lock()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     upstream = f"http://127.0.0.1:{server.server_port}"
     sampler = process = None
@@ -235,6 +249,10 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
         with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temp:
             home = Path(temp)
             e = environment(home)
+            if native_tray:
+                for key in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
+                    e[key] = os.environ[key]
+                e["GSETTINGS_BACKEND"] = "memory"
             if not no_stats:
                 e.pop("MAGPIE_NO_STATS", None)
             address = free_address()
@@ -246,32 +264,51 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
             d = Path(e["XDG_CONFIG_HOME"]) / "magpie"
             d.mkdir(parents=True)
             (d / "settings.json").write_text(json.dumps({"noStats": no_stats}))
-            (d / "plugins.json").write_text(json.dumps({"plugins": [{
-                "spec": str(ROOT / "internal/plugin/testdata/fake/index.js")}]}))
-            (d / "plugin-auth.json").write_text(json.dumps({
+            plugins = [FAKE_PLUGIN]
+            model_names = ["fake-1"]
+            accounts = {
                 "fakeco" + suffix: {"type": "api", "key": "synthetic-key" + suffix}
-                for suffix in ("", "#second", "#third")}))
+                for suffix in ("", "#second", "#third")}
+            if mixed_plugins:
+                plugins.append(SECOND_PLUGIN)
+                model_names.append("lite-fixture-alt-1")
+                accounts["lite-fixture-alt"] = {"type": "api", "key": ALT_KEY}
+            (d / "plugins.json").write_text(json.dumps({"plugins": [{"spec": str(p)} for p in plugins]}))
+            (d / "plugin-auth.json").write_text(json.dumps(accounts))
             with (home / "gateway.log").open("w+") as log:
                 start = time.monotonic()
-                process = subprocess.Popen([str(binary), "serve"], env=e, stdout=log, stderr=log)
+                process = subprocess.Popen([str(binary), "tray" if native_tray else "serve"],
+                                           env=e, stdout=log, stderr=log)
                 sampler = Sampler(process.pid)
                 try:
                     base = "http://" + address
-                    model = ready(process, base)
+                    models = ready(process, base, model_names)
                     startup = time.monotonic() - start
                     sampler.stage = "warmup"
-                    request(base, model)
+                    for model in models:
+                        request(base, model)
+                    if mixed_plugins:
+                        with server.account_lock:
+                            server.account_requests.clear()
                     sampler.stage = "idle"
                     time.sleep(2)
                     sampler.stage = "load"
                     barrier = threading.Barrier(concurrency)
                     with ThreadPoolExecutor(max_workers=concurrency) as pool:
-                        futures = [pool.submit(request, base, model, barrier, pause) for _ in range(concurrency)]
+                        futures = [pool.submit(request, base, models[i % len(models)], barrier, pause)
+                                   for i in range(concurrency)]
                         latencies = [f.result() for f in futures]
                     sampler.stage = "rest"
                     result = {"concurrency": concurrency, "startup_to_plugin_ready_ms": startup * 1000,
                               "idle": sampler.metrics("idle"), "load": sampler.metrics("load"),
                               "requests": latencies, "all_streams_verified": True}
+                    if mixed_plugins:
+                        with server.account_lock:
+                            counts = dict(server.account_requests)
+                        if (counts.get(ALT_KEY, 0) != concurrency // 2
+                                or sum(counts.get(k, 0) for k in FAKE_KEYS) != (concurrency + 1) // 2):
+                            raise RuntimeError(f"load did not use both provider plugins as expected: {counts}")
+                        result["synthetic_account_requests"] = counts
                     if settle_seconds:
                         result["post_load_idle"] = []
                         elapsed = 0
@@ -283,8 +320,11 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
                             elapsed += duration
                             result["post_load_idle"].append({"elapsed_seconds": elapsed,
                                                            **sampler.metrics(stage)})
-                    if result["load"]["max_processes"] < 2:
+                    roles = result["load"]["by_process_role"]
+                    if not any(name == "bun" or name.startswith("bun-") for name in roles):
                         raise RuntimeError("Bun child was not measured")
+                    if native_tray and not any(name.startswith("WebKitWebProces") for name in roles):
+                        raise RuntimeError("native WebKit child was not measured")
                     if heap_path:
                         # Diagnostics run after measured load, so a forced
                         # collection cannot lower the recorded load peak.
@@ -336,27 +376,36 @@ if __name__ == "__main__":
     parser.add_argument("--heap-dir", type=Path, help="collect Go profiles after each measured load")
     parser.add_argument("--no-stats", action="store_true", help="set the noStats privacy preference; DO_NOT_TRACK always disables telemetry")
     parser.add_argument("--settle-seconds", type=int, default=0, help="also observe post-load idle in windows of up to 10 seconds")
+    parser.add_argument("--native-tray", action="store_true", help="measure native tray with no window requested in a private display session")
+    parser.add_argument("--mixed-plugins", action="store_true", help="alternate requests across two provider plugins with synthetic accounts")
     args = parser.parse_args()
     if sys.platform != "linux":
         parser.error("this collector requires Linux /proc; other platforms need native collectors")
     if args.trials < 1 or any(n < 1 for n in args.concurrency) or args.pause_ms < 0 or args.settle_seconds < 0:
         parser.error("trials/concurrency must be positive, pause must be non-negative")
+    if args.native_tray and not all(os.environ.get(k) for k in ("DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS")):
+        parser.error("native tray requires the private Xvfb and D-Bus session described in README-native.md")
+    if args.mixed_plugins and min(args.concurrency) < 2:
+        parser.error("mixed plugins need at least two concurrent requests")
     binaries = {"upstream": args.upstream.resolve(), "lite": args.lite.resolve()}
     runtimes = {"upstream": args.bun.resolve(), "lite": (args.lite_bun or args.bun).resolve()}
-    result = {"platform": platform.platform(), "profile": "headless gateway + real upstream Bun plugin host",
+    profile = "native Linux tray without opening either window" if args.native_tray else "headless gateway"
+    result = {"platform": platform.platform(), "profile": profile + " + real upstream Bun plugin host",
               "collected_at_utc": datetime.now(timezone.utc).isoformat(),
               "no_stats_setting": args.no_stats, "telemetry_enabled": False,
               "local_usage_settings": "upstream defaults, unchanged on both variants",
               "post_load_idle_seconds": args.settle_seconds,
-              "limits": "No desktop/WebView measurement. RSS sums shared pages; PSS apportions them. CPU is sampled.",
+              "limits": "RSS sums shared pages; PSS apportions them. CPU is sampled. Window-open latency is measured separately.",
               "python": platform.python_version(), "comparison": args.note,
               "runtimes": {name: {"version": subprocess.check_output([str(p), "--version"], text=True).strip(),
                                    "launcher_sha256": digest_file(p)} for name, p in runtimes.items()},
               "gomaxprocs": 4, "cpu_affinity_count": len(os.sched_getaffinity(0)),
-              "fixture_plugin_sha256": digest_file(ROOT / "internal/plugin/testdata/fake/index.js"),
+              "fixture_plugin_sha256": digest_file(FAKE_PLUGIN),
               "content_bytes_per_request": len(TEXT) * EVENTS, "pause_per_16k_ms": args.pause_ms,
               "binaries": {name: {"sha256": digest_file(p), "bytes": p.stat().st_size} for name, p in binaries.items()},
               "runs": []}
+    if args.mixed_plugins:
+        result["second_plugin_sha256"] = digest_file(SECOND_PLUGIN)
     for trial in range(args.trials):
         for concurrency in args.concurrency:
             # Alternate the order to reduce warm-cache and order effects.
@@ -365,7 +414,8 @@ if __name__ == "__main__":
                 print(f"{name}: trial {trial + 1}, concurrency {concurrency}", flush=True)
                 heap_path = args.heap_dir / f"{name}-{concurrency}-{trial + 1}.pb.gz" if args.heap_dir else None
                 row = run(binaries[name], runtimes[name], concurrency, args.pause_ms / 1000,
-                          heap_path, args.no_stats, args.settle_seconds)
+                          heap_path, args.no_stats, args.settle_seconds,
+                          native_tray=args.native_tray, mixed_plugins=args.mixed_plugins)
                 result["runs"].append({"variant": name, "trial": trial + 1, **row})
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 args.out.write_text(json.dumps(result, indent=2) + "\n")

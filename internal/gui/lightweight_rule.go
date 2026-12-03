@@ -50,9 +50,11 @@ func panelAhead(goos string, used bool, tray string, light bool) bool {
 const panelAheadAfter = 3 * time.Second
 
 // mainOnFirstOpen says whether the main window is made the first time it is
-// shown rather than as magpie starts: on the Mac, when it starts without the
-// window (showMain false: at login, for the panel or a link).
-func mainOnFirstOpen(goos string, showMain bool) bool { return goos == "darwin" && !showMain }
+// shown. A Mac or Linux tray launch can serve the gateway and panel without
+// a WebView for a main window the user hasn't asked for yet.
+func mainOnFirstOpen(goos string, showMain bool) bool {
+	return !showMain && (goos == "darwin" || goos == "linux")
+}
 
 // pendingMain merges re-entrant openMain calls that arrive while makeMain is
 // still running. On Windows, Wails' NewWithOptions pumps Win32 messages inside

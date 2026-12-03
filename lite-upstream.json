@@ -11,6 +11,22 @@
         "TestFlowCancelAfterHeadStopsTheVendor",
         "TestHostStreamCreditBoundsTheQueue"
       ]
+    },
+    "internal/gui/app.go": {
+      "sha256": "df9fe19dba904d069093a05dd8c1b12c124eaa387427736f38aee180ea2b4456",
+      "reason": "Run the Linux title bar setup only for a main window created at startup. The existing madeAgain path handles a main window opened later.",
+      "tests": [
+        "TestMainOnFirstOpen",
+        "native_check.py --expect-main-on-first-open --exercise-lightweight"
+      ]
+    },
+    "internal/gui/lightweight_rule.go": {
+      "sha256": "869f36194c28ef37e1cccd959948fe2ed44cd421882f7c13587cab1f949d49fb",
+      "reason": "Linux tray launches create the main WebView on first use. Launches asking for the main window and the eager Linux tray panel keep their startup behavior.",
+      "tests": [
+        "TestMainOnFirstOpen",
+        "native_check.py --expect-main-on-first-open --exercise-lightweight"
+      ]
     }
   }
 }

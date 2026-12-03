@@ -532,10 +532,8 @@ func Run(version string, showMain bool, link string) error {
 		// so the first click finds its page drawn, not loading (panelAhead)
 		h.makePanelAhead(panelAheadAfter)
 	}
-	// So is its main window, when magpie starts without it (at login,
-	// `magpie tray`, or for the panel): it is made by openMain when first
-	// shown, the way lightweight mode makes one again, and its page's
-	// WebContent process (~69 MB) isn't kept until then.
+	// A Mac or Linux launch without the main window creates it in openMain,
+	// along the same path as a window released by lightweight mode.
 	if !mainOnFirstOpen(runtime.GOOS, showMain) {
 		h.main = h.makeMain("/?" + theme)
 	}
@@ -770,7 +768,7 @@ func Run(version string, showMain bool, link string) error {
 		h.startEfficiencyMode()
 	} else {
 		h.app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
-			if runtime.GOOS != "darwin" {
+			if runtime.GOOS != "darwin" && h.main != nil {
 				plainTitlebar(h.main) // Linux: the page's header is the title bar
 			}
 			// The Mac's is done as the window is first shown (reveal): it

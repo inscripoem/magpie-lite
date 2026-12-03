@@ -76,7 +76,8 @@ func TestMainOnFirstOpen(t *testing.T) {
 	}{
 		{"darwin", false, true},
 		{"darwin", true, false},
-		{"linux", false, false},
+		{"linux", false, true},
+		{"linux", true, false},
 		{"windows", false, false},
 	} {
 		if got := mainOnFirstOpen(c.goos, c.showMain); got != c.want {

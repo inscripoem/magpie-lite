@@ -136,7 +136,7 @@ class Check:
 
     def windows(self, title, visible=True):
         opts = ["--onlyvisible"] if visible else []
-        output = command("xdotool", "search", *opts, "--pid", str(self.app.pid),
+        output = command("xdotool", "search", "--all", *opts, "--pid", str(self.app.pid),
                          "--name", "^" + title + "$", no_match=True)
         result = []
         for xid in output.split():
@@ -201,6 +201,16 @@ class Check:
                 if self.windows("magpie panel") != panel:
                     raise RuntimeError("closing the panel destroyed it with lightweight off")
                 self.checkpoint("panel-after-" + mode.replace("+", "-"))
+
+            if self.args.expect_main_on_first_open:
+                # A hidden GTK window can load its page without an XID.
+                # Count the actual WebKit content processes with only the
+                # panel used, while the gateway is still serving.
+                self.checkpoint("panel-only")
+                renderers = [p for p in self.checks[-1]["processes"]
+                             if p["name"].startswith("WebKitWebProces")]
+                if len(renderers) != 1:
+                    raise RuntimeError(f"expected one panel renderer before opening main, found {len(renderers)}")
 
             started = time.monotonic()
             self.second("app", "providers")
@@ -345,6 +355,7 @@ def inside(args):
             "helper_sha256": hashlib.sha256(Path(__file__).with_name("native_fixture.py").read_bytes()).hexdigest(),
             "lang": args.lang, "hidden_seconds": args.hidden_seconds,
             "exercise_lightweight": args.exercise_lightweight,
+            "expect_main_on_first_open": args.expect_main_on_first_open,
             "fixture": "empty synthetic profile; no real provider or plugin workload",
             "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
             "checks": check.checks, "times": check.times, "passed": False}
@@ -391,6 +402,8 @@ def main():
     parser.add_argument("--lang", choices=WORDS, default="en")
     parser.add_argument("--hidden-seconds", type=float, default=0)
     parser.add_argument("--exercise-lightweight", action="store_true")
+    parser.add_argument("--expect-main-on-first-open", action="store_true",
+                        help="require the Linux tray to avoid creating a main window until it is requested")
     parser.add_argument("--inside-session", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if sys.platform != "linux" or args.hidden_seconds < 0:
