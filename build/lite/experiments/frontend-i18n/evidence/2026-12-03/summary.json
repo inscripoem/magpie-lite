@@ -1,0 +1,94 @@
+{
+  "verified": true,
+  "scope": "full packaged Providers page in fresh headless Chromium; browser descendants and private crashpad helpers, Node controller excluded",
+  "pairs": 3,
+  "natural_samples": 18,
+  "trials": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "natural_browser_group_median_pss_bytes": 363082752,
+      "natural_browser_group_maximum_pss_bytes": 363799552,
+      "natural_js_used_bytes": 8723240,
+      "forced_gc_retained_js_used_bytes": 7425620,
+      "fixture_page_ready_ms": 1362.1972159999998,
+      "owned_processes": 11
+    },
+    {
+      "trial": 1,
+      "mode": "getter",
+      "natural_browser_group_median_pss_bytes": 372143104,
+      "natural_browser_group_maximum_pss_bytes": 372155392,
+      "natural_js_used_bytes": 12808696,
+      "forced_gc_retained_js_used_bytes": 7462616,
+      "fixture_page_ready_ms": 955.8906060000008,
+      "owned_processes": 11
+    },
+    {
+      "trial": 2,
+      "mode": "getter",
+      "natural_browser_group_median_pss_bytes": 369189888,
+      "natural_browser_group_maximum_pss_bytes": 369202176,
+      "natural_js_used_bytes": 12843056,
+      "forced_gc_retained_js_used_bytes": 7479728,
+      "fixture_page_ready_ms": 1081.626811,
+      "owned_processes": 11
+    },
+    {
+      "trial": 2,
+      "mode": "raw",
+      "natural_browser_group_median_pss_bytes": 365292544,
+      "natural_browser_group_maximum_pss_bytes": 365292544,
+      "natural_js_used_bytes": 8714072,
+      "forced_gc_retained_js_used_bytes": 7425620,
+      "fixture_page_ready_ms": 839.5983659999984,
+      "owned_processes": 11
+    },
+    {
+      "trial": 3,
+      "mode": "raw",
+      "natural_browser_group_median_pss_bytes": 363721728,
+      "natural_browser_group_maximum_pss_bytes": 364454912,
+      "natural_js_used_bytes": 8768288,
+      "forced_gc_retained_js_used_bytes": 7435832,
+      "fixture_page_ready_ms": 1269.8491630000026,
+      "owned_processes": 11
+    },
+    {
+      "trial": 3,
+      "mode": "getter",
+      "natural_browser_group_median_pss_bytes": 372856832,
+      "natural_browser_group_maximum_pss_bytes": 372869120,
+      "natural_js_used_bytes": 12821112,
+      "forced_gc_retained_js_used_bytes": 7470744,
+      "fixture_page_ready_ms": 983.6282589999973,
+      "owned_processes": 11
+    }
+  ],
+  "grouped": {
+    "raw": {
+      "median_natural_browser_pss_bytes": 363721728,
+      "maximum_natural_browser_pss_bytes": 365292544,
+      "median_natural_js_used_bytes": 8723240,
+      "median_forced_gc_retained_js_used_bytes": 7425620,
+      "median_fixture_page_ready_ms": 1269.8491630000026
+    },
+    "getter": {
+      "median_natural_browser_pss_bytes": 372143104,
+      "maximum_natural_browser_pss_bytes": 372869120,
+      "median_natural_js_used_bytes": 12821112,
+      "median_forced_gc_retained_js_used_bytes": 7470744,
+      "median_fixture_page_ready_ms": 983.6282589999973
+    }
+  },
+  "getter_minus_raw_natural_pss_bytes": 8421376,
+  "verdict": "Reject this candidate: the actual builtin registrations eagerly materialize every language, natural browser PSS rises, and initial property descriptors differ.",
+  "forced_gc": "Diagnostic only, after the natural PSS samples. No forced GC is used to claim an application memory result.",
+  "limits": [
+    "Linux headless Chromium component, not a native WebView or Magpie process-tree budget",
+    "No requests, gateway or plugin Bun host measured",
+    "Three pairs describe this fixture and do not establish statistical significance for page readiness",
+    "Initial language-property descriptors differ from the upstream data properties"
+  ],
+  "raw_result_sha256": "913c7caccc267e051903fe05ac72e9a9fcaaedabdccacbf0540dd7723714eae1"
+}

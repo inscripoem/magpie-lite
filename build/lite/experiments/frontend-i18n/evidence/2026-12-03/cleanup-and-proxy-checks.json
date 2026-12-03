@@ -1,0 +1,19 @@
+{
+  "cleanup": {
+    "oldMissingRoot": [
+      42
+    ],
+    "newMissingRoot": [],
+    "newPrivateHelper": [
+      40
+    ],
+    "passed": true,
+    "measuredSourceSHA256": "9b9dd61a09f4128d70b0ea4b585b76748e21c3ae2173989c90b27aa288e26a36",
+    "currentSourceSHA256": "a0f90e359431f87cf2dca6119e29b84eb61f5cfd81d7aa2fb18921ad8f3e2dfb",
+    "change": "A missing root is excluded during exceptional cleanup; successful sampling already requires a live identical root. Timing was not repeated after this one-line cleanup-only fix."
+  },
+  "realDictionaryProxyClone": {
+    "plainKeys": 6005,
+    "proxyError": "DataCloneError"
+  }
+}

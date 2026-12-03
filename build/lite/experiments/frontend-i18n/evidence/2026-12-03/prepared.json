@@ -1,0 +1,153 @@
+{
+  "head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+  "sourcePins": {
+    "upstream": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+    "zip": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+    "files": {
+      "internal/gui/assets/i18n.js": "b0dd0e3c6be29f22284829123e21b30754e4760cd885c5369f8cc2eff16d157e",
+      "internal/gui/assets/kernel.js": "27229ec6064198964bca0bca66ac0059e09646ef9243adefe8677df402b5fa46",
+      "internal/gui/assets/index.html": "b19a613d024ca825480f75b1174d0abe7bfb933776b2c6a53034f53778e962bc",
+      "build/lite/package-browser.test.cjs": "ec5ba5fe48f2a71f9c8e3347a67ec86524e7ce159a8760b3f2b056427783850b",
+      "internal/gui/assets/plugins/sessions/i18n.js": "9b88b35d55ea3982f6ca402fba4e4a238e372ff20eee5eacb05415cab67f7ea4",
+      "internal/gui/assets/plugins/library/i18n.js": "b792d0a8a3da5f4e9e24e3f2995974ddeb04c28eb8bdc8a15264e87007616c36",
+      "internal/gui/assets/plugins/routing/i18n.js": "b624c66552285ca5c9620b939ba20cd181b96b0cdf3d5c994be5ffc8552114dc",
+      "internal/gui/assets/plugins/usage/i18n.js": "0a8b9691a90c16f1ff5c0a958a3f69e82ab68acbfa7e0d7cd914d444bd790ecc",
+      "internal/gui/assets/plugins/redact/i18n.js": "02bc8bd96143f0fc3f159387c2c511a1a29c4b6af43a4eef09c4ba6d6d826c14",
+      "internal/gui/assets/plugins/otel/i18n.js": "3351d53ce34a251099a2f3e2099a523d26b36a381a2b8868e4b4cfa41347a255"
+    }
+  },
+  "prototype": "first language access replaces its accessor with an ordinary data property and ordinary parsed dictionary",
+  "core": {
+    "zh": {
+      "plain": true,
+      "strings": true,
+      "keys": 6005
+    },
+    "zh-TW": {
+      "plain": true,
+      "strings": true,
+      "keys": 6005
+    },
+    "ja": {
+      "plain": true,
+      "strings": true,
+      "keys": 6005
+    },
+    "de": {
+      "plain": true,
+      "strings": true,
+      "keys": 6005
+    }
+  },
+  "plugins": [
+    "plugins/sessions/i18n.js",
+    "plugins/library/i18n.js",
+    "plugins/routing/i18n.js",
+    "plugins/usage/i18n.js",
+    "plugins/redact/i18n.js",
+    "plugins/otel/i18n.js"
+  ],
+  "raw": {
+    "bytes": 2888080,
+    "sha256": "b0dd0e3c6be29f22284829123e21b30754e4760cd885c5369f8cc2eff16d157e"
+  },
+  "getter": {
+    "bytes": 2838155,
+    "sha256": "15a0b61d1d30148b736d9ae1b1698e56bee62bdabde10143c7a9a2630f27eee6"
+  },
+  "initialDescriptors": {
+    "raw": {
+      "zh": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "zh-TW": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "ja": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "de": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      }
+    },
+    "getter": {
+      "zh": {
+        "get": "function",
+        "enumerable": true,
+        "configurable": true
+      },
+      "zh-TW": {
+        "get": "function",
+        "enumerable": true,
+        "configurable": true
+      },
+      "ja": {
+        "get": "function",
+        "enumerable": true,
+        "configurable": true
+      },
+      "de": {
+        "get": "function",
+        "enumerable": true,
+        "configurable": true
+      }
+    }
+  },
+  "afterRealKernelAndBuiltinStrings": {
+    "zh": {
+      "get": "undefined",
+      "enumerable": true,
+      "configurable": true,
+      "writable": true
+    },
+    "zh-TW": {
+      "get": "undefined",
+      "enumerable": true,
+      "configurable": true,
+      "writable": true
+    },
+    "ja": {
+      "get": "undefined",
+      "enumerable": true,
+      "configurable": true,
+      "writable": true
+    },
+    "de": {
+      "get": "undefined",
+      "enumerable": true,
+      "configurable": true,
+      "writable": true
+    }
+  },
+  "lexiconSHA256": "1cafe587a550dc41bca446d65ebd0ff7e57d198791899c1871634f8f456290c0",
+  "commonOperationsSHA256": "4d3ed5d4f4e7c0450fd08ebddc0b56e8a59047b9f95e3ca3265f41745d55c082",
+  "checks": {
+    "allWordsAndOrderingEqual": true,
+    "commonObjectOperationsEqual": true,
+    "synchronousFiveLanguageSwitchesEqual": true,
+    "duplicateDetectionEqual": true,
+    "allFourLanguagesMaterializedBeforeApp": true,
+    "initialDescriptorsDiffer": true
+  },
+  "duplicateErrors": [
+    "[magpie] zh \"Asking {host} to update the container…\" is said twice"
+  ],
+  "proxyStructuredClone": {
+    "plain": {
+      "hello": "world"
+    },
+    "proxyError": "DataCloneError"
+  }
+}

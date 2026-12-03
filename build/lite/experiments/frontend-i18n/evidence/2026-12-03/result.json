@@ -1,0 +1,3319 @@
+{
+  "complete": true,
+  "scope": "full packaged Providers page in fresh headless Chromium; browser descendants and private crashpad helpers, Node controller excluded",
+  "sourcePreparationSHA256": "a51979fa10992a4beba1effc59ba2186c8c041d451b9c5bce8224303041004d5",
+  "sourcePreparation": {
+    "head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+    "sourcePins": {
+      "upstream": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+      "zip": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+      "files": {
+        "internal/gui/assets/i18n.js": "b0dd0e3c6be29f22284829123e21b30754e4760cd885c5369f8cc2eff16d157e",
+        "internal/gui/assets/kernel.js": "27229ec6064198964bca0bca66ac0059e09646ef9243adefe8677df402b5fa46",
+        "internal/gui/assets/index.html": "b19a613d024ca825480f75b1174d0abe7bfb933776b2c6a53034f53778e962bc",
+        "build/lite/package-browser.test.cjs": "ec5ba5fe48f2a71f9c8e3347a67ec86524e7ce159a8760b3f2b056427783850b",
+        "internal/gui/assets/plugins/sessions/i18n.js": "9b88b35d55ea3982f6ca402fba4e4a238e372ff20eee5eacb05415cab67f7ea4",
+        "internal/gui/assets/plugins/library/i18n.js": "b792d0a8a3da5f4e9e24e3f2995974ddeb04c28eb8bdc8a15264e87007616c36",
+        "internal/gui/assets/plugins/routing/i18n.js": "b624c66552285ca5c9620b939ba20cd181b96b0cdf3d5c994be5ffc8552114dc",
+        "internal/gui/assets/plugins/usage/i18n.js": "0a8b9691a90c16f1ff5c0a958a3f69e82ab68acbfa7e0d7cd914d444bd790ecc",
+        "internal/gui/assets/plugins/redact/i18n.js": "02bc8bd96143f0fc3f159387c2c511a1a29c4b6af43a4eef09c4ba6d6d826c14",
+        "internal/gui/assets/plugins/otel/i18n.js": "3351d53ce34a251099a2f3e2099a523d26b36a381a2b8868e4b4cfa41347a255"
+      }
+    },
+    "prototype": "first language access replaces its accessor with an ordinary data property and ordinary parsed dictionary",
+    "core": {
+      "zh": {
+        "plain": true,
+        "strings": true,
+        "keys": 6005
+      },
+      "zh-TW": {
+        "plain": true,
+        "strings": true,
+        "keys": 6005
+      },
+      "ja": {
+        "plain": true,
+        "strings": true,
+        "keys": 6005
+      },
+      "de": {
+        "plain": true,
+        "strings": true,
+        "keys": 6005
+      }
+    },
+    "plugins": [
+      "plugins/sessions/i18n.js",
+      "plugins/library/i18n.js",
+      "plugins/routing/i18n.js",
+      "plugins/usage/i18n.js",
+      "plugins/redact/i18n.js",
+      "plugins/otel/i18n.js"
+    ],
+    "raw": {
+      "bytes": 2888080,
+      "sha256": "b0dd0e3c6be29f22284829123e21b30754e4760cd885c5369f8cc2eff16d157e"
+    },
+    "getter": {
+      "bytes": 2838155,
+      "sha256": "15a0b61d1d30148b736d9ae1b1698e56bee62bdabde10143c7a9a2630f27eee6"
+    },
+    "initialDescriptors": {
+      "raw": {
+        "zh": {
+          "get": "undefined",
+          "enumerable": true,
+          "configurable": true,
+          "writable": true
+        },
+        "zh-TW": {
+          "get": "undefined",
+          "enumerable": true,
+          "configurable": true,
+          "writable": true
+        },
+        "ja": {
+          "get": "undefined",
+          "enumerable": true,
+          "configurable": true,
+          "writable": true
+        },
+        "de": {
+          "get": "undefined",
+          "enumerable": true,
+          "configurable": true,
+          "writable": true
+        }
+      },
+      "getter": {
+        "zh": {
+          "get": "function",
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "get": "function",
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "get": "function",
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "get": "function",
+          "enumerable": true,
+          "configurable": true
+        }
+      }
+    },
+    "afterRealKernelAndBuiltinStrings": {
+      "zh": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "zh-TW": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "ja": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      },
+      "de": {
+        "get": "undefined",
+        "enumerable": true,
+        "configurable": true,
+        "writable": true
+      }
+    },
+    "lexiconSHA256": "1cafe587a550dc41bca446d65ebd0ff7e57d198791899c1871634f8f456290c0",
+    "commonOperationsSHA256": "4d3ed5d4f4e7c0450fd08ebddc0b56e8a59047b9f95e3ca3265f41745d55c082",
+    "checks": {
+      "allWordsAndOrderingEqual": true,
+      "commonObjectOperationsEqual": true,
+      "synchronousFiveLanguageSwitchesEqual": true,
+      "duplicateDetectionEqual": true,
+      "allFourLanguagesMaterializedBeforeApp": true,
+      "initialDescriptorsDiffer": true
+    },
+    "duplicateErrors": [
+      "[magpie] zh \"Asking {host} to update the container…\" is said twice"
+    ],
+    "proxyStructuredClone": {
+      "plain": {
+        "hello": "world"
+      },
+      "proxyError": "DataCloneError"
+    }
+  },
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "playwright": "1.62.1",
+  "forcedGCPolicy": "natural PSS first; forced-GC retained JS heap diagnostic separately",
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "readyMS": 1362.1972159999998,
+      "root": 359609,
+      "rootBirth": "4833611",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359609,
+              "birth": "4833611",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99015680,
+              "rssBytes": 139792384
+            },
+            {
+              "pid": 359624,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359626,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 359629,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359630,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359652,
+              "birth": "4833657",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35304448,
+              "rssBytes": 56057856
+            },
+            {
+              "pid": 359654,
+              "birth": "4833658",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30722048,
+              "rssBytes": 64163840
+            },
+            {
+              "pid": 359663,
+              "birth": "4833662",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6187008,
+              "rssBytes": 23691264
+            },
+            {
+              "pid": 359701,
+              "birth": "4833699",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59943936,
+              "rssBytes": 95780864
+            },
+            {
+              "pid": 359712,
+              "birth": "4833704",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12442624,
+              "rssBytes": 35520512
+            },
+            {
+              "pid": 359714,
+              "birth": "4833705",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88935424,
+              "rssBytes": 130097152
+            }
+          ],
+          "pssBytes": 363062272,
+          "rssBytes": 653516800,
+          "javascript": {
+            "usedSize": 8723240,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7725624,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359609,
+              "birth": "4833611",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99019776,
+              "rssBytes": 139796480
+            },
+            {
+              "pid": 359624,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359626,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 359629,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359630,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359652,
+              "birth": "4833657",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35304448,
+              "rssBytes": 56057856
+            },
+            {
+              "pid": 359654,
+              "birth": "4833658",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30722048,
+              "rssBytes": 64163840
+            },
+            {
+              "pid": 359663,
+              "birth": "4833662",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6187008,
+              "rssBytes": 23691264
+            },
+            {
+              "pid": 359701,
+              "birth": "4833699",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59950080,
+              "rssBytes": 95789056
+            },
+            {
+              "pid": 359712,
+              "birth": "4833704",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12442624,
+              "rssBytes": 35520512
+            },
+            {
+              "pid": 359714,
+              "birth": "4833705",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88945664,
+              "rssBytes": 130109440
+            }
+          ],
+          "pssBytes": 363082752,
+          "rssBytes": 653541376,
+          "javascript": {
+            "usedSize": 8723240,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7725624,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359609,
+              "birth": "4833611",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99710976,
+              "rssBytes": 140500992
+            },
+            {
+              "pid": 359624,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359626,
+              "birth": "4833617",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 359629,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359630,
+              "birth": "4833617",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359652,
+              "birth": "4833657",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35302400,
+              "rssBytes": 56057856
+            },
+            {
+              "pid": 359654,
+              "birth": "4833658",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30752768,
+              "rssBytes": 64204800
+            },
+            {
+              "pid": 359663,
+              "birth": "4833662",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6185984,
+              "rssBytes": 23691264
+            },
+            {
+              "pid": 359701,
+              "birth": "4833699",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59950080,
+              "rssBytes": 95789056
+            },
+            {
+              "pid": 359712,
+              "birth": "4833704",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12441600,
+              "rssBytes": 35520512
+            },
+            {
+              "pid": 359714,
+              "birth": "4833705",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88944640,
+              "rssBytes": 130109440
+            }
+          ],
+          "pssBytes": 363799552,
+          "rssBytes": 654286848,
+          "javascript": {
+            "usedSize": 8723240,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7725624,
+            "backingStorageSize": 7433197
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7425620,
+        "totalSize": 8257536,
+        "embedderHeapUsedSize": 3446616,
+        "backingStorageSize": 7423365
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/updatetrust.js",
+        "/api/plugins/updates",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    },
+    {
+      "trial": 1,
+      "mode": "getter",
+      "readyMS": 955.8906060000008,
+      "root": 359743,
+      "rootBirth": "4834246",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359743,
+              "birth": "4834246",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99850240,
+              "rssBytes": 140832768
+            },
+            {
+              "pid": 359758,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359761,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359763,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 359764,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359785,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35417088,
+              "rssBytes": 56320000
+            },
+            {
+              "pid": 359788,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31001600,
+              "rssBytes": 64425984
+            },
+            {
+              "pid": 359804,
+              "birth": "4834291",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6191104,
+              "rssBytes": 23695360
+            },
+            {
+              "pid": 359839,
+              "birth": "4834315",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59997184,
+              "rssBytes": 95805440
+            },
+            {
+              "pid": 359850,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12462080,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 359851,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 95998976,
+              "rssBytes": 137134080
+            }
+          ],
+          "pssBytes": 371421184,
+          "rssBytes": 662130688,
+          "javascript": {
+            "usedSize": 12808696,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7743328,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359743,
+              "birth": "4834246",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100537344,
+              "rssBytes": 141533184
+            },
+            {
+              "pid": 359758,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359761,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359763,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 359764,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359785,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35415040,
+              "rssBytes": 56320000
+            },
+            {
+              "pid": 359788,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31028224,
+              "rssBytes": 64462848
+            },
+            {
+              "pid": 359804,
+              "birth": "4834291",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6190080,
+              "rssBytes": 23695360
+            },
+            {
+              "pid": 359839,
+              "birth": "4834315",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59996160,
+              "rssBytes": 95805440
+            },
+            {
+              "pid": 359850,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12462080,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 359851,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 96011264,
+              "rssBytes": 137146368
+            }
+          ],
+          "pssBytes": 372143104,
+          "rssBytes": 662880256,
+          "javascript": {
+            "usedSize": 12808696,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7743328,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359743,
+              "birth": "4834246",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100545536,
+              "rssBytes": 141541376
+            },
+            {
+              "pid": 359758,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359761,
+              "birth": "4834253",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359763,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 359764,
+              "birth": "4834253",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359785,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35415040,
+              "rssBytes": 56320000
+            },
+            {
+              "pid": 359788,
+              "birth": "4834288",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31028224,
+              "rssBytes": 64462848
+            },
+            {
+              "pid": 359804,
+              "birth": "4834291",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6190080,
+              "rssBytes": 23695360
+            },
+            {
+              "pid": 359839,
+              "birth": "4834315",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60002304,
+              "rssBytes": 95813632
+            },
+            {
+              "pid": 359850,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12462080,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 359851,
+              "birth": "4834318",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 96009216,
+              "rssBytes": 137146368
+            }
+          ],
+          "pssBytes": 372155392,
+          "rssBytes": 662896640,
+          "javascript": {
+            "usedSize": 12808696,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7743328,
+            "backingStorageSize": 7383263
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7462616,
+        "totalSize": 7995392,
+        "embedderHeapUsedSize": 3461424,
+        "backingStorageSize": 7373431
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/updatetrust.js",
+        "/api/plugins/updates",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    },
+    {
+      "trial": 2,
+      "mode": "getter",
+      "readyMS": 1081.626811,
+      "root": 359884,
+      "rootBirth": "4834832",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359884,
+              "birth": "4834832",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100336640,
+              "rssBytes": 141406208
+            },
+            {
+              "pid": 359899,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359902,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359904,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16686080,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359905,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359927,
+              "birth": "4834880",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35526656,
+              "rssBytes": 56512512
+            },
+            {
+              "pid": 359929,
+              "birth": "4834881",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30816256,
+              "rssBytes": 64307200
+            },
+            {
+              "pid": 359945,
+              "birth": "4834884",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6198272,
+              "rssBytes": 23699456
+            },
+            {
+              "pid": 359977,
+              "birth": "4834911",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60131328,
+              "rssBytes": 95965184
+            },
+            {
+              "pid": 359988,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12455936,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 359989,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 93214720,
+              "rssBytes": 134348800
+            }
+          ],
+          "pssBytes": 369177600,
+          "rssBytes": 660148224,
+          "javascript": {
+            "usedSize": 12843056,
+            "totalSize": 19812352,
+            "embedderHeapUsedSize": 7716352,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359884,
+              "birth": "4834832",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100336640,
+              "rssBytes": 141406208
+            },
+            {
+              "pid": 359899,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359902,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359904,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16686080,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359905,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359927,
+              "birth": "4834880",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35526656,
+              "rssBytes": 56512512
+            },
+            {
+              "pid": 359929,
+              "birth": "4834881",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30816256,
+              "rssBytes": 64307200
+            },
+            {
+              "pid": 359945,
+              "birth": "4834884",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6198272,
+              "rssBytes": 23699456
+            },
+            {
+              "pid": 359977,
+              "birth": "4834911",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60131328,
+              "rssBytes": 95965184
+            },
+            {
+              "pid": 359988,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12455936,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 359989,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 93227008,
+              "rssBytes": 134361088
+            }
+          ],
+          "pssBytes": 369189888,
+          "rssBytes": 660160512,
+          "javascript": {
+            "usedSize": 12843056,
+            "totalSize": 19812352,
+            "embedderHeapUsedSize": 7716352,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 359884,
+              "birth": "4834832",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100344832,
+              "rssBytes": 141414400
+            },
+            {
+              "pid": 359899,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 359902,
+              "birth": "4834839",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 736256,
+              "rssBytes": 1753088
+            },
+            {
+              "pid": 359904,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16686080,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 359905,
+              "birth": "4834839",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 359927,
+              "birth": "4834880",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35526656,
+              "rssBytes": 56512512
+            },
+            {
+              "pid": 359929,
+              "birth": "4834881",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30816256,
+              "rssBytes": 64307200
+            },
+            {
+              "pid": 359945,
+              "birth": "4834884",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6198272,
+              "rssBytes": 23699456
+            },
+            {
+              "pid": 359977,
+              "birth": "4834911",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60137472,
+              "rssBytes": 95973376
+            },
+            {
+              "pid": 359988,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12455936,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 359989,
+              "birth": "4834913",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 93224960,
+              "rssBytes": 134361088
+            }
+          ],
+          "pssBytes": 369202176,
+          "rssBytes": 660176896,
+          "javascript": {
+            "usedSize": 12843056,
+            "totalSize": 19812352,
+            "embedderHeapUsedSize": 7716352,
+            "backingStorageSize": 7383263
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7479728,
+        "totalSize": 7995392,
+        "embedderHeapUsedSize": 3448448,
+        "backingStorageSize": 7373431
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/updatetrust.js",
+        "/api/plugins/updates",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    },
+    {
+      "trial": 2,
+      "mode": "raw",
+      "readyMS": 839.5983659999984,
+      "root": 360019,
+      "rootBirth": "4835428",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360019,
+              "birth": "4835428",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99701760,
+              "rssBytes": 140660736
+            },
+            {
+              "pid": 360034,
+              "birth": "4835433",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 899072,
+              "rssBytes": 2064384
+            },
+            {
+              "pid": 360037,
+              "birth": "4835434",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 742400,
+              "rssBytes": 1761280
+            },
+            {
+              "pid": 360039,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360040,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12175360,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360062,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35519488,
+              "rssBytes": 56492032
+            },
+            {
+              "pid": 360063,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30669824,
+              "rssBytes": 64102400
+            },
+            {
+              "pid": 360073,
+              "birth": "4835487",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6214656,
+              "rssBytes": 23728128
+            },
+            {
+              "pid": 360115,
+              "birth": "4835512",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60304384,
+              "rssBytes": 96149504
+            },
+            {
+              "pid": 360126,
+              "birth": "4835515",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12448768,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 360135,
+              "birth": "4835516",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 89198592,
+              "rssBytes": 130347008
+            }
+          ],
+          "pssBytes": 364565504,
+          "rssBytes": 655405056,
+          "javascript": {
+            "usedSize": 8714072,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7716280,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360019,
+              "birth": "4835428",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100389888,
+              "rssBytes": 141361152
+            },
+            {
+              "pid": 360034,
+              "birth": "4835433",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 899072,
+              "rssBytes": 2064384
+            },
+            {
+              "pid": 360037,
+              "birth": "4835434",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 742400,
+              "rssBytes": 1761280
+            },
+            {
+              "pid": 360039,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360040,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12175360,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360062,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35517440,
+              "rssBytes": 56492032
+            },
+            {
+              "pid": 360063,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30700544,
+              "rssBytes": 64143360
+            },
+            {
+              "pid": 360073,
+              "birth": "4835487",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6213632,
+              "rssBytes": 23728128
+            },
+            {
+              "pid": 360115,
+              "birth": "4835512",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60303360,
+              "rssBytes": 96149504
+            },
+            {
+              "pid": 360126,
+              "birth": "4835515",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12448768,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 360135,
+              "birth": "4835516",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 89210880,
+              "rssBytes": 130359296
+            }
+          ],
+          "pssBytes": 365292544,
+          "rssBytes": 656158720,
+          "javascript": {
+            "usedSize": 8714072,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7716280,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360019,
+              "birth": "4835428",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100389888,
+              "rssBytes": 141361152
+            },
+            {
+              "pid": 360034,
+              "birth": "4835433",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 899072,
+              "rssBytes": 2064384
+            },
+            {
+              "pid": 360037,
+              "birth": "4835434",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 742400,
+              "rssBytes": 1761280
+            },
+            {
+              "pid": 360039,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360040,
+              "birth": "4835434",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12175360,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360062,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35517440,
+              "rssBytes": 56492032
+            },
+            {
+              "pid": 360063,
+              "birth": "4835483",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30700544,
+              "rssBytes": 64143360
+            },
+            {
+              "pid": 360073,
+              "birth": "4835487",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6213632,
+              "rssBytes": 23728128
+            },
+            {
+              "pid": 360115,
+              "birth": "4835512",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60303360,
+              "rssBytes": 96149504
+            },
+            {
+              "pid": 360126,
+              "birth": "4835515",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12448768,
+              "rssBytes": 35512320
+            },
+            {
+              "pid": 360135,
+              "birth": "4835516",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 89210880,
+              "rssBytes": 130359296
+            }
+          ],
+          "pssBytes": 365292544,
+          "rssBytes": 656158720,
+          "javascript": {
+            "usedSize": 8714072,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7716280,
+            "backingStorageSize": 7433197
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7425620,
+        "totalSize": 8257536,
+        "embedderHeapUsedSize": 3448792,
+        "backingStorageSize": 7423365
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/updatetrust.js",
+        "/api/plugins/updates",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    },
+    {
+      "trial": 3,
+      "mode": "raw",
+      "readyMS": 1269.8491630000026,
+      "root": 360236,
+      "rootBirth": "4836001",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360236,
+              "birth": "4836001",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99361792,
+              "rssBytes": 140353536
+            },
+            {
+              "pid": 360251,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360254,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360255,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 360256,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360278,
+              "birth": "4836045",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35448832,
+              "rssBytes": 56356864
+            },
+            {
+              "pid": 360282,
+              "birth": "4836046",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30965760,
+              "rssBytes": 64393216
+            },
+            {
+              "pid": 360296,
+              "birth": "4836049",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6220800,
+              "rssBytes": 23748608
+            },
+            {
+              "pid": 360329,
+              "birth": "4836072",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59896832,
+              "rssBytes": 95707136
+            },
+            {
+              "pid": 360340,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12464128,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 360342,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88844288,
+              "rssBytes": 129925120
+            }
+          ],
+          "pssBytes": 363717632,
+          "rssBytes": 654417920,
+          "javascript": {
+            "usedSize": 8768288,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7678488,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360236,
+              "birth": "4836001",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 99365888,
+              "rssBytes": 140357632
+            },
+            {
+              "pid": 360251,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360254,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360255,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 360256,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360278,
+              "birth": "4836045",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35448832,
+              "rssBytes": 56356864
+            },
+            {
+              "pid": 360282,
+              "birth": "4836046",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30949376,
+              "rssBytes": 64376832
+            },
+            {
+              "pid": 360296,
+              "birth": "4836049",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6220800,
+              "rssBytes": 23748608
+            },
+            {
+              "pid": 360329,
+              "birth": "4836072",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59902976,
+              "rssBytes": 95715328
+            },
+            {
+              "pid": 360340,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12464128,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 360342,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88854528,
+              "rssBytes": 129937408
+            }
+          ],
+          "pssBytes": 363721728,
+          "rssBytes": 654426112,
+          "javascript": {
+            "usedSize": 8768288,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7678488,
+            "backingStorageSize": 7433197
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360236,
+              "birth": "4836001",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100065280,
+              "rssBytes": 141070336
+            },
+            {
+              "pid": 360251,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 903168,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360254,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16691200,
+              "rssBytes": 52293632
+            },
+            {
+              "pid": 360255,
+              "birth": "4836006",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 746496,
+              "rssBytes": 1765376
+            },
+            {
+              "pid": 360256,
+              "birth": "4836006",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12174336,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360278,
+              "birth": "4836045",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35446784,
+              "rssBytes": 56356864
+            },
+            {
+              "pid": 360282,
+              "birth": "4836046",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 30988288,
+              "rssBytes": 64425984
+            },
+            {
+              "pid": 360296,
+              "birth": "4836049",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6219776,
+              "rssBytes": 23748608
+            },
+            {
+              "pid": 360329,
+              "birth": "4836072",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 59902976,
+              "rssBytes": 95715328
+            },
+            {
+              "pid": 360340,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12463104,
+              "rssBytes": 35516416
+            },
+            {
+              "pid": 360342,
+              "birth": "4836074",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 88853504,
+              "rssBytes": 129937408
+            }
+          ],
+          "pssBytes": 364454912,
+          "rssBytes": 655187968,
+          "javascript": {
+            "usedSize": 8768288,
+            "totalSize": 12713984,
+            "embedderHeapUsedSize": 7678488,
+            "backingStorageSize": 7433197
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7435832,
+        "totalSize": 7995392,
+        "embedderHeapUsedSize": 3428752,
+        "backingStorageSize": 7423365
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/api/plugins/updates",
+        "/updatetrust.js",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    },
+    {
+      "trial": 3,
+      "mode": "getter",
+      "readyMS": 983.6282589999973,
+      "root": 360371,
+      "rootBirth": "4836620",
+      "descriptors": {
+        "zh": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "zh-TW": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "ja": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        "de": {
+          "getter": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      },
+      "natural": [
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360371,
+              "birth": "4836620",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100008960,
+              "rssBytes": 141025280
+            },
+            {
+              "pid": 360386,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360388,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 740352,
+              "rssBytes": 1757184
+            },
+            {
+              "pid": 360391,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360392,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 360413,
+              "birth": "4836665",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35464192,
+              "rssBytes": 56418304
+            },
+            {
+              "pid": 360416,
+              "birth": "4836666",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31010816,
+              "rssBytes": 64434176
+            },
+            {
+              "pid": 360431,
+              "birth": "4836669",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6197248,
+              "rssBytes": 23707648
+            },
+            {
+              "pid": 360464,
+              "birth": "4836692",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60147712,
+              "rssBytes": 95952896
+            },
+            {
+              "pid": 360475,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12435456,
+              "rssBytes": 35491840
+            },
+            {
+              "pid": 360476,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 96367616,
+              "rssBytes": 137461760
+            }
+          ],
+          "pssBytes": 372134912,
+          "rssBytes": 662892544,
+          "javascript": {
+            "usedSize": 12821112,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7719008,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360371,
+              "birth": "4836620",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100692992,
+              "rssBytes": 141721600
+            },
+            {
+              "pid": 360386,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360388,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 740352,
+              "rssBytes": 1757184
+            },
+            {
+              "pid": 360391,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360392,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 360413,
+              "birth": "4836665",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35462144,
+              "rssBytes": 56418304
+            },
+            {
+              "pid": 360416,
+              "birth": "4836666",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31036416,
+              "rssBytes": 64471040
+            },
+            {
+              "pid": 360431,
+              "birth": "4836669",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6196224,
+              "rssBytes": 23707648
+            },
+            {
+              "pid": 360464,
+              "birth": "4836692",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60146688,
+              "rssBytes": 95952896
+            },
+            {
+              "pid": 360475,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12435456,
+              "rssBytes": 35491840
+            },
+            {
+              "pid": 360476,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 96384000,
+              "rssBytes": 137478144
+            }
+          ],
+          "pssBytes": 372856832,
+          "rssBytes": 663642112,
+          "javascript": {
+            "usedSize": 12821112,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7719008,
+            "backingStorageSize": 7383263
+          }
+        },
+        {
+          "attempt": 0,
+          "processes": [
+            {
+              "pid": 360371,
+              "birth": "4836620",
+              "role": "browser",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 100701184,
+              "rssBytes": 141729792
+            },
+            {
+              "pid": 360386,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 905216,
+              "rssBytes": 2068480
+            },
+            {
+              "pid": 360388,
+              "birth": "4836626",
+              "role": "crashpad",
+              "image": "/usr/lib/chromium/chrome_crashpad_handler",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 740352,
+              "rssBytes": 1757184
+            },
+            {
+              "pid": 360391,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 16687104,
+              "rssBytes": 52289536
+            },
+            {
+              "pid": 360392,
+              "birth": "4836626",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12170240,
+              "rssBytes": 52285440
+            },
+            {
+              "pid": 360413,
+              "birth": "4836665",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 35462144,
+              "rssBytes": 56418304
+            },
+            {
+              "pid": 360416,
+              "birth": "4836666",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 31036416,
+              "rssBytes": 64471040
+            },
+            {
+              "pid": 360431,
+              "birth": "4836669",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 6196224,
+              "rssBytes": 23707648
+            },
+            {
+              "pid": 360464,
+              "birth": "4836692",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 60152832,
+              "rssBytes": 95961088
+            },
+            {
+              "pid": 360475,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 12435456,
+              "rssBytes": 35491840
+            },
+            {
+              "pid": 360476,
+              "birth": "4836695",
+              "role": "child",
+              "image": "/usr/lib/chromium/chromium",
+              "imageDevice": 27,
+              "imageInode": 9223372036855101000,
+              "pssBytes": 96381952,
+              "rssBytes": 137478144
+            }
+          ],
+          "pssBytes": 372869120,
+          "rssBytes": 663658496,
+          "javascript": {
+            "usedSize": 12821112,
+            "totalSize": 19288064,
+            "embedderHeapUsedSize": 7719008,
+            "backingStorageSize": 7383263
+          }
+        }
+      ],
+      "retainedHeapAfterForcedGC": {
+        "usedSize": 7470744,
+        "totalSize": 7995392,
+        "embedderHeapUsedSize": 3442768,
+        "backingStorageSize": 7373431
+      },
+      "switches": [
+        {
+          "requested": "en",
+          "locale": "en",
+          "html": "en",
+          "providers": "Providers",
+          "text": "＋ Add provider"
+        },
+        {
+          "requested": "zh",
+          "locale": "zh",
+          "html": "zh-CN",
+          "providers": "供应商",
+          "text": "＋ 添加供应商"
+        },
+        {
+          "requested": "zh-TW",
+          "locale": "zh-TW",
+          "html": "zh-TW",
+          "providers": "供應商",
+          "text": "＋ 新增供應商"
+        },
+        {
+          "requested": "ja",
+          "locale": "ja",
+          "html": "ja-JP",
+          "providers": "プロバイダ",
+          "text": "＋ プロバイダを追加"
+        },
+        {
+          "requested": "de",
+          "locale": "de",
+          "html": "de-DE",
+          "providers": "Anbieter",
+          "text": "＋ Anbieter hinzufügen"
+        }
+      ],
+      "requests": [
+        "/",
+        "/boot.js",
+        "/theme.js",
+        "/omarchy.js",
+        "/app.css",
+        "/plugins/routing/routing.css",
+        "/plugins/library/library.css",
+        "/plugins.css",
+        "/plugins/sessions/sessions.css",
+        "/plugins/redact/redact.css",
+        "/context.css",
+        "/omarchy.css",
+        "/compat.js",
+        "/webzoom.js",
+        "/layout.js",
+        "/fonts.js",
+        "/i18n.js",
+        "/kernel.js",
+        "/plugins/gateway/keys.js",
+        "/plugins/gateway/client.js",
+        "/plugins/sessions/i18n.js",
+        "/plugins/sessions/client.js",
+        "/plugins/library/i18n.js",
+        "/plugins/library/artifacts.js",
+        "/plugins/library/client.js",
+        "/plugins/routing/i18n.js",
+        "/plugins/routing/client.js",
+        "/plugins/usage/i18n.js",
+        "/plugins/usage/client.js",
+        "/plugins/redact/i18n.js",
+        "/plugins/redact/client.js",
+        "/plugins/otel/i18n.js",
+        "/purposes.js",
+        "/app.js",
+        "/plugins.js",
+        "/pluginpages.js",
+        "/context.js",
+        "/plugins/usage/page.js",
+        "/plugins/redact/page.js",
+        "/plugins/redact/demo.js",
+        "/plugins/otel/page.js",
+        "/plugins/gateway/settings.js",
+        "/plugins/search/settings.js",
+        "/plugins/library/panelart.js",
+        "/plugins/routing/settings.js",
+        "/plugins/sessions/settings.js",
+        "/plugins/redact/settings.js",
+        "/start.js",
+        "/settingshints.js",
+        "/backforward.js",
+        "/plugindot.js",
+        "/pluginmd.js",
+        "/api/plugin-panels",
+        "/api/plugin-pages",
+        "/api/providers",
+        "/api/state",
+        "/api/usage/quotas/history",
+        "/api/usage/quotas",
+        "/updatetrust.js",
+        "/api/plugins/updates",
+        "/api/groups",
+        "/api/gateway/trace",
+        "/pasteread.js",
+        "/advgroups.js",
+        "/provlimits.js",
+        "/api/agents/cli",
+        "/api/plugins/agents",
+        "/api/agents/install",
+        "/api/usage/checkins/off",
+        "/icons/favicon.svg",
+        "/modelorder.js",
+        "/accountsbox.js",
+        "/provcombo.js",
+        "/api/groups/savings",
+        "/api/update",
+        "/api/whatsnew"
+      ],
+      "pageErrors": []
+    }
+  ]
+}

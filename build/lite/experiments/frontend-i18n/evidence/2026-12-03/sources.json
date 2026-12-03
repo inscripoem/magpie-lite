@@ -1,0 +1,14 @@
+{
+  "experiment_source_sha256": {
+    "README.md": "8d20679cd88256a7acca25ecb51578184c866a98c268029f2df827faa9614348",
+    "source-pins.json": "3905dba03e5d62d4855f42a7ecb7793e677f2aaedd5fe6a7a6364bec89e88cd6",
+    "measure.cjs": "a0f90e359431f87cf2dca6119e29b84eb61f5cfd81d7aa2fb18921ad8f3e2dfb",
+    "summarize.py": "09e0181958f37e76750f6ec31cbfb94ddd121ef57ca2a862889e947abc634c5a",
+    "prepare.cjs": "e81786fc26e3cce3731152bc8fd825519e7d0717d7e0e97442b7394dfd2bb284",
+    "lazy-language.js.inc": "e165eb376c27981437720d451e41c62e03c9f33676f0166a89c5f12b05a8e2fd"
+  },
+  "measured_script_sha256": "9b9dd61a09f4128d70b0ea4b585b76748e21c3ae2173989c90b27aa288e26a36",
+  "host_platform": "Linux amd64",
+  "node": "v24.22.3",
+  "measured_source_note": "Current measure.cjs differs only by the post-measurement missing-root cleanup guard; actual executed file is preserved separately."
+}
