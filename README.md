@@ -1,7 +1,7 @@
 > **Magpie Lite（开发中）**：以与 Magpie 完全兼容为硬约束，优化整个运行时的资源占用。
-> 当前采用追踪上游的小差异发行版；是否局部用 Rust 重写由兼容验证与实测收益决定。
+> 当前可运行版本仍基于上游 Go 和 Bun；Rust 网关正在开发，替换须通过兼容性和资源验证。
 > 尚未完成三平台与全部插件验收，不宣称已实现完整兼容或 super lightweight。
-> [战略与同类项目调研](docs/lite-strategy.md) · [构建、验证和上游维护](docs/lite-development.md)
+> [开发交接与后续任务](docs/lite-handoff.md) · [战略与同类项目调研](docs/lite-strategy.md) · [构建、验证和上游维护](docs/lite-development.md)
 >
 > 以下保留上游文档；其中安装、发布和更新链接指向原版 Magpie。
 

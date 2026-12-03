@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "action": "run",
+  "pins": {
+    "go": "362b4683bee4964a23abb4a5d621a93e7ba721ca611620fe702411ca380163e1",
+    "rust": "4896d6059449cc32aaae576a760b8f2436b51e7d9522b2af66f8f7868c593e85",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "rust_host": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f"
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "mode": "go",
+      "file": "01-go/load.json"
+    },
+    {
+      "pair": 1,
+      "mode": "rust",
+      "file": "01-rust/load.json"
+    },
+    {
+      "pair": 2,
+      "mode": "rust",
+      "file": "02-rust/load.json"
+    },
+    {
+      "pair": 2,
+      "mode": "go",
+      "file": "02-go/load.json"
+    },
+    {
+      "pair": 3,
+      "mode": "go",
+      "file": "03-go/load.json"
+    },
+    {
+      "pair": 3,
+      "mode": "rust",
+      "file": "03-rust/load.json"
+    },
+    {
+      "pair": 4,
+      "mode": "rust",
+      "file": "04-rust/load.json"
+    },
+    {
+      "pair": 4,
+      "mode": "go",
+      "file": "04-go/load.json"
+    },
+    {
+      "pair": 5,
+      "mode": "go",
+      "file": "05-go/load.json"
+    },
+    {
+      "pair": 5,
+      "mode": "rust",
+      "file": "05-rust/load.json"
+    }
+  ]
+}

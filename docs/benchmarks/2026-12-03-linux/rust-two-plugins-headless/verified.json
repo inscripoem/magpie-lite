@@ -1,0 +1,480 @@
+{
+  "status": "passed",
+  "kind": "five-pair-measured",
+  "runs": [
+    {
+      "mode": "go",
+      "rootPID": 392273,
+      "actualBunPID": 392287,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60380.419225503,
+          "end": 60381.009893292,
+          "samples": 5,
+          "maxSampleStartGapSeconds": 0.13773597100225743,
+          "maxSnapshotDurationSeconds": 0.03760688799957279
+        },
+        "warmup": {
+          "begin": 60381.009893292,
+          "end": 60382.695271272,
+          "samples": 13,
+          "maxSampleStartGapSeconds": 0.15189732799626654,
+          "maxSnapshotDurationSeconds": 0.05177560599986464
+        },
+        "idle": {
+          "begin": 60382.695271272,
+          "end": 60384.69550908,
+          "samples": 16,
+          "maxSampleStartGapSeconds": 0.13440865699521964,
+          "maxSnapshotDurationSeconds": 0.03420007599925157
+        },
+        "load": {
+          "begin": 60384.69550908,
+          "end": 60389.64360696,
+          "samples": 27,
+          "maxSampleStartGapSeconds": 0.44514301900198916,
+          "maxSnapshotDurationSeconds": 0.3450068559977808
+        },
+        "rest": {
+          "begin": 60389.64360696,
+          "end": 60390.650177207,
+          "samples": 7,
+          "maxSampleStartGapSeconds": 0.13972376300080214,
+          "maxSnapshotDurationSeconds": 0.03506070299772546
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "rust",
+      "rootPID": 392456,
+      "actualBunPID": 392458,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60391.024615283,
+          "end": 60391.188798692,
+          "samples": 2,
+          "maxSampleStartGapSeconds": 0.12103879800270079,
+          "maxSnapshotDurationSeconds": 0.022521120998135302
+        },
+        "warmup": {
+          "begin": 60391.188798692,
+          "end": 60391.392736401,
+          "samples": 1,
+          "maxSampleStartGapSeconds": 0.12423274500179105,
+          "maxSnapshotDurationSeconds": 0.08421307300159242
+        },
+        "idle": {
+          "begin": 60391.392736401,
+          "end": 60393.393942362,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 0.22630380000191508,
+          "maxSnapshotDurationSeconds": 0.12459150000358932
+        },
+        "load": {
+          "begin": 60393.393942362,
+          "end": 60397.150839937,
+          "samples": 14,
+          "maxSampleStartGapSeconds": 0.962783696995757,
+          "maxSnapshotDurationSeconds": 0.8626757679958246
+        },
+        "rest": {
+          "begin": 60397.150839937,
+          "end": 60398.151983354,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.12776731299527455,
+          "maxSnapshotDurationSeconds": 0.027591973994276486
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "rust",
+      "rootPID": 392591,
+      "actualBunPID": 392593,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60398.424513607,
+          "end": 60399.076791748,
+          "samples": 4,
+          "maxSampleStartGapSeconds": 0.2450423390037031,
+          "maxSnapshotDurationSeconds": 0.14340099900437053
+        },
+        "warmup": {
+          "begin": 60399.076791748,
+          "end": 60399.296163697,
+          "samples": 2,
+          "maxSampleStartGapSeconds": 0.1814552409996395,
+          "maxSnapshotDurationSeconds": 0.08032791900041047
+        },
+        "idle": {
+          "begin": 60399.296163697,
+          "end": 60401.298980897,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 0.22566967800230486,
+          "maxSnapshotDurationSeconds": 0.12472256799810566
+        },
+        "load": {
+          "begin": 60401.298980897,
+          "end": 60405.168535499,
+          "samples": 16,
+          "maxSampleStartGapSeconds": 1.4322485010052333,
+          "maxSnapshotDurationSeconds": 1.3319266280013835
+        },
+        "rest": {
+          "begin": 60405.168535499,
+          "end": 60406.172033695,
+          "samples": 6,
+          "maxSampleStartGapSeconds": 0.2732243400023435,
+          "maxSnapshotDurationSeconds": 0.17218479200528236
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "go",
+      "rootPID": 392726,
+      "actualBunPID": 392741,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60406.511462368,
+          "end": 60407.026869357,
+          "samples": 4,
+          "maxSampleStartGapSeconds": 0.13807632000680314,
+          "maxSnapshotDurationSeconds": 0.039138261003245134
+        },
+        "warmup": {
+          "begin": 60407.026869357,
+          "end": 60408.879695973,
+          "samples": 14,
+          "maxSampleStartGapSeconds": 0.18165733400383033,
+          "maxSnapshotDurationSeconds": 0.08145806199900107
+        },
+        "idle": {
+          "begin": 60408.879695973,
+          "end": 60410.880450227,
+          "samples": 16,
+          "maxSampleStartGapSeconds": 0.14032263300032355,
+          "maxSnapshotDurationSeconds": 0.21116636700025992
+        },
+        "load": {
+          "begin": 60410.880450227,
+          "end": 60415.761548848,
+          "samples": 27,
+          "maxSampleStartGapSeconds": 0.3101924080037861,
+          "maxSnapshotDurationSeconds": 0.12404054200305836
+        },
+        "rest": {
+          "begin": 60415.761548848,
+          "end": 60416.762244449,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.12666822699975455,
+          "maxSnapshotDurationSeconds": 0.026519934996031225
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "go",
+      "rootPID": 392856,
+      "actualBunPID": 392870,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60417.343019173,
+          "end": 60418.085321589,
+          "samples": 6,
+          "maxSampleStartGapSeconds": 0.17667211899970425,
+          "maxSnapshotDurationSeconds": 0.07654633100173669
+        },
+        "warmup": {
+          "begin": 60418.085321589,
+          "end": 60419.687703714,
+          "samples": 12,
+          "maxSampleStartGapSeconds": 0.1398793129992555,
+          "maxSnapshotDurationSeconds": 0.039755598998453934
+        },
+        "idle": {
+          "begin": 60419.687703714,
+          "end": 60421.689103138,
+          "samples": 14,
+          "maxSampleStartGapSeconds": 0.23842562299978454,
+          "maxSnapshotDurationSeconds": 0.13364871500380104
+        },
+        "load": {
+          "begin": 60421.689103138,
+          "end": 60427.028341053,
+          "samples": 31,
+          "maxSampleStartGapSeconds": 0.3316022469953168,
+          "maxSnapshotDurationSeconds": 0.2313879299981636
+        },
+        "rest": {
+          "begin": 60427.028341053,
+          "end": 60428.029084053,
+          "samples": 7,
+          "maxSampleStartGapSeconds": 0.13095277499814983,
+          "maxSnapshotDurationSeconds": 0.06565326899726642
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "rust",
+      "rootPID": 392954,
+      "actualBunPID": 392956,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60428.660437224,
+          "end": 60429.17110055,
+          "samples": 3,
+          "maxSampleStartGapSeconds": 0.23572399199474603,
+          "maxSnapshotDurationSeconds": 0.21092907399724936
+        },
+        "warmup": {
+          "begin": 60429.17110055,
+          "end": 60429.36328634,
+          "samples": 1,
+          "maxSampleStartGapSeconds": 0.11641182499442948,
+          "maxSnapshotDurationSeconds": 0.050376406994473655
+        },
+        "idle": {
+          "begin": 60429.36328634,
+          "end": 60431.365235775,
+          "samples": 16,
+          "maxSampleStartGapSeconds": 0.15644435699505266,
+          "maxSnapshotDurationSeconds": 0.06250579600600759
+        },
+        "load": {
+          "begin": 60431.365235775,
+          "end": 60434.66943847,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 1.0854102320008678,
+          "maxSnapshotDurationSeconds": 0.9851902570007951
+        },
+        "rest": {
+          "begin": 60434.66943847,
+          "end": 60435.679465626,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.12298211299639661,
+          "maxSnapshotDurationSeconds": 0.06370216499635717
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "rust",
+      "rootPID": 393072,
+      "actualBunPID": 393074,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60436.41905617,
+          "end": 60436.632806073,
+          "samples": 2,
+          "maxSampleStartGapSeconds": 0.12070372699963627,
+          "maxSnapshotDurationSeconds": 0.02180705800128635
+        },
+        "warmup": {
+          "begin": 60436.632806073,
+          "end": 60436.836704674,
+          "samples": 1,
+          "maxSampleStartGapSeconds": 0.17265746500197565,
+          "maxSnapshotDurationSeconds": 0.07959248599945568
+        },
+        "idle": {
+          "begin": 60436.836704674,
+          "end": 60438.838545155,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 0.36732921799557516,
+          "maxSnapshotDurationSeconds": 0.26647890999447554
+        },
+        "load": {
+          "begin": 60438.838545155,
+          "end": 60442.408497553,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 1.2776271490001818,
+          "maxSnapshotDurationSeconds": 1.177519470002153
+        },
+        "rest": {
+          "begin": 60442.408497553,
+          "end": 60443.409069594,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.14837363299739081,
+          "maxSnapshotDurationSeconds": 0.04771528099809075
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "go",
+      "rootPID": 393208,
+      "actualBunPID": 393223,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60443.817704861,
+          "end": 60444.232888428,
+          "samples": 4,
+          "maxSampleStartGapSeconds": 0.1305303770059254,
+          "maxSnapshotDurationSeconds": 0.03040495200548321
+        },
+        "warmup": {
+          "begin": 60444.232888428,
+          "end": 60445.868482126,
+          "samples": 12,
+          "maxSampleStartGapSeconds": 0.15230892399995355,
+          "maxSnapshotDurationSeconds": 0.05212411099637393
+        },
+        "idle": {
+          "begin": 60445.868482126,
+          "end": 60447.869106605,
+          "samples": 16,
+          "maxSampleStartGapSeconds": 0.1416633720000391,
+          "maxSnapshotDurationSeconds": 0.04126311300205998
+        },
+        "load": {
+          "begin": 60447.869106605,
+          "end": 60452.621372474,
+          "samples": 26,
+          "maxSampleStartGapSeconds": 0.4395663159957621,
+          "maxSnapshotDurationSeconds": 0.33944712200172944
+        },
+        "rest": {
+          "begin": 60452.621372474,
+          "end": 60453.621919018,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.12344228800066048,
+          "maxSnapshotDurationSeconds": 0.023483273995225318
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "go",
+      "rootPID": 393305,
+      "actualBunPID": 393320,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60454.003832581,
+          "end": 60454.908244169,
+          "samples": 6,
+          "maxSampleStartGapSeconds": 0.2664778109974577,
+          "maxSnapshotDurationSeconds": 0.162810718997207
+        },
+        "warmup": {
+          "begin": 60454.908244169,
+          "end": 60456.447036359,
+          "samples": 12,
+          "maxSampleStartGapSeconds": 0.13019085400446784,
+          "maxSnapshotDurationSeconds": 0.03431803800049238
+        },
+        "idle": {
+          "begin": 60456.447036359,
+          "end": 60458.448131114,
+          "samples": 15,
+          "maxSampleStartGapSeconds": 0.245173730996612,
+          "maxSnapshotDurationSeconds": 0.13577454299957026
+        },
+        "load": {
+          "begin": 60458.448131114,
+          "end": 60463.92692774,
+          "samples": 28,
+          "maxSampleStartGapSeconds": 0.3766214220013353,
+          "maxSnapshotDurationSeconds": 0.2764960839995183
+        },
+        "rest": {
+          "begin": 60463.92692774,
+          "end": 60464.92803676,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.1283807549989433,
+          "maxSnapshotDurationSeconds": 0.02823025699763093
+        }
+      },
+      "allExited": true
+    },
+    {
+      "mode": "rust",
+      "rootPID": 393454,
+      "actualBunPID": 393456,
+      "warmupStreams": 4,
+      "loadStreams": 30,
+      "allFourAccounts": true,
+      "actualAuthExpiry": 4102444800000,
+      "sampling": {
+        "startup": {
+          "begin": 60465.469586818,
+          "end": 60465.658810952,
+          "samples": 2,
+          "maxSampleStartGapSeconds": 0.11804572000255575,
+          "maxSnapshotDurationSeconds": 0.07031757100048708
+        },
+        "warmup": {
+          "begin": 60465.658810952,
+          "end": 60465.951568193,
+          "samples": 1,
+          "maxSampleStartGapSeconds": 0.19284166199940955,
+          "maxSnapshotDurationSeconds": 0.15052169000409776
+        },
+        "idle": {
+          "begin": 60465.951568193,
+          "end": 60467.952235102,
+          "samples": 17,
+          "maxSampleStartGapSeconds": 0.12272421499801567,
+          "maxSnapshotDurationSeconds": 0.38319905000389554
+        },
+        "load": {
+          "begin": 60467.952235102,
+          "end": 60471.79852304,
+          "samples": 12,
+          "maxSampleStartGapSeconds": 1.529991224000696,
+          "maxSnapshotDurationSeconds": 1.4298613860009937
+        },
+        "rest": {
+          "begin": 60471.79852304,
+          "end": 60472.800150321,
+          "samples": 8,
+          "maxSampleStartGapSeconds": 0.13075051899795653,
+          "maxSnapshotDurationSeconds": 0.09969770400493871
+        }
+      },
+      "allExited": true
+    }
+  ],
+  "streams": 300,
+  "warmupStreams": 40,
+  "absoluteContinuousPeakClaim": false,
+  "reportIndependentlyRecomputed": true
+}

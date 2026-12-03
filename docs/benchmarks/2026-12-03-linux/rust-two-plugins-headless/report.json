@@ -1,0 +1,504 @@
+{
+  "scope": "Linux headless serve; whole Go-framed vs Rust-socket candidate paths",
+  "compatibilityLimit": "Go retains local request/usage persistence; Rust4896 lacks it. Rust resource result is a restricted prototype lower bound, not full Magpie compatibility or achievement of the complete100MB goal.",
+  "warmup": "four sequential full4MiB streams per run, one for each actual API/OAuth account; no read pause",
+  "load": "30x4MiB; per-account8/7/8/7;16KiB read with5ms pause; five fixed alternating pairs",
+  "continuousAbsolutePeak": false,
+  "groups": {
+    "go": {
+      "runs": 5,
+      "verifiedLoadStreams": 150,
+      "verifiedWarmupStreams": 20,
+      "phases": {
+        "startup": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              161838080,
+              162221056,
+              173583360,
+              169155584,
+              162814976
+            ],
+            "medianPeak": {
+              "bytes": 162814976,
+              "MB": 162.814976,
+              "MiB": 155.2724609375
+            },
+            "maxPeak": {
+              "bytes": 173583360,
+              "MB": 173.58336,
+              "MiB": 165.5419921875
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              162725888,
+              163110912,
+              174473216,
+              170045440,
+              163704832
+            ],
+            "medianPeak": {
+              "bytes": 163704832,
+              "MB": 163.704832,
+              "MiB": 156.12109375
+            },
+            "maxPeak": {
+              "bytes": 174473216,
+              "MB": 174.473216,
+              "MiB": 166.390625
+            }
+          },
+          "sampledCpuMedianSeconds": 0.43999999999999995,
+          "actualMaxSampleStartGapSeconds": 0.2664778109974577
+        },
+        "warmup": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              195300352,
+              194176000,
+              196068352,
+              205026304,
+              193094656
+            ],
+            "medianPeak": {
+              "bytes": 195300352,
+              "MB": 195.300352,
+              "MiB": 186.2529296875
+            },
+            "maxPeak": {
+              "bytes": 205026304,
+              "MB": 205.026304,
+              "MiB": 195.5283203125
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              196190208,
+              195067904,
+              196960256,
+              205918208,
+              193986560
+            ],
+            "medianPeak": {
+              "bytes": 196190208,
+              "MB": 196.190208,
+              "MiB": 187.1015625
+            },
+            "maxPeak": {
+              "bytes": 205918208,
+              "MB": 205.918208,
+              "MiB": 196.37890625
+            }
+          },
+          "sampledCpuMedianSeconds": 2.23,
+          "actualMaxSampleStartGapSeconds": 0.18165733400383033
+        },
+        "idle": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              180407296,
+              255865856,
+              191800320,
+              191038464,
+              192594944
+            ],
+            "medianPeak": {
+              "bytes": 191800320,
+              "MB": 191.80032,
+              "MiB": 182.9150390625
+            },
+            "maxPeak": {
+              "bytes": 255865856,
+              "MB": 255.865856,
+              "MiB": 244.0126953125
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              181297152,
+              256757760,
+              192692224,
+              191930368,
+              193486848
+            ],
+            "medianPeak": {
+              "bytes": 192692224,
+              "MB": 192.692224,
+              "MiB": 183.765625
+            },
+            "maxPeak": {
+              "bytes": 256757760,
+              "MB": 256.75776,
+              "MiB": 244.86328125
+            }
+          },
+          "sampledCpuMedianSeconds": 0.07000000000000006,
+          "actualMaxSampleStartGapSeconds": 0.245173730996612
+        },
+        "load": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              426697728,
+              411378688,
+              453174272,
+              453379072,
+              445375488
+            ],
+            "medianPeak": {
+              "bytes": 445375488,
+              "MB": 445.375488,
+              "MiB": 424.7431640625
+            },
+            "maxPeak": {
+              "bytes": 453379072,
+              "MB": 453.379072,
+              "MiB": 432.3759765625
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              427589632,
+              412270592,
+              454066176,
+              454270976,
+              446267392
+            ],
+            "medianPeak": {
+              "bytes": 446267392,
+              "MB": 446.267392,
+              "MiB": 425.59375
+            },
+            "maxPeak": {
+              "bytes": 454270976,
+              "MB": 454.270976,
+              "MiB": 433.2265625
+            }
+          },
+          "sampledCpuMedianSeconds": 15.680000000000001,
+          "actualMaxSampleStartGapSeconds": 0.44514301900198916
+        },
+        "rest": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              349839360,
+              370349056,
+              335365120,
+              319075328,
+              373142528
+            ],
+            "medianPeak": {
+              "bytes": 349839360,
+              "MB": 349.83936,
+              "MiB": 333.6328125
+            },
+            "maxPeak": {
+              "bytes": 373142528,
+              "MB": 373.142528,
+              "MiB": 355.8564453125
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              350736384,
+              371240960,
+              336257024,
+              319967232,
+              374034432
+            ],
+            "medianPeak": {
+              "bytes": 350736384,
+              "MB": 350.736384,
+              "MiB": 334.48828125
+            },
+            "maxPeak": {
+              "bytes": 374034432,
+              "MB": 374.034432,
+              "MiB": 356.70703125
+            }
+          },
+          "sampledCpuMedianSeconds": 0.009999999999999787,
+          "actualMaxSampleStartGapSeconds": 0.13972376300080214
+        }
+      },
+      "wholeActiveLifetimeSampledPssPeaks": [
+        426697728,
+        411378688,
+        453174272,
+        453379072,
+        445375488
+      ],
+      "wholeActiveLifetimeMedianPssPeak": {
+        "bytes": 445375488,
+        "MB": 445.375488,
+        "MiB": 424.7431640625
+      },
+      "wholeActiveLifetimeMaxPssPeak": {
+        "bytes": 453379072,
+        "MB": 453.379072,
+        "MiB": 432.3759765625
+      },
+      "pooledP95FirstByteMs": 1658.2688449998386,
+      "pooledP95TotalMs": 5350.926890001574
+    },
+    "rust": {
+      "runs": 5,
+      "verifiedLoadStreams": 150,
+      "verifiedWarmupStreams": 20,
+      "phases": {
+        "startup": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              69327872,
+              61829120,
+              68885504,
+              45719552,
+              68608000
+            ],
+            "medianPeak": {
+              "bytes": 68608000,
+              "MB": 68.608,
+              "MiB": 65.4296875
+            },
+            "maxPeak": {
+              "bytes": 69327872,
+              "MB": 69.327872,
+              "MiB": 66.1162109375
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              70938624,
+              63410176,
+              70496256,
+              47300608,
+              70221824
+            ],
+            "medianPeak": {
+              "bytes": 70221824,
+              "MB": 70.221824,
+              "MiB": 66.96875
+            },
+            "maxPeak": {
+              "bytes": 70938624,
+              "MB": 70.938624,
+              "MiB": 67.65234375
+            }
+          },
+          "sampledCpuMedianSeconds": 0.0,
+          "actualMaxSampleStartGapSeconds": 0.2450423390037031
+        },
+        "warmup": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              91760640,
+              86145024,
+              91351040,
+              93280256,
+              72783872
+            ],
+            "medianPeak": {
+              "bytes": 91351040,
+              "MB": 91.35104,
+              "MiB": 87.119140625
+            },
+            "maxPeak": {
+              "bytes": 93280256,
+              "MB": 93.280256,
+              "MiB": 88.958984375
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              93376512,
+              87760896,
+              92966912,
+              94896128,
+              74399744
+            ],
+            "medianPeak": {
+              "bytes": 92966912,
+              "MB": 92.966912,
+              "MiB": 88.66015625
+            },
+            "maxPeak": {
+              "bytes": 94896128,
+              "MB": 94.896128,
+              "MiB": 90.5
+            }
+          },
+          "sampledCpuMedianSeconds": 0.0,
+          "actualMaxSampleStartGapSeconds": 0.19284166199940955
+        },
+        "idle": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              81631232,
+              84068352,
+              85764096,
+              94164992,
+              106002432
+            ],
+            "medianPeak": {
+              "bytes": 85764096,
+              "MB": 85.764096,
+              "MiB": 81.791015625
+            },
+            "maxPeak": {
+              "bytes": 106002432,
+              "MB": 106.002432,
+              "MiB": 101.091796875
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              83247104,
+              85684224,
+              87379968,
+              95780864,
+              107622400
+            ],
+            "medianPeak": {
+              "bytes": 87379968,
+              "MB": 87.379968,
+              "MiB": 83.33203125
+            },
+            "maxPeak": {
+              "bytes": 107622400,
+              "MB": 107.6224,
+              "MiB": 102.63671875
+            }
+          },
+          "sampledCpuMedianSeconds": 0.09000000000000001,
+          "actualMaxSampleStartGapSeconds": 0.36732921799557516
+        },
+        "load": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              107563008,
+              109099008,
+              115361792,
+              100632576,
+              112371712
+            ],
+            "medianPeak": {
+              "bytes": 109099008,
+              "MB": 109.099008,
+              "MiB": 104.044921875
+            },
+            "maxPeak": {
+              "bytes": 115361792,
+              "MB": 115.361792,
+              "MiB": 110.017578125
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              109182976,
+              110718976,
+              116981760,
+              102252544,
+              113991680
+            ],
+            "medianPeak": {
+              "bytes": 110718976,
+              "MB": 110.718976,
+              "MiB": 105.58984375
+            },
+            "maxPeak": {
+              "bytes": 116981760,
+              "MB": 116.98176,
+              "MiB": 111.5625
+            }
+          },
+          "sampledCpuMedianSeconds": 1.5999999999999999,
+          "actualMaxSampleStartGapSeconds": 1.529991224000696
+        },
+        "rest": {
+          "runsWithSamples": 5,
+          "pss_bytes": {
+            "runSampledPeaks": [
+              88123392,
+              87054336,
+              89405440,
+              89290752,
+              88676352
+            ],
+            "medianPeak": {
+              "bytes": 88676352,
+              "MB": 88.676352,
+              "MiB": 84.568359375
+            },
+            "maxPeak": {
+              "bytes": 89405440,
+              "MB": 89.40544,
+              "MiB": 85.263671875
+            }
+          },
+          "rss_bytes": {
+            "runSampledPeaks": [
+              89743360,
+              88674304,
+              91025408,
+              90910720,
+              90296320
+            ],
+            "medianPeak": {
+              "bytes": 90296320,
+              "MB": 90.29632,
+              "MiB": 86.11328125
+            },
+            "maxPeak": {
+              "bytes": 91025408,
+              "MB": 91.025408,
+              "MiB": 86.80859375
+            }
+          },
+          "sampledCpuMedianSeconds": 0.020000000000000018,
+          "actualMaxSampleStartGapSeconds": 0.2732243400023435
+        }
+      },
+      "wholeActiveLifetimeSampledPssPeaks": [
+        107563008,
+        109099008,
+        115361792,
+        100632576,
+        112371712
+      ],
+      "wholeActiveLifetimeMedianPssPeak": {
+        "bytes": 109099008,
+        "MB": 109.099008,
+        "MiB": 104.044921875
+      },
+      "wholeActiveLifetimeMaxPssPeak": {
+        "bytes": 115361792,
+        "MB": 115.361792,
+        "MiB": 110.017578125
+      },
+      "pooledP95FirstByteMs": 1897.6234800065868,
+      "pooledP95TotalMs": 3580.765719001647
+    }
+  },
+  "pairedLoadPssDeltaRustMinusGoBytes": [
+    -319134720,
+    -302279680,
+    -337812480,
+    -352746496,
+    -333003776
+  ],
+  "medianPairedLoadPssDeltaRustMinusGo": {
+    "bytes": -333003776,
+    "MB": -333.003776,
+    "MiB": -317.5771484375
+  },
+  "attributionLimit": "implementation and response carrier both changed; no language-only causality claim"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "prepared-inputs-only",
+  "accountCounts": {
+    "fake-few": 8,
+    "renew-one": 8,
+    "fake-many": 7,
+    "renew-two": 7
+  },
+  "providerCounts": {
+    "fakeco": 15,
+    "renewco": 15
+  },
+  "oauthExpires": 4102444800000,
+  "pairOrder": [
+    [
+      "go",
+      "rust"
+    ],
+    [
+      "rust",
+      "go"
+    ],
+    [
+      "go",
+      "rust"
+    ],
+    [
+      "rust",
+      "go"
+    ],
+    [
+      "go",
+      "rust"
+    ]
+  ],
+  "contentBytesPerStream": 4194304,
+  "readBytes": 16384,
+  "pauseSeconds": 0.005,
+  "attribution": "whole Go-framed path vs Rust-socket path; not a language-only comparison"
+}
