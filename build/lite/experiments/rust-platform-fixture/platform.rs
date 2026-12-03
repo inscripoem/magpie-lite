@@ -3,7 +3,7 @@ use crate::STOP;
 #[cfg(windows)]
 use crate::invalid;
 use std::io::{self, Read};
-use std::net::TcpStream;
+use std::net::{TcpListener, TcpStream};
 use std::path::Path;
 use std::sync::atomic::Ordering::Relaxed;
 use std::thread;
@@ -23,6 +23,13 @@ pub fn fixture_path(path: &Path) -> io::Result<bool> {
     }
     #[cfg(unix)]
     Ok(canonical == path)
+}
+
+pub fn accept_blocking(listener: &TcpListener) -> io::Result<TcpStream> {
+    let (stream, _) = listener.accept()?;
+    // On Darwin and Windows the stream can inherit the listener's nonblocking mode.
+    stream.set_nonblocking(false)?;
+    Ok(stream)
 }
 
 pub fn start_shutdown() -> io::Result<()> {

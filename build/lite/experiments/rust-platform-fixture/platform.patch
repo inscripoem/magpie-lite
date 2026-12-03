@@ -81,6 +81,22 @@
      let listener = TcpListener::bind(fixture.listen)?;
      let host = fixture.start()?;
      let routes = fixture.initialize(&host.wire)?;
+@@ -398,12 +386,12 @@
+     listener.set_nonblocking(true)?;
+     eprintln!("fixture Rust gateway ready with two original Bun providers");
+     while !STOP.load(Relaxed) {
+-        match listener.accept() {
+-            Ok((stream, _)) if state.active.load(Relaxed) >= host::ACTIVE => {
++        match platform::accept_blocking(&listener) {
++            Ok(stream) if state.active.load(Relaxed) >= host::ACTIVE => {
+                 let _ = stream.set_write_timeout(Some(Duration::from_millis(100)));
+                 let _ = reply(&stream, 503, "{\"error\":\"fixture concurrency limit\"}");
+             }
+-            Ok((stream, _)) => {
++            Ok(stream) => {
+                 state.active.fetch_add(1, Relaxed);
+                 let client = Arc::clone(&state);
+                 let spawned = thread::Builder::new().stack_size(256 << 10).spawn(move || {
 --- a/host.rs
 +++ b/host.rs
 @@ -211,9 +211,19 @@
@@ -116,6 +132,17 @@
  use std::io::{self, BufRead, BufReader, Read, Write};
  use std::net::{Ipv4Addr, TcpListener, TcpStream};
  use std::path::PathBuf;
+@@ -36,8 +36,8 @@
+         let host = address.clone();
+         thread::Builder::new().name("fixture-upload-accept".into()).stack_size(256 << 10).spawn(move || {
+             while !STOP.load(Relaxed) {
+-                match listener.accept() {
+-                    Ok((conn, _)) => {
++                match crate::platform::accept_blocking(&listener) {
++                    Ok(conn) => {
+                         if let Err(error) = accept(conn, &host, &leases, report.clone()) {
+                             eprintln!("fixture upload rejected: {error}");
+                         }
 @@ -91,7 +91,7 @@
  fn random_token() -> io::Result<String> {
      const BASE32: &[u8; 32] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
