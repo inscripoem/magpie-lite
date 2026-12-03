@@ -1,0 +1,307 @@
+{
+  "run": 47028193124,
+  "artifactId": 15682622425,
+  "artifactSha256": "c9633745d02abf502c41ba49c0d07c792ed864501dd381072b468fbb5f7798c6",
+  "buildEnvironment": [
+    "2ef3321f6a1d3fbf53d9f3639981b868421dd0f9",
+    "go version go1.26.8 linux/amd64",
+    "1.4.2",
+    "Python 3.14.4",
+    "3.24.52",
+    "2.52.6"
+  ],
+  "binarySHA256": [
+    "4940985bf194258c30c5d1a8eda4062a1adb4db935312b119ad3fe62f509c335  /home/runner/work/_temp/lite-panel/control",
+    "65acbbba3adf5ac1b3167e633a6d8bcdc87ef2b5cfdf9103b3938a2d4b48368c  /home/runner/work/_temp/lite-panel/candidate"
+  ],
+  "nativeLaunchesPassed": 22,
+  "verifiedPluginRequests": 210,
+  "firstClick": {
+    "scope": "tray activation to AX panel content, settled tray and gateway, fresh profiles",
+    "first_panel_ax_content_ms": {
+      "control": {
+        "values": [
+          231.07808100007787,
+          213.5678149999194,
+          200.0562750000654
+        ],
+        "median": 213.5678149999194
+      },
+      "candidate": {
+        "values": [
+          1126.386620000062,
+          1125.1988619999338,
+          1135.6817529999716
+        ],
+        "median": 1126.386620000062
+      }
+    }
+  },
+  "settledHistory": {
+    "control": {
+      "transitions": [
+        {
+          "ms_from_launch": 471.65501399990717,
+          "renderers": 1
+        }
+      ],
+      "firstClickMs": 205.4854970000406
+    },
+    "candidate": {
+      "transitions": [
+        {
+          "ms_from_launch": 392.1636040000749,
+          "renderers": 0
+        },
+        {
+          "ms_from_launch": 3460.558837999997,
+          "renderers": 1
+        }
+      ],
+      "firstClickMs": 207.3805510000284
+    }
+  },
+  "measurements": {
+    "native-tray": {
+      "5": {
+        "control": {
+          "idle_pss_mib": 493.43,
+          "peak_load_pss_mib": 541.99,
+          "post_load_pss_mib": 519.41,
+          "load_cpu_s": 3.82,
+          "request_total_p95_ms": 1515.48,
+          "request_first_byte_p95_ms": 75.6
+        },
+        "candidate": {
+          "idle_pss_mib": 229.48,
+          "peak_load_pss_mib": 279.19,
+          "post_load_pss_mib": 254.22,
+          "load_cpu_s": 3.81,
+          "request_total_p95_ms": 1506.12,
+          "request_first_byte_p95_ms": 59.42
+        }
+      },
+      "30": {
+        "control": {
+          "idle_pss_mib": 483.79,
+          "peak_load_pss_mib": 675.34,
+          "post_load_pss_mib": 586.61,
+          "load_cpu_s": 24.45,
+          "request_total_p95_ms": 7272.92,
+          "request_first_byte_p95_ms": 1675.36
+        },
+        "candidate": {
+          "idle_pss_mib": 228.77,
+          "peak_load_pss_mib": 437.53,
+          "post_load_pss_mib": 289.09,
+          "load_cpu_s": 23.97,
+          "request_total_p95_ms": 7073.01,
+          "request_first_byte_p95_ms": 1315.09
+        }
+      }
+    }
+  },
+  "perTrial": {
+    "5": {
+      "control": [
+        {
+          "trial": 1,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 10,
+            "settle": 79
+          },
+          "pssMiB": {
+            "idle": 490.63,
+            "peak": 540.51,
+            "settle": 519.41
+          }
+        },
+        {
+          "trial": 2,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 11,
+            "settle": 79
+          },
+          "pssMiB": {
+            "idle": 496.5,
+            "peak": 543.56,
+            "settle": 526.6
+          }
+        },
+        {
+          "trial": 3,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 10,
+            "settle": 80
+          },
+          "pssMiB": {
+            "idle": 493.43,
+            "peak": 541.99,
+            "settle": 497.56
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "trial": 1,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 12,
+            "settle": 88
+          },
+          "pssMiB": {
+            "idle": 227.1,
+            "peak": 279.14,
+            "settle": 249.8
+          }
+        },
+        {
+          "trial": 2,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 12,
+            "settle": 88
+          },
+          "pssMiB": {
+            "idle": 232.18,
+            "peak": 284.12,
+            "settle": 260.13
+          }
+        },
+        {
+          "trial": 3,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 12,
+            "settle": 88
+          },
+          "pssMiB": {
+            "idle": 229.48,
+            "peak": 279.19,
+            "settle": 254.22
+          }
+        }
+      ]
+    },
+    "30": {
+      "control": [
+        {
+          "trial": 1,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 47,
+            "settle": 79
+          },
+          "pssMiB": {
+            "idle": 480.36,
+            "peak": 675.34,
+            "settle": 586.61
+          }
+        },
+        {
+          "trial": 2,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 48,
+            "settle": 78
+          },
+          "pssMiB": {
+            "idle": 483.79,
+            "peak": 673.99,
+            "settle": 498.51
+          }
+        },
+        {
+          "trial": 3,
+          "rendererCountEverySample": 1,
+          "samples": {
+            "idle": 16,
+            "load": 47,
+            "settle": 78
+          },
+          "pssMiB": {
+            "idle": 491.95,
+            "peak": 706.48,
+            "settle": 617.99
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "trial": 1,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 51,
+            "settle": 87
+          },
+          "pssMiB": {
+            "idle": 230.14,
+            "peak": 428.19,
+            "settle": 373.53
+          }
+        },
+        {
+          "trial": 2,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 52,
+            "settle": 87
+          },
+          "pssMiB": {
+            "idle": 225.39,
+            "peak": 443.3,
+            "settle": 251.51
+          }
+        },
+        {
+          "trial": 3,
+          "rendererCountEverySample": 0,
+          "samples": {
+            "idle": 17,
+            "load": 52,
+            "settle": 87
+          },
+          "pssMiB": {
+            "idle": 228.77,
+            "peak": 437.53,
+            "settle": 289.09
+          }
+        }
+      ]
+    }
+  },
+  "runUrl": "https://github.com/inscripoem/magpie-lite/actions/runs/47028193124",
+  "artifactUrl": "https://github.com/inscripoem/magpie-lite/actions/runs/47028193124/artifacts/15682622425",
+  "scope": "Fresh Linux X11 tray profiles. Control creates a hidden panel. The tested overlay creates both windows on demand. The resource profile keeps both windows closed and measures the complete process tree.",
+  "sourceHashes": {
+    "app.go": {
+      "before": "d33aa592d52a26f3726e43ebf4307f3d728e538e9b09b0f94a1651a21d164b63",
+      "after": "a36c965dd31c52c3f74a4a8cf8c8e6104754d17db76e5a73007f8e51a9f832c0"
+    },
+    "lightweight.go": {
+      "before": "37293c70193a07973e7a33fc743caf8f85c1e06d37e54d8cb5f01120b3c08a80",
+      "after": "37293c70193a07973e7a33fc743caf8f85c1e06d37e54d8cb5f01120b3c08a80"
+    },
+    "lightweight_rule.go": {
+      "before": "e351e760f2026a5feade57ee3b60db2d993c35004057e8b63b98826096495226",
+      "after": "346043cb43369bc85cf68de823d8c64e973de94a2c3ec03e3077024fa5e106b9"
+    },
+    "lightweight_rule_test.go": {
+      "before": "64d6e1dc1e68d87af4a4939ab3a6b4784d2cf2218646dee386394a056e52a377",
+      "after": "2a5f8daa7d0cdc7abeb95a25f2ae9b3667f0db88bc2321f2d164692b89a48cb2"
+    }
+  }
+}
