@@ -1,0 +1,167 @@
+--- a/main.rs
++++ b/main.rs
+@@ -3,6 +3,7 @@
+ mod json;
+ mod upload;
+ mod chat_tail;
++mod roster;
+ 
+ const SOCKET_HOST: &[u8] = include_bytes!("socket-host.js");
+ 
+@@ -62,6 +63,7 @@
+     base: String,
+     listen: SocketAddrV4,
+     socket: bool,
++    session: Option<roster::Session>,
+ }
+ 
+ impl Fixture {
+@@ -129,10 +131,13 @@
+             Ok("") | Err(env::VarError::NotPresent) => false,
+             _ => return Err(invalid("expected the framed or socket fixture mode")),
+         };
++        let session = env::var("MAGPIE_LITE_RUST_ROSTER_KEY").ok().map(|key| {
++            roster::Session::new(listen, key, variable("MAGPIE_LITE_RUST_ROSTER_NONCE")?)
++        }).transpose()?;
+         let scripts = dir.join("rust-gateway-fixture");
+         fs::create_dir(&scripts)?;
+         for (name, body) in [("host.js", SOCKET_HOST), ("opens.js", OPENS), ("pi.js", PI)] { fs::write(scripts.join(name), body)?; }
+-        Ok(Self { dir, scripts, plugins: specs, catalog, bun, endpoint, base, listen, socket })
++        Ok(Self { dir, scripts, plugins: specs, catalog, bun, endpoint, base, listen, socket, session })
+     }
+ 
+     fn start(&self) -> io::Result<Host> {
+@@ -176,10 +181,10 @@
+             let row = (0..2).filter_map(|n| listed.value().at(n)).find(|v| v.text(c"id") == Some(provider))
+                 .ok_or_else(|| invalid("fixture provider not returned by Bun"))?;
+             let accounts = row.get(c"accounts").ok_or_else(|| invalid("fixture accounts missing"))?;
+-            let keys: Vec<_> = array(accounts)?.into_iter().filter_map(|v| v.text(c"key")).map(str::to_owned).collect();
+             let expected = FIXTURE_ACCOUNTS.into_iter().filter_map(|(k, _)|
+                 (k == provider || k.strip_prefix(provider).is_some_and(|tail| tail.starts_with('#'))).then_some(k)).collect::<Vec<_>>();
+-            if keys != expected || row.text(c"api") != Some(&self.base) { return Err(invalid("fixture provider routing mismatch")); }
++            let accounts = roster::Accounts::from_bun(accounts, &expected)?;
++            if row.text(c"api") != Some(&self.base) { return Err(invalid("fixture provider routing mismatch")); }
+             let models = row.get(c"models").ok_or_else(|| invalid("fixture models missing"))?;
+             let chosen = array(models)?.into_iter().find(|v| v.text(c"id") == Some(model))
+                 .ok_or_else(|| invalid("model not returned by original plugin"))?;
+@@ -188,7 +193,8 @@
+             if chosen.text(c"apiId") != Some(model) || chosen.text(c"url").is_some_and(|u| !u.is_empty() && u != self.base) {
+                 return Err(invalid("fixture model API route mismatch"));
+             }
+-            Ok(Route { id: format!("{provider}/{model}"), provider, model, npm: npm.to_owned(), keys,
++            Ok(Route { id: format!("{provider}/{model}"), provider, model, npm: npm.to_owned(), accounts,
++                models: roster::models(models)?,
+                 name: row.text(c"name").ok_or_else(|| invalid("provider name missing"))?.to_owned() })
+         }).collect()
+     }
+@@ -204,7 +210,8 @@
+     provider: &'static str,
+     model: &'static str,
+     npm: String,
+-    keys: Vec<String>,
++    accounts: roster::Accounts,
++    models: String,
+     name: String,
+ }
+ 
+@@ -215,6 +222,7 @@
+     upstream: String,
+     active: AtomicUsize,
+     upload: Option<upload::Broker>,
++    session: Option<roster::Session>,
+ }
+ 
+ fn read_head(reader: &mut BufReader<&TcpStream>) -> io::Result<String> {
+@@ -269,7 +277,7 @@
+     if value.get(c"stream").and_then(|v| v.boolean()) != Some(true) || value.get(c"messages").and_then(|v| v.len()) != Some(1) {
+         return reply(stream, 400, "{\"error\":\"fixture only serves one chat SSE request shape\"}");
+     }
+-    let key = &route.keys[0];
++    let key = route.accounts.slot();
+     data.replace_string(c"model", route.model)?;
+     let body = data.value().compact()?;
+     let permit = state.upload.as_ref().map(upload::Broker::issue).transpose()?;
+@@ -313,9 +321,45 @@
+     stream.set_write_timeout(Some(TIMEOUT))?;
+     let mut reader = BufReader::with_capacity(4096, stream);
+     let head = read_head(&mut reader)?;
+-    match head.split("\r\n").next() {
+-        Some("GET /v1/models HTTP/1.1") => reply(stream, 200, &state.listing),
+-        Some("POST /v1/chat/completions HTTP/1.1") => {
++    let line = head.split("\r\n").next().ok_or_else(|| invalid("missing fixture request line"))?;
++    if let Some(session) = &state.session {
++        if line.starts_with("GET /?k=") {
++            return session.login(stream, line, &head);
++        }
++        let list = line == "GET /api/providers?wait=1 HTTP/1.1";
++        let change = line == "POST /api/login/switch HTTP/1.1";
++        if list || change {
++            if !session.allows(&head) {
++                return reply(stream, 403, r#"{"error":"fixture roster sign-in required"}"#);
++            }
++            if change {
++                let mut bytes = vec![0; read_size(&head)?];
++                reader.read_exact(&mut bytes)?;
++                let Ok(body) = Document::parse_fixture_roster(&bytes) else {
++                    return reply(stream, 400, r#"{"error":"invalid synthetic account request"}"#);
++                };
++                let route = body.value().text(c"agent")
++                    .and_then(|agent| state.routes.iter().find(|r| r.provider == agent));
++                let selected = body.value().entries() == Some(2)
++                    && body.value().text(c"user").zip(route)
++                        .is_some_and(|(label, route)| route.accounts.select(label));
++                if !selected {
++                    return reply(stream, 400, r#"{"error":"unknown synthetic provider account"}"#);
++                }
++            }
++            let providers: Vec<_> = state.routes.iter().map(|r| {
++                let id = quote(r.provider);
++                let name = quote(&r.name);
++                let account = r.accounts.snapshot(r.provider);
++                let models = &r.models;
++                format!(r#"{{"id":{id},"name":{name},"host":{id},"icon":"generic","off":false,"ready":true,"account":{account},"models":{models}}}"#)
++            }).collect();
++            return reply(stream, 200, &format!(r#"{{"providers":[{}]}}"#, providers.join(",")));
++        }
++    }
++    match line {
++        "GET /v1/models HTTP/1.1" => reply(stream, 200, &state.listing),
++        "POST /v1/chat/completions HTTP/1.1" => {
+             let mut bytes = vec![0; read_size(&head)?];
+             reader.read_exact(&mut bytes)?;
+             serve_stream(stream, state, Document::parse(&bytes)?)
+@@ -350,7 +394,7 @@
+     } else { None };
+     let state = Arc::new(State { wire: Arc::clone(&host.wire), routes,
+         listing: format!("{{\"object\":\"list\",\"data\":[{}]}}", models.join(",")),
+-        upstream: format!("{}/chat/completions", fixture.base), active: AtomicUsize::new(0), upload });
++        upstream: format!("{}/chat/completions", fixture.base), active: AtomicUsize::new(0), upload, session: fixture.session });
+     listener.set_nonblocking(true)?;
+     eprintln!("fixture Rust gateway ready with two original Bun providers");
+     while !STOP.load(Relaxed) {
+--- a/json.rs
++++ b/json.rs
+@@ -39,12 +39,22 @@
+ 
+ impl Document {
+     pub fn parse(input: &[u8]) -> io::Result<Self> {
++        Self::parse_with_flags(input, 0x01 | 0x10) // STRICT | VALIDATE_UTF8
++    }
++
++    pub fn parse_fixture_roster(input: &[u8]) -> io::Result<Self> {
++        // This system json-c rejects raw UTF-8 in STRICT mode. Keep its UTF-8
++        // check for the fixture form and the frozen strict parser everywhere else.
++        Self::parse_with_flags(input, 0x10)
++    }
++
++    fn parse_with_flags(input: &[u8], flags: c_int) -> io::Result<Self> {
+         let size = c_int::try_from(input.len()).map_err(|_| bad_json())?;
+         // json-c does not retain input after parsing. Free the tokener even on errors.
+         unsafe {
+             let tok = NonNull::new(json_tokener_new_ex(32)).ok_or_else(bad_json)?;
+             let tok = tok.as_ptr();
+-            json_tokener_set_flags(tok, 0x01 | 0x10); // STRICT | VALIDATE_UTF8
++            json_tokener_set_flags(tok, flags);
+             let root = NonNull::new(json_tokener_parse_ex(tok, input.as_ptr().cast(), size));
+             let parsed = json_tokener_get_error(tok) == 0
+                 && input.get(json_tokener_get_parse_end(tok)..).is_some_and(|rest| {

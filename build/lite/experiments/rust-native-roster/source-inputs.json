@@ -1,0 +1,43 @@
+{
+  "base_graceful_sources": {
+    "chat_tail.rs": "fe9555bb79d1e7c9b1916361918d0aa047e3057c23d97590f8c8ea19e8c0a0ee",
+    "host.rs": "7e0b0c436946f55b292ca91008dc8aa0e2d21d7e973b5d646c2ff96fa85a892a",
+    "json.rs": "214f42f3fdcc3e66a3a92255b99a7c0f844ad0dc63d400393bc3f5b1f0a187c7",
+    "main.rs": "5563e99821ff8392880c47040ab68868baaf3821b3d949faa96f9c028c170fa5",
+    "socket-host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "upload.rs": "10f410c0052fea699092959fb173a5473a3728cf691fc13cb286f7dc87f33aef"
+  },
+  "base_ui_sources": {
+    "display/measure.py": "8f2c2d49d57b325451563ab7a107fa13185eab9ac76fce3114d4eb02f0c8ad2a",
+    "harness/providers_api.py": "305d69a6157681e07c3b2e83b62c6a9d8674aed3d3088a6460c2ee59dbdc63b5",
+    "harness/run.py": "c61ccfe57a82d397504dadeaf92b6785a1cd043a0546c1cbdf79d6f1eb1e492b",
+    "lite-native-provider-contract/provider_contract.py": "d404b4fe22e483bba028fc4ba9b4b94e207f8e2cba55cdab5ec717fa53913246",
+    "native/build.sh": "78143617579b4f837a65f8d77643aced3a216e63f88df7a445a8c359254b7e33",
+    "native/launch.tcl": "c27262276fa812795f53a8e9dc9e441ff8f9a37880d46312fb35cc225b55fe47",
+    "native/providers.c": "35d93fe517fec06caf17f16de91cb73015ef4476eb327e1edd9bbaf44989f25c",
+    "native/providers.tcl": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "native/wish-probe": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f"
+  },
+  "generated": {
+    "gateway/chat_tail.rs": "fe9555bb79d1e7c9b1916361918d0aa047e3057c23d97590f8c8ea19e8c0a0ee",
+    "gateway/host.rs": "7e0b0c436946f55b292ca91008dc8aa0e2d21d7e973b5d646c2ff96fa85a892a",
+    "gateway/json.rs": "a233516fab9c3ffdd6cc1a840803a04766373d0ad092f8da3381b10ba8a6d060",
+    "gateway/main.rs": "b639b4c8293b8bc0f5cc891db514705b1e7ce8c0ce46495824e33c6258b8783a",
+    "gateway/roster.rs": "cc20fabaca367f166b0d215495ed2a74d88e7e39eecd9d65b45c24d275b8369f",
+    "gateway/socket-host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "gateway/upload.rs": "10f410c0052fea699092959fb173a5473a3728cf691fc13cb286f7dc87f33aef",
+    "run.py": "fab362aa221edb48cfa946a387e245a2e302683d86c30945aff56d7bd132a70c",
+    "ui/display/measure.py": "8f2c2d49d57b325451563ab7a107fa13185eab9ac76fce3114d4eb02f0c8ad2a",
+    "ui/harness/providers_api.py": "305d69a6157681e07c3b2e83b62c6a9d8674aed3d3088a6460c2ee59dbdc63b5",
+    "ui/harness/rust_window.py": "10d83cbdb6846a1abaf668d1313a9f06757dd4ddfcbf833caab020469ca1523f",
+    "ui/lite-native-provider-contract/provider_contract.py": "d404b4fe22e483bba028fc4ba9b4b94e207f8e2cba55cdab5ec717fa53913246",
+    "ui/native/build.sh": "78143617579b4f837a65f8d77643aced3a216e63f88df7a445a8c359254b7e33",
+    "ui/native/launch.tcl": "c27262276fa812795f53a8e9dc9e441ff8f9a37880d46312fb35cc225b55fe47",
+    "ui/native/providers.c": "35d93fe517fec06caf17f16de91cb73015ef4476eb327e1edd9bbaf44989f25c",
+    "ui/native/providers.tcl": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "ui/native/wish-probe": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f"
+  },
+  "shortspan": {
+    "run.py": "56bfcc763baff62879035b9442eab1d77cd5588419734a176dd393559ff65205"
+  }
+}

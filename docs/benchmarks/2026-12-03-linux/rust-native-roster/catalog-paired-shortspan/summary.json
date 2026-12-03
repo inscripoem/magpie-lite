@@ -1,0 +1,392 @@
+{
+  "complete": true,
+  "hashes": {
+    "gateway": "444e0cee628bb648ab960916ef07b0821cb0df4cc2c7e46cfb12abdd620b092e",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "bun_launcher": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "Bun_host": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "native_launcher": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f",
+    "native_extension": "a6893b31c0e5be9be0eea4a4c0b54e875a5fc49b1ff9ad433cb7fe933809791c",
+    "native_layout": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "fakeco": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "alternate_provider": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "repo": "/workspace/magpie-lite",
+  "sample_schema": "one shared process scan, app read span without Xvfb",
+  "concurrency": 30,
+  "runs": [
+    {
+      "trial": 1,
+      "result": "01-control/result.json",
+      "mode": "control",
+      "samples": 16,
+      "median_pss_bytes": 99163136.0,
+      "peak_pss_bytes": 126964736,
+      "peak_rss_bytes": 129896448,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2196.751665,
+        "read_span_ms": 3.132824,
+        "proc_discovery_span_ms": 26.835723,
+        "backend_read_span_ms": 2.732121,
+        "roster_read_span_ms": 0.400703,
+        "display_read_span_ms": 1.011856,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 313404,
+              "born": 3228554,
+              "cpu_s": 0.13,
+              "name": "gateway",
+              "pss_bytes": 2824192,
+              "rss_bytes": 3596288
+            },
+            {
+              "pid": 313405,
+              "born": 3228555,
+              "cpu_s": 0.63,
+              "name": "bun",
+              "pss_bytes": 107522048,
+              "rss_bytes": 108429312
+            }
+          ],
+          "roster": [
+            {
+              "pid": 313425,
+              "born": 3228584,
+              "cpu_s": 0.33,
+              "name": "tclsh",
+              "pss_bytes": 16618496,
+              "rss_bytes": 17870848
+            }
+          ],
+          "display": [
+            {
+              "pid": 313422,
+              "born": 3228578,
+              "cpu_s": 0.06,
+              "name": "Xvfb",
+              "pss_bytes": 39992320,
+              "rss_bytes": 41287680
+            }
+          ]
+        },
+        "pss_bytes": 126964736,
+        "rss_bytes": 129896448
+      },
+      "maximum_read_span_ms": 19.697766,
+      "sampled_cpu_s": 1.8399999999999999
+    },
+    {
+      "trial": 1,
+      "result": "01-indexed/result.json",
+      "mode": "indexed",
+      "samples": 15,
+      "median_pss_bytes": 85772288,
+      "peak_pss_bytes": 116979712,
+      "peak_rss_bytes": 120041472,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2205.233478,
+        "read_span_ms": 3.3874,
+        "proc_discovery_span_ms": 110.720214,
+        "backend_read_span_ms": 2.749106,
+        "roster_read_span_ms": 0.638294,
+        "display_read_span_ms": 0.81862,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 313594,
+              "born": 3229228,
+              "cpu_s": 0.15,
+              "name": "gateway",
+              "pss_bytes": 2914304,
+              "rss_bytes": 3686400
+            },
+            {
+              "pid": 313595,
+              "born": 3229228,
+              "cpu_s": 0.45,
+              "name": "bun",
+              "pss_bytes": 97626112,
+              "rss_bytes": 98533376
+            }
+          ],
+          "roster": [
+            {
+              "pid": 313616,
+              "born": 3229248,
+              "cpu_s": 0.32,
+              "name": "tclsh",
+              "pss_bytes": 16439296,
+              "rss_bytes": 17821696
+            }
+          ],
+          "display": [
+            {
+              "pid": 313613,
+              "born": 3229243,
+              "cpu_s": 0.04,
+              "name": "Xvfb",
+              "pss_bytes": 39997440,
+              "rss_bytes": 41324544
+            }
+          ]
+        },
+        "pss_bytes": 116979712,
+        "rss_bytes": 120041472
+      },
+      "maximum_read_span_ms": 8.318412,
+      "sampled_cpu_s": 1.04
+    },
+    {
+      "trial": 2,
+      "result": "02-indexed/result.json",
+      "mode": "indexed",
+      "samples": 15,
+      "median_pss_bytes": 86628352,
+      "peak_pss_bytes": 101427200,
+      "peak_rss_bytes": 104488960,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2311.216336,
+        "read_span_ms": 2.959447,
+        "proc_discovery_span_ms": 247.225922,
+        "backend_read_span_ms": 2.533066,
+        "roster_read_span_ms": 0.426381,
+        "display_read_span_ms": 0.882535,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 313753,
+              "born": 3229840,
+              "cpu_s": 0.16,
+              "name": "gateway",
+              "pss_bytes": 2922496,
+              "rss_bytes": 3694592
+            },
+            {
+              "pid": 313754,
+              "born": 3229841,
+              "cpu_s": 0.52,
+              "name": "bun",
+              "pss_bytes": 82040832,
+              "rss_bytes": 82948096
+            }
+          ],
+          "roster": [
+            {
+              "pid": 313775,
+              "born": 3229867,
+              "cpu_s": 0.34,
+              "name": "tclsh",
+              "pss_bytes": 16463872,
+              "rss_bytes": 17846272
+            }
+          ],
+          "display": [
+            {
+              "pid": 313772,
+              "born": 3229861,
+              "cpu_s": 0.05,
+              "name": "Xvfb",
+              "pss_bytes": 40013824,
+              "rss_bytes": 41340928
+            }
+          ]
+        },
+        "pss_bytes": 101427200,
+        "rss_bytes": 104488960
+      },
+      "maximum_read_span_ms": 3.969719,
+      "sampled_cpu_s": 0.97
+    },
+    {
+      "trial": 2,
+      "result": "02-control/result.json",
+      "mode": "control",
+      "samples": 17,
+      "median_pss_bytes": 97114112,
+      "peak_pss_bytes": 117946368,
+      "peak_rss_bytes": 121008128,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2172.563101,
+        "read_span_ms": 5.464758,
+        "proc_discovery_span_ms": 128.526289,
+        "backend_read_span_ms": 4.852583,
+        "roster_read_span_ms": 0.612175,
+        "display_read_span_ms": 1.583611,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 313908,
+              "born": 3230464,
+              "cpu_s": 0.12,
+              "name": "gateway",
+              "pss_bytes": 2799616,
+              "rss_bytes": 3571712
+            },
+            {
+              "pid": 313909,
+              "born": 3230464,
+              "cpu_s": 0.43,
+              "name": "bun",
+              "pss_bytes": 98658304,
+              "rss_bytes": 99565568
+            }
+          ],
+          "roster": [
+            {
+              "pid": 313930,
+              "born": 3230483,
+              "cpu_s": 0.36,
+              "name": "tclsh",
+              "pss_bytes": 16488448,
+              "rss_bytes": 17870848
+            }
+          ],
+          "display": [
+            {
+              "pid": 313927,
+              "born": 3230479,
+              "cpu_s": 0.04,
+              "name": "Xvfb",
+              "pss_bytes": 40005632,
+              "rss_bytes": 41332736
+            }
+          ]
+        },
+        "pss_bytes": 117946368,
+        "rss_bytes": 121008128
+      },
+      "maximum_read_span_ms": 5.464758,
+      "sampled_cpu_s": 1.35
+    },
+    {
+      "trial": 3,
+      "result": "03-control/result.json",
+      "mode": "control",
+      "samples": 18,
+      "median_pss_bytes": 99737600.0,
+      "peak_pss_bytes": 133580800,
+      "peak_rss_bytes": 136642560,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2262.143507,
+        "read_span_ms": 4.186841,
+        "proc_discovery_span_ms": 54.927941,
+        "backend_read_span_ms": 3.761852,
+        "roster_read_span_ms": 0.424989,
+        "display_read_span_ms": 0.752132,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 314043,
+              "born": 3231124,
+              "cpu_s": 0.16,
+              "name": "gateway",
+              "pss_bytes": 2861056,
+              "rss_bytes": 3633152
+            },
+            {
+              "pid": 314044,
+              "born": 3231124,
+              "cpu_s": 0.65,
+              "name": "bun",
+              "pss_bytes": 114325504,
+              "rss_bytes": 115232768
+            }
+          ],
+          "roster": [
+            {
+              "pid": 314065,
+              "born": 3231145,
+              "cpu_s": 0.51,
+              "name": "tclsh",
+              "pss_bytes": 16394240,
+              "rss_bytes": 17776640
+            }
+          ],
+          "display": [
+            {
+              "pid": 314062,
+              "born": 3231140,
+              "cpu_s": 0.06,
+              "name": "Xvfb",
+              "pss_bytes": 39981056,
+              "rss_bytes": 41308160
+            }
+          ]
+        },
+        "pss_bytes": 133580800,
+        "rss_bytes": 136642560
+      },
+      "maximum_read_span_ms": 7.764826,
+      "sampled_cpu_s": 1.4600000000000002
+    },
+    {
+      "trial": 3,
+      "result": "03-indexed/result.json",
+      "mode": "indexed",
+      "samples": 20,
+      "median_pss_bytes": 90281984.0,
+      "peak_pss_bytes": 100780032,
+      "peak_rss_bytes": 103841792,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2198.041197,
+        "read_span_ms": 2.124498,
+        "proc_discovery_span_ms": 38.68882,
+        "backend_read_span_ms": 1.786087,
+        "roster_read_span_ms": 0.338411,
+        "display_read_span_ms": 0.586419,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 314190,
+              "born": 3231819,
+              "cpu_s": 0.13,
+              "name": "gateway",
+              "pss_bytes": 2754560,
+              "rss_bytes": 3526656
+            },
+            {
+              "pid": 314191,
+              "born": 3231819,
+              "cpu_s": 0.49,
+              "name": "bun",
+              "pss_bytes": 81446912,
+              "rss_bytes": 82354176
+            }
+          ],
+          "roster": [
+            {
+              "pid": 314212,
+              "born": 3231846,
+              "cpu_s": 0.38,
+              "name": "tclsh",
+              "pss_bytes": 16578560,
+              "rss_bytes": 17960960
+            }
+          ],
+          "display": [
+            {
+              "pid": 314209,
+              "born": 3231841,
+              "cpu_s": 0.04,
+              "name": "Xvfb",
+              "pss_bytes": 39952384,
+              "rss_bytes": 41279488
+            }
+          ]
+        },
+        "pss_bytes": 100780032,
+        "rss_bytes": 103841792
+      },
+      "maximum_read_span_ms": 4.925713,
+      "sampled_cpu_s": 1.43
+    }
+  ]
+}

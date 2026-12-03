@@ -1,0 +1,98 @@
+--- a/run.py
++++ b/run.py
+@@ -28,12 +28,49 @@
+     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+ 
+ 
+-def stat_tree(root, born):
+-    rows = benchmark.snapshot(root)
+-    ensure(any([row["pid"], row["born"]] == [root, born] for row in rows),
++def discover_processes():
++    states, children = {}, defaultdict(list)
++    for path in Path("/proc").iterdir():
++        if not path.name.isdigit():
++            continue
++        pid = int(path.name)
++        try:
++            state, born, cpu, parent = benchmark.process_stat(pid)
++        except (FileNotFoundError, ProcessLookupError, PermissionError):
++            continue
++        states[pid] = state, born, cpu
++        children[parent].append(pid)
++    return states, children
++
++
++def stat_tree(root, root_born, states, children):
++    seen, pending, records = set(), [root], []
++    while pending:
++        pid = pending.pop()
++        if pid in seen or pid not in states:
++            continue
++        seen.add(pid)
++        state, born, cpu = states[pid]
++        if state == "Z":
++            continue
++        pending.extend(children[pid])
++        task = Path("/proc") / str(pid)
++        try:
++            sizes = {}
++            for line in (task / "smaps_rollup").read_text().splitlines():
++                label, _, value = line.partition(":")
++                if label in {"Rss", "Pss"}:
++                    sizes[label] = int(value.split()[0]) * 1024
++            name = (task / "comm").read_text().strip()
++            _, current_birth, _, _ = benchmark.process_stat(pid)
++            if current_birth == born:
++                records.append({"pid": pid, "born": born, "cpu_s": cpu, "name": name,
++                                "pss_bytes": sizes["Pss"], "rss_bytes": sizes["Rss"]})
++        except (FileNotFoundError, ProcessLookupError, KeyError):
++            continue
++    ensure(any((row["pid"], row["born"]) == (root, root_born) for row in records),
+            "measured root disappeared or was replaced")
+-    return rows
+-
++    return records
+ 
+ class CombinedSampler:
+     def __init__(self, roots, bun):
+@@ -59,10 +96,16 @@
+     def collect(self):
+         try:
+             while not self.stop.is_set():
+-                start = time.monotonic_ns()
++                discovery_start = time.monotonic_ns()
++                states, children = discover_processes()
+                 phase = self.phase
+-                processes = {role: stat_tree(pid, born) for role, (pid, born) in self.roots.items()}
++                start = time.monotonic_ns()
++                processes = {"gateway": stat_tree(*self.roots["gateway"], states, children)}
++                after_gateway = time.monotonic_ns()
++                processes["roster"] = stat_tree(*self.roots["roster"], states, children)
+                 end = time.monotonic_ns()
++                processes["display"] = stat_tree(*self.roots["display"], states, children)
++                after_display = time.monotonic_ns()
+                 all_pids = [p["pid"] for rows in processes.values() for p in rows]
+                 ensure(len(all_pids) == len(set(all_pids)), "sampled process trees overlap")
+                 backend = processes["gateway"]
+@@ -77,7 +120,12 @@
+                 app = backend + processes.get("roster", [])
+                 self.samples.append({
+                     "phase": phase, "time_ms": (start - self.begin) / 1e6,
+-                    "read_span_ms": (end - start) / 1e6, "processes": processes,
++                    "read_span_ms": (end - start) / 1e6,
++                    "proc_discovery_span_ms": (start - discovery_start) / 1e6,
++                    "backend_read_span_ms": (after_gateway - start) / 1e6,
++                    "roster_read_span_ms": (end - after_gateway) / 1e6,
++                    "display_read_span_ms": (after_display - end) / 1e6,
++                    "processes": processes,
+                     **{metric: sum(row[metric] for row in app) for metric in ("pss_bytes", "rss_bytes")},
+                 })
+                 self.stop.wait(.1)
+@@ -307,6 +355,7 @@
+         }.items()
+     }
+     summary = {"complete": False, "hashes": hashes, "repo": str(args.repo),
++               "sample_schema": "one shared process scan, app read span without Xvfb",
+                "concurrency": args.concurrency, "runs": []}
+     try:
+         for trial in range(1, (1 if args.smoke else args.trials) + 1):

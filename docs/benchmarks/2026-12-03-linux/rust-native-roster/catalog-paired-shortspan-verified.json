@@ -1,0 +1,241 @@
+{
+  "status": "passed",
+  "scope": "visible C/Tk Providers window plus Rust and Bun on Linux",
+  "measurement": "PSS sum excludes fixture Xvfb; process reads are sequential",
+  "workload": "3 alternating pairs, 30 verified simultaneous fixture streams per trial",
+  "hashes": {
+    "gateway": "444e0cee628bb648ab960916ef07b0821cb0df4cc2c7e46cfb12abdd620b092e",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "bun_launcher": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "Bun_host": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "native_launcher": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f",
+    "native_extension": "a6893b31c0e5be9be0eea4a4c0b54e875a5fc49b1ff9ad433cb7fe933809791c",
+    "native_layout": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "fakeco": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "alternate_provider": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+    "patched_Bun_host": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+    "catalog_manifest": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea"
+  },
+  "verified_loaded_streams": 180,
+  "modes": {
+    "control": {
+      "trials": 3,
+      "peak_median_pss_mib": 121.0830078125,
+      "peak_min_pss_mib": 112.482421875,
+      "peak_max_pss_mib": 127.392578125,
+      "idle_median_pss_mib": 80.62451171875,
+      "per_trial_median_first_byte_ms": [
+        1058.9111989993398,
+        1081.8018279987882,
+        1086.9829280018166
+      ],
+      "peak_read_span_ms": [
+        3.132824,
+        5.464758,
+        4.186841
+      ],
+      "peak_display_read_span_ms": [
+        1.011856,
+        1.583611,
+        0.752132
+      ],
+      "maximum_load_read_span_ms": [
+        19.697766,
+        5.464758,
+        7.764826
+      ],
+      "median_role_pss_mib_at_selected_total_peaks": {
+        "rust": 2.693359375,
+        "bun": 102.541015625,
+        "tk": 15.724609375
+      }
+    },
+    "indexed": {
+      "trials": 3,
+      "peak_median_pss_mib": 96.728515625,
+      "peak_min_pss_mib": 96.111328125,
+      "peak_max_pss_mib": 111.560546875,
+      "idle_median_pss_mib": 68.953125,
+      "per_trial_median_first_byte_ms": [
+        1054.391999001382,
+        1034.7650690000592,
+        1164.2044050004188
+      ],
+      "peak_read_span_ms": [
+        3.3874,
+        2.959447,
+        2.124498
+      ],
+      "peak_display_read_span_ms": [
+        0.81862,
+        0.882535,
+        0.586419
+      ],
+      "maximum_load_read_span_ms": [
+        8.318412,
+        3.969719,
+        4.925713
+      ],
+      "median_role_pss_mib_at_selected_total_peaks": {
+        "rust": 2.779296875,
+        "bun": 78.240234375,
+        "tk": 15.701171875
+      }
+    }
+  },
+  "paired_peak_reductions_mib": [
+    9.5224609375,
+    15.75390625,
+    31.28125
+  ],
+  "median_paired_reduction_mib": 15.75390625,
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "control",
+      "bun_pid": 313405,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 84540928.0,
+      "peak_pss_bytes": 126964736,
+      "peak_rss_bytes": 129896448,
+      "peak_read_span_ms": 3.132824,
+      "peak_display_read_span_ms": 1.011856,
+      "maximum_read_span_ms": 19.697766,
+      "peak_roles_pss_bytes": {
+        "rust": 2824192,
+        "bun": 107522048,
+        "tk": 16618496
+      },
+      "median_first_byte_ms": 1058.9111989993398,
+      "median_total_ms": 3018.4108475004905,
+      "cpu_s": 1.8399999999999999
+    },
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "bun_pid": 313595,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 71665664.0,
+      "peak_pss_bytes": 116979712,
+      "peak_rss_bytes": 120041472,
+      "peak_read_span_ms": 3.3874,
+      "peak_display_read_span_ms": 0.81862,
+      "maximum_read_span_ms": 8.318412,
+      "peak_roles_pss_bytes": {
+        "rust": 2914304,
+        "bun": 97626112,
+        "tk": 16439296
+      },
+      "median_first_byte_ms": 1054.391999001382,
+      "median_total_ms": 2798.602563500026,
+      "cpu_s": 1.04
+    },
+    {
+      "trial": 2,
+      "mode": "indexed",
+      "bun_pid": 313754,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 72593408.0,
+      "peak_pss_bytes": 101427200,
+      "peak_rss_bytes": 104488960,
+      "peak_read_span_ms": 2.959447,
+      "peak_display_read_span_ms": 0.882535,
+      "maximum_read_span_ms": 3.969719,
+      "peak_roles_pss_bytes": {
+        "rust": 2922496,
+        "bun": 82040832,
+        "tk": 16463872
+      },
+      "median_first_byte_ms": 1034.7650690000592,
+      "median_total_ms": 2731.20857899994,
+      "cpu_s": 0.97
+    },
+    {
+      "trial": 2,
+      "mode": "control",
+      "bun_pid": 313909,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 86771712.0,
+      "peak_pss_bytes": 117946368,
+      "peak_rss_bytes": 121008128,
+      "peak_read_span_ms": 5.464758,
+      "peak_display_read_span_ms": 1.583611,
+      "maximum_read_span_ms": 5.464758,
+      "peak_roles_pss_bytes": {
+        "rust": 2799616,
+        "bun": 98658304,
+        "tk": 16488448
+      },
+      "median_first_byte_ms": 1081.8018279987882,
+      "median_total_ms": 2868.9056179991894,
+      "cpu_s": 1.35
+    },
+    {
+      "trial": 3,
+      "mode": "control",
+      "bun_pid": 314044,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 83732480.0,
+      "peak_pss_bytes": 133580800,
+      "peak_rss_bytes": 136642560,
+      "peak_read_span_ms": 4.186841,
+      "peak_display_read_span_ms": 0.752132,
+      "maximum_read_span_ms": 7.764826,
+      "peak_roles_pss_bytes": {
+        "rust": 2861056,
+        "bun": 114325504,
+        "tk": 16394240
+      },
+      "median_first_byte_ms": 1086.9829280018166,
+      "median_total_ms": 2789.2308214995865,
+      "cpu_s": 1.4600000000000002
+    },
+    {
+      "trial": 3,
+      "mode": "indexed",
+      "bun_pid": 314191,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 72302592.0,
+      "peak_pss_bytes": 100780032,
+      "peak_rss_bytes": 103841792,
+      "peak_read_span_ms": 2.124498,
+      "peak_display_read_span_ms": 0.586419,
+      "maximum_read_span_ms": 4.925713,
+      "peak_roles_pss_bytes": {
+        "rust": 2754560,
+        "bun": 81446912,
+        "tk": 16578560
+      },
+      "median_first_byte_ms": 1164.2044050004188,
+      "median_total_ms": 2869.5866915004444,
+      "cpu_s": 1.43
+    }
+  ],
+  "acceptance_trace": [
+    {
+      "pid": 313595,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 313754,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 314191,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    }
+  ]
+}

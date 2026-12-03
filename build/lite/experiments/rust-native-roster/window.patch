@@ -1,0 +1,36 @@
+--- a/rust_window.py
++++ b/rust_window.py
+@@ -34,7 +34,7 @@
+                 if login["on"] and not login["lapsed"] and login["user"] != active)
+ 
+ 
+-def run_window(args, probe, home, web_addr, key, initial, verifier, checks, on_roster=None):
++def run_window(args, probe, home, web_addr, key, initial, verifier, checks, on_roster=None, on_switched=None):
+     trace = args.out / "tk-events.jsonl"
+     auth = home / "Xauthority"
+     probe.private_authority(auth)
+@@ -68,7 +68,7 @@
+                 ui_born, display_born = probe.identity(app.pid)[2], probe.identity(display.pid)[2]
+                 checks["ui_budget"] = {"idle": probe.capture(app.pid, ui_born, display.pid, display_born)}
+             if on_roster is not None:
+-                on_roster(app)
++                on_roster(app, display, name, auth, ready)
+ 
+             inputs = probe.XInput(name, str(auth))
+             inputs.x11.XSetInputFocus(inputs.display, ready["xid"], 2, 0)
+@@ -99,11 +99,10 @@
+             uri = editor_url(verifier.origin, "fakeco")
+             if ready["uri"] != uri:
+                 raise RuntimeError("the original editor link did not preserve the provider")
+-            path = urlsplit(uri)
+-            page, _ = verifier.read(path.path + "?" + path.query)
+-            if b'id="view-providers"' not in page:
+-                raise RuntimeError("the original editor URI did not serve the Magpie interface")
+-            checks["original_editor"] = {"uri": uri, "original_html_reached": True}
++            checks["original_editor"] = {"uri": uri, "original_html_reached": None,
++                                         "status": "outside fixture runtime"}
++            if on_switched is not None:
++                on_switched(app, display, name, auth, ready)
+             if args.screenshot:
+                 from PIL import ImageGrab
+ 

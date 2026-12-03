@@ -1,0 +1,401 @@
+{
+  "passed": true,
+  "mode": "control",
+  "concurrency": 30,
+  "checks": {
+    "ready_ms": 135.12052399892127,
+    "initial_roster": {
+      "fakeco": {
+        "id": "fakeco",
+        "name": "FakeCo",
+        "icon": "generic",
+        "host": "fakeco",
+        "off": false,
+        "billingKind": "",
+        "ready": true,
+        "models": [
+          {
+            "id": "fake-1",
+            "on": true
+          },
+          {
+            "id": "fake-claude",
+            "on": true
+          },
+          {
+            "id": "fake-gemini",
+            "on": true
+          }
+        ],
+        "agent": "fakeco",
+        "account": "API key …-key",
+        "logins": [
+          {
+            "user": "API key …-key",
+            "active": true,
+            "on": true,
+            "lapsed": false
+          },
+          {
+            "user": "API key …cond",
+            "active": false,
+            "on": true,
+            "lapsed": false
+          },
+          {
+            "user": "API key …hird",
+            "active": false,
+            "on": true,
+            "lapsed": false
+          }
+        ]
+      },
+      "lite-fixture-alt": {
+        "id": "lite-fixture-alt",
+        "name": "Lite benchmark fixture",
+        "icon": "generic",
+        "host": "lite-fixture-alt",
+        "off": false,
+        "billingKind": "",
+        "ready": true,
+        "models": [
+          {
+            "id": "lite-fixture-alt-1",
+            "on": true
+          }
+        ],
+        "agent": "lite-fixture-alt",
+        "account": "API key …-key",
+        "logins": [
+          {
+            "user": "API key …-key",
+            "active": true,
+            "on": true,
+            "lapsed": false
+          }
+        ]
+      }
+    },
+    "session_guards": [
+      "missing cookie rejected",
+      "unknown account rejected"
+    ],
+    "provider_grid": {
+      "count": 2,
+      "provider_ids": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "selected": "fakeco",
+      "active_before": "API key …-key",
+      "fixture_providers": [
+        "fakeco",
+        "lite-fixture-alt"
+      ]
+    },
+    "visible_before_load": {
+      "xid": 2097155,
+      "geometry": [
+        16,
+        16,
+        1000,
+        630
+      ],
+      "map_state": "IsViewable"
+    },
+    "warmup": [
+      {
+        "first_byte_ms": 12.181793001218466,
+        "total_ms": 32.55644900127663
+      },
+      {
+        "first_byte_ms": 6.2142280003172345,
+        "total_ms": 24.850955000147223
+      }
+    ],
+    "load_flows": [
+      {
+        "first_byte_ms": 1113.4426110002096,
+        "total_ms": 2692.1032950012886
+      },
+      {
+        "first_byte_ms": 1928.1125950001297,
+        "total_ms": 3396.775405999506
+      },
+      {
+        "first_byte_ms": 44.5713649969548,
+        "total_ms": 1724.375322999549
+      },
+      {
+        "first_byte_ms": 46.646762999444036,
+        "total_ms": 1732.6927949980018
+      },
+      {
+        "first_byte_ms": 33.29905099963071,
+        "total_ms": 1734.9768370004313
+      },
+      {
+        "first_byte_ms": 1116.6702829978021,
+        "total_ms": 2755.010806999053
+      },
+      {
+        "first_byte_ms": 43.78790600094362,
+        "total_ms": 1725.6792609987315
+      },
+      {
+        "first_byte_ms": 1492.212050998205,
+        "total_ms": 3030.442866998783
+      },
+      {
+        "first_byte_ms": 1926.010381001106,
+        "total_ms": 3442.7348319986777
+      },
+      {
+        "first_byte_ms": 45.37347000223235,
+        "total_ms": 1714.1733810021833
+      },
+      {
+        "first_byte_ms": 1108.8913019993925,
+        "total_ms": 2684.970168000291
+      },
+      {
+        "first_byte_ms": 1497.8245799975412,
+        "total_ms": 3032.2927529996377
+      },
+      {
+        "first_byte_ms": 46.767351999733364,
+        "total_ms": 1704.7836139972787
+      },
+      {
+        "first_byte_ms": 1292.0112589999917,
+        "total_ms": 2868.3180710031593
+      },
+      {
+        "first_byte_ms": 1285.231900998042,
+        "total_ms": 2842.9329009995854
+      },
+      {
+        "first_byte_ms": 1113.3163739978045,
+        "total_ms": 2722.798814000271
+      },
+      {
+        "first_byte_ms": 1108.362766000937,
+        "total_ms": 2734.211115999642
+      },
+      {
+        "first_byte_ms": 45.225841997307725,
+        "total_ms": 1738.3516459995008
+      },
+      {
+        "first_byte_ms": 1498.9124280000397,
+        "total_ms": 3025.6273280028836
+      },
+      {
+        "first_byte_ms": 1287.563648998912,
+        "total_ms": 2833.20125499813
+      },
+      {
+        "first_byte_ms": 1512.635881001188,
+        "total_ms": 3022.008738000295
+      },
+      {
+        "first_byte_ms": 1116.305083000043,
+        "total_ms": 2734.7075500001665
+      },
+      {
+        "first_byte_ms": 1509.683710999525,
+        "total_ms": 3005.5793589999666
+      },
+      {
+        "first_byte_ms": 1297.5139030022547,
+        "total_ms": 2856.570037001802
+      },
+      {
+        "first_byte_ms": 1284.8336930001096,
+        "total_ms": 2868.387773996801
+      },
+      {
+        "first_byte_ms": 46.586954998929286,
+        "total_ms": 1806.1452729998564
+      },
+      {
+        "first_byte_ms": 1508.307568001328,
+        "total_ms": 3027.489271000377
+      },
+      {
+        "first_byte_ms": 32.21461700013606,
+        "total_ms": 1726.5094989998033
+      },
+      {
+        "first_byte_ms": 1283.4349839977222,
+        "total_ms": 2858.9490390004357
+      },
+      {
+        "first_byte_ms": 1116.5021399974648,
+        "total_ms": 2718.4994079980243
+      }
+    ],
+    "memory": {
+      "idle": {
+        "samples": 13,
+        "median_pss_bytes": 82647040,
+        "peak_pss_bytes": 101718016,
+        "peak_rss_bytes": 104779776,
+        "peak_sample": {
+          "phase": "idle",
+          "time_ms": 0.205884,
+          "read_span_ms": 50.656231,
+          "processes": {
+            "gateway": [
+              {
+                "pid": 313005,
+                "born": 3220444,
+                "cpu_s": 0.01,
+                "name": "gateway",
+                "rss_bytes": 2179072,
+                "pss_bytes": 1405952
+              },
+              {
+                "pid": 313006,
+                "born": 3220444,
+                "cpu_s": 0.18,
+                "name": "bun",
+                "rss_bytes": 84705280,
+                "pss_bytes": 83799040
+              }
+            ],
+            "roster": [
+              {
+                "pid": 313026,
+                "born": 3220465,
+                "cpu_s": 0.32,
+                "name": "tclsh",
+                "rss_bytes": 17895424,
+                "pss_bytes": 16513024
+              }
+            ],
+            "display": [
+              {
+                "pid": 313023,
+                "born": 3220459,
+                "cpu_s": 0.04,
+                "name": "Xvfb",
+                "rss_bytes": 41312256,
+                "pss_bytes": 39985152
+              }
+            ]
+          },
+          "pss_bytes": 101718016,
+          "rss_bytes": 104779776
+        },
+        "maximum_read_span_ms": 130.772278,
+        "sampled_cpu_s": 0.06
+      },
+      "load": {
+        "samples": 13,
+        "median_pss_bytes": 102803456,
+        "peak_pss_bytes": 114046976,
+        "peak_rss_bytes": 117112832,
+        "peak_sample": {
+          "phase": "load",
+          "time_ms": 2982.72567,
+          "read_span_ms": 1079.305217,
+          "processes": {
+            "gateway": [
+              {
+                "pid": 313005,
+                "born": 3220444,
+                "cpu_s": 0.21,
+                "name": "gateway",
+                "rss_bytes": 3764224,
+                "pss_bytes": 2988032
+              },
+              {
+                "pid": 313006,
+                "born": 3220444,
+                "cpu_s": 0.74,
+                "name": "bun",
+                "rss_bytes": 95453184,
+                "pss_bytes": 94545920
+              }
+            ],
+            "roster": [
+              {
+                "pid": 313026,
+                "born": 3220465,
+                "cpu_s": 0.32,
+                "name": "tclsh",
+                "rss_bytes": 17895424,
+                "pss_bytes": 16513024
+              }
+            ],
+            "display": [
+              {
+                "pid": 313023,
+                "born": 3220459,
+                "cpu_s": 0.04,
+                "name": "Xvfb",
+                "rss_bytes": 41312256,
+                "pss_bytes": 39985152
+              }
+            ]
+          },
+          "pss_bytes": 114046976,
+          "rss_bytes": 117112832
+        },
+        "maximum_read_span_ms": 1079.305217,
+        "sampled_cpu_s": 1.67
+      }
+    },
+    "load_accounts": {
+      "synthetic-key": 15,
+      "synthetic-alternate-key": 15
+    },
+    "before_switch_uploads": {
+      "opened": 32,
+      "complete": 32
+    },
+    "visible_after_load": {
+      "xid": 2097155,
+      "geometry": [
+        16,
+        16,
+        1000,
+        630
+      ],
+      "map_state": "IsViewable"
+    },
+    "switch": {
+      "provider": "fakeco",
+      "previous": "API key …-key",
+      "selected": "API key …cond",
+      "readback": "API key …cond"
+    },
+    "original_editor": {
+      "uri": "http://127.0.0.1:34899/?view=providers&edit=fakeco",
+      "original_html_reached": null,
+      "status": "outside fixture runtime"
+    },
+    "after_switch_flow": {
+      "vendor_accounts": {
+        "synthetic-key#second": 1
+      },
+      "first_byte_ms": 35.136266000336036,
+      "total_ms": 55.9462210003403
+    },
+    "after_switch_uploads": {
+      "opened": 33,
+      "complete": 33
+    },
+    "visible_after_switch": {
+      "xid": 2097155,
+      "geometry": [
+        16,
+        16,
+        1000,
+        630
+      ],
+      "map_state": "IsViewable"
+    }
+  }
+}
