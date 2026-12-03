@@ -1,0 +1,217 @@
+{
+  "experiment": "Opt-in actual Go catalog writer and Bun lazy reader",
+  "base": "a18a51d00b859ddc8712ead258d6037205fadf45",
+  "platform": "Linux amd64",
+  "go_version": "1.26.8",
+  "bun_version": "1.4.2",
+  "binary_sha256": "1c3fb8efc743c70bbd01f358a3f808b71ea19fcb65465d2355d8ea2598579140",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "fresh_profile_tmpfs": true,
+  "all_streams_verified": true,
+  "scored_streams": 180,
+  "smoke_streams": 4,
+  "pairs": 3,
+  "concurrency": 30,
+  "no_stats": false,
+  "scope": "Go nogui gateway and official Bun with two loopback plugins and slow verified SSE; no desktop UI or external vendor requests. Temporary profile/cache on Linux tmpfs for both modes.",
+  "sampler": "One baseline process-tree PSS sampler; role peaks are sampled independently and should not be summed. Latency and peak statistics are descriptive for these six runs.",
+  "mode_stats": {
+    "control": {
+      "requests": 90,
+      "median_load_peak_pss_mib": 400.078125,
+      "median_idle_pss_mib": 168.07763671875,
+      "median_startup_peak_pss_mib": 155.275390625,
+      "median_startup_to_plugin_ready_ms": 576.0298480017809,
+      "pooled_p95_first_byte_ms": 1632.8299087468622,
+      "pooled_p95_total_ms": 5061.569729948678,
+      "median_load_role_peaks_mib": {
+        "gateway": 179.3125,
+        "bun": 237.28125
+      }
+    },
+    "indexed": {
+      "requests": 90,
+      "median_load_peak_pss_mib": 361.43359375,
+      "median_idle_pss_mib": 156.30859375,
+      "median_startup_peak_pss_mib": 123.35546875,
+      "median_startup_to_plugin_ready_ms": 454.2533159983577,
+      "pooled_p95_first_byte_ms": 1998.8029285508674,
+      "pooled_p95_total_ms": 4730.127598753097,
+      "median_load_role_peaks_mib": {
+        "gateway": 174.16015625,
+        "bun": 198.265625
+      },
+      "seed_publication_ms": [
+        36.925,
+        39.054,
+        205.923
+      ],
+      "bun_acceptance_ms": [
+        11.569450999999994,
+        11.535689000000005,
+        26.227666999999997
+      ]
+    }
+  },
+  "paired_runs": [
+    {
+      "pair": 1,
+      "mode": "control",
+      "idle_median_pss_mib": 168.07763671875,
+      "startup_peak_pss_mib": 155.275390625,
+      "load_peak_pss_mib": 390.06640625,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 238.4453125,
+        "gateway": 170.78125
+      },
+      "startup_to_plugin_ready_ms": 549.6111869942979,
+      "requests": 30,
+      "index_events": []
+    },
+    {
+      "pair": 1,
+      "mode": "indexed",
+      "idle_median_pss_mib": 161.12890625,
+      "startup_peak_pss_mib": 123.35546875,
+      "load_peak_pss_mib": 351.34375,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 191.65625,
+        "gateway": 173.53515625
+      },
+      "startup_to_plugin_ready_ms": 340.27684700413374,
+      "requests": 30,
+      "index_events": [
+        {
+          "event": "go_index_published",
+          "phase": "seed",
+          "pid": 326894,
+          "source_bytes": 6700501,
+          "elapsed_ms": 36.925
+        },
+        {
+          "event": "bun_index_accepted",
+          "pid": 326908,
+          "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+          "entries": 326,
+          "elapsed_ms": 11.569450999999994
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "indexed",
+      "idle_median_pss_mib": 150.77734375,
+      "startup_peak_pss_mib": 127.33203125,
+      "load_peak_pss_mib": 371.96875,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 202.1953125,
+        "gateway": 174.16015625
+      },
+      "startup_to_plugin_ready_ms": 454.2533159983577,
+      "requests": 30,
+      "index_events": [
+        {
+          "event": "go_index_published",
+          "phase": "seed",
+          "pid": 327028,
+          "source_bytes": 6700501,
+          "elapsed_ms": 39.054
+        },
+        {
+          "event": "bun_index_accepted",
+          "pid": 327042,
+          "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+          "entries": 326,
+          "elapsed_ms": 11.535689000000005
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "mode": "control",
+      "idle_median_pss_mib": 171.55419921875,
+      "startup_peak_pss_mib": 155.640625,
+      "load_peak_pss_mib": 400.078125,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 237.28125,
+        "gateway": 179.3125
+      },
+      "startup_to_plugin_ready_ms": 576.0298480017809,
+      "requests": 30,
+      "index_events": []
+    },
+    {
+      "pair": 3,
+      "mode": "control",
+      "idle_median_pss_mib": 161.18359375,
+      "startup_peak_pss_mib": 148.3984375,
+      "load_peak_pss_mib": 416.96875,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 224.7734375,
+        "gateway": 198.23828125
+      },
+      "startup_to_plugin_ready_ms": 762.239451003552,
+      "requests": 30,
+      "index_events": []
+    },
+    {
+      "pair": 3,
+      "mode": "indexed",
+      "idle_median_pss_mib": 156.30859375,
+      "startup_peak_pss_mib": 122.19921875,
+      "load_peak_pss_mib": 361.43359375,
+      "independently_sampled_load_role_peaks_mib": {
+        "bun": 198.265625,
+        "gateway": 177.29296875
+      },
+      "startup_to_plugin_ready_ms": 903.420347996871,
+      "requests": 30,
+      "index_events": [
+        {
+          "event": "go_index_published",
+          "phase": "seed",
+          "pid": 327440,
+          "source_bytes": 6700501,
+          "elapsed_ms": 205.923
+        },
+        {
+          "event": "bun_index_accepted",
+          "pid": 327454,
+          "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+          "entries": 326,
+          "elapsed_ms": 26.227666999999997
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "approved": {
+      "internal/catalog/bundled.go": "e0998c0964d1108cf7fc0d659efc9e1e0e7a407e20d85fbeb928110b3d06b62f",
+      "internal/catalog/catalog.go": "9a6ac7586a832a20968137d770d123d25280c8541fd88bb49e58116c980b7533",
+      "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+      "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+    },
+    "generated": {
+      "internal/catalog/bundled.go": "4489ea89563444395da0dccc050c379e1d1e72c80c51151eee5e8b5a45f81225",
+      "internal/catalog/catalog.go": "88c47eb4034cfd3f465a9f4fd7a76ff5ee653b87c6fa7e4b5f576e6116948dbc",
+      "internal/plugin/host.go": "661fc43b2b95cf4829e558dcd4aa841ef80116cc2de769ced7bafef2b3ac5ce5",
+      "internal/plugin/host.js": "c5e59a8b586cbf825a05a41ef2c6a30fcaefd03a09a824a977f1629c2f55b451",
+      "internal/catalog/bun_index.go": "64f86302b0276f616e83ca1f12b6194f6dc2917156008f9fd4db8b7e7a9df939",
+      "internal/catalog/bun_index_hooks.go": "a1c812bf087165588aed50d0f32a7e003274c97e0dcff741f7ae7bc9636bf627",
+      "internal/catalog/bun_index_overlay_test.go": "11301bb7d8ec3de6f8dd359f6c376b25680f13fde5e36b66b046df570acad7a4",
+      "internal/catalog/bun_index_open_unix.go": "8dbc5e9391f11a7ab19b691d0851e4869637df292267ceec3bbb0eb532c6ae2f",
+      "internal/catalog/bun_index_open_other.go": "bd79b333c36c527d8238abc717d93a46fc7187dae5a496ab348ba1ccf2db494c",
+      "internal/catalog/bun_index_cutoff_linux_test.go": "3adda2b5de4eefdb863ed5c2adb5607244bdc902a6d2289782896cd338225a68"
+    }
+  },
+  "artifact_sha256": {
+    "build.txt": "48d8915289df41d96c3c4c5a7574410b3c49122056f30ba2515f296f4f816f00",
+    "paired/01-indexed-index.jsonl": "611518cdc0bd35b65eb9823f0dcfc6dee3531b6f3feac6cd0ad5d84f1fba8d6a",
+    "paired/02-indexed-index.jsonl": "1e05c3c8ea1b572a37fdbf6b29e41f6e3750e458cee2d87523fde5bdd5305d90",
+    "paired/03-indexed-index.jsonl": "38dbd7a47ead70e251bfad72b8b848d4766b18fe1240e84a7fe570f39f261045",
+    "paired/summary.json": "807be494c6542fa19443951352aa09f48c507a1bb5e81674b8816ff62dc0edbf",
+    "smoke/01-indexed-index.jsonl": "a526b36e6da82defe265b32d8dcd93bd3a8ac58b247b656ee2f7318abe061e73",
+    "smoke/summary.json": "766f13607c25e8fbf71594be360d775a6541b3fc6e77328e73869ee754ed6250",
+    "source-hashes.json": "dec785cf39bbe9fb8e7e800efca6f6040955675703ea2cf0dd2ef7beafa64117"
+  }
+}

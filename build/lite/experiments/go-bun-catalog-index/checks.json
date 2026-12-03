@@ -1,0 +1,52 @@
+{
+  "tested_base": "a18a51d00b859ddc8712ead258d6037205fadf45",
+  "platform": "Linux",
+  "go_version": "1.26.8",
+  "bun_version": "1.4.2",
+  "fixture_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+  "fixture_bytes": 6700501,
+  "provider_entries": 326,
+  "index_header_bytes": 16401,
+  "immutable_snapshot_bytes": 6716902,
+  "source_hashes": {
+    "approved": {
+      "internal/catalog/bundled.go": "e0998c0964d1108cf7fc0d659efc9e1e0e7a407e20d85fbeb928110b3d06b62f",
+      "internal/catalog/catalog.go": "9a6ac7586a832a20968137d770d123d25280c8541fd88bb49e58116c980b7533",
+      "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+      "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+    },
+    "generated": {
+      "internal/catalog/bundled.go": "4489ea89563444395da0dccc050c379e1d1e72c80c51151eee5e8b5a45f81225",
+      "internal/catalog/catalog.go": "88c47eb4034cfd3f465a9f4fd7a76ff5ee653b87c6fa7e4b5f576e6116948dbc",
+      "internal/plugin/host.go": "661fc43b2b95cf4829e558dcd4aa841ef80116cc2de769ced7bafef2b3ac5ce5",
+      "internal/plugin/host.js": "c5e59a8b586cbf825a05a41ef2c6a30fcaefd03a09a824a977f1629c2f55b451",
+      "internal/catalog/bun_index.go": "64f86302b0276f616e83ca1f12b6194f6dc2917156008f9fd4db8b7e7a9df939",
+      "internal/catalog/bun_index_hooks.go": "a1c812bf087165588aed50d0f32a7e003274c97e0dcff741f7ae7bc9636bf627",
+      "internal/catalog/bun_index_overlay_test.go": "11301bb7d8ec3de6f8dd359f6c376b25680f13fde5e36b66b046df570acad7a4",
+      "internal/catalog/bun_index_open_unix.go": "8dbc5e9391f11a7ab19b691d0851e4869637df292267ceec3bbb0eb532c6ae2f",
+      "internal/catalog/bun_index_open_other.go": "bd79b333c36c527d8238abc717d93a46fc7187dae5a496ab348ba1ccf2db494c",
+      "internal/catalog/bun_index_cutoff_linux_test.go": "3adda2b5de4eefdb863ed5c2adb5607244bdc902a6d2289782896cd338225a68"
+    }
+  },
+  "go": {
+    "command": "go test -p 2 -count=1 -v -tags nogui,grpcnotrace -overlay OVERLAY ./internal/catalog ./internal/plugin -run ^(TestLiteBunIndex.*|TestSyncHonorsContextLockWait|TestSyncIfMissingSkipsFetchWhenCacheAppearsWhileLocked)$",
+    "status": "passed",
+    "catalog_tests": [
+      "TestLiteBunIndexFIFOIsNotOpenedOrReplaced",
+      "TestLiteBunIndexOriginalSpans",
+      "TestLiteBunIndexPublicationAndOldFD",
+      "TestLiteBunIndexCorruptSidecarRepair",
+      "TestLiteBunIndexConcurrentIndependentPublishers",
+      "TestLiteBunIndexFixtureBudget",
+      "TestSyncHonorsContextLockWait",
+      "TestSyncIfMissingSkipsFetchWhenCacheAppearsWhileLocked"
+    ],
+    "plugin": "compiled, zero tests selected"
+  },
+  "bun": {
+    "command": "timeout 6s bun test-reader.mjs PREPARED_OVERLAY",
+    "status": "passed",
+    "stdout": "PASS single-file reader: optional fallback, literal and duplicate keys, concurrent reload order, last-good unopened provider, same-mtime retry, old fd release, corrupt header and cutoff-safe FIFO"
+  },
+  "scope": "Targeted Linux writer and reader checks with the nonblocking FIFO cutoff."
+}

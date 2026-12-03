@@ -1,0 +1,154 @@
+source=a18a51d00b859ddc8712ead258d6037205fadf45
+go version go1.26.8 linux/amd64
+1.4.2
+=== RUN   TestLiteBunIndexFIFOIsNotOpenedOrReplaced
+--- PASS: TestLiteBunIndexFIFOIsNotOpenedOrReplaced (0.00s)
+=== RUN   TestLiteBunIndexOriginalSpans
+--- PASS: TestLiteBunIndexOriginalSpans (0.00s)
+=== RUN   TestLiteBunIndexPublicationAndOldFD
+--- PASS: TestLiteBunIndexPublicationAndOldFD (0.00s)
+=== RUN   TestLiteBunIndexCorruptSidecarRepair
+--- PASS: TestLiteBunIndexCorruptSidecarRepair (0.00s)
+=== RUN   TestLiteBunIndexConcurrentIndependentPublishers
+--- PASS: TestLiteBunIndexConcurrentIndependentPublishers (0.00s)
+=== RUN   TestLiteBunIndexFixtureBudget
+    bun_index_overlay_test.go:193: exact catalog 6700501 bytes, providers 326, index/header overhead 16401 bytes, immutable snapshot 6716902 bytes
+--- PASS: TestLiteBunIndexFixtureBudget (0.04s)
+=== RUN   TestSyncHonorsContextLockWait
+--- PASS: TestSyncHonorsContextLockWait (0.05s)
+=== RUN   TestSyncIfMissingSkipsFetchWhenCacheAppearsWhileLocked
+--- PASS: TestSyncIfMissingSkipsFetchWhenCacheAppearsWhileLocked (0.00s)
+PASS
+ok  	github.com/yetone/magpie/internal/catalog	0.124s
+testing: warning: no tests to run
+PASS
+ok  	github.com/yetone/magpie/internal/plugin	0.050s [no tests to run]
+PASS single-file reader: optional fallback, literal and duplicate keys, concurrent reload order, last-good unopened provider, same-mtime retry, old fd release, corrupt header and cutoff-safe FIFO
+/workspace/.tools/go/bin/go run ./build/assetpack internal/gui/assets internal/gui/assets.zip --lite
+/dev/shm/lite-go-catalog-bench.WI3DBC/magpie: go1.26.8
+	path	github.com/yetone/magpie
+	mod	github.com/yetone/magpie	(devel)	
+	dep	github.com/MoeForge/moego	v0.1.0-alpha.1	h1:d+asBZu+2oKnBj1kzdvdANMStbIKw9BLCpknuWjiR28=
+	dep	github.com/MoeForge/moejs	v0.1.0	h1:w5/bM4wVRrnMdLbQG32BM+yVcoA9wjQqdGlX3XekzG4=
+	dep	github.com/asaskevich/govalidator	v0.0.0-20230301143203-a9d515a09cc2	h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
+	dep	github.com/atotto/clipboard	v0.1.4	h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
+	dep	github.com/aymanbagabas/go-osc52/v2	v2.0.1	h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=
+	dep	github.com/blang/semver	v3.5.1+incompatible	h1:cQNTCjp13qL8KC3Nbxr/y2Bqb63oX6wdnnjpJbkM4JQ=
+	dep	github.com/cenkalti/backoff/v5	v5.0.3	h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
+	dep	github.com/charmbracelet/bubbles	v0.21.1	h1:nj0decPiixaZeL9diI4uzzQTkkz1kYY8+jgzCZXSmW0=
+	dep	github.com/charmbracelet/bubbletea	v1.3.10	h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=
+	dep	github.com/charmbracelet/colorprofile	v0.4.1	h1:a1lO03qTrSIRaK8c3JRxJDZOvhvIeSco3ej+ngLk1kk=
+	dep	github.com/charmbracelet/lipgloss	v1.1.1-0.20250404203927-76690c660834	h1:ZR7e0ro+SZZiIZD7msJyA+NjkCNNavuiPBLgerbOziE=
+	dep	github.com/charmbracelet/x/ansi	v0.11.5	h1:NBWeBpj/lJPE3Q5l+Lusa4+mH6v7487OP8K0r1IhRg4=
+	dep	github.com/charmbracelet/x/cellbuf	v0.0.15	h1:ur3pZy0o6z/R7EylET877CBxaiE1Sp1GMxoFPAIztPI=
+	dep	github.com/charmbracelet/x/term	v0.2.2	h1:xVRT/S2ZcKdhhOuSP4t5cLi5o+JxklsoEObBSgfgZRk=
+	dep	github.com/clipperhouse/displaywidth	v0.9.0	h1:Qb4KOhYwRiN3viMv1v/3cTBlz3AcAZX3+y9OLhMtAtA=
+	dep	github.com/clipperhouse/stringish	v0.1.1	h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=
+	dep	github.com/clipperhouse/uax29/v2	v2.5.0	h1:x7T0T4eTHDONxFJsL94uKNKPHrclyFI0lm7+w94cO8U=
+	dep	github.com/coder/websocket	v1.8.14	h1:9L0p0iKiNOibykf283eHkKUHHrpG7f65OE3BhhO7v9g=
+	dep	github.com/cyberphone/json-canonicalization	v0.0.0-20241213102144-19d51d7fe467	h1:uX1JmpONuD549D73r6cgnxyUu18Zb7yHAy5AYU0Pm4Q=
+	dep	github.com/digitorus/pkcs7	v0.0.0-20230818184609-3a137a874352	h1:ge14PCmCvPjpMQMIAH7uKg0lrtNSOdpYsRXlwk3QbaE=
+	dep	github.com/digitorus/timestamp	v0.0.0-20231217203849-220c5c2851b7	h1:lxmTCgmHE1GUYL7P0MlNa00M67axePTq+9nBSGddR8I=
+	dep	github.com/dlclark/regexp2	v1.11.5	h1:Q/sSnsKerHeCkc/jSTNq1oCm7KiVgUMZRDUoRu0JQZQ=
+	dep	github.com/dustin/go-humanize	v1.1.0	h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
+	dep	github.com/fsnotify/fsnotify	v1.9.0	h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
+	dep	github.com/gen2brain/h265	v0.2.4	h1:JUSbGkRAYZpd7ucCL192yx4ViEo75ZO6OEdm1TQt9qM=
+	dep	github.com/go-logr/logr	v1.4.3	h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI=
+	dep	github.com/go-logr/stdr	v1.2.2	h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
+	dep	github.com/go-openapi/analysis	v0.24.1	h1:Xp+7Yn/KOnVWYG8d+hPksOYnCYImE3TieBa7rBOesYM=
+	dep	github.com/go-openapi/errors	v0.22.4	h1:oi2K9mHTOb5DPW2Zjdzs/NIvwi2N3fARKaTJLdNabaM=
+	dep	github.com/go-openapi/jsonpointer	v0.22.1	h1:sHYI1He3b9NqJ4wXLoJDKmUmHkWy/L7rtEo92JUxBNk=
+	dep	github.com/go-openapi/jsonreference	v0.21.3	h1:96Dn+MRPa0nYAR8DR1E03SblB5FJvh7W6krPI0Z7qMc=
+	dep	github.com/go-openapi/loads	v0.23.2	h1:rJXAcP7g1+lWyBHC7iTY+WAF0rprtM+pm8Jxv1uQJp4=
+	dep	github.com/go-openapi/runtime	v0.29.2	h1:UmwSGWNmWQqKm1c2MGgXVpC2FTGwPDQeUsBMufc5Yj0=
+	dep	github.com/go-openapi/spec	v0.22.1	h1:beZMa5AVQzRspNjvhe5aG1/XyBSMeX1eEOs7dMoXh/k=
+	dep	github.com/go-openapi/strfmt	v0.25.0	h1:7R0RX7mbKLa9EYCTHRcCuIPcaqlyQiWNPTXwClK0saQ=
+	dep	github.com/go-openapi/swag	v0.25.4	h1:OyUPUFYDPDBMkqyxOTkqDYFnrhuhi9NR6QVUvIochMU=
+	dep	github.com/go-openapi/swag/cmdutils	v0.25.4	h1:8rYhB5n6WawR192/BfUu2iVlxqVR9aRgGJP6WaBoW+4=
+	dep	github.com/go-openapi/swag/conv	v0.25.4	h1:/Dd7p0LZXczgUcC/Ikm1+YqVzkEeCc9LnOWjfkpkfe4=
+	dep	github.com/go-openapi/swag/fileutils	v0.25.4	h1:2oI0XNW5y6UWZTC7vAxC8hmsK/tOkWXHJQH4lKjqw+Y=
+	dep	github.com/go-openapi/swag/jsonname	v0.25.4	h1:bZH0+MsS03MbnwBXYhuTttMOqk+5KcQ9869Vye1bNHI=
+	dep	github.com/go-openapi/swag/jsonutils	v0.25.4	h1:VSchfbGhD4UTf4vCdR2F4TLBdLwHyUDTd1/q4i+jGZA=
+	dep	github.com/go-openapi/swag/loading	v0.25.4	h1:jN4MvLj0X6yhCDduRsxDDw1aHe+ZWoLjW+9ZQWIKn2s=
+	dep	github.com/go-openapi/swag/mangling	v0.25.4	h1:2b9kBJk9JvPgxr36V23FxJLdwBrpijI26Bx5JH4Hp48=
+	dep	github.com/go-openapi/swag/netutils	v0.25.4	h1:Gqe6K71bGRb3ZQLusdI8p/y1KLgV4M/k+/HzVSqT8H0=
+	dep	github.com/go-openapi/swag/stringutils	v0.25.4	h1:O6dU1Rd8bej4HPA3/CLPciNBBDwZj9HiEpdVsb8B5A8=
+	dep	github.com/go-openapi/swag/typeutils	v0.25.4	h1:1/fbZOUN472NTc39zpa+YGHn3jzHWhv42wAJSN91wRw=
+	dep	github.com/go-openapi/swag/yamlutils	v0.25.4	h1:6jdaeSItEUb7ioS9lFoCZ65Cne1/RZtPBZ9A56h92Sw=
+	dep	github.com/go-openapi/validate	v0.25.1	h1:sSACUI6Jcnbo5IWqbYHgjibrhhmt3vR6lCzKZnmAgBw=
+	dep	github.com/go-viper/mapstructure/v2	v2.4.0	h1:EBsztssimR/CONLSZZ04E8qAkxNYq4Qp9LvH92wZUgs=
+	dep	github.com/godbus/dbus/v5	v5.2.2	h1:TUR3TgtSVDmjiXOgAAyaZbYmIeP3DPkld3jgKGV8mXQ=
+	dep	github.com/google/certificate-transparency-go	v1.3.2	h1:9ahSNZF2o7SYMaKaXhAumVEzXB2QaayzII9C8rv7v+A=
+	dep	github.com/google/go-containerregistry	v0.20.7	h1:24VGNpS0IwrOZ2ms2P1QE3Xa5X9p4phx0aUgzYzHW6I=
+	dep	github.com/google/uuid	v1.6.0	h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+	dep	github.com/grpc-ecosystem/grpc-gateway/v2	v2.27.3	h1:NmZ1PKzSTQbuGHw9DGPFomqkkLWMC+vZCkfs+FHv1Vg=
+	dep	github.com/in-toto/attestation	v1.1.2	h1:MBFn6lsMq6dptQZJBhalXTcWMb/aJy3V+GX3VYj/V1E=
+	dep	github.com/in-toto/in-toto-golang	v0.9.0	h1:tHny7ac4KgtsfrG6ybU8gVOZux2H8jN05AXJ9EBM1XU=
+	dep	github.com/klauspost/compress	v1.18.3	h1:9PJRvfbmTabkOX8moIpXPbMMbYN60bWImDDU7L+/6zw=
+	dep	github.com/lucasb-eyer/go-colorful	v1.3.0	h1:2/yBRLdWBZKrf7gB40FoiKfAWYQ0lqNcbuQwVHXptag=
+	dep	github.com/mattn/go-isatty	v0.0.24	h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
+	dep	github.com/mattn/go-runewidth	v0.0.19	h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=
+	dep	github.com/muesli/ansi	v0.0.0-20230316100256-276c6243b2f6	h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=
+	dep	github.com/muesli/cancelreader	v0.2.2	h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=
+	dep	github.com/muesli/termenv	v0.16.0	h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=
+	dep	github.com/oklog/ulid	v1.3.1	h1:EGfNDEx6MqHz8B3uNV6QAib1UR2Lm97sHi3ocA6ESJ4=
+	dep	github.com/opencontainers/go-digest	v1.0.0	h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
+	dep	github.com/pelletier/go-toml/v2	v2.2.4	h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=
+	dep	github.com/pkg/errors	v0.9.1	h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
+	dep	github.com/remyoudompheng/bigfft	v0.0.0-20230129092748-24d4a6f8daec	h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
+	dep	github.com/rivo/uniseg	v0.4.7	h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
+	dep	github.com/santhosh-tekuri/jsonschema/v6	v6.0.3
+	=>	./third_party/jsonschema	(devel)	
+	
+	dep	github.com/secure-systems-lab/go-securesystemslib	v0.9.1	h1:nZZaNz4DiERIQguNy0cL5qTdn9lR8XKHf4RUyG1Sx3g=
+	dep	github.com/shibumi/go-pathspec	v1.3.0	h1:QUyMZhFo0Md5B8zV8x2tesohbb5kfbpTi9rBnKh5dkI=
+	dep	github.com/sigstore/protobuf-specs	v0.5.0	h1:F8YTI65xOHw70NrvPwJ5PhAzsvTnuJMGLkA4FIkofAY=
+	dep	github.com/sigstore/rekor	v1.4.3	h1:2+aw4Gbgumv8vYM/QVg6b+hvr4x4Cukur8stJrVPKU0=
+	dep	github.com/sigstore/rekor-tiles/v2	v2.0.1	h1:1Wfz15oSRNGF5Dzb0lWn5W8+lfO50ork4PGIfEKjZeo=
+	dep	github.com/sigstore/sigstore	v1.10.0	h1:lQrmdzqlR8p9SCfWIpFoGUqdXEzJSZT2X+lTXOMPaQI=
+	dep	github.com/sigstore/sigstore-go	v1.1.4	h1:wTTsgCHOfqiEzVyBYA6mDczGtBkN7cM8mPpjJj5QvMg=
+	dep	github.com/sigstore/timestamp-authority/v2	v2.0.3	h1:sRyYNtdED/ttLCMdaYnwpf0zre1A9chvjTnCmWWxN8Y=
+	dep	github.com/theupdateframework/go-tuf/v2	v2.3.0	h1:gt3X8xT8qu/HT4w+n1jgv+p7koi5ad8XEkLXXZqG9AA=
+	dep	github.com/tidwall/gjson	v1.19.0	h1:xwxm7n691Uf3u5OFjzngavjGTh55KX5q/9w9xHW88JU=
+	dep	github.com/tidwall/jsonc	v0.3.3	h1:RVQqL3xFfDkKKXIDsrBiVQiEpBtxoKbmMXONb2H/y2w=
+	dep	github.com/tidwall/match	v1.1.1	h1:+Ho715JplO36QYgwN9PGYNhgZvoUSc9X2c80KVTi+GA=
+	dep	github.com/tidwall/pretty	v1.2.0	h1:RWIZEg2iJ8/g6fDDYzMpobmaoGh5OLl4AXtGUGPcqCs=
+	dep	github.com/transparency-dev/formats	v0.0.0-20251017110053-404c0d5b696c	h1:5a2XDQ2LiAUV+/RjckMyq9sXudfrPSuCY4FuPC1NyAw=
+	dep	github.com/transparency-dev/merkle	v0.0.2	h1:Q9nBoQcZcgPamMkGn7ghV8XiTZ/kRxn1yCG81+twTK4=
+	dep	github.com/xo/terminfo	v0.0.0-20220910002029-abceb7e1c41e	h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=
+	dep	go.mongodb.org/mongo-driver	v1.17.6	h1:87JUG1wZfWsr6rIz3ZmpH90rL5tea7O3IHuSwHUpsss=
+	dep	go.opentelemetry.io/auto/sdk	v1.2.1	h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+	dep	go.opentelemetry.io/otel	v1.38.0	h1:RkfdswUDRimDg0m2Az18RKOsnI8UDzppJAtj01/Ymk8=
+	dep	go.opentelemetry.io/otel/metric	v1.38.0	h1:Kl6lzIYGAh5M159u9NgiRkmoMKjvbsKtYRwgfrA6WpA=
+	dep	go.opentelemetry.io/otel/trace	v1.38.0	h1:Fxk5bKrDZJUH+AMyyIXGcFAPah0oRcT+LuNtJrmcNLE=
+	dep	go.yaml.in/yaml/v3	v3.0.5	h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+	dep	golang.org/x/crypto	v0.53.0	h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=
+	dep	golang.org/x/image	v0.43.0	h1:FLxcP4ec2350nTfOC8ysKtqYSIFbk/QGjw1ZHNP4tsY=
+	dep	golang.org/x/mod	v0.42.0	h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+	dep	golang.org/x/net	v0.56.0	h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=
+	dep	golang.org/x/sync	v0.24.0	h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+	dep	golang.org/x/sys	v0.49.0	h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+	dep	golang.org/x/term	v0.44.0	h1:0rLvDRCtNj0gZkyIXhCyOb2OAzEhLVqc4B+hrsBhrmc=
+	dep	golang.org/x/text	v0.43.0	h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+	dep	google.golang.org/genproto/googleapis/api	v0.0.0-20250929231259-57b25ae835d4	h1:8XJ4pajGwOlasW+L13MnEGA8W4115jJySQtVfS2/IBU=
+	dep	google.golang.org/genproto/googleapis/rpc	v0.0.0-20251103181224-f26f9409b101	h1:tRPGkdGHuewF4UisLzzHHr1spKw92qLM98nIzxbC0wY=
+	dep	google.golang.org/grpc	v1.76.0	h1:UnVkv1+uMLYXoIz6o7chp59WfQUYA2ex/BXQ9rHZu7A=
+	dep	google.golang.org/protobuf	v1.36.12	h1:pJOKDDOyeXErUroCihFAd5LQuwXBSpVnKGrj5o/fwxc=
+	dep	gopkg.in/yaml.v3	v3.0.1
+	=>	./third_party/yaml.v3	(devel)	
+	
+	dep	modernc.org/libc	v1.79.0	h1:9Dvvv++bAMSkSuBzuOFAatbTV5OIoq6Y6FohmD3e7q8=
+	dep	modernc.org/mathutil	v1.7.1	h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=
+	dep	modernc.org/memory	v1.12.1	h1:nFMiWrpStgZczNl6XI9GnIk/rWhYIyHGUaR04pGbp9g=
+	dep	modernc.org/sqlite	v1.61.0	h1:sQi63oLQ9uquAUA4CzOisH35Q3pEszkPBuHM0tFL8CY=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=nogui,packedassets,grpcnotrace
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+1c3fb8efc743c70bbd01f358a3f808b71ea19fcb65465d2355d8ea2598579140  /dev/shm/lite-go-catalog-bench.WI3DBC/magpie
+a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c  /workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun
+06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26  internal/gui/assets.zip

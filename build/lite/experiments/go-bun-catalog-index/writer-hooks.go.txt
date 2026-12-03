@@ -1,0 +1,39 @@
+package catalog
+
+import (
+	"fmt"
+	"os"
+	"time"
+)
+
+// PluginCatalogIndexPath names an optional, local derived cache.
+func PluginCatalogIndexPath() string {
+	if os.Getenv("MAGPIE_LITE_CATALOG_INDEXED") != "1" {
+		return ""
+	}
+	return CachePath() + ".bun-index-v1"
+}
+
+// publishPluginCatalogIndex is called after a successful provider-catalog
+// write. The raw file remains authoritative, even if the index cannot be made.
+func publishPluginCatalogIndex(raw []byte, phase string) {
+	path := PluginCatalogIndexPath()
+	if path == "" {
+		return
+	}
+	start := time.Now()
+	wrote, err := publishBunIndexFile(path, raw)
+	if err != nil || !wrote {
+		return
+	}
+	report := os.Getenv("MAGPIE_LITE_CATALOG_INDEX_REPORT")
+	if report == "" {
+		return
+	}
+	if file, err := os.OpenFile(report, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0600); err == nil {
+		_, _ = fmt.Fprintf(file, "{\"event\":\"go_index_published\",\"phase\":%q,\"pid\":%d,\"source_bytes\":%d,\"elapsed_ms\":%.3f}\n",
+			phase, os.Getpid(), len(raw), float64(time.Since(start))/float64(time.Millisecond))
+		_ = file.Close()
+	}
+}
+
