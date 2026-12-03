@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "native_option_confirmation": {
+    "control_purge_delay": 100,
+    "candidate_purge_delay": 0,
+    "all_other_printed_allocator_options_identical": true,
+    "bun_revision": "744846f844374847c902b5e7fd59b4342a51ef99",
+    "mimalloc_revision": "6a64e1ba7f5b2130d4efccb67ec87fd0003f0f6a",
+    "explicit_gc_or_heap_stats_used": false
+  },
+  "scope": "Linux headless B6 installed-provider/indexed fixture, not complete product or native Mac",
+  "load_runs": 6,
+  "verified_streams": 180,
+  "source_sha256": {
+    "launcher.py": "62da897028e90b9ea97fe258f984eda03c4d7bdf11dce47b1370a27ce197aab2",
+    "README.md": "9f1636cbf65bca753f799cd38c4ccef22bd5df22f58d42bf0e5252ca25838493",
+    "pins.json": "8466401240110937d4d8f6494b7b2f8ea44461b6428cac2be89ca2aaefb125d8",
+    "prepare.py": "c683a003a84327359a8588f83e3719fe52d317346fef5383c3fca3e1547b3526",
+    "check_guards.py": "cfba3d01f53e8fc9cca09a1f3b8a768594afcceef2561ad5a76c75f3506cdf08",
+    "verify.py": "58560a7cb6d7c7e5da10c494cb22a8febbcefe2517dd5feb3e7cd5c466e44050",
+    "audit-source.py": "448cecd2d55ca460c988bf2e1b77fd8308360e3ebc7cf28f37d635a55a611673",
+    "compare.py": "cbfd57e02e77e2371934495fdc3d94d3686056806f79b6a2740715474eef486b",
+    "confirm.py": "f19e7446fffb52e8216f57e17b2025e78f0c0bf8f98635bf5a87a5bc729a7bed"
+  },
+  "runtime_prepared_source_matches": {
+    "prepare.py": true,
+    "launcher.py": true,
+    "compare.py": true
+  },
+  "native_confirmation_source": "empty-measured.py.txt; confirm.py is the reproduction entry, not a separately executed resource run",
+  "functional_checks": {
+    "control": {
+      "passed": true,
+      "original_go_pins_preserved": true,
+      "differences": [],
+      "actual_uploads": 5,
+      "binary_sha256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5"
+    },
+    "purge-zero": {
+      "passed": true,
+      "original_go_pins_preserved": true,
+      "differences": [],
+      "actual_uploads": 5,
+      "binary_sha256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5"
+    }
+  },
+  "sampled_application_identities_exited": 12,
+  "launch_guards": {
+    "tests": 6,
+    "failures": 0,
+    "skipped": 0,
+    "observation": "completed console run before preparation and load; raw stderr was not saved",
+    "source_sha256": "cfba3d01f53e8fc9cca09a1f3b8a768594afcceef2561ad5a76c75f3506cdf08"
+  },
+  "independent_replay_from_archived_files_byte_equal": true
+}

@@ -1,0 +1,49 @@
+{
+  "repository": "oven-sh/bun",
+  "revision": "744846f844374847c902b5e7fd59b4342a51ef99",
+  "url": "https://codeload.github.com/oven-sh/bun/tar.gz/744846f844374847c902b5e7fd59b4342a51ef99",
+  "compressed_bytes_read": 64602344,
+  "selected_source_bytes": 68492482,
+  "selected_source_files": 3165,
+  "elapsed_seconds": 6.3139891710015945,
+  "matches": [
+    {
+      "path": "src/bun_core/output.rs",
+      "line": 332,
+      "text": "            bun_alloc::mimalloc::mi_option_set(bun_alloc::mimalloc::Option::show_errors, 1);"
+    },
+    {
+      "path": "src/mimalloc_sys/mimalloc.rs",
+      "line": 5,
+      "text": "// `Option` below is the mimalloc `mi_option_t` enum, which shadows"
+    },
+    {
+      "path": "src/mimalloc_sys/mimalloc.rs",
+      "line": 122,
+      "text": "// Named `Option` after mimalloc's `mi_option_t`; shadows `core::option::Option` in"
+    },
+    {
+      "path": "src/mimalloc_sys/mimalloc.rs",
+      "line": 174,
+      "text": "    // `mi_option_*` take only by-value `#[repr(C)]` enum + scalar args and"
+    },
+    {
+      "path": "src/mimalloc_sys/mimalloc.rs",
+      "line": 176,
+      "text": "    pub safe fn mi_option_set(option: Option, value: c_long);"
+    }
+  ],
+  "selected_suffixes": [
+    ".rs",
+    ".cpp",
+    ".c",
+    ".h",
+    ".ts",
+    ".zig"
+  ],
+  "raw_scan_sha256": "55c9cf21ccccdd49f3c99d9d6e957b8c06164481f6abea4d125ea5ced77349a1",
+  "raw_scan_gzip": "bun-option-scan.json.gz",
+  "reviewed_sources": "reviewed-source-files.json",
+  "finding": "The selected fixed Bun src/build source has one mi_option_set call, enabling debug show_errors. The other option references are FFI comments/declaration; no purge_delay setter was found. Reviewed fixed WebKit malloc bridges have no option setters. Native verbose confirms initialization only; no post-plugin native getter was available.",
+  "source_scan_method": "audit-source.py reproduces the selected files/matches; elapsed time is diagnostic, not a build or runtime measurement."
+}

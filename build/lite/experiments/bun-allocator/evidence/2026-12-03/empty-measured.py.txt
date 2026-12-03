@@ -1,0 +1,12 @@
+from pathlib import Path
+import json, subprocess, tempfile
+bun=Path('/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun')
+out=Path('/workspace/scratch/lite-bun-allocator-audit')
+rows=[]
+for name,extra in [('control',{}),('purge-zero',{'MIMALLOC_PURGE_DELAY':'0'})]:
+    with tempfile.TemporaryDirectory(prefix='bun-allocator-empty-') as d:
+        env={'PATH':'/usr/bin:/bin','HOME':d,'TMPDIR':d,'DO_NOT_TRACK':'1','MIMALLOC_VERBOSE':'1',**extra}
+        p=subprocess.run([str(bun),'-e','console.log(JSON.stringify({version:Bun.version,revision:Bun.revision,mimalloc:process.versions.mimalloc}))'],env=env,capture_output=True,text=True,timeout=10,check=True)
+        record={'name':name,'requested':extra,'stdout':p.stdout,'stderr':p.stderr,'exit_code':p.returncode}
+        rows.append(record)
+(out/'empty.json').write_text(json.dumps(rows,indent=2)+'\n')

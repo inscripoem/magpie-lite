@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "scope": "Linux headless Rust and exact Bun, one installed provider, original Go pins, indexed catalog",
+  "metric": "sum of Linux PSS; no GUI or native macOS",
+  "verified_streams": 180,
+  "original_go_pins": {
+    "few": "fakeco/ba71bd75de23fa0b",
+    "many-4567": "fakeco/f44cc4810d7216af"
+  },
+  "wire_sha256": "e8f817213bb34f9678ece128d5e3f1bec83c1f50d0ab35c8c15ac9a476466828",
+  "pins": {
+    "platform": "linux",
+    "rust_sha256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5",
+    "go_sha256": "362b4683bee4964a23abb4a5d621a93e7ba721ca611620fe702411ca380163e1",
+    "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "host_sha256": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f",
+    "catalog_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "adapted_host_sha256": "8657f4ec591da63841a376e5c8a43aec4aef379c26565b35df02cb242040fd8c",
+    "reference": "docs/benchmarks/2026-12-03-linux/rust-installed-provider/go-result.json",
+    "sources": {
+      "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+      "build/lite/sandbox.py": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82",
+      "build/lite/experiments/rust-installed-provider/provider_differential.py": "52d23cda01efbd47071c200d35b984040e08c7b96d3f851e86a255ac0a6e81f8",
+      "build/lite/experiments/rust-installed-provider/compare.py": "9003ea7d36d79351b97b242057fa467b900781b553fc9e2ad93c64a1eeb02529",
+      "build/lite/experiments/rust-installed-provider-index/prepare-pair.py": "5f3a5fe6024f001b0405f0df4bee5821551e32d2d9b6b3b43411742653b9821b",
+      "build/lite/experiments/rust-installed-provider-index/run-contract.py": "a22efebb4fd7ca4c9e52d0c3c0ae24387d07676ca8dab5504f9b07af12e5b151",
+      "build/lite/experiments/bun-catalog-index/prepare-host.mjs": "8a3080f0c9070595b19ce40b7609ab3f560625465aa147f5e1a5635a046c63f3",
+      "build/lite/experiments/bun-catalog-index/host-sidecar.inc.js": "3cb784b5dfa9e6eb8035399b1db609df0d44d09e3cda97208aaa7fa462f38dde",
+      "build/lite/experiments/bun-catalog-index/scan.mjs": "8ac0dc93b29559c3337b5cb1ff3cc65f4defb4f5f4142854e14a9ab5de4e2f4c",
+      "build/lite/experiments/bun-catalog-index/fixture-bun.py": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+      "docs/benchmarks/2026-12-03-linux/rust-installed-provider/go-result.json": "8bd5a5c365e78bfb6b21db79a2f40936c6fb3dc7ea28b02be7c5cd674d64d666"
+    }
+  },
+  "metrics": {
+    "control": {
+      "streams": 90,
+      "peaks_mib": [
+        83.642578125,
+        81.705078125,
+        86.876953125
+      ],
+      "median_peak_mib": 83.642578125,
+      "max_peak_mib": 86.876953125,
+      "cpu_median_s": 1.4,
+      "p95_first_byte_ms": 1875.5510809933185,
+      "p95_total_ms": 3399.0099579968955
+    },
+    "purge-zero": {
+      "streams": 90,
+      "peaks_mib": [
+        76.087890625,
+        95.861328125,
+        92.939453125
+      ],
+      "median_peak_mib": 92.939453125,
+      "max_peak_mib": 95.861328125,
+      "cpu_median_s": 1.28,
+      "p95_first_byte_ms": 1517.451378997066,
+      "p95_total_ms": 3171.388708993618
+    }
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "control",
+      "bun_pid": 361793,
+      "peak_pss_bytes": 87705600,
+      "allocator_injection": {
+        "pid": 361793,
+        "purge_delay": 100,
+        "config_sha256": "8ee3d7cb447712d29e65b7129f25d60c2d78bbe05a1cef9e62f89ea4b723efbb",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 361793,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    },
+    {
+      "trial": 1,
+      "mode": "purge-zero",
+      "bun_pid": 361904,
+      "peak_pss_bytes": 79783936,
+      "allocator_injection": {
+        "pid": 361904,
+        "purge_delay": 0,
+        "config_sha256": "5d68102776366485d4f204655f660c6d5a9d01adf900e8017c3d30c275eaa319",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 361904,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    },
+    {
+      "trial": 2,
+      "mode": "purge-zero",
+      "bun_pid": 362014,
+      "peak_pss_bytes": 100517888,
+      "allocator_injection": {
+        "pid": 362014,
+        "purge_delay": 0,
+        "config_sha256": "5d68102776366485d4f204655f660c6d5a9d01adf900e8017c3d30c275eaa319",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 362014,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    },
+    {
+      "trial": 2,
+      "mode": "control",
+      "bun_pid": 362124,
+      "peak_pss_bytes": 85673984,
+      "allocator_injection": {
+        "pid": 362124,
+        "purge_delay": 100,
+        "config_sha256": "8ee3d7cb447712d29e65b7129f25d60c2d78bbe05a1cef9e62f89ea4b723efbb",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 362124,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "control",
+      "bun_pid": 362234,
+      "peak_pss_bytes": 91097088,
+      "allocator_injection": {
+        "pid": 362234,
+        "purge_delay": 100,
+        "config_sha256": "8ee3d7cb447712d29e65b7129f25d60c2d78bbe05a1cef9e62f89ea4b723efbb",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 362234,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "purge-zero",
+      "bun_pid": 362348,
+      "peak_pss_bytes": 97454080,
+      "allocator_injection": {
+        "pid": 362348,
+        "purge_delay": 0,
+        "config_sha256": "5d68102776366485d4f204655f660c6d5a9d01adf900e8017c3d30c275eaa319",
+        "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+        "catalog_launcher_sha256": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "verbose": false,
+        "explicit_gc": false
+      },
+      "index_acceptance": {
+        "pid": 362348,
+        "indexed": true,
+        "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "entries": 326
+      }
+    }
+  ]
+}
