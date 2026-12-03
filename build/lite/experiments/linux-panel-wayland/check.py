@@ -104,12 +104,29 @@ class WaylandCheck(native_check.Check):
                 raise RuntimeError("could not focus the draft field")
             draft = "Lite Wayland draft before panel"
 
-            def draft_is_present():
+            def draft_state():
                 field = self.named(name, self.ax.ROLE_ENTRY)
-                return field is not None and field.queryText().getText(0, -1) == draft
+                if field is None:
+                    return {"visible": False}
+                return {
+                    "visible": True,
+                    "focused": field.getState().contains(self.ax.STATE_FOCUSED),
+                    "text": field.queryText().getText(0, -1),
+                }
 
-            native_check.command("wtype", draft)
-            self.wait("typed Wayland draft", draft_is_present)
+            try:
+                self.wait("AX focus on the Wayland draft field", lambda: draft_state().get("focused"), timeout=5)
+                with (self.out / "wtype.log").open("w", encoding="utf-8") as events:
+                    subprocess.run(["wtype", "-d", "35", "-s", "150", draft, "-s", "150"],
+                                   env={**os.environ, "WAYLAND_DEBUG": "client"},
+                                   stdout=events, stderr=events, check=True, timeout=10)
+                self.wait("typed Wayland draft", lambda: draft_state().get("text") == draft)
+            except Exception:
+                try:
+                    (self.out / "draft-input.json").write_text(json.dumps(draft_state()) + "\n", encoding="utf-8")
+                except Exception as diagnostic_error:
+                    print(f"Could not read the AX draft field: {diagnostic_error}", file=sys.stderr)
+                raise
             deadline = time.monotonic() + 4
             while time.monotonic() < deadline:
                 if self.windows("magpie panel"):
@@ -134,7 +151,7 @@ class WaylandCheck(native_check.Check):
             self.wait("tray hid the native panel", lambda: not self.windows("magpie panel"))
             if self.windows("magpie") != [main]:
                 raise RuntimeError("the main window changed during panel toggling")
-            self.wait("Wayland draft retained", draft_is_present)
+            self.wait("Wayland draft retained", lambda: draft_state().get("text") == draft)
             self.checkpoint("retained-wayland-draft")
 
 

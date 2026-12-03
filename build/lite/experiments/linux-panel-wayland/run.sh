@@ -23,7 +23,7 @@ for variant in control candidate; do
   tail -n 100 "$checks/$variant.log"
   if [ "$status" -ne 0 ]; then
     failures=1
-    for name in result.json sway.log app.log watcher.jsonl; do
+    for name in result.json sway.log app.log watcher.jsonl draft-input.json wtype.log; do
       if [ -f "$checks/$variant/$name" ]; then
         tail -n 100 "$checks/$variant/$name"
       fi
