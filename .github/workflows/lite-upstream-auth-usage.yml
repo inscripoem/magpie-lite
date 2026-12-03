@@ -1,0 +1,111 @@
+name: Lite upstream offline auth and usage trial
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auth-usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+      LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+      MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve the frozen candidate and upstream test sources
+        id: source
+        run: |
+          set -euo pipefail
+          trial="$RUNNER_TEMP/magpie-auth-usage-trial"
+          mkdir -p "$trial/report"
+          printf 'TRIAL=%s\n' "$trial" >> "$GITHUB_ENV"
+          python build/lite/upstream_auth_usage.py manifest > "$trial/report/test-manifest.json"
+          python - "$trial/report/test-manifest.json" "$UPSTREAM_SHA" "$LITE_BASE" "$MERGED_TREE" <<'PY'
+          import json, sys
+          manifest = json.load(open(sys.argv[1]))
+          expected = (manifest["upstream"], manifest["lite_base"], manifest["tree"])
+          if tuple(sys.argv[2:]) != expected:
+              raise SystemExit("workflow and checker candidate inputs differ")
+          PY
+          git cat-file -e "$LITE_BASE^{commit}"
+          git fetch --no-tags --no-write-fetch-head https://github.com/yetone/magpie.git "$UPSTREAM_SHA"
+          test "$(git cat-file -t "$UPSTREAM_SHA")" = commit
+          tree=$(git merge-tree --write-tree "$LITE_BASE" "$UPSTREAM_SHA")
+          test "$tree" = "$MERGED_TREE"
+          commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \
+            commit-tree "$tree" -p "$LITE_BASE" -p "$UPSTREAM_SHA" -m 'Isolated offline auth and usage trial')
+          git worktree add --detach "$trial/source" "$commit"
+          go_version=$(awk '$1 == "go" { print $2; exit }' "$trial/source/go.mod")
+          test "$go_version" = 1.26.8
+          printf 'go_version=%s\n' "$go_version" >> "$GITHUB_OUTPUT"
+          python build/lite/upstream_auth_usage.py source-files > "$trial/report/source-files.txt"
+          {
+            printf 'workflow_head=%s\nlite_base=%s\nupstream=%s\ntree=%s\ncommit=%s\n' \
+              "$(git rev-parse HEAD)" "$LITE_BASE" "$UPSTREAM_SHA" "$tree" "$commit"
+            sha256sum build/lite/upstream_auth_usage.py build/lite/test_upstream_auth_usage.py \
+              "$trial/source/build/lite/verify.py"
+            while IFS= read -r path; do
+              # A changed test or fixture needs review, even when its name is unchanged.
+              candidate_blob=$(git -C "$trial/source" rev-parse "HEAD:$path")
+              upstream_blob=$(git -C "$trial/source" rev-parse "$UPSTREAM_SHA:$path")
+              test "$candidate_blob" = "$upstream_blob"
+              printf 'source_blob=%s %s\n' "$candidate_blob" "$path"
+              sha256sum "$trial/source/$path"
+            done < "$trial/report/source-files.txt"
+          } > "$trial/report/sources.txt"
+          cat "$trial/report/sources.txt"
+      - name: Unit-check the independent Go JSON validator
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s build/lite -p 'test_upstream_auth_usage.py' \
+            2>&1 | tee "$TRIAL/report/checker-unit-tests.txt"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ steps.source.outputs.go_version }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Prepare the locked Go dependencies
+        run: |
+          cd "$TRIAL/source"
+          go mod download
+      - name: Exercise the offline login and usage cases
+        env:
+          CGO_ENABLED: '0'
+          GOPROXY: 'off'
+          GOSUMDB: 'off'
+        run: |
+          set -euo pipefail
+          checker="$GITHUB_WORKSPACE/build/lite/upstream_auth_usage.py"
+          selector=$(python "$checker" selector)
+          cd "$TRIAL/source"
+          go version | tee "$TRIAL/report/go-version.txt"
+          test "$(go env GOVERSION)" = go1.26.8
+          bun --version | tee "$TRIAL/report/bun-version.txt"
+          test "$(bun --version)" = 1.4.2
+          python -c 'import pathlib,re; text=pathlib.Path("internal/plugin/bun.go").read_text(); match=re.search(r"^const BunVersion = \"([^\"]+)\"$",text,re.M); assert match and match.group(1)=="1.4.2", "candidate Bun version changed"'
+          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \
+            --parallel 1 --count 1 --run "$selector" --report "$TRIAL/report/go" \
+            ./internal/plugin ./internal/cli ./internal/provider ./internal/gateway
+          python "$checker" check "$TRIAL/report/go/tests.jsonl" \
+            | tee "$TRIAL/report/assertions.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-upstream-auth-usage
+          path: ${{ env.TRIAL }}/report
+          if-no-files-found: ignore

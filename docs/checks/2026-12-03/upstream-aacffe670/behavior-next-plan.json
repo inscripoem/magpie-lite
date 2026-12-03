@@ -1,0 +1,73 @@
+{
+  "status": "proposal_only_not_executed",
+  "upstream_commit": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "initial_runner": "ubuntu-latest",
+  "go_version": "1.26.8",
+  "bun_version": "1.4.2",
+  "required_top_level_tests": 19,
+  "required_packages": 4,
+  "expected_child_pass_events_from_fixed_source": 9,
+  "expected_total_test_pass_events_from_fixed_source": 28,
+  "required_tests": {
+    "internal/plugin": [
+      "TestLastLoadedIsTheListsOwn"
+    ],
+    "internal/cli": [
+      "TestOneShotCommandsStartNoPluginHost",
+      "TestPluginListAsksNoSignIn",
+      "TestPluginLoginToAnAccount",
+      "TestPluginLoginTakesTheLapseOff",
+      "TestPluginLoginReadsUsageAfresh"
+    ],
+    "internal/provider": [
+      "TestCodexSignKeepsTheClientsName",
+      "TestClaudeSignInRequiredDoesNotBlameTemporaryFailures",
+      "TestClaudeCodeSignInLostByKind",
+      "TestAgyRefreshTellsItIsAsked"
+    ],
+    "internal/gateway": [
+      "TestCodexAppTurnSaysTheAppOnEveryAccount",
+      "TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin",
+      "TestClaudeAllRefusedSaysSignInAgain",
+      "TestClaudeCodeNotLoggedInIsNotAskedAgain",
+      "TestClaudeCodeTemporaryAuthErrorIsAskedAgain",
+      "TestSignInWordsFromAnotherVendorRest",
+      "TestPluginToldUsageBooksEachCallOnce",
+      "TestPluginToldUsageWithoutMarksBooksAsTold",
+      "TestEstimatedCacheComesOff"
+    ]
+  },
+  "expected_child_pass_counts": {
+    "internal/gateway/TestClaudeCodeNotLoggedInIsNotAskedAgain": 3,
+    "internal/gateway/TestSignInWordsFromAnotherVendorRest": 2,
+    "internal/gateway/TestPluginToldUsageBooksEachCallOnce": 4
+  },
+  "optional_tests_not_in_required_count": {
+    "internal/proc": [
+      "TestBrowserIsTheOneBrowserNames",
+      "TestOpenBrowserGoesByBROWSER",
+      "TestOpenBrowserRefusesASwitch"
+    ],
+    "internal/cli": [
+      "TestStaysOffTheNetwork"
+    ]
+  },
+  "excluded_from_initial_batch": [
+    "TestExitEndsPluginHosts: Windows signal child explicitly skips; unrelated process-lifetime breadth",
+    "TestClaudeClearedKeychainDoesNotFallBackToStaleFile: platform-dependent shell/keychain fixture",
+    "TestPluginLoginInstallsItsCLIFirst: installer behavior is outside the selected re-login scope"
+  ],
+  "validation_requirements": [
+    "Resolve the exact Lite base, upstream and merge tree before testing; distinguish workflow/helper head from candidate source",
+    "Freeze the manifest, selected source files, helper source and actual command hashes",
+    "Require one run and one pass for every expected package/test pair, with count=1",
+    "Require all four package pass events and subprocess exit code zero",
+    "Reject malformed or empty Go JSON, missing tests, duplicate top-level results, fail/build-fail events and every selected child skip",
+    "Check the three expected child pass counts and report total events separately from top-level counts",
+    "Record actual Go/Bun versions; missing or old Bun is failure, not an accepted skip",
+    "Keep all fixture data in temporary homes, use locked Go caches and retain upstream test isolation/offline hooks",
+    "Archive raw Go JSON, stderr, source/tree records, assertions and artifact SHA-256/size/CRC"
+  ]
+}

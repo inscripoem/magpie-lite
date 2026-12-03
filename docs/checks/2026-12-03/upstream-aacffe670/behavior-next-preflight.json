@@ -1,0 +1,40 @@
+{
+  "status": "prepared_for_review_not_dispatched",
+  "upstream_commit": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "checker_unit_tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "build/lite",
+      "-p",
+      "test_upstream_auth_usage.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "passed_methods": 14,
+    "reported_runtime_seconds": 0.019
+  },
+  "static_checks": {
+    "python_ast": "pass",
+    "yaml_parse": "pass",
+    "bash_syntax_blocks_passed": 4,
+    "checker_manifest_matches_plan": true,
+    "candidate_source_files_equal_fixed_upstream": 22
+  },
+  "local_go_executed": false,
+  "local_bun_executed": false,
+  "go_candidate_tests_executed": false,
+  "files_sha256": {
+    ".github/workflows/lite-upstream-auth-usage.yml": "428a5ea13d65d0d322fbd59088fa4c75f1c5fb1320be5f4878f3f4066a489a57",
+    "build/lite/upstream_auth_usage.py": "18c8d5b0f862177b871edfbbd6a209479c743157eb3771f7bd0f1c9eebf6ade5",
+    "build/lite/test_upstream_auth_usage.py": "3bada4d95c989d661ec58dc4ae87695a557c1440fbc5cfa7fdf43575133899f6",
+    "docs/checks/2026-12-03/upstream-aacffe670/behavior-next-plan.json": "04f66e3c1e47c7407f2d1afbcd688aad39cfa6236220d369e97660c233e9ddd3",
+    "docs/checks/2026-12-03/upstream-aacffe670/behavior-next-plan.md": "504391fab444107c1a13a53e2a7964c4d045774594d06ea4883b11997ca83ac9"
+  }
+}
