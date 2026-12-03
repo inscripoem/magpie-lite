@@ -1,0 +1,44 @@
+{
+  "base_commit": "7e1279eca0a31e28d86ae0b748f2b32e64f4dc78",
+  "upstream_commit": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "go": "go version go1.26.8 linux/amd64",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "playwright": "1.62.1",
+  "source_sha256": {
+    "internal/gui/assets/app.js": "2ccba8dbbe7f8b5bb63cc01b7d62fb780fa6ba04d7ff7559f4d5a41191597238",
+    "internal/gui/assets/app.css": "4b6d1f4d936e9049cee922078004992db9ccfa3a594ddca5e557ca8a058ec168",
+    "internal/gui/assets/plugins/usage/page.js": "162e91b597a2434f34043fc7dcfc671114ce5811d3e4d89f9809e623c6d6c907",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "build/assetpack/lite_test.go": "68a69fedee8aa8c474644a84fe7555440188df478918cbe7a75e09334adb331a",
+    "build/lite/package-browser.test.cjs": "ec5ba5fe48f2a71f9c8e3347a67ec86524e7ce159a8760b3f2b056427783850b"
+  },
+  "archive_bytes": {
+    "before": 3572521,
+    "after": 3574131,
+    "delta": 1610
+  },
+  "chromium_tests": {
+    "pass": 23,
+    "fail": 0,
+    "languages": [
+      "en",
+      "zh",
+      "zh-TW",
+      "ja",
+      "de"
+    ],
+    "widths": [
+      1100,
+      420
+    ]
+  },
+  "webkit": {
+    "verified_locally": false,
+    "revision": 2336,
+    "reason": "Official CDN downloads returned 403 Domain forbidden under the current network policy."
+  },
+  "changed_archive_entries": [
+    "assets/app.css",
+    "assets/plugins/usage/page.js"
+  ]
+}

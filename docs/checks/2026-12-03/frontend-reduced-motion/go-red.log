@@ -1,0 +1,9 @@
+--- FAIL: TestLiteArchiveKeepsRuntime (0.46s)
+    lite_test.go:87: session indexing lost its spinner or still has its decorative sweep
+    lite_test.go:95: session indexing lost its reduced-motion illustration or readable progress
+    lite_test.go:100: upstream session drawing and the rest of the usage page must be kept intact
+--- FAIL: TestLitePackKeepsChangedSessionIllustration (0.01s)
+    lite_test.go:134: lite assets: plugins/usage/page.js session illustration changed upstream; review before packing
+FAIL
+FAIL	github.com/yetone/magpie/build/assetpack	0.472s
+FAIL

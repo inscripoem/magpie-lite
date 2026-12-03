@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"crypto/sha256"
 	"fmt"
 )
 
@@ -34,10 +33,6 @@ function navMorph(change) {
 	},
 	"app.css": {
 		{
-			before: "grid-template-columns: minmax(250px, 34%) 1fr; align-items: center; gap: 8px; min-height: 164px; padding: 0 0 0 26px;",
-			after:  "grid-template-columns: minmax(0, 1fr); align-items: center; min-height: 164px; padding: 0 26px;",
-		},
-		{
 			before: `.si-bar i { position: absolute; inset: 0 auto 0 0; width: 22%; background: linear-gradient(90deg, transparent, var(--accent));
   box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
   animation: si-sweep 2.2s cubic-bezier(.5, 0, .3, 1) infinite; }
@@ -51,42 +46,20 @@ function navMorph(change) {
 	},
 	"plugins/usage/page.js": {
 		{
-			before: `// sessIndexHero is the show put on while the session files are read: the
-// words and how far it has got on the left, on the right a field of dots, the
-// heatmap's cells, that light up as the files land, a wave running through
-// them; a hairline along the foot. Still with reduced motion.
-`,
-			after: "// The session index reports its progress in text and a bar.\n",
-		},
-		{
-			before: `  const field = el("div", "si-field");
-  const cv = el("canvas", "si-canvas");
-  cv.setAttribute("aria-hidden", "true");
-  field.append(cv);
-`,
-		},
-		{
+			// Keep the original illustration and layout. Its existing reduced
+			// path paints only on progress updates, without a drawing loop.
 			before: `  hero.append(words, field, bar);
 
   const reduced = calm();
-  let frac = 0, shown = 0, known = false, tipAt = Date.now(), tipI = 0, rate = 0, last = null;
 `,
-			after: `  hero.append(words, bar);
+			after: `  hero.append(words, field, bar);
 
-  let frac = 0, known = false, tipAt = Date.now(), tipI = 0, rate = 0, last = null;
+  const reduced = true;
 `,
 		},
 		{
 			before: "        frac = 1;\n        fill.style.width = \"100%\";\n",
 			after:  "        frac = 1;\n        num.textContent = \"100\";\n        fill.style.width = \"100%\";\n",
-		},
-		{
-			before: "    frac = Math.max(frac, f);\n    hero.classList.toggle(\"known\", known);\n",
-			after: `    frac = Math.max(frac, f);
-    const percent = known ? String(Math.floor(frac * 100)) : "";
-    if (num.textContent !== percent) num.textContent = percent;
-    hero.classList.toggle("known", known);
-`,
 		},
 	},
 }
@@ -99,26 +72,5 @@ func liteAnimationAsset(name string, b []byte) ([]byte, error) {
 		}
 		b = bytes.Replace(b, from, []byte(edit.after), 1)
 	}
-	if name == "plugins/usage/page.js" {
-		return omitSessionCanvas(name, b)
-	}
 	return b, nil
-}
-
-func omitSessionCanvas(name string, b []byte) ([]byte, error) {
-	startTag := []byte("    if (reduced) paint(0);\n  };\n\n  // the drawing:")
-	endTag := []byte("const sessKey = (s) => s.agent")
-	if bytes.Count(b, startTag) == 1 && bytes.Count(b, endTag) == 1 {
-		start, end := bytes.Index(b, startTag), bytes.Index(b, endTag)
-		if start < end {
-			// Pin only the removed drawing code, so unrelated usage page
-			// changes do not need to update the packing profile.
-			digest := fmt.Sprintf("%x", sha256.Sum256(b[start:end]))
-			if digest == "b46316e96a76060907f95db82df437bad9238a14b77aeabdbf9ff763d50e6de4" {
-				out := append(bytes.Clone(b[:start]), "  };\n  return hero;\n}\n"...)
-				return append(out, b[end:]...), nil
-			}
-		}
-	}
-	return nil, fmt.Errorf("lite assets: %s session illustration changed upstream; review before packing", name)
 }

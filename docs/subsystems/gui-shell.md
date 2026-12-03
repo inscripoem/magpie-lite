@@ -7,6 +7,9 @@ with no binding generator and no bundler. `magpie web` serves the same page
 to a browser for a machine with no desktop. Package `internal/gui` hosts all
 three.
 
+The Lite release asset transforms and their visual acceptance checks are
+documented in [Building and maintaining Magpie Lite](../lite-development.md).
+
 ## Responsibilities and sources of truth
 
 | Part | Responsibility | Source |

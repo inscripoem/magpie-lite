@@ -96,6 +96,7 @@ jobs:
         run: |
           python -c 'import zipfile; zipfile.ZipFile("internal/gui/assets.zip").extractall("dist/lite-assets")'
           export LITE_ASSETS="$(python -c 'from pathlib import Path; print(Path("dist/lite-assets/assets").resolve())')"
+          export LITE_VISUAL_ARTIFACTS="$(python -c 'from pathlib import Path; print(Path("dist/checks/ui-visual").resolve())')"
           node --test build/lite/package-browser.test.cjs
           BROWSER=webkit node --test build/lite/package-browser.test.cjs
       - name: Install native Linux dependencies

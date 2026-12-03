@@ -82,14 +82,22 @@ func TestLiteArchiveKeepsRuntime(t *testing.T) {
 			}
 		case "app.css":
 			if bytes.Contains(packed, []byte("animation: si-sweep")) ||
-				!bytes.Contains(packed, []byte("animation: si-spin .9s linear infinite")) {
+				!bytes.Contains(packed, []byte("animation: si-spin .9s linear infinite")) ||
+				!bytes.Contains(packed, []byte("grid-template-columns: minmax(250px, 34%) 1fr;")) {
 				t.Error("session indexing lost its spinner or still has its decorative sweep")
 			}
 		case "plugins/usage/page.js":
-			if bytes.Contains(packed, []byte(`el("canvas", "si-canvas")`)) ||
+			if !bytes.Contains(packed, []byte(`el("canvas", "si-canvas")`)) ||
+				!bytes.Contains(packed, []byte(`hero.append(words, field, bar);`)) ||
+				!bytes.Contains(packed, []byte(`const reduced = true;`)) ||
 				!bytes.Contains(packed, []byte(`hero.setAttribute("role", "status");`)) ||
 				!bytes.Contains(packed, []byte(`num.textContent = "100";`)) {
-				t.Error("session indexing lost readable progress or still draws its illustration")
+				t.Error("session indexing lost its reduced-motion illustration or readable progress")
+			}
+			const drawing = "  // the drawing:"
+			originalStart, packedStart := bytes.Index(b, []byte(drawing)), bytes.Index(packed, []byte(drawing))
+			if originalStart < 0 || packedStart < 0 || !bytes.Equal(b[originalStart:], packed[packedStart:]) {
+				t.Error("upstream session drawing and the rest of the usage page must be kept intact")
 			}
 		default:
 			if !bytes.Equal(b, packed) {
@@ -110,7 +118,7 @@ func TestLitePackRejectsChangedUpstreamMarkup(t *testing.T) {
 	}
 }
 
-func TestLitePackRejectsChangedSessionIllustration(t *testing.T) {
+func TestLitePackKeepsChangedSessionIllustration(t *testing.T) {
 	const name = "plugins/usage/page.js"
 	dir := filepath.Join("..", "..", "internal", "gui", "assets")
 	b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(name)))
@@ -121,7 +129,15 @@ func TestLitePackRejectsChangedSessionIllustration(t *testing.T) {
 	if bytes.Equal(b, changed) {
 		t.Fatal("session drawing source no longer matches the fixture")
 	}
+	packed, err := liteAsset(name, changed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(packed, []byte("const GAP = 15;")) {
+		t.Fatal("an upstream illustration change must be kept when its reduced-motion path is unchanged")
+	}
+	changed = bytes.Replace(b, []byte("const reduced = calm();"), []byte("const reduced = newMotionPreference();"), 1)
 	if _, err := liteAsset(name, changed); err == nil {
-		t.Fatal("session drawing changed without review")
+		t.Fatal("a changed upstream motion path must be reviewed before packing")
 	}
 }

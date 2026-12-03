@@ -16,7 +16,7 @@ make -f Makefile.lite GO=go lite-cli
 
 原生目标委托给上游的 macOS app、Linux release-linux、Windows release-windows 配方，保留 macOS Go 页释放 overlay、Windows console launcher、ConPTY、原生窗口和托盘等构建行为。CLI 也保留 macOS runtime overlay，Windows CLI 同样打包 ConPTY。Linux 需要 GTK 3 与 WebKitGTK 4.1 的开发包。原生产物名仍沿用上游；CLI 产物是 `dist/magpie-lite-cli`，Windows 带 `.exe` 后缀。默认开发版本不用于发布。
 
-Lite 仅在生成 `internal/gui/assets.zip` 时移除装饰性演示媒体和播放器，原始资源树保留。直接 `go build` 或上游普通配方仍使用原版资源，不能称作已验证的 Lite 发布构建。
+Lite 在生成 `internal/gui/assets.zip` 时移除装饰性演示媒体和播放器，并对导航与会话索引使用小范围的动态效果变换。正式页面复用原版布局、静态插画和控件，会话索引走原版减弱动态的绘图分支，保留进度条等基础过渡。原始资源树保留，变换锚点变化时打包失败并要求重新审查。直接 `go build` 或上游普通配方仍使用原版资源，不能称作已验证的 Lite 发布构建。
 
 ## 验证
 
@@ -41,9 +41,12 @@ npm ci --ignore-scripts --prefix build/lite
 (cd build/lite && npx --no-install playwright install --with-deps chromium webkit)
 python3 -c 'import zipfile; zipfile.ZipFile("internal/gui/assets.zip").extractall("dist/lite-assets")'
 export LITE_ASSETS="$PWD/dist/lite-assets/assets"
+export LITE_VISUAL_ARTIFACTS="$PWD/dist/checks/ui-visual"
 node --test build/lite/package-browser.test.cjs
 BROWSER=webkit node --test build/lite/package-browser.test.cjs
 ```
+
+会话索引检查以未修改的原版减弱动态页面为对照，在同一浏览器引擎逐像素核对静态画布和布局尺寸，并检查稳定页面没有持续绘图循环、进度更新与键盘导航仍正常。截图随 `dist/checks` 保存。
 
 原版二进制必须来自锁定提交，使用相同 Go、tags、编译参数及平台。分别构建原版和 Lite 后：
 
