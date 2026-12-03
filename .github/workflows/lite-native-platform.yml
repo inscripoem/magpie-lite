@@ -2,6 +2,11 @@ name: Lite native windows
 
 on:
   workflow_dispatch:
+    inputs:
+      restore_experiment:
+        description: Diagnose and test recovery for the Windows minimised restore
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: ${{ inputs.restore_experiment && fromJSON('["windows-latest"]') || fromJSON('["macos-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     defaults:
@@ -32,6 +37,7 @@ jobs:
         run: go mod download
       - name: Exercise AppKit or WebView2
         id: native
+        if: ${{ runner.os != 'Windows' || !inputs.restore_experiment }}
         run: python build/lite/native_platform.py --report dist/checks/native-platform/lite
       - name: Reproduce a Windows failure on the pinned Magpie source
         if: ${{ failure() && runner.os == 'Windows' && steps.native.outcome == 'failure' }}
@@ -41,6 +47,22 @@ jobs:
           (cd ../magpie-native-baseline && go mod download)
           python build/lite/native_platform.py --source ../magpie-native-baseline \
             --report dist/checks/native-platform/upstream
+      - name: Diagnose the pinned restore without changing runtime source
+        if: ${{ inputs.restore_experiment && runner.os == 'Windows' }}
+        run: |
+          pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')
+          git worktree add --detach ../magpie-native-baseline "$pinned"
+          (cd ../magpie-native-baseline && go mod download)
+          git -C ../magpie-native-baseline apply "$GITHUB_WORKSPACE/build/lite/experiments/windows-restore-diagnostic.patch"
+          python build/lite/native_platform.py --source ../magpie-native-baseline \
+            --report dist/checks/native-platform/restore-diagnostic
+      - name: Try the recovery in an isolated Lite checkout
+        if: ${{ !cancelled() && inputs.restore_experiment && runner.os == 'Windows' }}
+        run: |
+          git worktree add --detach ../magpie-native-restore-experiment HEAD
+          git -C ../magpie-native-restore-experiment apply "$GITHUB_WORKSPACE/build/lite/experiments/windows-restore-candidate.patch"
+          python build/lite/native_platform.py --source ../magpie-native-restore-experiment \
+            --report dist/checks/native-platform/restore-candidate
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,47 @@
+--- a/internal/gui/minimised_windows_test.go
++++ b/internal/gui/minimised_windows_test.go
+@@ -8,9 +8,12 @@
+ 	"net/http"
+ 	"os"
+ 	"os/exec"
++	"reflect"
+ 	"strings"
++	"syscall"
+ 	"testing"
+ 	"time"
++	"unsafe"
+
+ 	"github.com/wailsapp/wails/v3/pkg/application"
+ 	"github.com/wailsapp/wails/v3/pkg/events"
+@@ -110,13 +113,31 @@
+ 	// webview (a controller left hidden tells its page it is hidden)
+ 	drawn := func(when string) {
+ 		deadline := time.After(10 * time.Second)
++		last, reports := "", 0
+ 		for {
+ 			select {
+ 			case v := <-seen:
++				last, reports = v, reports+1
+ 				if v == "visible" {
+ 					return
+ 				}
+ 			case <-deadline:
++				application.InvokeSync(func() {
++					w := h.main
++					impl := reflect.ValueOf(w).Elem().FieldByName("impl").Elem().Elem()
++					var controllerVisible int32 = -1
++					if ptr := chromiumPart(w, "controller"); ptr != nil {
++						// ICoreWebView2Controller::get_IsVisible. A failed read stays unknown.
++						var visible int32
++						hr, _, _ := syscall.SyscallN(comMethod(ptr, 3), uintptr(ptr), uintptr(unsafe.Pointer(&visible)))
++						if int32(hr) >= 0 {
++							controllerVisible = visible
++						}
++					}
++					fmt.Printf("restore probe: visible HWND=%t, minimised=%t, controller visibility=%d, windowShown=%t, showRequested=%t, navigationCompleted=%t, renderer reports=%d, last page state=%q\n",
++						w.IsVisible(), w.IsMinimised(), controllerVisible, impl.FieldByName("windowShown").Bool(),
++						impl.FieldByName("showRequested").Bool(), impl.FieldByName("webviewNavigationCompleted").Bool(), reports, last)
++				})
+ 				fail("%s: the page isn't visible", when)
+ 			}
+ 		}

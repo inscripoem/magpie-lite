@@ -2,6 +2,7 @@
 """Run focused upstream AppKit or WebView2 tests and verify that they actually ran."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -78,6 +79,9 @@ def run(go, source, report):
     log = report / "tests.jsonl"
     try:
         result["commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, encoding="utf-8").strip()
+        delta = subprocess.check_output(["git", "diff", "--binary", "--no-ext-diff", "HEAD"], cwd=source)
+        if delta:
+            result["source_diff_sha256"] = hashlib.sha256(delta).hexdigest()
         go_env = json.loads(subprocess.check_output([str(go), "env", "-json", "GOVERSION", "GOPATH",
                                                     "GOMODCACHE", "GOCACHE"], cwd=source, encoding="utf-8"))
         result["go_version"] = go_env.pop("GOVERSION")
