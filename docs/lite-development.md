@@ -83,6 +83,8 @@ python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 
 `Lite native windows` 接受试合并报告中的 `upstream_commit` 和 `candidate_tree`，分别填入 `upstream_sha` 和 `merged_tree`。选择报告使用的 Lite 分支，并核对运行的 `lite_base`。GitHub runner 复算候选树，匹配后在临时工作树执行 AppKit 和 WebView2 测试，报告中记录实际的双亲提交与树 ID。两项留空时验证该工作流的检出提交。[原生工作流](../.github/workflows/lite-native-platform.yml)
 
+试合并上游 `bad1d701` 的候选树已实际通过 macOS 的 5 项原生检查和 Windows 的 7 项检查，均无跳过。两份产物都记录同一 Lite 基础提交、上游提交和候选树。这个运行覆盖原生验证入口，提升版本前还需验证候选的 Linux、同步及资源回归。[实际试跑](checks/2026-12-03/upstream-native-trial-47027603264.json)
+
 本机试合并 `d85a496253179dba639ebea091469b3cf5cc8987` 与 `e2e385c8fc3b7579e024654fcbbc7347b16fa113` 得到候选树 `2267ec91de76138fced97a15f9e0f867a5736cdd`。上游 9 个提交涉及 24 个运行时契约文件和 25 个其他文件。唯一两侧都改过的文件是插件文档，合并后仍保留插件宿主已审查的 `host.go` 修改。上游还改了账号与便携备份语义，升版前需用候选构建重新跑对应的插件和双向同步验证。本次记录仅覆盖 Git 合并及摘要检查。
 
 当前锁定 `18ce2cf158a380e46b0d6f941343f9bf4b4901fb`，保留五项审查过的源码差异。该版本的实际二进制通过新旧 v1 备份、同版 v2 部分备份和三个同步后端的交互。旧版只能读 v1，完整 v1 导出已通过回退检查。源码锁覆盖 2,921 个运行时、持久化与资源文件。[迁移实测](checks/2026-12-03/library-migration-47018137404.json)

@@ -1,0 +1,119 @@
+{
+  "run_id": 47027603264,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47027603264",
+  "run_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/runs/47027603264",
+  "status": "success",
+  "completed_at": "2026-12-03T03:32:08Z",
+  "lite_base": "b1a46ec60844a9394e11fe7569e1ce9732b8c8f8",
+  "upstream": "bad1d701ee3d4dfe592eb3af3430ccbcc104cc16",
+  "tree": "263c3aeae82065b6cc9f03d32562fd362be0d9f6",
+  "working_pin_at_base": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "tree_replayed_from_public_objects": true,
+  "workflow_windows_failure_fallback": "skipped after successful native test jobs",
+  "platforms": {
+    "macos": {
+      "job_id": 143984274441,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47027603264/job/143984274441",
+      "job_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/jobs/143984274441",
+      "artifact_id": 15682721166,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47027603264/artifacts/15682721166",
+      "artifact_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15682721166",
+      "artifact_sha256": "0886c02e243c536e3aa891b31acde30293994f4be7467efc87a540a4a48ecff7",
+      "artifact_bytes": 2124,
+      "source_txt_sha256": "c631591c7a34201a91cc51dbb957880e2e853db878b9ef3f06b6796600567397",
+      "result_json_sha256": "0b866ba65c509fac336b15f1533cf0b84576b3d971ac21dca3eaa63b0e7cf549",
+      "tests_jsonl_sha256": "93b933e1c1aca0fd74587aa1146f54fbbcc4a8e54cd277ebddb40924d9b34e33",
+      "source": {
+        "lite_base": "b1a46ec60844a9394e11fe7569e1ce9732b8c8f8",
+        "upstream": "bad1d701ee3d4dfe592eb3af3430ccbcc104cc16",
+        "tree": "263c3aeae82065b6cc9f03d32562fd362be0d9f6",
+        "commit": "e203bac4834b785856bd2521e738935c5fd05db4"
+      },
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "architecture": "arm64",
+      "go_version": "go1.26.8",
+      "status": "passed",
+      "top_level_passed": 5,
+      "subtests_passed": 0,
+      "skipped_tests": 0,
+      "tests": {
+        "TestPanelMadeAhead": {
+          "status": "pass",
+          "seconds": 5.14
+        },
+        "TestPanelCloseHidesIt": {
+          "status": "pass",
+          "seconds": 0.86
+        },
+        "TestPluginPageLoadsItsFilesInTheWindow": {
+          "status": "pass",
+          "seconds": 1.81
+        },
+        "TestClosingWindowMarksPageOutOfSight": {
+          "status": "pass",
+          "seconds": 1.92
+        },
+        "TestPanelHiddenByWailsMarksPageOutOfSight": {
+          "status": "pass",
+          "seconds": 2.25
+        }
+      }
+    },
+    "windows": {
+      "job_id": 143984274032,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47027603264/job/143984274032",
+      "job_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/jobs/143984274032",
+      "artifact_id": 15682468011,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47027603264/artifacts/15682468011",
+      "artifact_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15682468011",
+      "artifact_sha256": "aea6e9a28b5da4e7fc1b35a5f09cbed5adefe005a41146a3276233b2ccf2526a",
+      "artifact_bytes": 2063,
+      "source_txt_sha256": "196fd59ec41a6214a8e37ef772ea828c489dcc9fae01860ea8a19115d33b3441",
+      "result_json_sha256": "f88aac72f534a3cbd49ebfb00ead85c2cfa4e4c68b73d136c20a4d0d6e046914",
+      "tests_jsonl_sha256": "e7953a04d2e1d2fcf9716e73161811e2e8cb29ac1a5ab6a016b76e84236eb1d2",
+      "source": {
+        "lite_base": "b1a46ec60844a9394e11fe7569e1ce9732b8c8f8",
+        "upstream": "bad1d701ee3d4dfe592eb3af3430ccbcc104cc16",
+        "tree": "263c3aeae82065b6cc9f03d32562fd362be0d9f6",
+        "commit": "af21c68bc8e7a65644c146a27a936c0baa2f750e"
+      },
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "architecture": "AMD64",
+      "go_version": "go1.26.8",
+      "status": "passed",
+      "top_level_passed": 2,
+      "subtests_passed": 5,
+      "skipped_tests": 0,
+      "tests": {
+        "TestRestartMinimisedComesBackMinimised/minimised": {
+          "status": "pass",
+          "seconds": 7.77
+        },
+        "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+          "status": "pass",
+          "seconds": 4.7
+        },
+        "TestRestartMinimisedComesBackMinimised/shown": {
+          "status": "pass",
+          "seconds": 0.78
+        },
+        "TestRestartMinimisedComesBackMinimised": {
+          "status": "pass",
+          "seconds": 13.25
+        },
+        "TestRestartWaitsForTheOldWebView/quick": {
+          "status": "pass",
+          "seconds": 3.53
+        },
+        "TestRestartWaitsForTheOldWebView/slow": {
+          "status": "pass",
+          "seconds": 28.97
+        },
+        "TestRestartWaitsForTheOldWebView": {
+          "status": "pass",
+          "seconds": 32.5
+        }
+      }
+    }
+  }
+}
