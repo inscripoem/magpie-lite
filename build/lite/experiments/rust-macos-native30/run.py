@@ -68,7 +68,9 @@ def verify_sources(args):
             "binary_sha256": args.binary_sha256, "bun_sha256": args.bun_sha256,
             "catalog_sha256": CATALOG_SHA256, "bun_version": version,
             "runner_sha256": digest(HERE / "run.py"), "ui_wrapper_sha256": digest(HERE / "window.py"),
-            "window_probe_source_sha256": digest(HERE / "window-visible.m")}
+            "window_probe_source_sha256": digest(HERE / "window-visible.m"),
+            "runtime_helpers": {name: digest(HERE / name) for name in
+                                ("cpu_time.py", "cpu-time-sources.json", "catalog_pair.py", "index-pins.json")}}
 
 
 def resolve_ui_runtime(launcher):
@@ -112,8 +114,9 @@ print(json.dumps({"executable": sys.executable, "base_prefix": sys.base_prefix,
 
 
 class Footprints:
-    def __init__(self, native, roots, images):
+    def __init__(self, native, roots, images, cpu_clock):
         self.native = native
+        self.cpu_clock = cpu_clock
         self.reader = native.Reader()
         self.proc = self.reader.proc
         self.proc.proc_listpids.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p, ctypes.c_int]
@@ -167,9 +170,12 @@ class Footprints:
         require(after["born"] == usage.born, "an owned PID changed identity during the sample")
         previous = self.identities.setdefault(pid, usage.born)
         require(previous == usage.born, "a measured PID was recycled")
+        user_ns = self.cpu_clock.nanoseconds(usage.user)
+        system_ns = self.cpu_clock.nanoseconds(usage.system)
         return {"pid": pid, "born": int(usage.born), "physical_footprint_bytes": int(usage.footprint),
-                "resident_bytes": int(usage.resident), "user_time_ns": int(usage.user),
-                "system_time_ns": int(usage.system), "cpu_seconds": (usage.user + usage.system) / 1e9}
+                "resident_bytes": int(usage.resident), "user_time_mach_ticks": int(usage.user),
+                "system_time_mach_ticks": int(usage.system), "user_time_ns": user_ns,
+                "system_time_ns": system_ns, "cpu_seconds": (user_ns + system_ns) / 1e9}
 
     def sample(self):
         discovery = time.monotonic_ns()
@@ -397,14 +403,17 @@ def stop_owned_bun(reader):
     require(not live, "the actual Bun process required forced cleanup")
 
 
-def run_one(args, trial, dependencies, helper):
+def run_one(args, trial, dependencies, helper, cpu_clock, *, adapter=None, mode="stock"):
     bench, contract, compound, native = dependencies
-    out = args.out / f"{trial:02d}"
+    require((adapter is None and mode == "stock") or (adapter is not None and mode in ("raw", "indexed")),
+            "the selected catalog mode has no matching adapter")
+    out = args.out / (f"{trial:02d}-{mode}" if adapter is not None else f"{trial:02d}")
     out.mkdir()
     trace = out / "tk-events.jsonl"
     uploads = out / "uploads.txt"
     gateway_log = out / "gateway.log"
-    state = {"passed": False, "trial": trial, "concurrency": 30, "profile_seed": "isolated Go-format synthetic rows"}
+    state = {"passed": False, "trial": trial, "concurrency": 30, "catalog_mode": mode,
+             "profile_seed": "isolated Go-format synthetic rows"}
     key = nonce = ""
     vendor = bench.ThreadingHTTPServer(("127.0.0.1", 0), bench.Vendor)
     vendor.daemon_threads = True
@@ -418,6 +427,7 @@ def run_one(args, trial, dependencies, helper):
         with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temporary:
             home = Path(temporary).resolve()
             env = bench.environment(home)
+            acceptance_start = adapter.configure(home, mode) if adapter is not None else None
             env.pop("MAGPIE_NO_STATS", None)
             config = home / "config/magpie"
             config.mkdir(parents=True)
@@ -431,7 +441,8 @@ def run_one(args, trial, dependencies, helper):
             address = bench.free_address()
             base = "http://" + address
             origin = f"http://127.0.0.1:{vendor.server_port}"
-            env.update(MAGPIE_ADDR=address, MAGPIE_BUN=str(args.bun), FAKE_BASE=origin + "/v1", FAKE_API=origin + "/v1",
+            env.update(MAGPIE_ADDR=address, MAGPIE_BUN=str(adapter.launcher if adapter is not None else args.bun),
+                       FAKE_BASE=origin + "/v1", FAKE_API=origin + "/v1",
                        MAGPIE_DRAIN="0", MAGPIE_LITE_RUST_FIXTURE="1", MAGPIE_LITE_RUST_PARENT_PIPE="1",
                        MAGPIE_LITE_RUST_CATALOG=str(args.catalog), MAGPIE_LITE_NATIVE_UPLOAD="socket",
                        MAGPIE_LITE_NATIVE_UPLOAD_REPORT=str(uploads), MAGPIE_LITE_RUST_ROSTER_KEY=key,
@@ -472,7 +483,7 @@ def run_one(args, trial, dependencies, helper):
                     state["warmup"] = [stream_request(bench, base, model) for model in models]
                     require(vendor_counts(vendor, reset=True) == {bench.FAKE_KEYS[0]: 1, bench.ALT_KEY: 1}, "the warmup used other credentials")
                     footprints = Footprints(native, {"rust": gateway.pid, "tk_python": app.pid},
-                                            {"rust": args.binary, "tk_python": args.ui_runtime, "bun": args.bun})
+                                            {"rust": args.binary, "tk_python": args.ui_runtime, "bun": args.bun}, cpu_clock)
                     state["root_identities"] = footprints.root_images
                     sampler = Sampler(footprints)
                     try:
@@ -514,6 +525,9 @@ def run_one(args, trial, dependencies, helper):
                     state["uploads"] = {"opened": 33, "complete": 33}
                     state["switch"] = {"toolkit_event": switched, "actual_slot": "fakeco#second", "backup_verified": True}
                     state["visible_after_switch"] = inspect_window(app, trace, helper)
+                    if adapter is not None:
+                        state["index_acceptance"] = adapter.acceptance(mode, acceptance_start, sampler.rows)
+                        save(out / "index-acceptance.json", state["index_acceptance"])
                 finally:
                     try:
                         stop_ui(app)
@@ -546,6 +560,7 @@ def main():
     parser.add_argument("--bun-sha256", required=True)
     parser.add_argument("--ui-python", type=Path, default=Path(sys.executable))
     parser.add_argument("--trials", type=int, default=3)
+    parser.add_argument("--catalog-pair", action="store_true", help="opt in to interleaved raw/indexed trials on one adapted host")
     args = parser.parse_args()
     if sys.platform != "darwin" or os.geteuid() == 0:
         parser.error("run this fixture on a native macOS desktop as its ordinary user")
@@ -573,24 +588,46 @@ def main():
               "scope": "native Aqua Providers window plus every Rust/Bun/UI descendant",
               "measurement": "sum of proc_pid_rusage physical footprint charges; resident bytes separately",
               "window_input": "actual ttk selection event and button invoke, independent CoreGraphics visibility",
-              "catalog_mode": "stock complete catalog", "concurrency": 30, "bytes_per_stream": 4 * 1024 * 1024,
+              "catalog_mode": "paired raw/indexed" if args.catalog_pair else "stock complete catalog",
+              "concurrency": 30, "bytes_per_stream": 4 * 1024 * 1024,
               "reference_budget_bytes": 100_000_000,
               "provenance": provenance, "ui_python_sha256": digest(args.ui_python), "runs": []}
     report["ui_interpreter"] = ui_interpreter
     try:
+        cpu_module = load("native_cpu_units", HERE / "cpu_time.py")
+        cpu_clock = cpu_module.Clock(native)
+        report["cpu_calibration"] = cpu_clock.calibrate()
+        report["cpu_source_reference"] = json.loads((HERE / "cpu-time-sources.json").read_bytes())
+        require(report["cpu_calibration"]["valid"], "Mach CPU units did not agree with process_time_ns and getrusage")
+        adapter = None
+        if args.catalog_pair:
+            adapter = load("native_catalog_pair", HERE / "catalog_pair.py").Adapter(args, bench.environment)
+            report["catalog_adapter"] = adapter.provenance
         for trial in range(1, args.trials + 1):
-            state = run_one(args, trial, (bench, contract, compound, native), helper)
-            footprint = state["memory"]["load"]["peak_physical_footprint_bytes"]
-            report["runs"].append({"trial": trial, "result": f"{trial:02d}/result.json", "peak_physical_footprint_bytes": footprint})
-            print(f"trial {trial} Aqua + Rust/Bun footprint {footprint / 1e6:.2f} MB", flush=True)
-        report["median_peak_physical_footprint_bytes"] = statistics.median(row["peak_physical_footprint_bytes"] for row in report["runs"])
-        report["maximum_peak_physical_footprint_bytes"] = max(row["peak_physical_footprint_bytes"] for row in report["runs"])
-        report["median_at_or_below_reference"] = report["median_peak_physical_footprint_bytes"] <= report["reference_budget_bytes"]
-        report["maximum_at_or_below_reference"] = report["maximum_peak_physical_footprint_bytes"] <= report["reference_budget_bytes"]
-        flows = [flow for row in report["runs"] for flow in json.loads((args.out / row["result"]).read_bytes())["load_flows"]]
-        report["verified_streams"] = len(flows)
-        report["p95_first_byte_ms"] = sorted(flow["first_byte_ms"] for flow in flows)[ceil(.95 * len(flows)) - 1]
-        report["p95_total_ms"] = sorted(flow["total_ms"] for flow in flows)[ceil(.95 * len(flows)) - 1]
+            modes = ("raw", "indexed") if adapter is not None else ("stock",)
+            for mode in modes if trial % 2 else reversed(modes):
+                state = run_one(args, trial, (bench, contract, compound, native), helper, cpu_clock, adapter=adapter, mode=mode)
+                footprint = state["memory"]["load"]["peak_physical_footprint_bytes"]
+                result = f"{trial:02d}-{mode}/result.json" if adapter is not None else f"{trial:02d}/result.json"
+                report["runs"].append({"trial": trial, "mode": mode, "result": result, "peak_physical_footprint_bytes": footprint})
+                print(f"trial {trial} {mode} Aqua + Rust/Bun footprint {footprint / 1e6:.2f} MB", flush=True)
+        grouped = {}
+        for mode in modes:
+            rows = [row for row in report["runs"] if row["mode"] == mode]
+            flows = [flow for row in rows for flow in json.loads((args.out / row["result"]).read_bytes())["load_flows"]]
+            middle = statistics.median(row["peak_physical_footprint_bytes"] for row in rows)
+            maximum = max(row["peak_physical_footprint_bytes"] for row in rows)
+            grouped[mode] = {"median_peak_physical_footprint_bytes": middle, "maximum_peak_physical_footprint_bytes": maximum,
+                             "median_at_or_below_reference": middle <= report["reference_budget_bytes"],
+                             "maximum_at_or_below_reference": maximum <= report["reference_budget_bytes"],
+                             "verified_streams": len(flows),
+                             "p95_first_byte_ms": sorted(flow["first_byte_ms"] for flow in flows)[ceil(.95 * len(flows)) - 1],
+                             "p95_total_ms": sorted(flow["total_ms"] for flow in flows)[ceil(.95 * len(flows)) - 1]}
+        if adapter is None:
+            report.update(grouped["stock"])
+        else:
+            report["catalog_metrics"] = grouped
+            report["verified_streams"] = sum(row["verified_streams"] for row in grouped.values())
         report["complete"] = True
     finally:
         save(args.out / "summary.json", report)

@@ -1,0 +1,455 @@
+{
+  "complete": true,
+  "os": "Darwin",
+  "arch": "arm64",
+  "mode": "framed",
+  "binary_sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880",
+  "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+  "go_reference_sha256": "2a52bcb232ef3e6605bedf72648beb9b5ff08e33d09f2d1c8eae68d47c6ea1b6",
+  "go_reference_build_sha256": "a3a538859d23e9a74565b0722adf1808c5da24908e0dc24c84d182178317e1fa",
+  "seed": "isolated synthetic Go-schema files",
+  "variants": {
+    "go": {
+      "unary-missing": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f7a912970a3cf925a953bb3963711391dcf0b11816a393c6d55987c427468ee2",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶 ⇢ Türkçe",
+                "reasoning_content": "先思考 — تحليل",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796275389,
+          "id": "chatcmpl-fixture-chat",
+          "model": "fakeco/fake-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 2,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-missing",
+            "model": "fake-1",
+            "account": "synthetic-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-false-length": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "984b9300c74bf8c09b4ef9144c4eee2d98d3dd6cd7226c23805a7506296ef377",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶 ⇢ Türkçe",
+                "reasoning_content": "先思考 — تحليل",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796275389,
+          "id": "chatcmpl-fixture-chat",
+          "model": "lite-fixture-alt/lite-fixture-alt-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 2,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-false-length",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      }
+    },
+    "rust": {
+      "unary-missing": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3d374505b4b6b0fd302e551a6ce63bc5de8c4e31c90385e8560a9f5e9176c41c",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶 ⇢ Türkçe",
+                "role": "assistant",
+                "reasoning_content": "先思考 — تحليل",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796287385,
+          "id": "chatcmpl-fixture-chat",
+          "model": "fakeco/fake-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 2,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-missing",
+            "model": "fake-1",
+            "account": "synthetic-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-false-length": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "70b7128e779e725c0fcfb649bd7a4f10d798d9e50a9a89e43c6b95f1619e464d",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶 ⇢ Türkçe",
+                "role": "assistant",
+                "reasoning_content": "先思考 — تحليل",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796287385,
+          "id": "chatcmpl-fixture-chat",
+          "model": "lite-fixture-alt/lite-fixture-alt-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 2,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-false-length",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-cut": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 502,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "88a40f1f39f31145faf0a9cef0b8f56afbe164d98261a110e44fc51fc5892d56",
+        "body": {
+          "error": {
+            "code": null,
+            "message": "Lite benchmark fixture: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()",
+            "param": null,
+            "type": "api_error"
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-cut",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-error": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 502,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3bd84442511cbc7192b8ccf88363956e7f8d8ef97447e86d339cee41373a7dde",
+        "body": {
+          "error": {
+            "code": null,
+            "message": "Lite benchmark fixture: fixture stream failure",
+            "param": null,
+            "type": "api_error"
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-error",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-invalid": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 502,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f76999721f0de99fb41d1f730cfb4688f8365100e9f83f044ba71fbdb28877e1",
+        "body": {
+          "error": {
+            "code": null,
+            "message": "Lite benchmark fixture: invalid upstream SSE JSON",
+            "param": null,
+            "type": "api_error"
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-invalid",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      },
+      "unary-ignored-mode": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 502,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "unary-fixture",
+          "x-request-id": "unary-fixture-x",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "4f248d78b120012b636cff97e5e81c9070cab82922933ea1b20569591592ba43",
+        "body": {
+          "error": {
+            "code": null,
+            "message": "Lite benchmark fixture: did not stream: unexpected reply",
+            "param": null,
+            "type": "api_error"
+          }
+        },
+        "calls": [
+          {
+            "case": "unary-ignored-mode",
+            "model": "lite-fixture-alt-1",
+            "account": "synthetic-alternate-key",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "accept": "application/json, text/event-stream"
+          }
+        ],
+        "uploads": []
+      }
+    }
+  },
+  "session": {
+    "initial": "API key …-key",
+    "switched": "API key …cond",
+    "restart": "API key …-key",
+    "switched_credential": "synthetic-key#second",
+    "restart_credential": "synthetic-key",
+    "state_written": false,
+    "existing_backup_replaced": false
+  },
+  "persisted": {
+    "initial": "API key …-key",
+    "switched": "API key …cond",
+    "restart": "API key …cond",
+    "switched_credential": "synthetic-key#second",
+    "restart_credential": "synthetic-key#second",
+    "state_written": true,
+    "existing_backup_replaced": true
+  }
+}

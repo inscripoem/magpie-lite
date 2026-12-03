@@ -1,0 +1,44 @@
+{
+  "complete": true,
+  "os": "Darwin",
+  "architecture": "arm64",
+  "framed": false,
+  "mode": "native process gateway without GUI",
+  "bun_version": "1.4.2",
+  "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+  "binary_sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880",
+  "paused_ms": 300,
+  "events": 3,
+  "done_count": 1,
+  "errors": [
+    {
+      "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+      "type": "api_error"
+    }
+  ],
+  "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+  "cancel_origin_frames": 3,
+  "post_cancel_complete_4mib": 2,
+  "signed_in_roster": [
+    "API key \u2026-key",
+    "API key \u2026cond"
+  ],
+  "vendor_verified_fixture_slot": "fakeco#second",
+  "bun_pid": 8953,
+  "shutdown": {
+    "rust_exit": 0,
+    "bun_exit_success": true,
+    "forced": false
+  },
+  "socket_events": [
+    "opened",
+    "source-cut",
+    "opened",
+    "opened",
+    "complete",
+    "opened",
+    "complete",
+    "opened",
+    "complete"
+  ]
+}

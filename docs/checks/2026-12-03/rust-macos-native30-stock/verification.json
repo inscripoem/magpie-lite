@@ -1,0 +1,81 @@
+{
+  "verified": true,
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47068560364",
+  "head": "0d1a1a11fb5fcfc4fe5ee60cc10fb5667c3135de",
+  "artifact_id": 15700103201,
+  "artifact_bytes": 46097,
+  "artifact_sha256": "5587ebc27cc87340655623379a36767d0ecb33a91d171d83bd1325705e33133f",
+  "metric": "proc_pid_rusage physical footprint bytes; distinct from Linux PSS",
+  "scope": "native Aqua Providers window plus every Rust/Bun/UI descendant",
+  "catalog_mode": "stock complete catalog",
+  "trials": [
+    {
+      "trial": 1,
+      "load_samples": 33,
+      "idle_samples": 16,
+      "peak_physical_footprint_bytes": 117822848,
+      "peak_resident_bytes": 284672000,
+      "at_total_peak_by_role": {
+        "rust": 4604800,
+        "bun": 77088640,
+        "tk_python": 36129408
+      },
+      "largest_gap_ms": 179.28866599999992,
+      "window_ready_ms": 1265.0208750000047
+    },
+    {
+      "trial": 2,
+      "load_samples": 35,
+      "idle_samples": 16,
+      "peak_physical_footprint_bytes": 121148736,
+      "peak_resident_bytes": 296255488,
+      "at_total_peak_by_role": {
+        "rust": 4637568,
+        "bun": 81397632,
+        "tk_python": 35113536
+      },
+      "largest_gap_ms": 251.17412500000046,
+      "window_ready_ms": 701.4205840000045
+    },
+    {
+      "trial": 3,
+      "load_samples": 38,
+      "idle_samples": 11,
+      "peak_physical_footprint_bytes": 127915328,
+      "peak_resident_bytes": 296992768,
+      "at_total_peak_by_role": {
+        "rust": 4686784,
+        "bun": 86935360,
+        "tk_python": 36293184
+      },
+      "largest_gap_ms": 251.20150000000012,
+      "window_ready_ms": 1016.0351249999735
+    }
+  ],
+  "verified_load_streams": 90,
+  "median_peak_bytes": 121148736,
+  "maximum_peak_bytes": 127915328,
+  "reference_bytes": 100000000,
+  "budget_met": false,
+  "p95_first_byte_ms": 170.02454200002148,
+  "p95_total_ms": 7358.083500000021,
+  "cpu_seconds_valid": false,
+  "cpu_note": "Original sampler treated Mach absolute CPU ticks as nanoseconds; no timebase archived. Raw CPU counters preserved; do not use derived CPU seconds. Memory bytes, PID birth identity and throughput timings unaffected.",
+  "checks": [
+    "ZIP SHA,size,CRC; exact versions head",
+    "repository helpers and runner source hashes match exact head",
+    "four prior mode results complete on identical gateway/Bun digests",
+    "3 visible Aqua/CoreGraphics stages each trial",
+    "3 independent persisted account/backup assertions passed; raw profile temp paths intentionally removed",
+    "33 uploads normal per trial; 90 scored content SHA/finish/DONE verified",
+    "all raw memory sums and summary peaks recomputed; all 3 owned identities stable per trial",
+    "known prelaunch Framework image pair and exact actual root identity",
+    "both budget summary flags correctly false"
+  ],
+  "limitations": [
+    "Stock full catalog and Python/Tk Providers scope, not complete Magpie GUI",
+    "WindowServer shared OS service excluded",
+    "Sequential samples at ~100 ms plus work; sampling peaks, not continuous maximum",
+    "Inherited account-lock helper compiles its own source fixture; its binary differs from measured composed gateway"
+  ]
+}

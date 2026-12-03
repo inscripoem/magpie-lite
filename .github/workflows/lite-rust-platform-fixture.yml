@@ -14,6 +14,10 @@ on:
         description: Run the composed Aqua Providers window with three 30-request trials
         type: boolean
         default: false
+      native_macos_catalog_pair:
+        description: Opt in to three interleaved raw/indexed native trials; requires native_macos_30
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
       RUST_VERSION: '1.100.1'
       LITE_RUST_PROFILE: ${{ inputs.profile }}
       LITE_RUST_NATIVE_30: ${{ inputs.native_macos_30 }}
+      LITE_RUST_NATIVE_CATALOG_PAIR: ${{ inputs.native_macos_catalog_pair }}
     steps:
       - name: Preserve the source bytes on Windows
         if: runner.os == 'Windows'
@@ -53,6 +58,10 @@ jobs:
           set -euo pipefail
           if [ "$LITE_RUST_NATIVE_30" = true ] && [ "$LITE_RUST_PROFILE" != composed ]; then
             printf '%s\n' 'native_macos_30 requires profile=composed' >&2
+            exit 2
+          fi
+          if [ "$LITE_RUST_NATIVE_CATALOG_PAIR" = true ] && [ "$LITE_RUST_NATIVE_30" != true ]; then
+            printf '%s\n' 'native_macos_catalog_pair requires native_macos_30=true and profile=composed' >&2
             exit 2
           fi
           repo=$(python -c 'from pathlib import Path; print(Path.cwd().resolve().as_posix())')
@@ -151,11 +160,18 @@ jobs:
           fi
           if [ "$RUNNER_OS" = macOS ] && [ "$LITE_RUST_NATIVE_30" = true ]; then
             native="$exp/rust-macos-native30"
+            python -B "$native/check_guards.py" || status=1
             binary_sha=$(shasum -a 256 "$binary" | awk '{print $1}')
             bun_sha=$(shasum -a 256 "$bun_path" | awk '{print $1}')
+            native_args=()
+            native_out="$work/report/native-providers-30"
+            if [ "$LITE_RUST_NATIVE_CATALOG_PAIR" = true ]; then
+              native_args+=(--catalog-pair)
+              native_out="$work/report/native-providers-30-catalog-pair"
+            fi
             python "$native/run.py" --repo "$repo" --gateway-source "$gateway_source" \
               --binary "$binary" --binary-sha256 "$binary_sha" --bun "$bun_path" --bun-sha256 "$bun_sha" \
-              --catalog "$work/catalog.json" --trials 3 --out "$work/report/native-providers-30" || status=1
+              --catalog "$work/catalog.json" --trials 3 --out "$native_out" "${native_args[@]}" || status=1
           fi
           exit "$status"
       - name: Preserve plugin stream and shutdown evidence

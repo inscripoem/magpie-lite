@@ -1,0 +1,25 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "bun_version": "1.4.2",
+  "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+  "base_host_sha256": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+  "adapted_host_sha256": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+  "manifest_sha256": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+  "catalog_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+  "providers": 326,
+  "source_sha256": {
+    "build/lite/experiments/bun-catalog-index/prepare-host.mjs": "8a3080f0c9070595b19ce40b7609ab3f560625465aa147f5e1a5635a046c63f3",
+    "build/lite/experiments/bun-catalog-index/host-sidecar.inc.js": "3cb784b5dfa9e6eb8035399b1db609df0d44d09e3cda97208aaa7fa462f38dde",
+    "build/lite/experiments/bun-catalog-index/scan.mjs": "8ac0dc93b29559c3337b5cb1ff3cc65f4defb4f5f4142854e14a9ab5de4e2f4c",
+    "build/lite/experiments/bun-catalog-index/fixture-bun.py": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "build/lite/experiments/bun-catalog-index/test-lifecycle.mjs": "ba1f3e2529e8d093730a90ad978046235113a37acda27742382954fb4635a9c0"
+  },
+  "macos_bun_evidence": {
+    "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47068560364",
+    "head": "0d1a1a11fb5fcfc4fe5ee60cc10fb5667c3135de",
+    "artifact_id": 15700103201,
+    "artifact_sha256": "5587ebc27cc87340655623379a36767d0ecb33a91d171d83bd1325705e33133f"
+  },
+  "implementation": "Existing Bun JSON snapshot and provider-span reader. Offline preparation is outside memory/load sampling; this is separate from the Go cold-preparation experiment."
+}
