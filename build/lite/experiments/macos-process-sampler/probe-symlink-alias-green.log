@@ -1,0 +1,22 @@
+test_cadence_diagnostics_keep_misses_without_resource_totals (test_probe.ProbeGuards.test_cadence_diagnostics_keep_misses_without_resource_totals) ... ok
+test_foreign_parent_and_duplicate_ready_ids_are_rejected (test_probe.ProbeGuards.test_foreign_parent_and_duplicate_ready_ids_are_rejected) ... ok
+test_missed_cadence_is_not_an_expected_identity_rejection (test_probe.ProbeGuards.test_missed_cadence_is_not_an_expected_identity_rejection) ... ok
+test_only_specific_native_rejection_counts_as_expected (test_probe.ProbeGuards.test_only_specific_native_rejection_counts_as_expected) ... ok
+test_resolved_symlink_root_passes_but_escaping_source_is_rejected (test_probe.ProbeGuards.test_resolved_symlink_root_passes_but_escaping_source_is_rejected) ... ok
+test_source_inventory_and_changed_source_are_rejected (test_probe.ProbeGuards.test_source_inventory_and_changed_source_are_rejected) ... ok
+test_workflow_is_manual_and_preserves_failures (test_probe.ProbeGuards.test_workflow_is_manual_and_preserves_failures) ... ok
+test_actual_clock_disagreement_is_rejected (test_validate.NativeReport.test_actual_clock_disagreement_is_rejected) ... ok
+test_application_total_excludes_observer (test_validate.NativeReport.test_application_total_excludes_observer) ... ok
+test_boundary_sample_is_kept_for_load_peak (test_validate.NativeReport.test_boundary_sample_is_kept_for_load_peak) ... ok
+test_incomplete_report_is_rejected (test_validate.NativeReport.test_incomplete_report_is_rejected) ... ok
+test_invented_descendant_ancestry_is_rejected (test_validate.NativeReport.test_invented_descendant_ancestry_is_rejected) ... ok
+test_lost_sequence_or_changed_root_is_rejected (test_validate.NativeReport.test_lost_sequence_or_changed_root_is_rejected) ... ok
+test_missed_requested_deadline_is_rejected (test_validate.NativeReport.test_missed_requested_deadline_is_rejected) ... ok
+test_missing_or_misowned_bun_is_rejected (test_validate.NativeReport.test_missing_or_misowned_bun_is_rejected) ... ok
+test_observer_and_wrong_totals_are_rejected (test_validate.NativeReport.test_observer_and_wrong_totals_are_rejected) ... ok
+test_recycled_bun_pid_is_rejected (test_validate.NativeReport.test_recycled_bun_pid_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.017s
+
+OK

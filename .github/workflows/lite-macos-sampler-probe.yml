@@ -29,7 +29,10 @@ jobs:
       - name: Check the offline observer gates
         run: |
           set -euo pipefail
-          python -B -m unittest discover -s build/lite/experiments/macos-process-sampler -p 'test_*.py' -v
+          report_root="$RUNNER_TEMP/macos-sampler-probe"
+          mkdir -p "$report_root"
+          python -B -m unittest discover -s build/lite/experiments/macos-process-sampler -p 'test_*.py' -v \
+            2>&1 | tee "$report_root/offline.log"
       - name: Build with the macOS SDK and exercise native process trees
         run: |
           set -euo pipefail

@@ -14,9 +14,9 @@ class ProbeGuards(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="native-probe-guards-")
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve(strict=True)
 
-    def test_source_inventory_and_changed_source_are_rejected(self):
+    def source_inputs(self):
         pins = {"sources": {}}
         for relative in REQUIRED_SOURCES:
             path = self.root / relative
@@ -24,11 +24,30 @@ class ProbeGuards(unittest.TestCase):
             body = relative.encode()
             path.write_bytes(body)
             pins["sources"][relative] = sha256(body).hexdigest()
+        return pins
+
+    def test_source_inventory_and_changed_source_are_rejected(self):
+        pins = self.source_inputs()
         verify_sources(self.root, pins)
         first = self.root / REQUIRED_SOURCES[0]
         first.write_bytes(b"changed C source")
         with self.assertRaisesRegex(ValueError, "source input changed"): verify_sources(self.root, pins)
         with self.assertRaisesRegex(ValueError, "inventory"): verify_sources(self.root, {"sources": {}})
+
+    def test_resolved_symlink_root_passes_but_escaping_source_is_rejected(self):
+        pins = self.source_inputs()
+        alias = self.root / "checkout-alias"
+        alias.symlink_to(self.root, target_is_directory=True)
+        verify_sources(alias.resolve(strict=True), pins)
+        with self.assertRaisesRegex(ValueError, "leaves the checkout"): verify_sources(alias, pins)
+        first = self.root / REQUIRED_SOURCES[0]
+        with tempfile.TemporaryDirectory(prefix="native-probe-external-") as external:
+            outside = Path(external).resolve(strict=True) / "source.c"
+            outside.write_bytes(first.read_bytes())
+            first.unlink()
+            first.symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "leaves the checkout"):
+                verify_sources(alias.resolve(strict=True), pins)
 
     def test_foreign_parent_and_duplicate_ready_ids_are_rejected(self):
         row = {"type": "ready", "pid": 10, "ppid": 20, "born": 100,
@@ -80,6 +99,9 @@ class ProbeGuards(unittest.TestCase):
         self.assertNotIn("continue-on-error", source)
         self.assertNotIn("|| true", source)
         self.assertIn("set -euo pipefail", source)
+        offline = source.split("- name: Check the offline observer gates", 1)[1].split("- name: Build with the macOS SDK", 1)[0]
+        self.assertLess(offline.index('mkdir -p "$report_root"'), offline.index("python -B -m unittest"))
+        self.assertIn('2>&1 | tee "$report_root/offline.log"', offline)
         upload = source.split("- name: Preserve native traces including failures", 1)[1]
         self.assertIn("if: always()", upload)
         self.assertIn("actions/upload-artifact@v4", upload)

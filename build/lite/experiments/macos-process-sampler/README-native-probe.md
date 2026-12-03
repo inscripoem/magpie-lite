@@ -1,8 +1,8 @@
 # 独立采样器的原生 macOS 验收入口
 
-这是 [c54cc99b3 原型](README.md)的有限验收入口。当前仅完成 Linux 上的静态与离线检查，尚未在 macOS SDK 编译或运行，不能据此报告可用的原生采样开销或 Magpie 资源数字。既有原型、历史证据和正式 30 并发夹具均保持原样。
+这是 [c54cc99b3 原型](README.md)的有限验收入口。[首次原生工作流的两次尝试](run-47089844750/attempt-2/README.md)均未执行 SDK 构建或原生采样：第一次没有取得 runner，第二次在离线测试的临时目录符号链接检查中失败。不能据此报告可用的原生采样开销或 Magpie 资源数字。既有原型、历史证据和正式 30 并发夹具均保持原样。
 
-[手动工作流](../../../../.github/workflows/lite-macos-sampler-probe.yml)固定 macOS、Bun 1.4.2 和 100 ms 请求周期。它没有 push/PR 触发、周期输入、自动重试或忽略失败选项。checkout 不保留凭据，权限为 contents:read。无论结果是否成功，`always()` 上传整个新建 report 目录及外层 probe.log。
+[手动工作流](../../../../.github/workflows/lite-macos-sampler-probe.yml)固定 macOS、Bun 1.4.2 和 100 ms 请求周期。它没有 push/PR 触发、周期输入、自动重试或忽略失败选项。checkout 不保留凭据，权限为 contents:read。离线测试前即建立归档目录；`set -euo pipefail` 下的 `tee` 保存 offline.log，测试失败仍非零退出。无论结果是否成功，`always()` 上传该目录及已产生的 report、probe.log。
 
 ## 实际要运行的内容
 
@@ -35,4 +35,4 @@ python3 -B build/lite/experiments/macos-process-sampler/probe.py \
 
 输出中的 `summary.json` 只有九例全部实际通过才为 complete:true。构建/源码/CPU 单位校验失败也保存 incomplete 汇总与已产生的日志。观察器身份或 cadence 失败的正例保留原始 trace，只输出 cadence 诊断，不放宽校验器生成资源结论。最终验收还需核对工作流 run/head/attempt、产物 SHA/CRC 和所有原始结果，不能只看工作流颜色。
 
-`checks.json`、`offline-green.log` 和原 `SHA256SUMS` 是 c54cc99b3 原型阶段的历史记录，本次没有改写。入口准备的本地结果及新文件摘要单独保存在 `probe-preparation.json`。该记录不会写入尚未发生的原生通过结果。
+`checks.json`、`offline-green.log` 和原 `SHA256SUMS` 是 c54cc99b3 原型阶段的历史记录，本次没有改写。`probe-preparation.json` 和 `probe-offline-green.log` 保留 dc9effeed 的入口准备历史；其 source 摘要不代表修复后的文件。临时 root 规范化、显式符号链接正反例、Linux TMPDIR alias 的修复前失败与修复后 17 项通过、早失败日志归档检查，另存于 `probe-symlink-preparation.json` 及同名前缀日志。`probe-SHA256SUMS` 列出当前文件摘要。实际 macOS SDK 与九例验收仍待新工作流执行。

@@ -1,0 +1,63 @@
+{
+  "run_id": 47089844750,
+  "attempt": 2,
+  "job_id": 144208617749,
+  "head_sha": "dc9effeed6ad8713c62e1a62cb70406c55eccce9",
+  "run_conclusion": "failure",
+  "job_conclusion": "failure",
+  "runner_id": 1000002240,
+  "runner_name": "GitHub Actions 1000002240",
+  "runner_labels": [
+    "macos-latest"
+  ],
+  "runner_image": "macos-26-arm64",
+  "runner_image_version": "20261123.0526.1",
+  "macos": "26.7.2 / 25G332",
+  "python": "3.12.10 arm64",
+  "bun_setup_revision": "1.4.2+744846f84",
+  "steps": {
+    "Set up job": "success",
+    "Run actions/checkout@v4": "success",
+    "Run actions/setup-python@v5": "success",
+    "Run oven-sh/setup-bun@v2": "success",
+    "Check the offline observer gates": "failure",
+    "Build with the macOS SDK and exercise native process trees": "skipped",
+    "Preserve native traces including failures": "success",
+    "Post Run oven-sh/setup-bun@v2": "skipped",
+    "Post Run actions/setup-python@v5": "skipped",
+    "Post Run actions/checkout@v4": "success",
+    "Complete job": "success"
+  },
+  "offline_tests": {
+    "ran": 16,
+    "passed": 15,
+    "errors": 1,
+    "error_test": "test_source_inventory_and_changed_source_are_rejected",
+    "error_message": "ValueError: source input leaves the checkout"
+  },
+  "sdk_build": "not_executed_step_skipped",
+  "native_execution": "not_executed",
+  "native_cases": {
+    "idle": "not_executed",
+    "gil": "not_executed",
+    "birth": "not_executed",
+    "image": "not_executed",
+    "nonchild": "not_executed",
+    "second-bun": "not_executed",
+    "root-exit": "not_executed",
+    "control-eof": "not_executed",
+    "existing-output": "not_executed"
+  },
+  "sample_intervals": "no_native_samples",
+  "identity_rejections": "not_executed",
+  "tree_cleanup": "no_fixture_started",
+  "artifacts_count": 0,
+  "artifact_zip_size_sha256_crc": "not_applicable_no_artifact",
+  "artifact_step": "always upload ran, but report directory was created only in the skipped SDK step; upload warned No files were found",
+  "trusted_resource_report": null,
+  "native_acceptance_passed": false,
+  "failure_location": "test_probe.py setUp passes an unresolved tempfile root to verify_sources; resolved source containment is compared with unresolved root",
+  "diagnosis_limit": "Mac traceback does not print the temporary path. The symlink-alias cause is reproduced independently on Linux; the exact Mac path is not asserted.",
+  "retry_relationship": "attempt 1 was a separate hosted-runner capacity failure; attempt 2 actually ran offline tests and failed before SDK execution",
+  "job_log_sha256": "38ce46a3725bbee2dc7f2a3c5feee650bf3d2e0d31129f22bef2916c4175c19d"
+}
