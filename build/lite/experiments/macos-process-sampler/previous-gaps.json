@@ -1,0 +1,134 @@
+{
+  "source_run": "https://github.com/inscripoem/magpie-lite/actions/runs/47072185189",
+  "source_head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+  "verification_sha256": "25a9cf0b3528fef841268195f227a47c7b15b3e6ce61bdcb7d8d0771af2f2cbd",
+  "interpretation": "GIL contention is unproven: idle and load both show similar delays; these are sampled peaks, not continuous upper bounds.",
+  "runs": [
+    {
+      "name": "01-indexed",
+      "samples_sha256": "c32917da7dcc15a7451bca84f5d1973ad8a339b8cdf43dd7a7bab2c40a1318ed",
+      "phases": {
+        "idle": {
+          "intervals": 10,
+          "median_gap_ms": 203.62235449999997,
+          "maximum_gap_ms": 250.64258399999997
+        },
+        "load": {
+          "intervals": 38,
+          "median_gap_ms": 205.08122899999944,
+          "maximum_gap_ms": 252.45937499999945
+        }
+      },
+      "all_intervals": 49,
+      "median_gap_ms": 206.0603749999991,
+      "maximum_gap_ms": 260.2736249999998,
+      "maximum_read_span_ms": 17.222791,
+      "maximum_discovery_span_ms": 6.407667
+    },
+    {
+      "name": "01-raw",
+      "samples_sha256": "e7d8c475f57e142949964ef6c1d7a23351eb0cf752b2d3e24e4af12631dfe8d5",
+      "phases": {
+        "idle": {
+          "intervals": 9,
+          "median_gap_ms": 223.38275000000021,
+          "maximum_gap_ms": 249.92445800000007
+        },
+        "load": {
+          "intervals": 38,
+          "median_gap_ms": 216.98818749999987,
+          "maximum_gap_ms": 250.51637500000015
+        }
+      },
+      "all_intervals": 48,
+      "median_gap_ms": 216.98818749999987,
+      "maximum_gap_ms": 250.51637500000015,
+      "maximum_read_span_ms": 7.336375,
+      "maximum_discovery_span_ms": 6.450125
+    },
+    {
+      "name": "02-indexed",
+      "samples_sha256": "37ce7a5c90241eecf49bc0da275f40d7a2bde274fc23d76da40e846bb2ba79e8",
+      "phases": {
+        "idle": {
+          "intervals": 12,
+          "median_gap_ms": 175.546812,
+          "maximum_gap_ms": 252.18095800000003
+        },
+        "load": {
+          "intervals": 43,
+          "median_gap_ms": 176.63833300000078,
+          "maximum_gap_ms": 603.269875
+        }
+      },
+      "all_intervals": 56,
+      "median_gap_ms": 172.9018120000003,
+      "maximum_gap_ms": 603.269875,
+      "maximum_read_span_ms": 8.642,
+      "maximum_discovery_span_ms": 80.975625
+    },
+    {
+      "name": "02-raw",
+      "samples_sha256": "fa8c3939e711e7b38220627f8fb138be81963b1433d120ee44b30be44cfdddf9",
+      "phases": {
+        "idle": {
+          "intervals": 11,
+          "median_gap_ms": 198.09874999999988,
+          "maximum_gap_ms": 251.03095799999994
+        },
+        "load": {
+          "intervals": 38,
+          "median_gap_ms": 224.40537499999982,
+          "maximum_gap_ms": 257.2987499999999
+        }
+      },
+      "all_intervals": 50,
+      "median_gap_ms": 210.04368699999986,
+      "maximum_gap_ms": 257.2987499999999,
+      "maximum_read_span_ms": 18.51275,
+      "maximum_discovery_span_ms": 4.477708
+    },
+    {
+      "name": "03-indexed",
+      "samples_sha256": "a2b72f4cd5730f64280f162b8dfd9ba5aeb8e17e98f814523525ceda8be67664",
+      "phases": {
+        "idle": {
+          "intervals": 9,
+          "median_gap_ms": 223.347291,
+          "maximum_gap_ms": 251.755041
+        },
+        "load": {
+          "intervals": 35,
+          "median_gap_ms": 219.30600000000004,
+          "maximum_gap_ms": 257.03591699999924
+        }
+      },
+      "all_intervals": 45,
+      "median_gap_ms": 222.04433300000073,
+      "maximum_gap_ms": 257.03591699999924,
+      "maximum_read_span_ms": 23.201666,
+      "maximum_discovery_span_ms": 3.398458
+    },
+    {
+      "name": "03-raw",
+      "samples_sha256": "e18ebcca8f87fe77a8f3a5da561eac2d7900acc9c2bbce14fc37c927e8e67104",
+      "phases": {
+        "idle": {
+          "intervals": 10,
+          "median_gap_ms": 205.1760415,
+          "maximum_gap_ms": 247.48979199999997
+        },
+        "load": {
+          "intervals": 36,
+          "median_gap_ms": 205.2654789999999,
+          "maximum_gap_ms": 260.1258749999988
+        }
+      },
+      "all_intervals": 47,
+      "median_gap_ms": 203.3208749999999,
+      "maximum_gap_ms": 260.1258749999988,
+      "maximum_read_span_ms": 9.062333,
+      "maximum_discovery_span_ms": 4.212291
+    }
+  ]
+}

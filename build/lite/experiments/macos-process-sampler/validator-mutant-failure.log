@@ -1,0 +1,15 @@
+test_missed_requested_deadline_is_rejected (test_validate.NativeReport.test_missed_requested_deadline_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_missed_requested_deadline_is_rejected (test_validate.NativeReport.test_missed_requested_deadline_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/native-observer-mutant-_lgwj9ge/test_validate.py", line 91, in test_missed_requested_deadline_is_rejected
+    with self.assertRaisesRegex(ValueError, "deadlines were missed"): self.check()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

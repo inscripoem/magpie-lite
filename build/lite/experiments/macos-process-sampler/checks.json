@@ -1,0 +1,28 @@
+{
+  "scope": "isolated prototype and offline validation only; no application, existing sampler, workflow or existing evidence changed",
+  "native_sdk_compile": "not run: selected Linux environment has no macOS SDK",
+  "native_runtime_checks": "not run: libproc ABI, Mach/Python synchronization, sampler costs, ordinary-priority cadence and controlled GIL comparison require native macOS",
+  "offline_validator_tests": {
+    "passed": 10,
+    "failed": 0,
+    "includes": "missing/truncated output, root/PID/image/ancestry/Bun/observer attribution, sums, clock brackets, missed deadlines and boundary peaks"
+  },
+  "deadline_mutant": {
+    "expected_exit_code": 1,
+    "observed_exit_code": 1,
+    "actual_failure": "ValueError not raised after changing missed == 0 to missed >= 0 in a temporary copy"
+  },
+  "source_sha256": {
+    "README.md": "e8f6df55ee40a9795de4921bfda93f86fc4054f80a88a57dea558434269fbdc2",
+    "audit_previous.py": "8bb3b089dbb635681eae423afed0bf375dae67881754ead2b4e2ee44e9cdaf98",
+    "header-references.json": "f596cf6ae4d903e15361eee461d5e0b27b3da55bf7296985dc3c0c0f1ed9cc15",
+    "offline-green.log": "3a9e8738cfba961b93c3017152517fe155e12d3b0add8f8396afc8b98577ccc0",
+    "previous-gaps.json": "8ba1bc70d96c175532f1463662429d37d4e7467ac8411a346def83bbcf3055a9",
+    "sampler.c": "08630b3b3a1b959509962fb5ab6c76277eb8c324e67106a63f924175d7c762fd",
+    "sampler.py": "7a9cab94329327deef168774897807ccfa88307a31c535ca7140bbb9eaf459fa",
+    "test_validate.py": "1ef399ada75637931cbacdce9e1813550689e6775a1181dd11be0d98905740dd",
+    "validator-mutant-failure.log": "d13ee695fdac804a73ee953f1e9a3ddeb6b8490d65dcdc1be82f108f2f16c300"
+  },
+  "c_source_lines": 286,
+  "python_observer_lines": 247
+}

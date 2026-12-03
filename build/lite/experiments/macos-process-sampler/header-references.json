@@ -1,0 +1,27 @@
+{
+  "repository": "apple-oss-distributions/xnu",
+  "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "scope": "Public source declaration review only; these are not the selected runner SDK headers and do not prove a native compile or execution.",
+  "headers": [
+    {
+      "path": "osfmk/mach/mach_time.h",
+      "github_blob_sha": "38be78aea1282675e500ba3939367fb4f8aa50c9",
+      "checked": ["mach_timebase_info_data_t", "mach_timebase_info", "mach_wait_until", "mach_absolute_time"]
+    },
+    {
+      "path": "libsyscall/wrappers/libproc/libproc.h",
+      "github_blob_sha": "602e4fe897d1fc5a7ceacc372c78f184ea242bfe",
+      "checked": ["proc_listpids", "proc_pidinfo", "proc_pidpath", "proc_pid_rusage(int, int, rusage_info_t *)"]
+    },
+    {
+      "path": "bsd/sys/proc_info.h",
+      "github_blob_sha": "718a69fcf5340f547893ed8dc85908f253c1ce81",
+      "checked": ["PROC_PPID_ONLY == 6", "proc_bsdinfo.pbi_pid", "proc_bsdinfo.pbi_ppid", "proc_bsdinfo.pbi_uid"]
+    },
+    {
+      "path": "libsyscall/wrappers/libproc/libproc.c",
+      "github_blob_sha": "c3e7369f886fbb7bbc8d77f8fca9ecc943bb5f4e",
+      "checked": ["proc_listpids returns zero when __proc_info returns -1, preserving errno; clear errno before enumeration and reject zero plus error"]
+    }
+  ]
+}
