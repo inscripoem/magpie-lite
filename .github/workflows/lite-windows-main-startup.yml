@@ -1,0 +1,66 @@
+name: Lite Windows tray main startup experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Run Windows lifecycle checks or add paired memory measurements
+        type: choice
+        options: [checks, paired]
+        default: checks
+
+permissions:
+  contents: read
+
+jobs:
+  windows-tray:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    env:
+      LITE_CONTROL: 04c0875ce2db9d10924c069a2933e594d3607c6a
+      GOTOOLCHAIN: local
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPERIMENT_SCOPE: ${{ inputs.scope }}
+    steps:
+      - name: Preserve canonical source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Build matched Lite variants and run the experiment
+        run: |
+          source="$RUNNER_TEMP/magpie-windows-main-startup"
+          git worktree add --detach "$source" "$LITE_CONTROL"
+          test "$(git -C "$source" rev-parse HEAD)" = "$LITE_CONTROL"
+          bun_exe=$(python -c 'from pathlib import Path; import shutil; print(Path(shutil.which("bun")).as_posix(), end="")')
+          mkdir -p dist/checks
+          bash build/lite/experiments/windows-main-startup/run_windows.sh \
+            "$source" "$PWD/dist/checks/windows-main-startup" "$bun_exe" "$EXPERIMENT_SCOPE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-windows-main-startup
+          path: |
+            dist/checks/windows-main-startup/build.txt
+            dist/checks/windows-main-startup/overlay/source-hashes.json
+            dist/checks/windows-main-startup/go
+            dist/checks/windows-main-startup/control
+            dist/checks/windows-main-startup/candidate
+            dist/checks/windows-main-startup/paired
+          if-no-files-found: ignore
