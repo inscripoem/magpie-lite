@@ -1,0 +1,52 @@
+package gateway
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+// This selector is compiled only through the experiment overlay. Ordinary
+// starts use the original reader, and opt-in starts require the local fixture.
+var liteBareOutputReuse = liteBareOutputFixture()
+
+func liteBareOutputFixture() bool {
+	mode := os.Getenv("MAGPIE_LITE_GO_BARE_OUTPUT")
+	if mode == "" {
+		return false
+	}
+	if mode != "control" && mode != "reuse" {
+		panic("unknown bare-output fixture mode")
+	}
+	home := os.Getenv("HOME")
+	if !filepath.IsAbs(home) || !strings.HasPrefix(filepath.Base(home), "magpie-lite-bench-") {
+		panic("bare-output fixture requires a fresh benchmark HOME")
+	}
+	marker := filepath.Join(home, ".bare-output.fixture")
+	data, err := os.ReadFile(marker)
+	if err != nil || string(data) != "magpie-lite bare output fixture\n" {
+		panic("bare-output fixture marker differs")
+	}
+	info, err := os.Lstat(marker)
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm() != 0600 {
+		panic("bare-output fixture marker is not private")
+	}
+	u, err := url.Parse(os.Getenv("FAKE_BASE"))
+	if err != nil || u.Scheme != "http" || u.Hostname() != "127.0.0.1" || u.Port() == "" || u.User != nil {
+		panic("bare-output fixture requires the numerical loopback vendor")
+	}
+	report, err := json.Marshal(struct {
+		PID  int    `json:"pid"`
+		Mode string `json:"mode"`
+	}{os.Getpid(), mode})
+	if err != nil {
+		panic(err)
+	}
+	if err := os.WriteFile(filepath.Join(home, "bare-output.accepted.json"), append(report, '\n'), 0600); err != nil {
+		panic(fmt.Errorf("record bare-output fixture: %w", err))
+	}
+	return mode == "reuse"
+}

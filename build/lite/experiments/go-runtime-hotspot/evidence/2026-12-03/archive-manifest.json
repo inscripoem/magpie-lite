@@ -1,0 +1,30 @@
+{
+  "compiled_source_snapshots": {
+    "compiled-sources/internal/gateway/sse_bare.go.txt": "365fbeeadbfd76a05cb1e842db30d51571c58432bca166941d3e8ba69ec7153a",
+    "compiled-sources/internal/gateway/lite_bare_output_fixture.go.txt": "af1ce6cd358077c14bf6e09ef586c8454a509b63f9e9ad311785b069f2c9702d",
+    "compiled-sources/internal/gateway/lite_bare_output_contract_test.go.txt": "a440d8b98070627934d19fd6c13f2bb90622203e22bb9e54245befc5df6ff02c",
+    "compiled-sources/internal/gateway/lite_bare_output_pinned_test.go.txt": "1d27a0552345d6267197ba485ba7825c022f5741f5c2f26da4d2362ba864e617"
+  },
+  "scripts": {
+    "prepare.py": "239328d58f04b25b6f5af2d9c541628a1b6842bb143ee5bb015010fdd285cd65",
+    "build.py": "7cc6794b4796e08bb37f5cd3d33e717ec805e15ac60671af33348ad05ef01bf7",
+    "measure.py": "998e49b3c10b70e69a9c6b2c7124dc4f75bb162cb50b3284569bf3c164312676",
+    "verify.py": "c0b27d0883d40b2d2d77619cf8493a18f169f7cb0c55af5ff322e6f70da32a8c",
+    "fixture.go.tmpl": "af1ce6cd358077c14bf6e09ef586c8454a509b63f9e9ad311785b069f2c9702d",
+    "contract_test.go.tmpl": "a440d8b98070627934d19fd6c13f2bb90622203e22bb9e54245befc5df6ff02c"
+  },
+  "excluded_executables_and_assets": {
+    "binary": {
+      "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+      "sha256": "58abd64fa41dd5bd053b647db2f1896b510ca40da2aa4bd5246ec5dac3ff5f90",
+      "bytes": 94023842,
+      "verified_assets_offset": 89710912
+    },
+    "assets": {
+      "path": "/workspace/scratch/lite-package-production.bgw0zc/lite-after.zip",
+      "sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+      "bytes": 3546863
+    }
+  },
+  "note": "All 3 original pairs and all 5 preregistered extra pairs are preserved. No binary or frontend ZIP is copied. Go source snapshots end in .txt so repository Go builds do not treat evidence as packages."
+}

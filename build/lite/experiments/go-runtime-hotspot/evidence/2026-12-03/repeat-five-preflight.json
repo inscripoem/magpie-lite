@@ -1,0 +1,89 @@
+{
+  "fixed_extra_pairs": 5,
+  "fixed_order": [
+    "control/reuse",
+    "reuse/control",
+    "control/reuse",
+    "reuse/control",
+    "control/reuse"
+  ],
+  "binary_sha256": "58abd64fa41dd5bd053b647db2f1896b510ca40da2aa4bd5246ec5dac3ff5f90",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "assets_sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+  "measurement_script_sha256": "998e49b3c10b70e69a9c6b2c7124dc4f75bb162cb50b3284569bf3c164312676",
+  "checked_generated_sources": {
+    "/workspace/magpie-lite/internal/gateway/sse_bare.go": "365fbeeadbfd76a05cb1e842db30d51571c58432bca166941d3e8ba69ec7153a",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_fixture.go": "af1ce6cd358077c14bf6e09ef586c8454a509b63f9e9ad311785b069f2c9702d",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_contract_test.go": "a440d8b98070627934d19fd6c13f2bb90622203e22bb9e54245befc5df6ff02c",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_pinned_test.go": "1d27a0552345d6267197ba485ba7825c022f5741f5c2f26da4d2362ba864e617"
+  },
+  "sources_and_artifact_hashes_verified": true,
+  "original_three_pair_processes": [
+    {
+      "pid": 377453,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377468,
+      "name": "bun",
+      "present": false
+    },
+    {
+      "pid": 377556,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377570,
+      "name": "bun",
+      "present": false
+    },
+    {
+      "pid": 377773,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377788,
+      "name": "bun",
+      "present": false
+    },
+    {
+      "pid": 377681,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377695,
+      "name": "bun",
+      "present": false
+    },
+    {
+      "pid": 377869,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377883,
+      "name": "bun",
+      "present": false
+    },
+    {
+      "pid": 377976,
+      "name": "magpie",
+      "present": false
+    },
+    {
+      "pid": 377991,
+      "name": "bun",
+      "present": false
+    }
+  ],
+  "free_bytes": {
+    "/workspace/magpie-lite": 919445504,
+    "/dev/shm": 2410954752
+  },
+  "planned_output": "/dev/shm/lite-go-bare-runtime-trial/paired-repeat-five",
+  "workload": "same binary/Bun/plugins, 30x4MiB, 16KiB/5ms, --heap, unchanged environment and defaults"
+}

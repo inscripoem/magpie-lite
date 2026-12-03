@@ -1,0 +1,38 @@
+--- a/internal/gateway/sse_bare.go
++++ b/internal/gateway/sse_bare.go
+@@ -35,10 +35,11 @@
+ }
+ 
+ type bareErrorReader struct {
+-	r   io.Reader
+-	in  []byte // read and not yet judged: a line not ended
+-	out []byte // judged, to hand on
+-	err error
++	sent int // output bytes already copied to the caller
++	r    io.Reader
++	in   []byte // read and not yet judged: a line not ended
++	out  []byte // judged, to hand on
++	err  error
+ 	// mid: what went on last stopped inside a line, whose rest goes on
+ 	// as it comes
+ 	mid bool
+@@ -69,10 +70,15 @@
+ 			b.judge(false)
+ 		}
+ 	}
+-	n := copy(p, b.out)
+-	b.out = b.out[n:]
+-	if len(b.out) == 0 {
+-		b.out = nil
++	n := copy(p, b.out[b.sent:])
++	b.sent += n
++	if b.sent == len(b.out) {
++		b.sent = 0
++		if cap(b.out) <= 64<<10 {
++			b.out = b.out[:0]
++		} else {
++			b.out = nil
++		}
+ 	}
+ 	return n, nil
+ }

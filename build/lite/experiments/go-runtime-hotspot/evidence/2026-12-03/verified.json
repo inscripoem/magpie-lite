@@ -1,0 +1,324 @@
+{
+  "decision": "retain as a negative experiment; do not adopt in production",
+  "pairs": [
+    {
+      "pair": 1,
+      "group": "first-three",
+      "trial": 1,
+      "control": {
+        "peak_pss_bytes": 471314432,
+        "sampled_cpu_s": 14.279999999999998,
+        "first_byte_p95_ms": 1638.551080999605,
+        "total_p95_ms": 4333.157410001149,
+        "post_load_live_heap_bytes": 19956616,
+        "post_load_gc_count": 167
+      },
+      "reuse": {
+        "peak_pss_bytes": 416116736,
+        "sampled_cpu_s": 15.04,
+        "first_byte_p95_ms": 1987.7985610000906,
+        "total_p95_ms": 4622.820885000692,
+        "post_load_live_heap_bytes": 19958256,
+        "post_load_gc_count": 159
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": -55197696,
+        "sampled_cpu_s": 0.7600000000000016,
+        "first_byte_p95_ms": 349.24748000048567,
+        "total_p95_ms": 289.6634749995428,
+        "post_load_live_heap_bytes": 1640,
+        "post_load_gc_count": -8
+      }
+    },
+    {
+      "pair": 2,
+      "group": "first-three",
+      "trial": 2,
+      "reuse": {
+        "peak_pss_bytes": 414404608,
+        "sampled_cpu_s": 13.17,
+        "first_byte_p95_ms": 1562.7746649988694,
+        "total_p95_ms": 3912.830847002624,
+        "post_load_live_heap_bytes": 20057256,
+        "post_load_gc_count": 156
+      },
+      "control": {
+        "peak_pss_bytes": 449466368,
+        "sampled_cpu_s": 14.540000000000001,
+        "first_byte_p95_ms": 1607.7967750024982,
+        "total_p95_ms": 4370.37374299689,
+        "post_load_live_heap_bytes": 20032960,
+        "post_load_gc_count": 171
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": -35061760,
+        "sampled_cpu_s": -1.370000000000001,
+        "first_byte_p95_ms": -45.02211000362877,
+        "total_p95_ms": -457.54289599426556,
+        "post_load_live_heap_bytes": 24296,
+        "post_load_gc_count": -15
+      }
+    },
+    {
+      "pair": 3,
+      "group": "first-three",
+      "trial": 3,
+      "control": {
+        "peak_pss_bytes": 424267776,
+        "sampled_cpu_s": 14.58,
+        "first_byte_p95_ms": 1688.0734389997087,
+        "total_p95_ms": 4335.260473999369,
+        "post_load_live_heap_bytes": 19859632,
+        "post_load_gc_count": 171
+      },
+      "reuse": {
+        "peak_pss_bytes": 447442944,
+        "sampled_cpu_s": 13.14,
+        "first_byte_p95_ms": 1618.3335380046628,
+        "total_p95_ms": 4092.5867479963927,
+        "post_load_live_heap_bytes": 20000912,
+        "post_load_gc_count": 157
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": 23175168,
+        "sampled_cpu_s": -1.4399999999999995,
+        "first_byte_p95_ms": -69.7399009950459,
+        "total_p95_ms": -242.67372600297676,
+        "post_load_live_heap_bytes": 141280,
+        "post_load_gc_count": -14
+      }
+    },
+    {
+      "pair": 4,
+      "group": "repeat-five",
+      "trial": 1,
+      "control": {
+        "peak_pss_bytes": 444792832,
+        "sampled_cpu_s": 15.840000000000003,
+        "first_byte_p95_ms": 1664.8703400060185,
+        "total_p95_ms": 5029.908995005826,
+        "post_load_live_heap_bytes": 20009544,
+        "post_load_gc_count": 166
+      },
+      "reuse": {
+        "peak_pss_bytes": 449294336,
+        "sampled_cpu_s": 16.790000000000003,
+        "first_byte_p95_ms": 2111.6304120005225,
+        "total_p95_ms": 5344.901478994871,
+        "post_load_live_heap_bytes": 19937144,
+        "post_load_gc_count": 158
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": 4501504,
+        "sampled_cpu_s": 0.9499999999999993,
+        "first_byte_p95_ms": 446.76007199450396,
+        "total_p95_ms": 314.99248398904456,
+        "post_load_live_heap_bytes": -72400,
+        "post_load_gc_count": -8
+      }
+    },
+    {
+      "pair": 5,
+      "group": "repeat-five",
+      "trial": 2,
+      "reuse": {
+        "peak_pss_bytes": 457072640,
+        "sampled_cpu_s": 16.330000000000002,
+        "first_byte_p95_ms": 1648.4911949955858,
+        "total_p95_ms": 5106.19363799924,
+        "post_load_live_heap_bytes": 20000008,
+        "post_load_gc_count": 148
+      },
+      "control": {
+        "peak_pss_bytes": 481972224,
+        "sampled_cpu_s": 14.079999999999998,
+        "first_byte_p95_ms": 1420.2133259968832,
+        "total_p95_ms": 4487.2582989992225,
+        "post_load_live_heap_bytes": 20012064,
+        "post_load_gc_count": 161
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": -24899584,
+        "sampled_cpu_s": 2.2500000000000036,
+        "first_byte_p95_ms": 228.27786899870262,
+        "total_p95_ms": 618.9353390000178,
+        "post_load_live_heap_bytes": -12056,
+        "post_load_gc_count": -13
+      }
+    },
+    {
+      "pair": 6,
+      "group": "repeat-five",
+      "trial": 3,
+      "control": {
+        "peak_pss_bytes": 428113920,
+        "sampled_cpu_s": 15.43,
+        "first_byte_p95_ms": 1664.1761159989983,
+        "total_p95_ms": 4746.996705995116,
+        "post_load_live_heap_bytes": 20042208,
+        "post_load_gc_count": 166
+      },
+      "reuse": {
+        "peak_pss_bytes": 435793920,
+        "sampled_cpu_s": 15.58,
+        "first_byte_p95_ms": 2021.6792240025825,
+        "total_p95_ms": 4814.600041005178,
+        "post_load_live_heap_bytes": 19998832,
+        "post_load_gc_count": 159
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": 7680000,
+        "sampled_cpu_s": 0.15000000000000036,
+        "first_byte_p95_ms": 357.5031080035842,
+        "total_p95_ms": 67.60333501006244,
+        "post_load_live_heap_bytes": -43376,
+        "post_load_gc_count": -7
+      }
+    },
+    {
+      "pair": 7,
+      "group": "repeat-five",
+      "trial": 4,
+      "reuse": {
+        "peak_pss_bytes": 426225664,
+        "sampled_cpu_s": 15.419999999999998,
+        "first_byte_p95_ms": 1711.9534129960812,
+        "total_p95_ms": 4720.708338994882,
+        "post_load_live_heap_bytes": 19855288,
+        "post_load_gc_count": 162
+      },
+      "control": {
+        "peak_pss_bytes": 405196800,
+        "sampled_cpu_s": 14.239999999999998,
+        "first_byte_p95_ms": 2008.8231769987033,
+        "total_p95_ms": 4427.312252002594,
+        "post_load_live_heap_bytes": 19980368,
+        "post_load_gc_count": 175
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": 21028864,
+        "sampled_cpu_s": 1.1799999999999997,
+        "first_byte_p95_ms": -296.8697640026221,
+        "total_p95_ms": 293.3960869922885,
+        "post_load_live_heap_bytes": -125080,
+        "post_load_gc_count": -13
+      }
+    },
+    {
+      "pair": 8,
+      "group": "repeat-five",
+      "trial": 5,
+      "control": {
+        "peak_pss_bytes": 441536512,
+        "sampled_cpu_s": 14.139999999999999,
+        "first_byte_p95_ms": 1646.9407069962472,
+        "total_p95_ms": 4238.01371800073,
+        "post_load_live_heap_bytes": 19908120,
+        "post_load_gc_count": 169
+      },
+      "reuse": {
+        "peak_pss_bytes": 445976576,
+        "sampled_cpu_s": 14.11,
+        "first_byte_p95_ms": 1632.1676559964544,
+        "total_p95_ms": 4318.25876700168,
+        "post_load_live_heap_bytes": 20025856,
+        "post_load_gc_count": 151
+      },
+      "reuse_minus_control": {
+        "peak_pss_bytes": 4440064,
+        "sampled_cpu_s": -0.02999999999999936,
+        "first_byte_p95_ms": -14.773050999792758,
+        "total_p95_ms": 80.24504900095053,
+        "post_load_live_heap_bytes": 117736,
+        "post_load_gc_count": -18
+      }
+    }
+  ],
+  "mode_summary": {
+    "control": {
+      "peak_pss_bytes": {
+        "median": 443164672.0,
+        "min": 405196800,
+        "max": 481972224
+      },
+      "sampled_cpu_s": {
+        "median": 14.41,
+        "min": 14.079999999999998,
+        "max": 15.840000000000003
+      },
+      "requests": 240,
+      "first_byte_p95_ms": 1664.1761159989983,
+      "total_p95_ms": 4894.129961001454
+    },
+    "reuse": {
+      "peak_pss_bytes": {
+        "median": 440885248.0,
+        "min": 414404608,
+        "max": 457072640
+      },
+      "sampled_cpu_s": {
+        "median": 15.229999999999999,
+        "min": 13.14,
+        "max": 16.790000000000003
+      },
+      "requests": 240,
+      "first_byte_p95_ms": 1711.9534129960812,
+      "total_p95_ms": 5096.713559993077
+    }
+  },
+  "paired_deltas": {
+    "peak_pss_bytes": {
+      "median": 4470784.0,
+      "min": -55197696,
+      "max": 23175168
+    },
+    "sampled_cpu_s": {
+      "median": 0.45500000000000096,
+      "min": -1.4399999999999995,
+      "max": 2.2500000000000036
+    },
+    "first_byte_p95_ms": {
+      "median": 106.75240899945493,
+      "min": -296.8697640026221,
+      "max": 446.76007199450396
+    },
+    "total_p95_ms": {
+      "median": 184.95426200024667,
+      "min": -457.54289599426556,
+      "max": 618.9353390000178
+    },
+    "post_load_live_heap_bytes": {
+      "median": -5208.0,
+      "min": -125080,
+      "max": 141280
+    },
+    "post_load_gc_count": {
+      "median": -13.0,
+      "min": -18,
+      "max": -7
+    }
+  },
+  "peak_pss_regressed_pairs": 5,
+  "peak_pss_improved_pairs": 3,
+  "load_streams_verified": 480,
+  "warmup_streams_checked_by_original_harness": 32,
+  "heap_profiles_verified": 16,
+  "functional_checks": {
+    "ordinary": {
+      "passes": 30,
+      "failures": 0,
+      "skips": 0
+    },
+    "contracts": {
+      "passes": 1453,
+      "failures": 0,
+      "skips": 0
+    },
+    "race": {
+      "passes": 1483,
+      "failures": 0,
+      "skips": 0
+    }
+  },
+  "scope": "Linux headless stock Go/Bun framed path; allocation reduction alone did not give stable process-tree or latency savings"
+}

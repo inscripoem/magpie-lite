@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^Test(LiteBareOutput|BareErrorLineIsAnEvent|BareErrorsHoldsNothingElse|AntigravityBareErrorIsTheVendors|GeminiRelayBareError|PluginStreamLargeReplies|PluginStreamStalledClientKeepsOtherRequestsMoving|StreamCutSaysConnection|StreamCutBeforeContentTriedAgain|LateStreamErrorNotKept|StreamErrorSaysItPasses|GroupLastFailureInStreamSaysItPasses|StreamedByteCapSaysRequestTooLargeToPi|StreamErrorByteCapInEveryShape|BusyRelaySaysItPasses|GroupBusyRelaySaysItPasses|RecentCallReleasesDeferredObserverMask)$",
+    "-overlay",
+    "/workspace/scratch/lite-go-bare-output-v2/overlay.json",
+    "./internal/gateway"
+  ],
+  "exit_code": 0,
+  "bun": true,
+  "passed_tests": 30,
+  "skipped_tests": 0,
+  "passed_packages": 1,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

@@ -1,0 +1,1157 @@
+[
+  {
+    "time": 54422.436703862,
+    "stage": "startup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.02,
+        "name": "magpie",
+        "rss_bytes": 38084608,
+        "pss_bytes": 38076416
+      }
+    ]
+  },
+  {
+    "time": 54422.561400015,
+    "stage": "startup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.16,
+        "name": "magpie",
+        "rss_bytes": 84447232,
+        "pss_bytes": 84439040
+      }
+    ]
+  },
+  {
+    "time": 54422.741618164,
+    "stage": "startup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.18,
+        "name": "magpie",
+        "rss_bytes": 88166400,
+        "pss_bytes": 88158208
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.1,
+        "name": "bun",
+        "rss_bytes": 66711552,
+        "pss_bytes": 65847296
+      }
+    ]
+  },
+  {
+    "time": 54422.937432874,
+    "stage": "startup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.44,
+        "name": "magpie",
+        "rss_bytes": 95903744,
+        "pss_bytes": 95895552
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.18,
+        "name": "bun",
+        "rss_bytes": 66732032,
+        "pss_bytes": 65867776
+      }
+    ]
+  },
+  {
+    "time": 54423.072843431,
+    "stage": "startup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.6,
+        "name": "magpie",
+        "rss_bytes": 98766848,
+        "pss_bytes": 98758656
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.18,
+        "name": "bun",
+        "rss_bytes": 66732032,
+        "pss_bytes": 65867776
+      }
+    ]
+  },
+  {
+    "time": 54423.206715849,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.73,
+        "name": "magpie",
+        "rss_bytes": 102891520,
+        "pss_bytes": 102883328
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.28,
+        "name": "bun",
+        "rss_bytes": 83206144,
+        "pss_bytes": 82329600
+      }
+    ]
+  },
+  {
+    "time": 54423.335217396,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 0.9,
+        "name": "magpie",
+        "rss_bytes": 103280640,
+        "pss_bytes": 103272448
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.29,
+        "name": "bun",
+        "rss_bytes": 74543104,
+        "pss_bytes": 73666560
+      }
+    ]
+  },
+  {
+    "time": 54423.469612852,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.07,
+        "name": "magpie",
+        "rss_bytes": 103391232,
+        "pss_bytes": 103383040
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.32,
+        "name": "bun",
+        "rss_bytes": 79446016,
+        "pss_bytes": 78569472
+      }
+    ]
+  },
+  {
+    "time": 54423.60811971,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.25,
+        "name": "magpie",
+        "rss_bytes": 106524672,
+        "pss_bytes": 106516480
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.34,
+        "name": "bun",
+        "rss_bytes": 75538432,
+        "pss_bytes": 74661888
+      }
+    ]
+  },
+  {
+    "time": 54423.742152575,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.42,
+        "name": "magpie",
+        "rss_bytes": 104394752,
+        "pss_bytes": 104386560
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.35,
+        "name": "bun",
+        "rss_bytes": 78782464,
+        "pss_bytes": 77905920
+      }
+    ]
+  },
+  {
+    "time": 54423.872685623,
+    "stage": "warmup",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.59,
+        "name": "magpie",
+        "rss_bytes": 105127936,
+        "pss_bytes": 105119744
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.37,
+        "name": "bun",
+        "rss_bytes": 77860864,
+        "pss_bytes": 76984320
+      }
+    ]
+  },
+  {
+    "time": 54423.997906402,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.37,
+        "name": "bun",
+        "rss_bytes": 76152832,
+        "pss_bytes": 75276288
+      }
+    ]
+  },
+  {
+    "time": 54424.13496905,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 76156928,
+        "pss_bytes": 75280384
+      }
+    ]
+  },
+  {
+    "time": 54424.259481419,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 76156928,
+        "pss_bytes": 75280384
+      }
+    ]
+  },
+  {
+    "time": 54424.380683482,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 76156928,
+        "pss_bytes": 75280384
+      }
+    ]
+  },
+  {
+    "time": 54424.502651424,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 76156928,
+        "pss_bytes": 75280384
+      }
+    ]
+  },
+  {
+    "time": 54424.634438361,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54424.756910053,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54424.878670748,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.125348004,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.269117719,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.399630391,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.527888006,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.7,
+        "name": "magpie",
+        "rss_bytes": 105226240,
+        "pss_bytes": 105218048
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.38,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.659945003,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.74,
+        "name": "magpie",
+        "rss_bytes": 105295872,
+        "pss_bytes": 105287680
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.4,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.781182696,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.74,
+        "name": "magpie",
+        "rss_bytes": 105295872,
+        "pss_bytes": 105287680
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.4,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54425.904191111,
+    "stage": "idle",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 1.74,
+        "name": "magpie",
+        "rss_bytes": 105295872,
+        "pss_bytes": 105287680
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.4,
+        "name": "bun",
+        "rss_bytes": 71589888,
+        "pss_bytes": 70713344
+      }
+    ]
+  },
+  {
+    "time": 54426.136751851,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 2.12,
+        "name": "magpie",
+        "rss_bytes": 140402688,
+        "pss_bytes": 140394496
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.54,
+        "name": "bun",
+        "rss_bytes": 112226304,
+        "pss_bytes": 111349760
+      }
+    ]
+  },
+  {
+    "time": 54426.293376741,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 2.64,
+        "name": "magpie",
+        "rss_bytes": 158089216,
+        "pss_bytes": 158081024
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.57,
+        "name": "bun",
+        "rss_bytes": 124137472,
+        "pss_bytes": 123260928
+      }
+    ]
+  },
+  {
+    "time": 54426.437753892,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 3.14,
+        "name": "magpie",
+        "rss_bytes": 164139008,
+        "pss_bytes": 164130816
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.6,
+        "name": "bun",
+        "rss_bytes": 131739648,
+        "pss_bytes": 130863104
+      }
+    ]
+  },
+  {
+    "time": 54426.611352108,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 3.68,
+        "name": "magpie",
+        "rss_bytes": 154644480,
+        "pss_bytes": 154636288
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.65,
+        "name": "bun",
+        "rss_bytes": 134356992,
+        "pss_bytes": 133480448
+      }
+    ]
+  },
+  {
+    "time": 54426.768466647,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 4.19,
+        "name": "magpie",
+        "rss_bytes": 162164736,
+        "pss_bytes": 162156544
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.69,
+        "name": "bun",
+        "rss_bytes": 148254720,
+        "pss_bytes": 147378176
+      }
+    ]
+  },
+  {
+    "time": 54426.931280439,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 4.75,
+        "name": "magpie",
+        "rss_bytes": 165056512,
+        "pss_bytes": 165048320
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.72,
+        "name": "bun",
+        "rss_bytes": 164536320,
+        "pss_bytes": 163659776
+      }
+    ]
+  },
+  {
+    "time": 54427.331403514,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 5.78,
+        "name": "magpie",
+        "rss_bytes": 160014336,
+        "pss_bytes": 160006144
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.9,
+        "name": "bun",
+        "rss_bytes": 203407360,
+        "pss_bytes": 202515456
+      }
+    ]
+  },
+  {
+    "time": 54427.564309761,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 6.34,
+        "name": "magpie",
+        "rss_bytes": 176758784,
+        "pss_bytes": 176750592
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 0.98,
+        "name": "bun",
+        "rss_bytes": 213184512,
+        "pss_bytes": 212307968
+      }
+    ]
+  },
+  {
+    "time": 54427.706347062,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 6.79,
+        "name": "magpie",
+        "rss_bytes": 197062656,
+        "pss_bytes": 197054464
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.0,
+        "name": "bun",
+        "rss_bytes": 215699456,
+        "pss_bytes": 214822912
+      }
+    ]
+  },
+  {
+    "time": 54427.905634605,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 7.39,
+        "name": "magpie",
+        "rss_bytes": 190410752,
+        "pss_bytes": 190402560
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.05,
+        "name": "bun",
+        "rss_bytes": 226869248,
+        "pss_bytes": 225992704
+      }
+    ]
+  },
+  {
+    "time": 54428.072537529,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 7.95,
+        "name": "magpie",
+        "rss_bytes": 188862464,
+        "pss_bytes": 188854272
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.1,
+        "name": "bun",
+        "rss_bytes": 240136192,
+        "pss_bytes": 239259648
+      }
+    ]
+  },
+  {
+    "time": 54428.244725182,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 8.53,
+        "name": "magpie",
+        "rss_bytes": 183758848,
+        "pss_bytes": 183750656
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.17,
+        "name": "bun",
+        "rss_bytes": 221483008,
+        "pss_bytes": 220606464
+      }
+    ]
+  },
+  {
+    "time": 54428.425015537,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 9.09,
+        "name": "magpie",
+        "rss_bytes": 185475072,
+        "pss_bytes": 185466880
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.19,
+        "name": "bun",
+        "rss_bytes": 195350528,
+        "pss_bytes": 194473984
+      }
+    ]
+  },
+  {
+    "time": 54428.58409511,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 9.6,
+        "name": "magpie",
+        "rss_bytes": 184799232,
+        "pss_bytes": 184791040
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.22,
+        "name": "bun",
+        "rss_bytes": 203509760,
+        "pss_bytes": 202633216
+      }
+    ]
+  },
+  {
+    "time": 54428.746653316,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 10.18,
+        "name": "magpie",
+        "rss_bytes": 188592128,
+        "pss_bytes": 188583936
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.25,
+        "name": "bun",
+        "rss_bytes": 205844480,
+        "pss_bytes": 204967936
+      }
+    ]
+  },
+  {
+    "time": 54428.936456051,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 10.8,
+        "name": "magpie",
+        "rss_bytes": 184360960,
+        "pss_bytes": 184352768
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.27,
+        "name": "bun",
+        "rss_bytes": 210657280,
+        "pss_bytes": 209780736
+      }
+    ]
+  },
+  {
+    "time": 54429.106890861,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 11.33,
+        "name": "magpie",
+        "rss_bytes": 191156224,
+        "pss_bytes": 191148032
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.3,
+        "name": "bun",
+        "rss_bytes": 213536768,
+        "pss_bytes": 212660224
+      }
+    ]
+  },
+  {
+    "time": 54429.280199172,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 11.88,
+        "name": "magpie",
+        "rss_bytes": 199524352,
+        "pss_bytes": 199516160
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.32,
+        "name": "bun",
+        "rss_bytes": 216420352,
+        "pss_bytes": 215543808
+      }
+    ]
+  },
+  {
+    "time": 54429.44810577,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 12.45,
+        "name": "magpie",
+        "rss_bytes": 187887616,
+        "pss_bytes": 187879424
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.35,
+        "name": "bun",
+        "rss_bytes": 227528704,
+        "pss_bytes": 226652160
+      }
+    ]
+  },
+  {
+    "time": 54429.590746767,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 12.93,
+        "name": "magpie",
+        "rss_bytes": 174432256,
+        "pss_bytes": 174424064
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.36,
+        "name": "bun",
+        "rss_bytes": 241299456,
+        "pss_bytes": 240422912
+      }
+    ]
+  },
+  {
+    "time": 54429.769738869,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 13.51,
+        "name": "magpie",
+        "rss_bytes": 166084608,
+        "pss_bytes": 166076416
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.4,
+        "name": "bun",
+        "rss_bytes": 235524096,
+        "pss_bytes": 234647552
+      }
+    ]
+  },
+  {
+    "time": 54429.924255887,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 14.05,
+        "name": "magpie",
+        "rss_bytes": 163094528,
+        "pss_bytes": 163086336
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.42,
+        "name": "bun",
+        "rss_bytes": 238108672,
+        "pss_bytes": 237232128
+      }
+    ]
+  },
+  {
+    "time": 54430.077618341,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 14.58,
+        "name": "magpie",
+        "rss_bytes": 164880384,
+        "pss_bytes": 164872192
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.43,
+        "name": "bun",
+        "rss_bytes": 239923200,
+        "pss_bytes": 239046656
+      }
+    ]
+  },
+  {
+    "time": 54430.231738547,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 15.13,
+        "name": "magpie",
+        "rss_bytes": 161570816,
+        "pss_bytes": 161562624
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.44,
+        "name": "bun",
+        "rss_bytes": 239063040,
+        "pss_bytes": 238186496
+      }
+    ]
+  },
+  {
+    "time": 54430.381460832,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 15.61,
+        "name": "magpie",
+        "rss_bytes": 162344960,
+        "pss_bytes": 162336768
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.47,
+        "name": "bun",
+        "rss_bytes": 250277888,
+        "pss_bytes": 249401344
+      }
+    ]
+  },
+  {
+    "time": 54430.563267954,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 16.18,
+        "name": "magpie",
+        "rss_bytes": 169967616,
+        "pss_bytes": 169959424
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.48,
+        "name": "bun",
+        "rss_bytes": 250281984,
+        "pss_bytes": 249405440
+      }
+    ]
+  },
+  {
+    "time": 54430.694080008,
+    "stage": "load",
+    "processes": [
+      {
+        "pid": 378660,
+        "born": 5442241,
+        "cpu_s": 16.6,
+        "name": "magpie",
+        "rss_bytes": 164040704,
+        "pss_bytes": 164032512
+      },
+      {
+        "pid": 378675,
+        "born": 5442254,
+        "cpu_s": 1.49,
+        "name": "bun",
+        "rss_bytes": 243212288,
+        "pss_bytes": 242335744
+      }
+    ]
+  },
+  {
+    "time": 54430.826014609,
+    "stage": "rest",
+    "processes": []
+  }
+]

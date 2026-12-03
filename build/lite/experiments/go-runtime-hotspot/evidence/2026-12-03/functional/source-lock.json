@@ -1,0 +1,17 @@
+{
+  "original_source": {
+    "internal/gateway/sse_bare.go": "593eb7d2ba1287018a6b55d92a06a3af2583e37e702c94fffca958691c11a607"
+  },
+  "generated_sources": {
+    "/workspace/magpie-lite/internal/gateway/sse_bare.go": "365fbeeadbfd76a05cb1e842db30d51571c58432bca166941d3e8ba69ec7153a",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_fixture.go": "af1ce6cd358077c14bf6e09ef586c8454a509b63f9e9ad311785b069f2c9702d",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_contract_test.go": "a440d8b98070627934d19fd6c13f2bb90622203e22bb9e54245befc5df6ff02c",
+    "/workspace/magpie-lite/internal/gateway/lite_bare_output_pinned_test.go": "1d27a0552345d6267197ba485ba7825c022f5741f5c2f26da4d2362ba864e617"
+  },
+  "generator_sources": {
+    "prepare.py": "59cfeab53da2d5ad51f8105ec5f6b41250409a9905374b3a1321d88e471b8c95",
+    "fixture.go.tmpl": "af1ce6cd358077c14bf6e09ef586c8454a509b63f9e9ad311785b069f2c9702d",
+    "contract_test.go.tmpl": "a440d8b98070627934d19fd6c13f2bb90622203e22bb9e54245befc5df6ff02c"
+  },
+  "change": "Only the output-buffer consumption path reuses capacity up to 64 KiB; input copying and bare-JSON classification remain original."
+}

@@ -1,0 +1,2609 @@
+{
+  "collected_at_utc": "2026-12-03T11:01:47.763413+00:00",
+  "binary": {
+    "sha256": "58abd64fa41dd5bd053b647db2f1896b510ca40da2aa4bd5246ec5dac3ff5f90",
+    "bytes": 94023842
+  },
+  "bun": {
+    "sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "version": "1.4.2"
+  },
+  "sources": {
+    "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+    "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+    "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "workload": {
+    "concurrency": 30,
+    "text_bytes_per_request": 4194304,
+    "events_per_response": 1024,
+    "pause_per_16k_ms": 5,
+    "transport": "stock Go/Bun framed host; no native-upload or socket overlay",
+    "gomaxprocs": 4,
+    "plugins": 2,
+    "credential_slots": 4,
+    "local_usage_settings": "upstream defaults, unchanged on both choices"
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "control",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 569.0708180045476,
+      "idle": {
+        "samples": 16,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 180699136,
+        "median_rss_bytes": 178089984.0,
+        "peak_pss_bytes": 179810304,
+        "median_pss_bytes": 177204224.0,
+        "sampled_cpu_s": 0.020000000000000018,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 72403968.0,
+            "peak_pss_bytes": 75042816
+          },
+          "gateway": {
+            "median_pss_bytes": 104767488.0,
+            "peak_pss_bytes": 104833024
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378267,
+          "mode": "control"
+        }
+      },
+      "load": {
+        "samples": 27,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 445677568,
+        "median_rss_bytes": 393531392,
+        "peak_pss_bytes": 444792832,
+        "median_pss_bytes": 392646656,
+        "sampled_cpu_s": 15.840000000000003,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 215400448,
+            "peak_pss_bytes": 275296256
+          },
+          "gateway": {
+            "median_pss_bytes": 177422336,
+            "peak_pss_bytes": 186470400
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378267,
+          "mode": "control"
+        },
+        "process_images": [
+          {
+            "pid": 378267,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378281,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1225.0243190064793,
+          "total_ms": 4882.703672003117
+        },
+        {
+          "first_byte_ms": 235.1016660031746,
+          "total_ms": 4161.586925998563
+        },
+        {
+          "first_byte_ms": 1664.8703400060185,
+          "total_ms": 5025.313577003544
+        },
+        {
+          "first_byte_ms": 1416.6410440011532,
+          "total_ms": 4957.112893003796
+        },
+        {
+          "first_byte_ms": 191.21537899627583,
+          "total_ms": 4178.158624999924
+        },
+        {
+          "first_byte_ms": 61.47677099943394,
+          "total_ms": 4111.441330998787
+        },
+        {
+          "first_byte_ms": 1668.7551750001148,
+          "total_ms": 5035.212675000366
+        },
+        {
+          "first_byte_ms": 172.33691399451345,
+          "total_ms": 4194.1975119989365
+        },
+        {
+          "first_byte_ms": 224.71514299832052,
+          "total_ms": 4161.793622995901
+        },
+        {
+          "first_byte_ms": 160.49012399889762,
+          "total_ms": 4128.317121001601
+        },
+        {
+          "first_byte_ms": 1636.4510109997354,
+          "total_ms": 5001.899320996017
+        },
+        {
+          "first_byte_ms": 298.0517420000979,
+          "total_ms": 4223.900896002306
+        },
+        {
+          "first_byte_ms": 1447.4792000037269,
+          "total_ms": 5007.435019004333
+        },
+        {
+          "first_byte_ms": 93.37549700285308,
+          "total_ms": 4119.535271005589
+        },
+        {
+          "first_byte_ms": 1192.686970003706,
+          "total_ms": 4894.304745001136
+        },
+        {
+          "first_byte_ms": 1403.4584609980811,
+          "total_ms": 4963.325480995991
+        },
+        {
+          "first_byte_ms": 1187.1778659988195,
+          "total_ms": 4921.014796993404
+        },
+        {
+          "first_byte_ms": 46.71002599934582,
+          "total_ms": 4014.26688599895
+        },
+        {
+          "first_byte_ms": 45.49754699837649,
+          "total_ms": 3760.397011996247
+        },
+        {
+          "first_byte_ms": 1175.7677770001465,
+          "total_ms": 4854.005679000693
+        },
+        {
+          "first_byte_ms": 1180.5678849996184,
+          "total_ms": 4894.129961001454
+        },
+        {
+          "first_byte_ms": 102.47759400226641,
+          "total_ms": 4176.605219006888
+        },
+        {
+          "first_byte_ms": 1216.4416069936124,
+          "total_ms": 4926.981108998007
+        },
+        {
+          "first_byte_ms": 1432.200893999834,
+          "total_ms": 4980.45302999526
+        },
+        {
+          "first_byte_ms": 44.897806001245044,
+          "total_ms": 4149.948486003268
+        },
+        {
+          "first_byte_ms": 49.38190099346684,
+          "total_ms": 4156.185965999612
+        },
+        {
+          "first_byte_ms": 232.63113800203428,
+          "total_ms": 4256.566192001628
+        },
+        {
+          "first_byte_ms": 45.69329800142441,
+          "total_ms": 4009.78841700271
+        },
+        {
+          "first_byte_ms": 1436.9666810016497,
+          "total_ms": 5029.908995005826
+        },
+        {
+          "first_byte_ms": 1428.8140470016515,
+          "total_ms": 4952.830973998061
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378267,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "9s",
+        "heapAlloc": 48460520,
+        "heapInuse": 56213504,
+        "heapIdle": 63324160,
+        "heapReleased": 35905536,
+        "heapSys": 119537664,
+        "stackSys": 2097152,
+        "sys": 129759528,
+        "liveHeap": 20009544,
+        "numGC": 166,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 1,
+      "mode": "reuse",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 572.6304689960671,
+      "idle": {
+        "samples": 14,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 187342848,
+        "median_rss_bytes": 179208192.0,
+        "peak_pss_bytes": 186458112,
+        "median_pss_bytes": 178323456.0,
+        "sampled_cpu_s": 0.08000000000000002,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 73101312.0,
+            "peak_pss_bytes": 81235968
+          },
+          "gateway": {
+            "median_pss_bytes": 105222144.0,
+            "peak_pss_bytes": 105287680
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378371,
+          "mode": "reuse"
+        }
+      },
+      "load": {
+        "samples": 28,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 450179072,
+        "median_rss_bytes": 368488448.0,
+        "peak_pss_bytes": 449294336,
+        "median_pss_bytes": 367603712.0,
+        "sampled_cpu_s": 16.790000000000003,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 202698752.0,
+            "peak_pss_bytes": 277413888
+          },
+          "gateway": {
+            "median_pss_bytes": 173996032.0,
+            "peak_pss_bytes": 195002368
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378371,
+          "mode": "reuse"
+        },
+        "process_images": [
+          {
+            "pid": 378371,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378385,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1139.2153919950943,
+          "total_ms": 4772.380964001059
+        },
+        {
+          "first_byte_ms": 1166.375661996426,
+          "total_ms": 4763.111579995893
+        },
+        {
+          "first_byte_ms": 53.85075199592393,
+          "total_ms": 1967.5032000013744
+        },
+        {
+          "first_byte_ms": 92.12195700092707,
+          "total_ms": 2273.3032570031355
+        },
+        {
+          "first_byte_ms": 1396.4155789944925,
+          "total_ms": 5036.066073997063
+        },
+        {
+          "first_byte_ms": 94.05275299650384,
+          "total_ms": 2226.916950996383
+        },
+        {
+          "first_byte_ms": 2122.263359000499,
+          "total_ms": 5328.685483997106
+        },
+        {
+          "first_byte_ms": 2111.6304120005225,
+          "total_ms": 5344.901478994871
+        },
+        {
+          "first_byte_ms": 2068.921871999919,
+          "total_ms": 5373.939530996722
+        },
+        {
+          "first_byte_ms": 1433.5540040046908,
+          "total_ms": 5013.358578005864
+        },
+        {
+          "first_byte_ms": 1687.1838200022466,
+          "total_ms": 5118.452784998226
+        },
+        {
+          "first_byte_ms": 79.271732000052,
+          "total_ms": 2294.8139240033925
+        },
+        {
+          "first_byte_ms": 122.59529300354188,
+          "total_ms": 2237.64914500498
+        },
+        {
+          "first_byte_ms": 88.17519100557547,
+          "total_ms": 2241.0310530030984
+        },
+        {
+          "first_byte_ms": 1189.1259679978248,
+          "total_ms": 4845.141515004798
+        },
+        {
+          "first_byte_ms": 1418.2699449957,
+          "total_ms": 4997.187125998607
+        },
+        {
+          "first_byte_ms": 1645.4448099975707,
+          "total_ms": 5128.885629994329
+        },
+        {
+          "first_byte_ms": 1182.5222200059216,
+          "total_ms": 4821.019054004864
+        },
+        {
+          "first_byte_ms": 1412.866667000344,
+          "total_ms": 5042.361143998278
+        },
+        {
+          "first_byte_ms": 1715.8584719945793,
+          "total_ms": 5124.966006995237
+        },
+        {
+          "first_byte_ms": 75.38714700058335,
+          "total_ms": 2248.2789069981663
+        },
+        {
+          "first_byte_ms": 1640.1072799999383,
+          "total_ms": 5131.680472004518
+        },
+        {
+          "first_byte_ms": 1235.0577710021753,
+          "total_ms": 4828.179766001995
+        },
+        {
+          "first_byte_ms": 1630.5898190039443,
+          "total_ms": 5102.25463500683
+        },
+        {
+          "first_byte_ms": 1634.8502500040922,
+          "total_ms": 5153.56097699987
+        },
+        {
+          "first_byte_ms": 1424.6555499994429,
+          "total_ms": 5016.1425530022825
+        },
+        {
+          "first_byte_ms": 1174.5745579974027,
+          "total_ms": 4816.617074997339
+        },
+        {
+          "first_byte_ms": 1194.7281199973077,
+          "total_ms": 4829.217858998163
+        },
+        {
+          "first_byte_ms": 1444.5154480054043,
+          "total_ms": 5056.325710000237
+        },
+        {
+          "first_byte_ms": 1204.3130829988513,
+          "total_ms": 4855.093161997502
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378371,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "9s",
+        "heapAlloc": 39805824,
+        "heapInuse": 47669248,
+        "heapIdle": 80191488,
+        "heapReleased": 51740672,
+        "heapSys": 127860736,
+        "stackSys": 2162688,
+        "sys": 138082600,
+        "liveHeap": 19937144,
+        "numGC": 158,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 2,
+      "mode": "reuse",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 455.6564500016975,
+      "idle": {
+        "samples": 14,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 178638848,
+        "median_rss_bytes": 178634752.0,
+        "peak_pss_bytes": 177754112,
+        "median_pss_bytes": 177750016.0,
+        "sampled_cpu_s": 0.06000000000000005,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 72036352.0,
+            "peak_pss_bytes": 72036352
+          },
+          "gateway": {
+            "median_pss_bytes": 105713664.0,
+            "peak_pss_bytes": 105717760
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378463,
+          "mode": "reuse"
+        }
+      },
+      "load": {
+        "samples": 28,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 457957376,
+        "median_rss_bytes": 409006080.0,
+        "peak_pss_bytes": 457072640,
+        "median_pss_bytes": 408121344.0,
+        "sampled_cpu_s": 16.330000000000002,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 224317440.0,
+            "peak_pss_bytes": 269594624
+          },
+          "gateway": {
+            "median_pss_bytes": 184815616.0,
+            "peak_pss_bytes": 199815168
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378463,
+          "mode": "reuse"
+        },
+        "process_images": [
+          {
+            "pid": 378463,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378477,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1191.9773939953302,
+          "total_ms": 4912.331902996812
+        },
+        {
+          "first_byte_ms": 1205.9045130008599,
+          "total_ms": 4919.577382002899
+        },
+        {
+          "first_byte_ms": 1208.1782070017653,
+          "total_ms": 5029.275560002134
+        },
+        {
+          "first_byte_ms": 59.164461999898776,
+          "total_ms": 3967.796510005428
+        },
+        {
+          "first_byte_ms": 1438.6117039975943,
+          "total_ms": 5015.83668999956
+        },
+        {
+          "first_byte_ms": 143.47306999843568,
+          "total_ms": 4230.854699999327
+        },
+        {
+          "first_byte_ms": 55.463778000557795,
+          "total_ms": 4058.2924070040463
+        },
+        {
+          "first_byte_ms": 206.4234419958666,
+          "total_ms": 4282.921031001024
+        },
+        {
+          "first_byte_ms": 1437.8674980034702,
+          "total_ms": 5084.70561800641
+        },
+        {
+          "first_byte_ms": 1652.533965992916,
+          "total_ms": 5096.713559993077
+        },
+        {
+          "first_byte_ms": 195.5890620010905,
+          "total_ms": 4215.815401999862
+        },
+        {
+          "first_byte_ms": 1174.5047629956389,
+          "total_ms": 4947.657106997212
+        },
+        {
+          "first_byte_ms": 108.03224600385875,
+          "total_ms": 4166.027216000657
+        },
+        {
+          "first_byte_ms": 136.26804799423553,
+          "total_ms": 4203.3107679963
+        },
+        {
+          "first_byte_ms": 1630.989668003167,
+          "total_ms": 5105.109124000592
+        },
+        {
+          "first_byte_ms": 164.036735004629,
+          "total_ms": 4224.739803001285
+        },
+        {
+          "first_byte_ms": 1408.9578759958385,
+          "total_ms": 5067.03504199686
+        },
+        {
+          "first_byte_ms": 158.6540439966484,
+          "total_ms": 4198.8541839964455
+        },
+        {
+          "first_byte_ms": 1648.4911949955858,
+          "total_ms": 5106.19363799924
+        },
+        {
+          "first_byte_ms": 141.41968700278085,
+          "total_ms": 4285.623121999379
+        },
+        {
+          "first_byte_ms": 93.26779500406701,
+          "total_ms": 3802.0986870033084
+        },
+        {
+          "first_byte_ms": 276.52018599474104,
+          "total_ms": 4293.800367995573
+        },
+        {
+          "first_byte_ms": 1436.3532200004556,
+          "total_ms": 5031.849979000981
+        },
+        {
+          "first_byte_ms": 1196.2042309969547,
+          "total_ms": 4940.957115999481
+        },
+        {
+          "first_byte_ms": 1431.1575760002597,
+          "total_ms": 5116.399120997812
+        },
+        {
+          "first_byte_ms": 1164.7470060052,
+          "total_ms": 4909.760340000503
+        },
+        {
+          "first_byte_ms": 192.1908509975765,
+          "total_ms": 4310.764474001189
+        },
+        {
+          "first_byte_ms": 1213.7085889989976,
+          "total_ms": 4930.3648749992135
+        },
+        {
+          "first_byte_ms": 1453.4215929961647,
+          "total_ms": 5055.232373000763
+        },
+        {
+          "first_byte_ms": 143.92969299660763,
+          "total_ms": 4212.995009998849
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378463,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 42227088,
+        "heapInuse": 49913856,
+        "heapIdle": 90529792,
+        "heapReleased": 59637760,
+        "heapSys": 140443648,
+        "stackSys": 2162688,
+        "sys": 150731048,
+        "liveHeap": 20000008,
+        "numGC": 148,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 2,
+      "mode": "control",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 352.33695200440707,
+      "idle": {
+        "samples": 16,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 179007488,
+        "median_rss_bytes": 176906240.0,
+        "peak_pss_bytes": 178122752,
+        "median_pss_bytes": 176021504.0,
+        "sampled_cpu_s": 0.04000000000000001,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 70504448.0,
+            "peak_pss_bytes": 72605696
+          },
+          "gateway": {
+            "median_pss_bytes": 105517056.0,
+            "peak_pss_bytes": 105517056
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378555,
+          "mode": "control"
+        }
+      },
+      "load": {
+        "samples": 26,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 482856960,
+        "median_rss_bytes": 400646144.0,
+        "peak_pss_bytes": 481972224,
+        "median_pss_bytes": 399761408.0,
+        "sampled_cpu_s": 14.079999999999998,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 221018112.0,
+            "peak_pss_bytes": 297992192
+          },
+          "gateway": {
+            "median_pss_bytes": 183087104.0,
+            "peak_pss_bytes": 207187968
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378555,
+          "mode": "control"
+        },
+        "process_images": [
+          {
+            "pid": 378555,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378570,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1449.6757179949782,
+          "total_ms": 4501.010657993902
+        },
+        {
+          "first_byte_ms": 129.05823499750113,
+          "total_ms": 3891.4430330041796
+        },
+        {
+          "first_byte_ms": 1176.9904450047761,
+          "total_ms": 4363.392824001494
+        },
+        {
+          "first_byte_ms": 66.53082299453672,
+          "total_ms": 3867.620689998148
+        },
+        {
+          "first_byte_ms": 1402.7876219988684,
+          "total_ms": 4448.046628996963
+        },
+        {
+          "first_byte_ms": 1210.220433997165,
+          "total_ms": 4361.4606089977315
+        },
+        {
+          "first_byte_ms": 128.22747299651382,
+          "total_ms": 3874.38676799502
+        },
+        {
+          "first_byte_ms": 99.12901800271356,
+          "total_ms": 3870.637325999269
+        },
+        {
+          "first_byte_ms": 1388.0060000010417,
+          "total_ms": 4487.2582989992225
+        },
+        {
+          "first_byte_ms": 1201.214221000555,
+          "total_ms": 4356.050325004617
+        },
+        {
+          "first_byte_ms": 1232.1009719962603,
+          "total_ms": 4338.232449998031
+        },
+        {
+          "first_byte_ms": 133.02470900089247,
+          "total_ms": 3865.7393590037827
+        },
+        {
+          "first_byte_ms": 124.17540099704638,
+          "total_ms": 3851.7951300018467
+        },
+        {
+          "first_byte_ms": 87.93098400201416,
+          "total_ms": 3800.290318002226
+        },
+        {
+          "first_byte_ms": 130.57942099840147,
+          "total_ms": 3891.3271369965514
+        },
+        {
+          "first_byte_ms": 1238.5683009997592,
+          "total_ms": 4360.463388999051
+        },
+        {
+          "first_byte_ms": 1204.9769849982113,
+          "total_ms": 4353.24747699633
+        },
+        {
+          "first_byte_ms": 86.2666140019428,
+          "total_ms": 3803.3136619997094
+        },
+        {
+          "first_byte_ms": 46.17638300260296,
+          "total_ms": 3483.0940649990225
+        },
+        {
+          "first_byte_ms": 80.3393500027596,
+          "total_ms": 3883.2733270028257
+        },
+        {
+          "first_byte_ms": 129.14499299949966,
+          "total_ms": 3863.3440030025668
+        },
+        {
+          "first_byte_ms": 1420.2133259968832,
+          "total_ms": 4447.877072001575
+        },
+        {
+          "first_byte_ms": 1152.611532001174,
+          "total_ms": 4338.253607995284
+        },
+        {
+          "first_byte_ms": 100.15051400114316,
+          "total_ms": 3869.76939500164
+        },
+        {
+          "first_byte_ms": 1399.0027559993905,
+          "total_ms": 4458.439824004017
+        },
+        {
+          "first_byte_ms": 126.56022800365463,
+          "total_ms": 3887.9259930035914
+        },
+        {
+          "first_byte_ms": 46.8079089987441,
+          "total_ms": 3638.7902179994853
+        },
+        {
+          "first_byte_ms": 57.91470900294371,
+          "total_ms": 3659.2621900053928
+        },
+        {
+          "first_byte_ms": 127.9902700043749,
+          "total_ms": 3876.396977000695
+        },
+        {
+          "first_byte_ms": 144.333860000188,
+          "total_ms": 3804.341459996067
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378555,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 39597864,
+        "heapInuse": 47587328,
+        "heapIdle": 92921856,
+        "heapReleased": 63389696,
+        "heapSys": 140509184,
+        "stackSys": 2097152,
+        "sys": 150927656,
+        "liveHeap": 20012064,
+        "numGC": 161,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "control",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 671.5296500042314,
+      "idle": {
+        "samples": 15,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 181383168,
+        "median_rss_bytes": 176885760,
+        "peak_pss_bytes": 180498432,
+        "median_pss_bytes": 176001024,
+        "sampled_cpu_s": 0.07000000000000006,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 70713344,
+            "peak_pss_bytes": 75280384
+          },
+          "gateway": {
+            "median_pss_bytes": 105218048,
+            "peak_pss_bytes": 105287680
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378660,
+          "mode": "control"
+        }
+      },
+      "load": {
+        "samples": 27,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 428998656,
+        "median_rss_bytes": 401203200,
+        "peak_pss_bytes": 428113920,
+        "median_pss_bytes": 400318464,
+        "sampled_cpu_s": 15.43,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 214822912,
+            "peak_pss_bytes": 249405440
+          },
+          "gateway": {
+            "median_pss_bytes": 169959424,
+            "peak_pss_bytes": 199516160
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378660,
+          "mode": "control"
+        },
+        "process_images": [
+          {
+            "pid": 378660,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378675,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1532.1531390000018,
+          "total_ms": 4726.537572998495
+        },
+        {
+          "first_byte_ms": 162.67196600529132,
+          "total_ms": 3415.6963740024366
+        },
+        {
+          "first_byte_ms": 125.88668300304562,
+          "total_ms": 3315.898991000722
+        },
+        {
+          "first_byte_ms": 1362.936861005437,
+          "total_ms": 4670.622484001797
+        },
+        {
+          "first_byte_ms": 120.3714930015849,
+          "total_ms": 3319.060638001247
+        },
+        {
+          "first_byte_ms": 1674.6863279986428,
+          "total_ms": 4777.545028999157
+        },
+        {
+          "first_byte_ms": 74.19113200012362,
+          "total_ms": 3208.6834859946975
+        },
+        {
+          "first_byte_ms": 1340.092808000918,
+          "total_ms": 4643.1642419993295
+        },
+        {
+          "first_byte_ms": 1654.42784899642,
+          "total_ms": 4745.704057000694
+        },
+        {
+          "first_byte_ms": 1663.4319469958427,
+          "total_ms": 4746.996705995116
+        },
+        {
+          "first_byte_ms": 1148.6756899976172,
+          "total_ms": 4657.844358000148
+        },
+        {
+          "first_byte_ms": 1664.1761159989983,
+          "total_ms": 4733.114861999638
+        },
+        {
+          "first_byte_ms": 1536.277565995988,
+          "total_ms": 4735.995033996005
+        },
+        {
+          "first_byte_ms": 1155.9118050063262,
+          "total_ms": 4642.598563004867
+        },
+        {
+          "first_byte_ms": 1523.8690719997976,
+          "total_ms": 4726.614346000133
+        },
+        {
+          "first_byte_ms": 113.70105600508396,
+          "total_ms": 3369.730600999901
+        },
+        {
+          "first_byte_ms": 76.89066600141814,
+          "total_ms": 3380.605143000139
+        },
+        {
+          "first_byte_ms": 1206.633839996357,
+          "total_ms": 4645.2480719963205
+        },
+        {
+          "first_byte_ms": 174.46089100121753,
+          "total_ms": 3457.3958199980552
+        },
+        {
+          "first_byte_ms": 1523.3852840028703,
+          "total_ms": 4714.110006003466
+        },
+        {
+          "first_byte_ms": 162.0691540010739,
+          "total_ms": 3387.5708030027454
+        },
+        {
+          "first_byte_ms": 154.4908259966178,
+          "total_ms": 3443.094595997536
+        },
+        {
+          "first_byte_ms": 59.60434699954931,
+          "total_ms": 2862.7355429998715
+        },
+        {
+          "first_byte_ms": 1531.1000989968306,
+          "total_ms": 4688.315255996713
+        },
+        {
+          "first_byte_ms": 1207.8406950022327,
+          "total_ms": 4655.970902000263
+        },
+        {
+          "first_byte_ms": 159.52904099685838,
+          "total_ms": 3378.417220999836
+        },
+        {
+          "first_byte_ms": 86.10711099754553,
+          "total_ms": 3244.4632109982194
+        },
+        {
+          "first_byte_ms": 1509.4960930000525,
+          "total_ms": 4682.461476004391
+        },
+        {
+          "first_byte_ms": 142.2192919999361,
+          "total_ms": 3415.387613000348
+        },
+        {
+          "first_byte_ms": 1267.0324819991947,
+          "total_ms": 4653.837193000072
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378660,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 51475864,
+        "heapInuse": 59531264,
+        "heapIdle": 76783616,
+        "heapReleased": 47390720,
+        "heapSys": 136314880,
+        "stackSys": 2097152,
+        "sys": 146471208,
+        "liveHeap": 20042208,
+        "numGC": 166,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "reuse",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 480.809788001352,
+      "idle": {
+        "samples": 15,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 192479232,
+        "median_rss_bytes": 175370240,
+        "peak_pss_bytes": 191594496,
+        "median_pss_bytes": 174485504,
+        "sampled_cpu_s": 0.07000000000000006,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 70451200,
+            "peak_pss_bytes": 87629824
+          },
+          "gateway": {
+            "median_pss_bytes": 103964672,
+            "peak_pss_bytes": 104034304
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378771,
+          "mode": "reuse"
+        }
+      },
+      "load": {
+        "samples": 28,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 436678656,
+        "median_rss_bytes": 355268608.0,
+        "peak_pss_bytes": 435793920,
+        "median_pss_bytes": 354383872.0,
+        "sampled_cpu_s": 15.58,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 180277248.0,
+            "peak_pss_bytes": 272064512
+          },
+          "gateway": {
+            "median_pss_bytes": 167653376.0,
+            "peak_pss_bytes": 188395520
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378771,
+          "mode": "reuse"
+        },
+        "process_images": [
+          {
+            "pid": 378771,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378785,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 94.06506799859926,
+          "total_ms": 1722.7358960008132
+        },
+        {
+          "first_byte_ms": 1704.0392279959633,
+          "total_ms": 4723.221291998925
+        },
+        {
+          "first_byte_ms": 1177.0399479937623,
+          "total_ms": 4125.432940993051
+        },
+        {
+          "first_byte_ms": 85.97148999979254,
+          "total_ms": 1839.928430999862
+        },
+        {
+          "first_byte_ms": 1149.4855970013305,
+          "total_ms": 4133.027207004488
+        },
+        {
+          "first_byte_ms": 2021.6792240025825,
+          "total_ms": 4814.600041005178
+        },
+        {
+          "first_byte_ms": 1359.0992809986346,
+          "total_ms": 4550.124513996707
+        },
+        {
+          "first_byte_ms": 131.68789699557237,
+          "total_ms": 1890.1278560006176
+        },
+        {
+          "first_byte_ms": 1156.4991939958418,
+          "total_ms": 4109.491702998639
+        },
+        {
+          "first_byte_ms": 2040.2795820045867,
+          "total_ms": 4867.413573003432
+        },
+        {
+          "first_byte_ms": 102.72048000479117,
+          "total_ms": 1854.856046003988
+        },
+        {
+          "first_byte_ms": 1406.3261219998822,
+          "total_ms": 4530.9637149985065
+        },
+        {
+          "first_byte_ms": 1139.7852070003864,
+          "total_ms": 4091.3222410017624
+        },
+        {
+          "first_byte_ms": 1647.5830350027536,
+          "total_ms": 4667.886178998742
+        },
+        {
+          "first_byte_ms": 95.03938700072467,
+          "total_ms": 1856.632738999906
+        },
+        {
+          "first_byte_ms": 1399.4962100041448,
+          "total_ms": 4542.725380997581
+        },
+        {
+          "first_byte_ms": 125.78821899660397,
+          "total_ms": 1901.8163649961934
+        },
+        {
+          "first_byte_ms": 1613.348462000431,
+          "total_ms": 4709.358974003408
+        },
+        {
+          "first_byte_ms": 1160.8294089965057,
+          "total_ms": 4083.512940000219
+        },
+        {
+          "first_byte_ms": 2014.1217080017668,
+          "total_ms": 4807.322511005623
+        },
+        {
+          "first_byte_ms": 1403.6932500021067,
+          "total_ms": 4529.060390996165
+        },
+        {
+          "first_byte_ms": 1614.4020210049348,
+          "total_ms": 4708.204892005597
+        },
+        {
+          "first_byte_ms": 1644.614195000031,
+          "total_ms": 4744.772038000519
+        },
+        {
+          "first_byte_ms": 1143.9654780042474,
+          "total_ms": 4084.768476001045
+        },
+        {
+          "first_byte_ms": 1675.8467460022075,
+          "total_ms": 4691.7969019996235
+        },
+        {
+          "first_byte_ms": 1407.4404659986612,
+          "total_ms": 4539.3714849997195
+        },
+        {
+          "first_byte_ms": 1136.4662880005199,
+          "total_ms": 4110.458440001821
+        },
+        {
+          "first_byte_ms": 2020.7885459967656,
+          "total_ms": 4802.485984000668
+        },
+        {
+          "first_byte_ms": 1410.8173860004172,
+          "total_ms": 4528.280971004278
+        },
+        {
+          "first_byte_ms": 93.78126199590042,
+          "total_ms": 1866.7227219993947
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378771,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "9s",
+        "heapAlloc": 44135080,
+        "heapInuse": 51904512,
+        "heapIdle": 71794688,
+        "heapReleased": 47210496,
+        "heapSys": 123699200,
+        "stackSys": 2129920,
+        "sys": 133622040,
+        "liveHeap": 19998832,
+        "numGC": 159,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 4,
+      "mode": "reuse",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 440.8241100027226,
+      "idle": {
+        "samples": 16,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 189239296,
+        "median_rss_bytes": 179748864.0,
+        "peak_pss_bytes": 188354560,
+        "median_pss_bytes": 178864128.0,
+        "sampled_cpu_s": 0.050000000000000044,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 73138176.0,
+            "peak_pss_bytes": 82694144
+          },
+          "gateway": {
+            "median_pss_bytes": 105660416.0,
+            "peak_pss_bytes": 105791488
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378864,
+          "mode": "reuse"
+        }
+      },
+      "load": {
+        "samples": 26,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 427110400,
+        "median_rss_bytes": 359454720.0,
+        "peak_pss_bytes": 426225664,
+        "median_pss_bytes": 358569984.0,
+        "sampled_cpu_s": 15.419999999999998,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 186327040.0,
+            "peak_pss_bytes": 255045632
+          },
+          "gateway": {
+            "median_pss_bytes": 168630272.0,
+            "peak_pss_bytes": 177782784
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378864,
+          "mode": "reuse"
+        },
+        "process_images": [
+          {
+            "pid": 378864,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378878,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1404.5031700006803,
+          "total_ms": 4640.715919005743
+        },
+        {
+          "first_byte_ms": 133.14962900039973,
+          "total_ms": 2061.809152000933
+        },
+        {
+          "first_byte_ms": 1397.9258010003832,
+          "total_ms": 4608.667685999535
+        },
+        {
+          "first_byte_ms": 80.80449100089027,
+          "total_ms": 1851.4685970003484
+        },
+        {
+          "first_byte_ms": 1695.3761269978713,
+          "total_ms": 4720.708338994882
+        },
+        {
+          "first_byte_ms": 1708.4106399997836,
+          "total_ms": 4694.0517670009285
+        },
+        {
+          "first_byte_ms": 124.97941599576734,
+          "total_ms": 2044.632040997385
+        },
+        {
+          "first_byte_ms": 118.47203000070294,
+          "total_ms": 2064.843183004996
+        },
+        {
+          "first_byte_ms": 137.22911500371993,
+          "total_ms": 1990.0785650024773
+        },
+        {
+          "first_byte_ms": 2039.2893550015287,
+          "total_ms": 4838.015287998132
+        },
+        {
+          "first_byte_ms": 1184.4620929987286,
+          "total_ms": 4481.744133001484
+        },
+        {
+          "first_byte_ms": 1699.1253740052343,
+          "total_ms": 4683.585992002918
+        },
+        {
+          "first_byte_ms": 1702.992712998821,
+          "total_ms": 4712.8428779979
+        },
+        {
+          "first_byte_ms": 78.32640699780313,
+          "total_ms": 1776.1170419980772
+        },
+        {
+          "first_byte_ms": 1184.942993997538,
+          "total_ms": 4436.028760996123
+        },
+        {
+          "first_byte_ms": 77.95742499729386,
+          "total_ms": 1857.2015760000795
+        },
+        {
+          "first_byte_ms": 111.59843500354327,
+          "total_ms": 2000.172334999661
+        },
+        {
+          "first_byte_ms": 87.24262100440683,
+          "total_ms": 1954.2733970010886
+        },
+        {
+          "first_byte_ms": 1148.7654360025772,
+          "total_ms": 4376.385091003613
+        },
+        {
+          "first_byte_ms": 1145.7955939986277,
+          "total_ms": 4416.155951999826
+        },
+        {
+          "first_byte_ms": 1411.2265889998525,
+          "total_ms": 4665.812976003508
+        },
+        {
+          "first_byte_ms": 1414.8075179982698,
+          "total_ms": 4610.522173999925
+        },
+        {
+          "first_byte_ms": 1146.4988980005728,
+          "total_ms": 4390.730277002149
+        },
+        {
+          "first_byte_ms": 1404.7954790003132,
+          "total_ms": 4607.364370996947
+        },
+        {
+          "first_byte_ms": 1384.5686450003996,
+          "total_ms": 4622.874773995136
+        },
+        {
+          "first_byte_ms": 1711.9534129960812,
+          "total_ms": 4682.081662998826
+        },
+        {
+          "first_byte_ms": 1133.5081990036997,
+          "total_ms": 4385.160017001908
+        },
+        {
+          "first_byte_ms": 1201.8487969980924,
+          "total_ms": 4586.713217999204
+        },
+        {
+          "first_byte_ms": 1696.8487210033345,
+          "total_ms": 4691.105409998272
+        },
+        {
+          "first_byte_ms": 77.81888099998469,
+          "total_ms": 1845.7512550012325
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378864,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 20930368,
+        "heapInuse": 29138944,
+        "heapIdle": 86040576,
+        "heapReleased": 37838848,
+        "heapSys": 115179520,
+        "stackSys": 2260992,
+        "sys": 125237544,
+        "liveHeap": 19855288,
+        "numGC": 162,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 4,
+      "mode": "control",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 456.8196390027879,
+      "idle": {
+        "samples": 15,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 190738432,
+        "median_rss_bytes": 176123904,
+        "peak_pss_bytes": 189853696,
+        "median_pss_bytes": 175229952,
+        "sampled_cpu_s": 0.06000000000000005,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 69636096,
+            "peak_pss_bytes": 84324352
+          },
+          "gateway": {
+            "median_pss_bytes": 105529344,
+            "peak_pss_bytes": 105594880
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378958,
+          "mode": "control"
+        }
+      },
+      "load": {
+        "samples": 27,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 406081536,
+        "median_rss_bytes": 359747584,
+        "peak_pss_bytes": 405196800,
+        "median_pss_bytes": 358862848,
+        "sampled_cpu_s": 14.239999999999998,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 193335296,
+            "peak_pss_bytes": 235859968
+          },
+          "gateway": {
+            "median_pss_bytes": 168075264,
+            "peak_pss_bytes": 177242112
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 378958,
+          "mode": "control"
+        },
+        "process_images": [
+          {
+            "pid": 378958,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 378973,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 2011.70403699507,
+          "total_ms": 4432.777458998316
+        },
+        {
+          "first_byte_ms": 1589.251120996778,
+          "total_ms": 4298.413092001283
+        },
+        {
+          "first_byte_ms": 1541.2517090007896,
+          "total_ms": 4282.650102999469
+        },
+        {
+          "first_byte_ms": 102.87464500288479,
+          "total_ms": 1771.8796109984396
+        },
+        {
+          "first_byte_ms": 1402.6404280011775,
+          "total_ms": 4188.651986005425
+        },
+        {
+          "first_byte_ms": 2008.8231769987033,
+          "total_ms": 4427.312252002594
+        },
+        {
+          "first_byte_ms": 1343.112595997809,
+          "total_ms": 4178.641409998818
+        },
+        {
+          "first_byte_ms": 1136.007631001121,
+          "total_ms": 3960.284478998801
+        },
+        {
+          "first_byte_ms": 134.95256999885896,
+          "total_ms": 1792.7208190012607
+        },
+        {
+          "first_byte_ms": 69.39558000158286,
+          "total_ms": 1733.426856000733
+        },
+        {
+          "first_byte_ms": 1138.5414780015708,
+          "total_ms": 3963.5062609959277
+        },
+        {
+          "first_byte_ms": 1384.3455220048781,
+          "total_ms": 4210.129967003013
+        },
+        {
+          "first_byte_ms": 1571.174570999574,
+          "total_ms": 4318.466654003714
+        },
+        {
+          "first_byte_ms": 1366.7658349950216,
+          "total_ms": 4192.512688998249
+        },
+        {
+          "first_byte_ms": 1338.7960890031536,
+          "total_ms": 4181.194989003416
+        },
+        {
+          "first_byte_ms": 1556.9128050046857,
+          "total_ms": 4281.92412500357
+        },
+        {
+          "first_byte_ms": 82.10275200690376,
+          "total_ms": 1789.4438290022663
+        },
+        {
+          "first_byte_ms": 1123.5323879955104,
+          "total_ms": 3966.076496995811
+        },
+        {
+          "first_byte_ms": 1113.444955997693,
+          "total_ms": 3984.626545003266
+        },
+        {
+          "first_byte_ms": 78.58745100384112,
+          "total_ms": 1752.474697001162
+        },
+        {
+          "first_byte_ms": 106.69496799528133,
+          "total_ms": 1801.8438809958752
+        },
+        {
+          "first_byte_ms": 1373.3247550044325,
+          "total_ms": 4194.25866399979
+        },
+        {
+          "first_byte_ms": 99.93118499551201,
+          "total_ms": 1746.2270469986834
+        },
+        {
+          "first_byte_ms": 1561.8971469957614,
+          "total_ms": 4307.25079599506
+        },
+        {
+          "first_byte_ms": 1539.42098999687,
+          "total_ms": 4338.822999001422
+        },
+        {
+          "first_byte_ms": 1110.002389003057,
+          "total_ms": 3955.414139003551
+        },
+        {
+          "first_byte_ms": 108.22608200396644,
+          "total_ms": 1766.105091002828
+        },
+        {
+          "first_byte_ms": 1112.4359399982495,
+          "total_ms": 3960.9288450010354
+        },
+        {
+          "first_byte_ms": 59.45658100245055,
+          "total_ms": 1737.3411860025954
+        },
+        {
+          "first_byte_ms": 1581.9466480024857,
+          "total_ms": 4302.086366005824
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 378958,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 52927728,
+        "heapInuse": 60563456,
+        "heapIdle": 54714368,
+        "heapReleased": 32940032,
+        "heapSys": 115277824,
+        "stackSys": 2162688,
+        "sys": 125499688,
+        "liveHeap": 19980368,
+        "numGC": 175,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 5,
+      "mode": "control",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 350.85890800110064,
+      "idle": {
+        "samples": 15,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 180133888,
+        "median_rss_bytes": 180133888,
+        "peak_pss_bytes": 179249152,
+        "median_pss_bytes": 179249152,
+        "sampled_cpu_s": 0.010000000000000009,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 74321920,
+            "peak_pss_bytes": 74321920
+          },
+          "gateway": {
+            "median_pss_bytes": 104927232,
+            "peak_pss_bytes": 104992768
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 379055,
+          "mode": "control"
+        }
+      },
+      "load": {
+        "samples": 25,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 442421248,
+        "median_rss_bytes": 382767104,
+        "peak_pss_bytes": 441536512,
+        "median_pss_bytes": 381882368,
+        "sampled_cpu_s": 14.139999999999999,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 214372352,
+            "peak_pss_bytes": 258293760
+          },
+          "gateway": {
+            "median_pss_bytes": 170151936,
+            "peak_pss_bytes": 188387328
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 379055,
+          "mode": "control"
+        },
+        "process_images": [
+          {
+            "pid": 379055,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 379070,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1383.736867996049,
+          "total_ms": 4154.127569992852
+        },
+        {
+          "first_byte_ms": 107.1667680007522,
+          "total_ms": 3030.9072910022223
+        },
+        {
+          "first_byte_ms": 109.33409500285052,
+          "total_ms": 2936.307800002396
+        },
+        {
+          "first_byte_ms": 1396.7117749998579,
+          "total_ms": 4181.06901000283
+        },
+        {
+          "first_byte_ms": 67.42168499476975,
+          "total_ms": 2640.8636089981883
+        },
+        {
+          "first_byte_ms": 168.5784240034991,
+          "total_ms": 3074.3208499989123
+        },
+        {
+          "first_byte_ms": 1196.1872989995754,
+          "total_ms": 4061.0891040050774
+        },
+        {
+          "first_byte_ms": 106.61099199933233,
+          "total_ms": 3004.089998001291
+        },
+        {
+          "first_byte_ms": 1380.4773279989604,
+          "total_ms": 4170.482022003853
+        },
+        {
+          "first_byte_ms": 1418.10952200467,
+          "total_ms": 4197.346742002992
+        },
+        {
+          "first_byte_ms": 1193.8236519999919,
+          "total_ms": 3991.0474399948725
+        },
+        {
+          "first_byte_ms": 1424.3717860008474,
+          "total_ms": 4159.484181000153
+        },
+        {
+          "first_byte_ms": 1646.9407069962472,
+          "total_ms": 4238.01371800073
+        },
+        {
+          "first_byte_ms": 1640.4038239998044,
+          "total_ms": 4263.515705999453
+        },
+        {
+          "first_byte_ms": 1657.526658003917,
+          "total_ms": 4231.44101100479
+        },
+        {
+          "first_byte_ms": 82.63814399833791,
+          "total_ms": 2921.1959980020765
+        },
+        {
+          "first_byte_ms": 176.59359100071015,
+          "total_ms": 3039.3413470010273
+        },
+        {
+          "first_byte_ms": 173.21419499785407,
+          "total_ms": 3085.495445993729
+        },
+        {
+          "first_byte_ms": 1202.2523210034706,
+          "total_ms": 4054.207346998737
+        },
+        {
+          "first_byte_ms": 1167.4242669978412,
+          "total_ms": 4031.1766619997798
+        },
+        {
+          "first_byte_ms": 168.31509199982975,
+          "total_ms": 3121.5091140038567
+        },
+        {
+          "first_byte_ms": 68.7664080032846,
+          "total_ms": 2945.577881000645
+        },
+        {
+          "first_byte_ms": 112.30111599434167,
+          "total_ms": 2978.4655649928027
+        },
+        {
+          "first_byte_ms": 108.26937799720326,
+          "total_ms": 2951.4785110004595
+        },
+        {
+          "first_byte_ms": 178.98820499976864,
+          "total_ms": 3097.6427670029807
+        },
+        {
+          "first_byte_ms": 1231.1508019993198,
+          "total_ms": 4028.717492001306
+        },
+        {
+          "first_byte_ms": 1234.0589239975088,
+          "total_ms": 4004.65042200085
+        },
+        {
+          "first_byte_ms": 1424.360868993972,
+          "total_ms": 4133.940208994318
+        },
+        {
+          "first_byte_ms": 148.59023800090654,
+          "total_ms": 3082.1589260012843
+        },
+        {
+          "first_byte_ms": 184.36115099757444,
+          "total_ms": 3104.4454849979957
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 379055,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "8s",
+        "heapAlloc": 27919824,
+        "heapInuse": 36331520,
+        "heapIdle": 91561984,
+        "heapReleased": 50028544,
+        "heapSys": 127893504,
+        "stackSys": 2129920,
+        "sys": 138090792,
+        "liveHeap": 19908120,
+        "numGC": 169,
+        "goroutines": 74
+      }
+    },
+    {
+      "trial": 5,
+      "mode": "reuse",
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 339.497269000276,
+      "idle": {
+        "samples": 15,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 181739520,
+        "median_rss_bytes": 178511872,
+        "peak_pss_bytes": 180854784,
+        "median_pss_bytes": 177627136,
+        "sampled_cpu_s": 0.04999999999999999,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 72302592,
+            "peak_pss_bytes": 75530240
+          },
+          "gateway": {
+            "median_pss_bytes": 105324544,
+            "peak_pss_bytes": 105324544
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 379148,
+          "mode": "reuse"
+        }
+      },
+      "load": {
+        "samples": 25,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 446861312,
+        "median_rss_bytes": 364654592,
+        "peak_pss_bytes": 445976576,
+        "median_pss_bytes": 363769856,
+        "sampled_cpu_s": 14.11,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 200613888,
+            "peak_pss_bytes": 261998592
+          },
+          "gateway": {
+            "median_pss_bytes": 170336256,
+            "peak_pss_bytes": 191275008
+          }
+        },
+        "bare_output_fixture": {
+          "pid": 379148,
+          "mode": "reuse"
+        },
+        "process_images": [
+          {
+            "pid": 379148,
+            "role": "gateway",
+            "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+            "device": 26,
+            "inode": 176818
+          },
+          {
+            "pid": 379162,
+            "role": "bun",
+            "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+            "device": 27,
+            "inode": 1050511
+          }
+        ]
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1634.6492470038356,
+          "total_ms": 4318.25876700168
+        },
+        {
+          "first_byte_ms": 179.33386900404003,
+          "total_ms": 3206.166164003662
+        },
+        {
+          "first_byte_ms": 170.6634779984597,
+          "total_ms": 3165.058106998913
+        },
+        {
+          "first_byte_ms": 1195.1350180024747,
+          "total_ms": 4107.414254001924
+        },
+        {
+          "first_byte_ms": 171.79146999842487,
+          "total_ms": 3205.8859919998213
+        },
+        {
+          "first_byte_ms": 138.41461300035007,
+          "total_ms": 2993.7346980004804
+        },
+        {
+          "first_byte_ms": 114.31074799475027,
+          "total_ms": 2985.892139993666
+        },
+        {
+          "first_byte_ms": 63.65380900388118,
+          "total_ms": 2740.8152249990962
+        },
+        {
+          "first_byte_ms": 145.97033799509518,
+          "total_ms": 3147.2737149961176
+        },
+        {
+          "first_byte_ms": 1410.0820800013025,
+          "total_ms": 4233.429343999887
+        },
+        {
+          "first_byte_ms": 1409.6673570020357,
+          "total_ms": 4247.164852000424
+        },
+        {
+          "first_byte_ms": 176.87181700603105,
+          "total_ms": 3160.394085003645
+        },
+        {
+          "first_byte_ms": 174.30121800134657,
+          "total_ms": 3214.20000299986
+        },
+        {
+          "first_byte_ms": 66.73278100060998,
+          "total_ms": 2724.7867719997885
+        },
+        {
+          "first_byte_ms": 111.11474099743646,
+          "total_ms": 3143.515983996622
+        },
+        {
+          "first_byte_ms": 1186.7325089988299,
+          "total_ms": 4052.420007996261
+        },
+        {
+          "first_byte_ms": 1205.6378729976132,
+          "total_ms": 4093.631379000726
+        },
+        {
+          "first_byte_ms": 1412.5397770039854,
+          "total_ms": 4221.653179003624
+        },
+        {
+          "first_byte_ms": 1632.1676559964544,
+          "total_ms": 4337.5131619977765
+        },
+        {
+          "first_byte_ms": 1396.7824530045618,
+          "total_ms": 4190.635853003187
+        },
+        {
+          "first_byte_ms": 1622.2081209998578,
+          "total_ms": 4296.429656998953
+        },
+        {
+          "first_byte_ms": 59.91979900136357,
+          "total_ms": 2542.433531001734
+        },
+        {
+          "first_byte_ms": 1218.6951740004588,
+          "total_ms": 4038.373440002033
+        },
+        {
+          "first_byte_ms": 1404.2779270021128,
+          "total_ms": 4185.731252000551
+        },
+        {
+          "first_byte_ms": 132.71208399964962,
+          "total_ms": 3197.1940210059984
+        },
+        {
+          "first_byte_ms": 1190.8461860002717,
+          "total_ms": 4053.1854250002652
+        },
+        {
+          "first_byte_ms": 1188.438403994951,
+          "total_ms": 4094.210433999251
+        },
+        {
+          "first_byte_ms": 107.32424299931154,
+          "total_ms": 3151.889183995081
+        },
+        {
+          "first_byte_ms": 162.918540998362,
+          "total_ms": 3183.9362009995966
+        },
+        {
+          "first_byte_ms": 1401.4908899989678,
+          "total_ms": 4195.732183994551
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_go_heap": {
+        "pid": 379148,
+        "program": "magpie",
+        "version": "dev",
+        "window": false,
+        "uptime": "7s",
+        "heapAlloc": 49915368,
+        "heapInuse": 57393152,
+        "heapIdle": 70369280,
+        "heapReleased": 49487872,
+        "heapSys": 127762432,
+        "stackSys": 2260992,
+        "sys": 138017064,
+        "liveHeap": 20025856,
+        "numGC": 151,
+        "goroutines": 74
+      }
+    }
+  ]
+}

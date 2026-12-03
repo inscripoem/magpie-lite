@@ -1,0 +1,234 @@
+package gateway
+
+import (
+	"bytes"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"math/rand"
+	"runtime"
+	"strings"
+	"testing"
+	"testing/iotest"
+)
+
+// The test binary can execute the same upstream tests in both modes. TestMain
+// still supplies the repository's real sandbox and process cleanup.
+func init() {
+	flag.BoolVar(&liteBareOutputReuse, "lite-bare-output-reuse", true, "exercise output reuse in the experiment test binary")
+}
+
+type liteBareObserved struct {
+	r     io.Reader
+	reads int
+}
+
+func (r *liteBareObserved) Read(p []byte) (int, error) {
+	r.reads++
+	// io.Reader may change all of p, even beyond its returned n.
+	for i := range p {
+		p[i] = 0xa5
+	}
+	return r.r.Read(p)
+}
+
+type liteBareFactory struct {
+	name string
+	new  func(string) io.Reader
+}
+
+func liteBareFactories() []liteBareFactory {
+	broken := errors.New("fixture terminal error: vendor disconnected")
+	factories := []liteBareFactory{
+		{"bytes", func(s string) io.Reader { return bytes.NewReader([]byte(s)) }},
+		{"string", func(s string) io.Reader { return strings.NewReader(s) }},
+		{"one-byte", func(s string) io.Reader { return iotest.OneByteReader(strings.NewReader(s)) }},
+		{"half", func(s string) io.Reader { return iotest.HalfReader(strings.NewReader(s)) }},
+		{"data-eof", func(s string) io.Reader { return iotest.DataErrReader(strings.NewReader(s)) }},
+		{"terminal-error", func(s string) io.Reader { return io.MultiReader(strings.NewReader(s), iotest.ErrReader(broken)) }},
+		{"data-error", func(s string) io.Reader {
+			return iotest.DataErrReader(io.MultiReader(strings.NewReader(s), iotest.ErrReader(broken)))
+		}},
+	}
+	for _, step := range []int{7, 31, 32767, 32768, 32769} {
+		factories = append(factories, liteBareFactory{fmt.Sprintf("chunk-%d", step), func(s string) io.Reader {
+			var parts []io.Reader
+			for start := 0; start < len(s); start += step {
+				parts = append(parts, strings.NewReader(s[start:min(start+step, len(s))]))
+			}
+			return io.MultiReader(parts...)
+		}})
+	}
+	factories = append(factories, liteBareFactory{"random-chunks", func(s string) io.Reader {
+		rng := rand.New(rand.NewSource(923))
+		var parts []io.Reader
+		for start := 0; start < len(s); {
+			end := min(start+1+rng.Intn(8191), len(s))
+			parts = append(parts, strings.NewReader(s[start:end]))
+			start = end
+		}
+		return io.MultiReader(parts...)
+	}})
+	return factories
+}
+
+func liteBareCompare(t *testing.T, body string, factory liteBareFactory, seed int64) {
+	t.Helper()
+	a, b := &liteBareObserved{r: factory.new(body)}, &liteBareObserved{r: factory.new(body)}
+	old, candidate := liteBarePinnedErrors(a), bareErrors(b)
+	rng := rand.New(rand.NewSource(seed))
+	sizes := []int{0, 1, 2, 3, 7, 31, 97, 4093, 16384, 32768, 32769}
+	type kept struct{ got, want []byte }
+	var previous []kept
+	ended := false
+	for turn := 0; turn < max(len(body)*3+100, 1000); turn++ {
+		size := sizes[rng.Intn(len(sizes))]
+		left, right := make([]byte, size), make([]byte, size)
+		nx, ex := old.Read(left)
+		ny, ey := candidate.Read(right)
+		if nx != ny || !bytes.Equal(left[:nx], right[:ny]) || ex != ey || a.reads != b.reads {
+			t.Fatalf("turn %d size %d: pinned=(%d,%v,%d underlying reads) candidate=(%d,%v,%d underlying reads)", turn, size, nx, ex, a.reads, ny, ey, b.reads)
+		}
+		if ex != nil && ex.Error() != ey.Error() {
+			t.Fatal("terminal error text changed")
+		}
+		for _, prior := range previous {
+			if !bytes.Equal(prior.got, prior.want) {
+				t.Fatal("a later Read changed the caller's earlier buffer")
+			}
+		}
+		// Keep a few actual caller buffers and overwrite the rest before another
+		// read; neither ownership choice may change the reader's pending output.
+		if nx > 0 && len(previous) < 4 {
+			previous = append(previous, kept{right[:ny], bytes.Clone(right[:ny])})
+		} else {
+			for i := range right {
+				right[i] = 0xcc
+			}
+		}
+		if ex != nil {
+			ended = true
+			for i := 0; i < 2; i++ {
+				nx, ex = old.Read(left)
+				ny, ey = candidate.Read(right)
+				if nx != ny || ex != ey || !bytes.Equal(left[:nx], right[:ny]) || a.reads != b.reads {
+					t.Fatal("a repeated read after terminal error changed")
+				}
+			}
+			break
+		}
+	}
+	if !ended {
+		t.Fatal("reader did not terminate")
+	}
+}
+
+func TestLiteBareOutputMatchesPinnedReads(t *testing.T) {
+	cases := []string{
+		"", "data: x", "data: x\r\n\r\n: ping\r\nevent: e\r\ndata: y",
+		"{\n \"error\": {\n \"message\": \"北京\\n日本語🐦\"\n }\n}\n",
+		"data: x\n[{\"error\":\"bad\"}]\n\ndata: after\n\n",
+		"{\"error\":null}\n", "[{\"error\":1},{\"error\":2}]\n",
+		"{\ninvalid\ndata: next\n\n", "{\"error\":\"\\uD800\"}\n",
+		"{\"error\":\"\xff\"}\n", "{\"error\":1}\n{\"ok\":1}\n{\"error\":2}\n",
+		" \t\r", "\r\n\r\n", "[\ndata: no\n\n", "{\n:\n", "{\nevent: x\n",
+		"{\nid: x\n", "{\nretry: 4\n", "[\n\n",
+	}
+	rng := rand.New(rand.NewSource(7358))
+	parts := []string{"data: {\"x\":\"🐦\"}\r\n", "\n", ": ping\n", "{", "}", "[", "]\n", "\t ", "{\"error\":\"bad\"}\n", "\xff\x00\r", "event: e\n"}
+	for i := 0; i < 80; i++ {
+		var body strings.Builder
+		for n := rng.Intn(20); n > 0; n-- {
+			body.WriteString(parts[rng.Intn(len(parts))])
+		}
+		cases = append(cases, body.String())
+	}
+	for i, body := range cases {
+		for _, factory := range liteBareFactories() {
+			t.Run(fmt.Sprintf("%d/%s", i, factory.name), func(t *testing.T) {
+				liteBareCompare(t, body, factory, int64(i+1))
+			})
+		}
+	}
+}
+
+func TestLiteBareOutputLargeAndBoundaryReads(t *testing.T) {
+	for _, n := range []int{65535, 65536, 65537, bareLimit - 1, bareLimit, bareLimit + 1} {
+		for _, prefix := range []string{"data: ", "{\"error\":\"", "{\"ok\":\""} {
+			body := prefix + strings.Repeat("x", n) + "\"}\n\ndata: after\n\n"
+			for _, factory := range liteBareFactories() {
+				if factory.name == "one-byte" || factory.name == "half" || factory.name == "chunk-7" || factory.name == "chunk-31" {
+					continue
+				}
+				t.Run(fmt.Sprintf("%d/%s/%s", n, prefix, factory.name), func(t *testing.T) {
+					liteBareCompare(t, body, factory, int64(n))
+				})
+			}
+		}
+	}
+}
+
+func TestLiteBareOutputReducesAllocations(t *testing.T) {
+	body := []byte(strings.Repeat("data: "+strings.Repeat("x", 4096)+"\n\n", 512))
+	buf := make([]byte, 16384)
+	consume := func(makeReader func(io.Reader) io.Reader) float64 {
+		return testing.AllocsPerRun(3, func() {
+			r := makeReader(bytes.NewReader(body))
+			for {
+				_, err := r.Read(buf)
+				if err == io.EOF {
+					break
+				}
+				if err != nil {
+					panic(err)
+				}
+			}
+		})
+	}
+	before, after := consume(liteBarePinnedErrors), consume(bareErrors)
+	t.Logf("%.0f pinned allocations, %.0f candidate allocations for %d bytes", before, after, len(body))
+	if after*4 > before*3 {
+		t.Fatalf("output reuse did not remove at least one quarter of per-batch allocations: %.0f -> %.0f", before, after)
+	}
+}
+
+func TestLiteBareOutputDoesNotKeepLargeCapacity(t *testing.T) {
+	body := []byte("{\"error\":\"" + strings.Repeat("x", 256<<10) + "\"}")
+	buf := make([]byte, 16384)
+	retain := func(makeReader func(io.Reader) io.Reader) []io.Reader {
+		readers := make([]io.Reader, 8)
+		for i := range readers {
+			r := makeReader(bytes.NewReader(body))
+			for {
+				_, err := r.Read(buf)
+				if err == io.EOF {
+					break
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
+			readers[i] = r
+		}
+		return readers
+	}
+	runtime.GC()
+	var start, middle, end runtime.MemStats
+	runtime.ReadMemStats(&start)
+	pinned := retain(liteBarePinnedErrors)
+	runtime.GC()
+	runtime.ReadMemStats(&middle)
+	candidate := retain(bareErrors)
+	runtime.GC()
+	runtime.ReadMemStats(&end)
+	oldBytes := int64(middle.HeapAlloc) - int64(start.HeapAlloc)
+	newBytes := int64(end.HeapAlloc) - int64(middle.HeapAlloc)
+	runtime.KeepAlive(pinned)
+	runtime.KeepAlive(candidate)
+	runtime.KeepAlive(body)
+	t.Logf("8 drained readers: pinned=%d candidate=%d retained heap bytes", oldBytes, newBytes)
+	if newBytes-oldBytes > 768<<10 {
+		t.Fatalf("8 drained readers retained excessive additional capacity: %d bytes", newBytes-oldBytes)
+	}
+}

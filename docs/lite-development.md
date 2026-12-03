@@ -70,6 +70,10 @@ S3 和 GitHub 也用相同的原版/Lite 二进制在本机完成加密交换。
 
 默认构建使用 Go 和 Bun。Linux 的 Rust 候选复用实际 Bun 插件加载，在同一二进制验证了普通插件账号双向回读与 Chat 差分。该候选与一个可见 Providers 窗口一起跑 30 并发，开启账号持久化的三轮峰值 PSS 中位数为 104.21 MB，最高 113.69 MB。完整桌面、全部插件与完整同步仍需要在正式候选上验收。[同一二进制的实测与复现](benchmarks/2026-12-03-linux/rust-native-roster/persistence-paired/README.md) · [Go 目录索引对照](benchmarks/2026-12-03-linux/go-catalog-index/integrated/README.md)
 
+Boa 0.21.0 的官方 Web 运行时空闲组件在 Linux 三轮的峰值 PSS 中位数为 15.04 MB，空 Bun 1.4.2 为 19.76 MB，但功能并不等价：原始宿主加载缺少 Node 内建模块，实际响应也没有流式读取接口。此结果既不能推算完整兼容宿主的内存或包体积，也不能据此替换 Bun。[构建、原始结果与重放](../build/lite/experiments/boa-host-probe/README.md)
+
+Go 网关的裸错误输出缓冲复用虽减少局部分配，但在原 Go/Bun 宿主的八对 Linux 无窗 30 并发测试中，五对的峰值 PSS 更高，配对差中位数增加 4.47 MB，合并尾延迟也变差。480 条负载流全部校验通过；该候选没有合入生产。[八对完整结果及校验](../build/lite/experiments/go-runtime-hotspot/evidence/2026-12-03/README.md)
+
 另一个 Linux 候选连接上游 B6 的已安装插件，严格保留 Go 原始公开账号 ID 和 pin，并核对模型完整字段、显式刷新、模型别名与错误路由。单个已安装插件、两个账号的 30 并发无窗配对使用同一 Rust 二进制，原目录峰值 PSS 中位数为 108.29 MB，按提供商读取目录后为 84.73 MB，最高 91.53 MB，首字节 P95 增加约 217 ms。两组 180 条流的正文、事件和实际凭证均通过校验，索引生成位于负载采样外。[已安装插件与原版 ID](benchmarks/2026-12-03-linux/rust-installed-provider/README.md) · [目录索引的资源与功能对照](benchmarks/2026-12-03-linux/rust-installed-provider/indexed/README.md)
 
 macOS 的两个仓库插件、四个合成账号与可见 Python/Tk 名单窗口已完成独立的原目录/索引目录配对。30 并发的采样 footprint 峰值中位数为 125.65 → 124.15 MB，Bun 闲时降低约 13 MB，短暂负载峰值仍未达到稳定 100 MB。该窗口用于拆分运行时成本，完整原版前端另需合测；footprint 与 Linux PSS 含义不同。[原始配对、时钟校验与尖峰定位](checks/2026-12-03/rust-macos-native30-catalog-pair/README.md)

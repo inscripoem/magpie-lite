@@ -1,0 +1,63 @@
+{
+  "base_commit": "dc9effeed6ad8713c62e1a62cb70406c55eccce9",
+  "go_version": "go version go1.26.8 linux/amd64",
+  "go_executable_sha256": "d9a2fa19c7ef8b57f420012c21f49f235c46f08a68c12077d9c753dbb6ccdc34",
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "build",
+    "-buildvcs=false",
+    "-trimpath",
+    "-tags",
+    "nogui packedassets grpcnotrace",
+    "-ldflags",
+    "-s -w -X main.version=dev",
+    "-overlay",
+    "/dev/shm/lite-go-bare-runtime-trial/overlay.json",
+    "-o",
+    "/dev/shm/lite-go-bare-runtime-trial/magpie",
+    "."
+  ],
+  "assets": {
+    "path": "/workspace/scratch/lite-package-production.bgw0zc/lite-after.zip",
+    "sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+    "bytes": 3546863
+  },
+  "functional_lock": {
+    "path": "/workspace/scratch/lite-go-bare-output-v2/source-lock.json",
+    "sha256": "dac33bd9335058cf077044c7369c9d33633c55176b4830e1b6fa87bb8f1fe3c5"
+  },
+  "generated_lock_sha256": "eb1d21eb268b1163ec16bfe9a3cacd5bfb45142e711cae253a9fcc54e8d68428",
+  "functional_generated_sources_identical": true,
+  "overlay": {
+    "Replace": {
+      "/workspace/magpie-lite/internal/gateway/sse_bare.go": "/dev/shm/lite-go-bare-runtime-trial/generated/source/internal/gateway/sse_bare.go",
+      "/workspace/magpie-lite/internal/gateway/lite_bare_output_fixture.go": "/dev/shm/lite-go-bare-runtime-trial/generated/source/internal/gateway/lite_bare_output_fixture.go",
+      "/workspace/magpie-lite/internal/gateway/lite_bare_output_contract_test.go": "/dev/shm/lite-go-bare-runtime-trial/generated/source/internal/gateway/lite_bare_output_contract_test.go",
+      "/workspace/magpie-lite/internal/gateway/lite_bare_output_pinned_test.go": "/dev/shm/lite-go-bare-runtime-trial/generated/source/internal/gateway/lite_bare_output_pinned_test.go",
+      "/workspace/magpie-lite/internal/gui/assets.zip": "/workspace/scratch/lite-package-production.bgw0zc/lite-after.zip"
+    }
+  },
+  "overlay_sha256": "f492af623251393c3b61d346643a90601e8372aeb47dd43f7e439dd5b2119978",
+  "pinned_caches": {
+    "GOCACHE": "/home/agent/.cache/go-build",
+    "GOMODCACHE": "/home/agent/go/pkg/mod",
+    "GOPATH": "/home/agent/go"
+  },
+  "base_sources": {
+    "internal/gateway/sse_bare.go": "593eb7d2ba1287018a6b55d92a06a3af2583e37e702c94fffca958691c11a607",
+    "internal/gateway/gateway.go": "e54de56620251530668c9e14a6e269f6db258a9ad60e1a2682a8cd60a582066e",
+    "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+    "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+    "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "lite-upstream.json": "ee02a6a4399803603d77c0041e31157fa35b0bd62a9010a629d28054122a4160"
+  },
+  "exit_code": 0,
+  "binary": {
+    "path": "/dev/shm/lite-go-bare-runtime-trial/magpie",
+    "sha256": "58abd64fa41dd5bd053b647db2f1896b510ca40da2aa4bd5246ec5dac3ff5f90",
+    "bytes": 94023842,
+    "verified_assets_offset": 89710912
+  }
+}

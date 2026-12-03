@@ -1,0 +1,2 @@
+# Patch context lines start with a space, including before Go tabs and blank lines.
+*.patch whitespace=-blank-at-eol,-space-before-tab
