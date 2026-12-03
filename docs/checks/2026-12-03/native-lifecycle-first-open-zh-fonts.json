@@ -1,0 +1,236 @@
+{
+  "binary": "/experiment/magpie-lazy",
+  "sha256": "2ce627383c9b7576ac46d96123e222aefa76dd58c78049e95131791f668fa415",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.36",
+  "python": "3.11.2",
+  "tool_sha256": "f25a4709815f7f74b31882ded82a0eeeb9f628eb78005db903cf3842f5964e7a",
+  "helper_sha256": "d56e98421de66eb39c888fa36ffc5a0560e22b5dd12d9bab71ae1a17adfde3dd",
+  "lang": "zh",
+  "hidden_seconds": 0,
+  "exercise_lightweight": false,
+  "fixture": "empty synthetic profile; no real provider or plugin workload",
+  "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+  "checks": [
+    {
+      "name": "tray-ready",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 0.33,
+          "name": "magpie-lazy",
+          "rss_bytes": 242921472,
+          "pss_bytes": 210898944
+        }
+      ]
+    },
+    {
+      "name": "first-panel",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 0.77,
+          "name": "magpie-lazy",
+          "rss_bytes": 295034880,
+          "pss_bytes": 208184320
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.19,
+          "name": "WebKitWebProces",
+          "rss_bytes": 301834240,
+          "pss_bytes": 219060224
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68452352,
+          "pss_bytes": 30118912
+        }
+      ]
+    },
+    {
+      "name": "panel-after-Escape",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 0.8,
+          "name": "magpie-lazy",
+          "rss_bytes": 289140736,
+          "pss_bytes": 202159104
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.31,
+          "name": "WebKitWebProces",
+          "rss_bytes": 282783744,
+          "pss_bytes": 199878656
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68448256,
+          "pss_bytes": 30114816
+        }
+      ]
+    },
+    {
+      "name": "panel-after-alt-F4",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 0.83,
+          "name": "magpie-lazy",
+          "rss_bytes": 288575488,
+          "pss_bytes": 201583616
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.41,
+          "name": "WebKitWebProces",
+          "rss_bytes": 278355968,
+          "pss_bytes": 195401728
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68448256,
+          "pss_bytes": 30114816
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 1.15,
+          "name": "magpie-lazy",
+          "rss_bytes": 298319872,
+          "pss_bytes": 198072320
+        },
+        {
+          "pid": 209,
+          "born": 1740590,
+          "cpu_s": 1.19,
+          "name": "WebKitWebProces",
+          "rss_bytes": 322740224,
+          "pss_bytes": 201146368
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.42,
+          "name": "WebKitWebProces",
+          "rss_bytes": 276869120,
+          "pss_bytes": 156659712
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68521984,
+          "pss_bytes": 26241024
+        }
+      ]
+    },
+    {
+      "name": "unsaved-draft",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 1.26,
+          "name": "magpie-lazy",
+          "rss_bytes": 295059456,
+          "pss_bytes": 194724864
+        },
+        {
+          "pid": 209,
+          "born": 1740590,
+          "cpu_s": 2.07,
+          "name": "WebKitWebProces",
+          "rss_bytes": 355459072,
+          "pss_bytes": 232299520
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.43,
+          "name": "WebKitWebProces",
+          "rss_bytes": 276840448,
+          "pss_bytes": 155527168
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68521984,
+          "pss_bytes": 26234880
+        }
+      ]
+    },
+    {
+      "name": "retained-draft",
+      "processes": [
+        {
+          "pid": 44,
+          "born": 1740251,
+          "cpu_s": 1.31,
+          "name": "magpie-lazy",
+          "rss_bytes": 296009728,
+          "pss_bytes": 195675136
+        },
+        {
+          "pid": 209,
+          "born": 1740590,
+          "cpu_s": 2.35,
+          "name": "WebKitWebProces",
+          "rss_bytes": 356081664,
+          "pss_bytes": 232922112
+        },
+        {
+          "pid": 90,
+          "born": 1740388,
+          "cpu_s": 1.43,
+          "name": "WebKitWebProces",
+          "rss_bytes": 276840448,
+          "pss_bytes": 155527168
+        },
+        {
+          "pid": 89,
+          "born": 1740388,
+          "cpu_s": 0.08,
+          "name": "WebKitNetworkPr",
+          "rss_bytes": 68521984,
+          "pss_bytes": 26234880
+        }
+      ]
+    }
+  ],
+  "times": {
+    "first_panel_ax_content_ms": 1373.7087279987463,
+    "first_main_ax_content_ms": 1283.3611130008649
+  },
+  "passed": true,
+  "session_exit_code": 0,
+  "variant": "UNADOPTED first-open + nil-titlebar guard; no load-wait overlay",
+  "environment": "Same private native fixture with Noto CJK added; rootless Docker UID1000, network none",
+  "fixture_image_id": "sha256:0090309951e6ec4d466a0ce116432f30177630d8d35f4cb72c4d1699510d80a2",
+  "font_scope": "Noto CJK installed. Seven basic lifecycle/state assertions passed; no long hidden delay or lightweight destruction in this font recheck."
+}

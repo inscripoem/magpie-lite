@@ -67,3 +67,26 @@ Go 测试的原始 JSON 日志与 stderr 保存在本次工作区 `/workspace/sc
 截图预览曾被误判为只绘制页脚。复查原始 PPM/PNG 后，带空指针保护的原型和额外等待加载的 v2 首次面板逐像素一致，第三次打开也完整；没有得到额外等待必要性的证据。记录中已纠正，不将误判列为应用故障或修复成果。
 
 v2 又完成仅托盘、主窗口打开且面板未使用两种状态的真实 Bun/三个合成账号/5 与 30 并发测试，合计 24 轮，流内容全部校验。程序进程树 PSS 有与窗口状态相关的减少，详见[资源数据及限制](../../benchmarks/2026-12-03-linux/README.md)。首次绘制、销毁重建、未保存状态、Wayland、更多插件组合等尚未验收，补丁保持未采用。
+
+## 可重复的 Linux 原生生命周期检查
+
+新增 [`native_check.py`](../../../build/lite/native_check.py)、[私有桌面夹具与运行说明](../../../build/lite/README-native.md)。程序自己创建 Xvfb/D-Bus/Openbox，会话与应用使用临时 HOME，保留 WebKit sandbox；本轮 Docker 使用 UID 1000、`--network none`。通过真正的托盘 `Activate`、Escape、窗口管理器 Alt+F4、键盘输入和实际 WebKit 无障碍内容读取，验证窗口及未保存输入。未改产品默认运行时或原型补丁。
+
+| 构建 | 语言 | 隐藏草稿时长 | 已结束检查 | 原始结果 |
+| --- | --- | ---: | ---: | --- |
+| 当前 Lite 原生 | en | 65 秒 | 11/11，退出 0 | [JSON](native-lifecycle-current-en.json) |
+| 首次创建 + 空指针保护原型 | en | 65 秒 | 11/11，退出 0 | [JSON](native-lifecycle-first-open-en.json) |
+| 当前 Lite 原生 | zh | 立即重开 | 11/11，退出 0 | [JSON](native-lifecycle-current-zh.json) |
+| 首次创建 + 空指针保护原型 | zh | 立即重开 | 11/11，退出 0 | [JSON](native-lifecycle-first-open-zh.json) |
+
+这 44 项检查包含首次面板内容、Escape/窗口管理器关闭后重开、主窗口及真实供应商表单、未保存名称输入、隐藏重开后的草稿与相同窗口 ID、实际 Cancel/Discard 确认，以及显式开启原有轻量模式后的窗口销毁和面板/主窗口重建。每个阶段检查网关仍可回答模型查询。英文覆盖超过两个 30 秒周期的轻量模式关闭状态；中文本地运行没有该隐藏等待。所有轻量模式开启的运行均等待真实产品计时器，未缩短计时或模拟销毁。[65 秒后保留的草稿](native-retained-draft.png)。
+
+原型使用基础首次创建补丁，**没有**加入额外 `WindowLoadFinished` 等待；此前资源基准标记为 v2，两个实验版本不可混称同一次完整验收。该夹具为空配置，没有真实供应商或 Bun 插件流量，不能替代并发/插件检查。
+
+截图复查发现初版夹具只有 DejaVu，中文显示方框；上述中文结果仅计语义/状态，不计视觉验收。[缺字截图](native-main-rebuilt-zh-missing-font.png)保留。测试夹具补上 Noto CJK 后，两侧又完成基础流程各 7 项：[当前构建](native-lifecycle-current-zh-fonts.json)、[首次创建原型](native-lifecycle-first-open-zh-fonts.json)，均退出 0；已复查[正确中文截图](native-providers-zh.png)。这两轮不含长时等待或轻量模式销毁，字体依赖只属于开发夹具。
+
+首次面板 AX 内容就绪单次观测：对照 en/zh 为约 362/459 ms，原型约 1,401/1,313 ms。它包括进程/无障碍观察开销，**不是纯首帧时间或稳健性能基准**。该差距要求继续测量实际绘制、重复运行与历史预热行为，不能只报告 RAM 减少。
+
+工具改进过程中，初版未处理文本接口与未保存离开确认，曾失败；强制禁用所有无障碍缓存的尝试停滞并被终止，未采用、未计作通过。最终使用实际键盘输入、应用自己的 Cancel/Discard 路径、事件处理及已销毁节点识别。X 连接读取失败不能当作窗口关闭：这个检查在放宽错误判定的变体上真实失败（`RuntimeError not raised`），恢复后全部 8 项 Python 工具检查通过。结果目录不可复用旧通过数据，外层会话退出失败会将结果标成失败，并设整轮超时上限。
+
+CI 新增 Linux 原生 en/zh 草稿保留与轻量模式生命周期检查，使用系统 Python 的 pyatspi。工作流已通过 actionlint；新提交的远程执行结果另记，不能沿用此前绿色运行代表新步骤通过。Wayland、真实托盘物理点击、快速重复操作、其他用户设置/插件窗口及 macOS/Windows 原生行为仍未验收，原型继续未启用。
