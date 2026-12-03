@@ -23,7 +23,7 @@ func TestMacTitleBarNotDoneAtStart(t *testing.T) {
 	}
 	body := string(app)[i:]
 	body = body[:strings.Index(body, "markReady()")]
-	if strings.Contains(strings.ReplaceAll(body, `if runtime.GOOS != "darwin" {
+	if strings.Contains(strings.ReplaceAll(body, `if runtime.GOOS != "darwin" && h.main != nil {
 				plainTitlebar(h.main)`, ""), "plainTitlebar(") {
 		t.Error("ApplicationStarted calls plainTitlebar on the Mac")
 	}
