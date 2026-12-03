@@ -80,6 +80,17 @@ class Footprints:
         self.proc.proc_listpids.restype = ctypes.c_int
         self.roots = {role: (pid, self.reader.one(pid)["born"]) for role, pid in roots.items()}
         self.images = {role: (path.stat().st_dev, path.stat().st_ino) for role, path in images.items()}
+        self.root_images = {}
+        for role, (pid, born) in self.roots.items():
+            actual, identity = self.image(pid)
+            expected = images[role]
+            self.root_images[role] = {
+                "pid": pid, "born": born,
+                "expected": {"path": str(expected), "device": self.images[role][0],
+                             "inode": self.images[role][1], "sha256": digest(expected)},
+                "actual": {"path": str(actual), "device": identity[0], "inode": identity[1],
+                           "sha256": digest(actual)},
+            }
         self.identities = {}
 
     def children(self, pid):
@@ -133,8 +144,12 @@ class Footprints:
                 row = self.usage(pid)
                 image, identity = self.image(pid)
                 if pid == root_pid:
-                    require(row["born"] == root_birth and identity == self.images[root_role],
-                            "an application root changed birth or executable")
+                    if row["born"] != root_birth or identity != self.images[root_role]:
+                        details = {"role": root_role, "pid": pid, "expected_birth": root_birth,
+                                   "actual_birth": row["born"], "expected": self.root_images[root_role]["expected"],
+                                   "actual": {"path": str(image), "device": identity[0],
+                                              "inode": identity[1], "sha256": digest(image)}}
+                        raise RuntimeError("application root identity differs: " + json.dumps(details, sort_keys=True))
                     role = root_role
                 elif root_role == "rust" and identity == self.images["bun"]:
                     role = "bun"
@@ -418,15 +433,22 @@ def run_one(args, trial, dependencies, helper):
                     require(vendor_counts(vendor, reset=True) == {bench.FAKE_KEYS[0]: 1, bench.ALT_KEY: 1}, "the warmup used other credentials")
                     footprints = Footprints(native, {"rust": gateway.pid, "tk_python": app.pid},
                                             {"rust": args.binary, "tk_python": args.ui_python, "bun": args.bun})
-                    with Sampler(footprints) as sampler:
-                        time.sleep(2)
-                        sampler.phase = "load"
-                        gate = threading.Barrier(30)
-                        with ThreadPoolExecutor(max_workers=30) as pool:
-                            futures = [pool.submit(stream_request, bench, base, models[i % 2], gate) for i in range(30)]
-                            state["load_flows"] = [future.result() for future in futures]
-                        sampler.phase = "rest"
-                    save(out / "samples.json", sampler.rows)
+                    state["root_identities"] = footprints.root_images
+                    sampler = Sampler(footprints)
+                    try:
+                        with sampler:
+                            time.sleep(2)
+                            sampler.phase = "load"
+                            gate = threading.Barrier(30)
+                            with ThreadPoolExecutor(max_workers=30) as pool:
+                                futures = [pool.submit(stream_request, bench, base, models[i % 2], gate) for i in range(30)]
+                                state["load_flows"] = [future.result() for future in futures]
+                            sampler.phase = "rest"
+                    finally:
+                        save(out / "samples.json", sampler.rows)
+                        if sampler.failure is not None:
+                            state["sampling_failure"] = {"type": type(sampler.failure).__name__,
+                                                         "message": str(sampler.failure)}
                     state["memory"] = {phase: sampler.metrics(phase) for phase in ("idle", "load")}
                     counts = vendor_counts(vendor, reset=True)
                     require(counts == {bench.FAKE_KEYS[0]: 15, bench.ALT_KEY: 15}, "the 30 requests used different provider credentials")
