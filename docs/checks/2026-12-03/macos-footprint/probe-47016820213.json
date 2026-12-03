@@ -1,0 +1,174 @@
+{
+  "os": "26.7.2",
+  "arch": "arm64",
+  "uid": 501,
+  "verified_truth": true,
+  "jetsam": {
+    "unreadable_membership_queries": 0,
+    "missing_known_pids": [],
+    "id": 903,
+    "members": [
+      {
+        "resident_bytes": 71090176,
+        "start_abstime": 1751381586,
+        "physical_footprint_bytes": 20400512,
+        "ppid": 1,
+        "pid": 1203
+      },
+      {
+        "resident_bytes": 30736384,
+        "start_abstime": 1755855148,
+        "physical_footprint_bytes": 6014912,
+        "ppid": 1,
+        "pid": 1206
+      },
+      {
+        "resident_bytes": 51806208,
+        "start_abstime": 1758021363,
+        "physical_footprint_bytes": 19384640,
+        "ppid": 1,
+        "pid": 1207
+      },
+      {
+        "resident_bytes": 51871744,
+        "start_abstime": 1769592772,
+        "physical_footprint_bytes": 19565056,
+        "ppid": 1,
+        "pid": 1210
+      },
+      {
+        "resident_bytes": 30130176,
+        "start_abstime": 1802050154,
+        "physical_footprint_bytes": 11225152,
+        "ppid": 1,
+        "pid": 1214
+      }
+    ],
+    "unattributed_member_count": 6,
+    "control_id": 862,
+    "supported": false,
+    "stable_membership": true
+  },
+  "runner_control_pid": 1195,
+  "app_pid": 1203,
+  "resource": {
+    "unreadable_membership_queries": 0,
+    "missing_known_pids": [],
+    "id": 902,
+    "members": [
+      {
+        "resident_bytes": 71106560,
+        "start_abstime": 1751381586,
+        "physical_footprint_bytes": 20416896,
+        "ppid": 1,
+        "pid": 1203
+      },
+      {
+        "resident_bytes": 30736384,
+        "start_abstime": 1755855148,
+        "physical_footprint_bytes": 6014912,
+        "ppid": 1,
+        "pid": 1206
+      },
+      {
+        "resident_bytes": 51806208,
+        "start_abstime": 1758021363,
+        "physical_footprint_bytes": 19384640,
+        "ppid": 1,
+        "pid": 1207
+      },
+      {
+        "resident_bytes": 51871744,
+        "start_abstime": 1769592772,
+        "physical_footprint_bytes": 19565056,
+        "ppid": 1,
+        "pid": 1210
+      },
+      {
+        "resident_bytes": 30130176,
+        "start_abstime": 1802050154,
+        "physical_footprint_bytes": 11225152,
+        "ppid": 1,
+        "pid": 1214
+      }
+    ],
+    "unattributed_member_count": 6,
+    "control_id": 861,
+    "supported": false,
+    "stable_membership": true
+  },
+  "missing_spis": [],
+  "usable_for_fixture": "none",
+  "control_coalition_errno": 0,
+  "webkit_pid_roles": [
+    {
+      "web": 1207,
+      "network": 1206,
+      "gpu": 1214
+    },
+    {
+      "web": 1210,
+      "network": 1206,
+      "gpu": 1214
+    }
+  ],
+  "self_coalition_errno": 0,
+  "webkit_pid_truth": [
+    {
+      "resident_bytes": 71090176,
+      "start_abstime": 1751381586,
+      "physical_footprint_bytes": 20400512,
+      "ppid": 1,
+      "coalitions": [
+        902,
+        903
+      ],
+      "pid": 1203
+    },
+    {
+      "resident_bytes": 30736384,
+      "start_abstime": 1755855148,
+      "physical_footprint_bytes": 6014912,
+      "ppid": 1,
+      "coalitions": [
+        902,
+        903
+      ],
+      "pid": 1206
+    },
+    {
+      "resident_bytes": 51806208,
+      "start_abstime": 1758021363,
+      "physical_footprint_bytes": 19384640,
+      "ppid": 1,
+      "coalitions": [
+        902,
+        903
+      ],
+      "pid": 1207
+    },
+    {
+      "resident_bytes": 51871744,
+      "start_abstime": 1769592772,
+      "physical_footprint_bytes": 19565056,
+      "ppid": 1,
+      "coalitions": [
+        902,
+        903
+      ],
+      "pid": 1210
+    },
+    {
+      "resident_bytes": 30130176,
+      "start_abstime": 1802050154,
+      "physical_footprint_bytes": 11225152,
+      "ppid": 1,
+      "coalitions": [
+        902,
+        903
+      ],
+      "pid": 1214
+    }
+  ],
+  "passed": false
+}

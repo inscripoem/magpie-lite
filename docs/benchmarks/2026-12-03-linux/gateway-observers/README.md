@@ -20,3 +20,7 @@ PSS 和 CPU 为三轮中位数，P95 为同组请求合并后的最近秩。30 �
 [固定基线证据](red.json) · [初次回归证据](initial.json) · [最终普通回归证据](green.json) · [竞态检查证据](race.json) · [分配和计时断言日志](allocation-and-timing.jsonl)
 
 复现时在独立工作树先构建对照，再应用补丁并以相同参数构建候选。补丁带有四个差分和资源测试文件，运行 `verify.py` 时使用 `green.json` 中的测试选择器，竞态版附加 `--race`。使用 `benchmark.py --mixed-plugins --trials 3 --concurrency 5 30` 比较两件产物。对照的五个运行时文件摘要保存在 [pinned-source.json](pinned-source.json)。
+
+## Go 软内存上限
+
+同一网关候选二进制用默认环境和 `GOMEMLIMIT=80MiB` 交替各测三轮 5 和 30 并发。12 轮全部校验两家本地插件的完整流。Go 的 30 并发进程峰值 PSS 从 182.7 降到 140.5 MiB，Bun 从 240.5 升到 266.4 MiB。整树峰值从 401.3 到 404.1 MiB，采样 CPU 从 14.31 到 14.75 秒，GC 次数中位数从 113 到 229。5 并发整树峰值均约 231 MiB。采用默认 Go 内存管理。[逐轮结果](go-soft-limit.json)

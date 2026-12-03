@@ -1,0 +1,187 @@
+{
+  "os": "26.7.2",
+  "arch": "arm64",
+  "uid": 501,
+  "webkit_pid_roles": [
+    {
+      "web": 1304,
+      "network": 1303,
+      "gpu": 1314
+    },
+    {
+      "web": 1308,
+      "network": 1303,
+      "gpu": 1314
+    }
+  ],
+  "resource": {
+    "unreadable_membership_queries": 0,
+    "missing_known_pids": [],
+    "id": 907,
+    "members": [
+      {
+        "resident_bytes": 72007680,
+        "start_abstime": 2532106856,
+        "physical_footprint_bytes": 20416960,
+        "ppid": 1,
+        "pid": 1300
+      },
+      {
+        "resident_bytes": 30736384,
+        "start_abstime": 2542447758,
+        "physical_footprint_bytes": 5785280,
+        "ppid": 1,
+        "pid": 1303
+      },
+      {
+        "resident_bytes": 51970048,
+        "start_abstime": 2547445681,
+        "physical_footprint_bytes": 19253504,
+        "ppid": 1,
+        "pid": 1304
+      },
+      {
+        "resident_bytes": 48300032,
+        "start_abstime": 2567281229,
+        "physical_footprint_bytes": 19384448,
+        "ppid": 1,
+        "pid": 1308
+      },
+      {
+        "resident_bytes": 30359552,
+        "start_abstime": 2613298335,
+        "physical_footprint_bytes": 11077504,
+        "ppid": 1,
+        "pid": 1314
+      }
+    ],
+    "unattributed_member_count": 6,
+    "control_id": 862,
+    "supported": false,
+    "stable_membership": true
+  },
+  "missing_spis": [],
+  "control_coalition_errno": 0,
+  "self_coalition_errno": 0,
+  "app_pid": 1300,
+  "webkit_pid_truth": [
+    {
+      "resident_bytes": 71991296,
+      "start_abstime": 2532106856,
+      "physical_footprint_bytes": 20400576,
+      "ppid": 1,
+      "coalitions": [
+        907,
+        908
+      ],
+      "pid": 1300
+    },
+    {
+      "resident_bytes": 30736384,
+      "start_abstime": 2542447758,
+      "physical_footprint_bytes": 5785280,
+      "ppid": 1,
+      "coalitions": [
+        907,
+        908
+      ],
+      "pid": 1303
+    },
+    {
+      "resident_bytes": 51970048,
+      "start_abstime": 2547445681,
+      "physical_footprint_bytes": 19253504,
+      "ppid": 1,
+      "coalitions": [
+        907,
+        908
+      ],
+      "pid": 1304
+    },
+    {
+      "resident_bytes": 48300032,
+      "start_abstime": 2567281229,
+      "physical_footprint_bytes": 19384448,
+      "ppid": 1,
+      "coalitions": [
+        907,
+        908
+      ],
+      "pid": 1308
+    },
+    {
+      "resident_bytes": 30359552,
+      "start_abstime": 2613298335,
+      "physical_footprint_bytes": 11077504,
+      "ppid": 1,
+      "coalitions": [
+        907,
+        908
+      ],
+      "pid": 1314
+    }
+  ],
+  "stable_webkit_registry": true,
+  "runner_control_pid": 1292,
+  "verified_truth": true,
+  "usable_for_fixture": "none",
+  "jetsam": {
+    "unreadable_membership_queries": 0,
+    "missing_known_pids": [],
+    "id": 908,
+    "members": [
+      {
+        "resident_bytes": 71991296,
+        "start_abstime": 2532106856,
+        "physical_footprint_bytes": 20400576,
+        "ppid": 1,
+        "pid": 1300
+      },
+      {
+        "resident_bytes": 30736384,
+        "start_abstime": 2542447758,
+        "physical_footprint_bytes": 5785280,
+        "ppid": 1,
+        "pid": 1303
+      },
+      {
+        "resident_bytes": 51970048,
+        "start_abstime": 2547445681,
+        "physical_footprint_bytes": 19253504,
+        "ppid": 1,
+        "pid": 1304
+      },
+      {
+        "resident_bytes": 48300032,
+        "start_abstime": 2567281229,
+        "physical_footprint_bytes": 19384448,
+        "ppid": 1,
+        "pid": 1308
+      },
+      {
+        "resident_bytes": 30359552,
+        "start_abstime": 2613298335,
+        "physical_footprint_bytes": 11077504,
+        "ppid": 1,
+        "pid": 1314
+      }
+    ],
+    "unattributed_member_count": 6,
+    "control_id": 863,
+    "supported": false,
+    "stable_membership": true
+  },
+  "webkit_pool_registry_pids": {
+    "web": [
+      1304,
+      1308
+    ],
+    "network": [
+      1303
+    ],
+    "gpu": [
+      1314
+    ]
+  },
+  "passed": false
+}

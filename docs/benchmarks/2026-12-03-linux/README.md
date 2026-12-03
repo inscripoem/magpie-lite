@@ -63,6 +63,10 @@ Lite 保持托盘面板预加载，主窗口收到打开请求后才创建。Xvf
 
 后续用同一 Bun 1.4.2 验证了默认 fetch 的 64 KiB 原生读取适配器。100 MiB 响应、暂停恢复、截断及远端取消均通过；5/30 并发的 12 轮全流验证也通过。30 并发整树峰值 PSS 中位数 401.60 → 422.86 MiB，保留现有宿主读取路径。[复现和原始数据](bun-native-read.md)。
 
+### Bun 驻留内存构成
+
+在当前 Lite 的 `serve` 模式用 Bun 1.4.2 跑一轮 30 并发双插件诊断，逐流校验全部通过。Bun 的一个高位样本为 220.5 MiB PSS，其中匿名可写映射约 184.9 MiB，Bun 二进制文件映射约 34.7 MiB，匿名可执行且可写映射约 0.6 MiB。读取 `/proc/<pid>/smaps` 会增加采样成本，这一轮只用于区分内存来源。匿名映射仍需要进一步区分运行时分配器、缓冲区和 JavaScript 堆。[原始映射分组](bun-process-mappings.json)
+
 ## Bun 1.4.5 辅助对照
 
 [全部原始数据](lite-process-comparison.json)。同一配置下也未观察到端到端内存收益。另一个正确性检查中，上游与 Lite 在 Bun 1.4.5 上都未通过 `TestPluginSOCKSProxy` 的 HTTPS 断代理分支：错误从测试预期的 HTTP 502 响应变为 CONNECT 失败；Lite 使用上游指定的 Bun 1.4.2 后通过。未将该辅助运行算作完整兼容验收。
