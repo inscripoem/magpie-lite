@@ -102,7 +102,7 @@ jobs:
           # The inherited tests create mock agent installations and isolated homes.
           go mod download
           python build/lite/verify.py --report "$TRIAL/report/go" \
-            --run '^(TestBackupLeavesLibraryParts|TestAutoBackupLeavesLibraryParts|TestBackupRestoreLibraryPartsCLI|TestSyncLeavesMCPOut|TestSyncFirstWriterLeftMCPOut|TestSyncSkillsOffAndBackOn|TestAgentOnAnotherComputerThroughSync|TestServersLinuxIntoWindows|TestServersWindowsIntoLinux|TestServerPathInOtherHome|TestSkillFolderBetweenSystems|TestSkillFolderInOtherHome|TestBundleWithout|TestBundleJoined)$' \
+            --run '^(TestBackupLeavesLibraryParts|TestAutoBackupLeavesLibraryParts|TestBackupRestoreLibraryPartsCLI|TestSyncLeavesMCPOut|TestSyncFirstWriterLeftMCPOut|TestSyncSkillsOffAndBackOn|TestAgentOnAnotherComputerThroughSync|TestSyncBringsSavedProxies|TestSyncPutsInProxiesOlderSyncsLeftOut|TestRestoreBringsSavedProxies|TestServersLinuxIntoWindows|TestServersWindowsIntoLinux|TestServerPathInOtherHome|TestSkillFolderBetweenSystems|TestSkillFolderInOtherHome|TestBundleWithout|TestBundleJoined)$' \
             ./internal/backup ./internal/cli ./internal/davsync ./internal/library
       - uses: actions/upload-artifact@v4
         if: always()

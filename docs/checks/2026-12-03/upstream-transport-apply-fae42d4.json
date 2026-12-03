@@ -1,0 +1,63 @@
+{
+  "lite_commit": "8df8f4521a06f4738a63a2aad6d92f737fc9c8a1",
+  "upstream_commit": "fae42d47866a76838da0d00612fd50c4b6bd77d3",
+  "candidate_tree": "62b71fc4009891f197c5109bb35c9baf709a5a44",
+  "stages": [
+    {
+      "patch": "transport.patch",
+      "applies": true,
+      "files": {
+        "internal/plugin/host.go": {
+          "expected": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+          "actual": "61d896c65498bafc815a66d682f862be1b966c5345f80ec83345a264aa80db2f"
+        },
+        "internal/plugin/host.js": {
+          "expected": "bd8cb5b09eee152c99820603b80f38730446e209e40a89c5b1321799a34e72a3",
+          "actual": "a0e832248498bcee121a4e5d04862e815456a4c2472d058a07bb5f9d445aab58"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030",
+          "actual": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+        }
+      }
+    },
+    {
+      "patch": "carrier.patch",
+      "applies": true,
+      "files": {
+        "internal/plugin/host.go": {
+          "expected": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+          "actual": "61d896c65498bafc815a66d682f862be1b966c5345f80ec83345a264aa80db2f"
+        },
+        "internal/plugin/host.js": {
+          "expected": "3c871a8de95b62f843bc0a3fc5ea0cb9e0e9ffbf73966a9926c2201d63187439",
+          "actual": "0de83d2497bd2cbc8cb65883f0d622cccd0a37b21537f18cbbb65cb09ee6a9b9"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d",
+          "actual": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+        }
+      }
+    },
+    {
+      "patch": "half-close.patch",
+      "applies": true,
+      "files": {
+        "internal/plugin/host.js": {
+          "expected": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+          "actual": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f"
+        }
+      }
+    }
+  ],
+  "base": {
+    "internal/plugin/host.go": {
+      "expected": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+      "actual": "6089cf1cf5ac5bd6c0f65c04f6d5542901b52e4662259899168364750b098274"
+    },
+    "internal/plugin/host.js": {
+      "expected": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+      "actual": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc"
+    }
+  }
+}
