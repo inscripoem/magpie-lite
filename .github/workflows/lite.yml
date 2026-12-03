@@ -97,7 +97,7 @@ jobs:
       - name: Check native Linux windows and retained drafts
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get install -y xvfb xauth dbus-x11 openbox xdotool python3-pyatspi python3-dbus at-spi2-core fonts-dejavu-core fonts-noto-cjk
+          sudo apt-get install -y xvfb xauth x11-utils dbus-x11 openbox xdotool python3-pyatspi python3-dbus at-spi2-core fonts-dejavu-core fonts-noto-cjk
           for lang in en zh; do
             # pyatspi is installed for the system Python, not setup-python's.
             if /usr/bin/python3 build/lite/native_check.py dist/magpie-linux-amd64 \

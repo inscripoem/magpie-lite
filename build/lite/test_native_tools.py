@@ -2,10 +2,21 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from native_check import command, walk
+from native_check import command, has_role, walk
 
 
 class NativeReadTests(unittest.TestCase):
+    def test_role_identity_does_not_depend_on_library_display_names(self):
+        class Node:
+            def getRole(self):
+                return 43
+
+            def getRoleName(self):
+                return "button"
+
+        self.assertTrue(has_role(Node(), 43))
+        self.assertFalse(has_role(Node(), 79))
+
     def test_an_x_error_cannot_be_accepted_as_a_closed_window(self):
         with patch("native_check.subprocess.run", return_value=subprocess.CompletedProcess(
                 ["xdotool"], 1, "", "Error: Can't open display")):

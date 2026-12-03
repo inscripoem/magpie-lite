@@ -33,6 +33,12 @@ WORDS = {
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
+def has_role(node, role):
+    # AT-SPI role names can change between library versions (for example
+    # "push button" versus "button"). The enum is the API contract.
+    return node.getRole() == role
+
+
 def command(*args, no_match=False):
     result = subprocess.run(args, text=True, encoding="utf-8", capture_output=True, timeout=20)
     # xdotool uses 1 for an empty search, and also for real X errors.
@@ -109,7 +115,7 @@ class Check:
 
     def named(self, name, role=None):
         for node in self.nodes():
-            if (node.name == name and (role is None or node.getRoleName() == role)
+            if (node.name == name and (role is None or has_role(node, role))
                     and node.getState().contains(self.ax.STATE_SHOWING)):
                 return node
         return None
@@ -198,21 +204,21 @@ class Check:
 
             started = time.monotonic()
             self.second("app", "providers")
-            self.wait("Providers controls", lambda: self.named(custom, "push button"))
+            self.wait("Providers controls", lambda: self.named(custom, self.ax.ROLE_PUSH_BUTTON))
             self.times["first_main_ax_content_ms"] = (time.monotonic() - started) * 1000
             main = self.wait("one main window", lambda: self.windows("magpie"))
             if len(main) != 1:
                 raise RuntimeError("more than one main window was created")
             self.checkpoint("providers")
-            if not self.named(custom, "push button").queryAction().doAction(0):
+            if not self.named(custom, self.ax.ROLE_PUSH_BUTTON).queryAction().doAction(0):
                 raise RuntimeError("could not open the actual provider editor")
-            entry = self.wait("name entry", lambda: self.named(name, "entry"))
+            entry = self.wait("name entry", lambda: self.named(name, self.ax.ROLE_ENTRY))
             draft = "Lite unsaved draft"
             if not entry.queryComponent().grabFocus():
                 raise RuntimeError("could not focus the synthetic draft field")
             command("xdotool", "key", "--clearmodifiers", "ctrl+a")
             command("xdotool", "type", "--clearmodifiers", "--delay", "0", draft)
-            self.wait("typed draft", lambda: self.named(name, "entry").queryText().getText(0, -1) == draft)
+            self.wait("typed draft", lambda: self.named(name, self.ax.ROLE_ENTRY).queryText().getText(0, -1) == draft)
             self.checkpoint("unsaved-draft")
             self.key(main[0], "alt+F4")
             self.wait("hidden main", lambda: not self.windows("magpie"))
@@ -223,7 +229,7 @@ class Check:
                     raise RuntimeError("app stopped while its draft was hidden")
                 time.sleep(min(.2, max(0, until - time.monotonic())))
             self.second("app")  # no requested URL: preserve the existing editor
-            self.wait("retained draft", lambda: self.named(name, "entry").queryText().getText(0, -1) == draft)
+            self.wait("retained draft", lambda: self.named(name, self.ax.ROLE_ENTRY).queryText().getText(0, -1) == draft)
             if self.windows("magpie") != main:
                 raise RuntimeError("main was destroyed with lightweight off")
             self.checkpoint("retained-draft")
@@ -232,18 +238,18 @@ class Check:
                 # Use the actual editor's Cancel and its Discard dialog;
                 # do not navigate around the unsaved-input protection.
                 buttons = [n for n in self.nodes() if n.name == cancel
-                    and n.getRoleName() == "push button"
+                    and has_role(n, self.ax.ROLE_PUSH_BUTTON)
                     and n.getState().contains(self.ax.STATE_SHOWING)]
                 editor_cancel = max(buttons, key=lambda n:
                     n.queryComponent().getExtents(self.ax.DESKTOP_COORDS).y)
                 if not editor_cancel.queryAction().doAction(0):
                     raise RuntimeError("could not cancel the synthetic provider editor")
                 leave = self.wait("unsaved discard confirmation", lambda:
-                    self.named(discard, "push button"))
+                    self.named(discard, self.ax.ROLE_PUSH_BUTTON))
                 self.checkpoint("unsaved-discard-prompt")
                 if not leave.queryAction().doAction(0):
                     raise RuntimeError("could not confirm discarding the synthetic draft")
-                self.wait("Providers again", lambda: self.named(custom, "push button"))
+                self.wait("Providers again", lambda: self.named(custom, self.ax.ROLE_PUSH_BUTTON))
                 self.second("settings", "set", "lightweight", "true")
                 self.key(main[0], "alt+F4")
                 self.wait("hidden main for lightweight", lambda: not self.windows("magpie"))
@@ -256,7 +262,7 @@ class Check:
                     raise RuntimeError("panel was never destroyed")
                 self.checkpoint("lightweight-panel-rebuilt")
                 self.second("app", "providers")
-                self.wait("rebuilt main content", lambda: self.named(custom, "push button"))
+                self.wait("rebuilt main content", lambda: self.named(custom, self.ax.ROLE_PUSH_BUTTON))
                 if self.windows("magpie") == main:
                     raise RuntimeError("main was never destroyed")
                 self.checkpoint("lightweight-main-rebuilt")
@@ -280,6 +286,22 @@ class Check:
         command("gdbus", "call", "--session", "--dest", self.tray_sender(),
                 "--object-path", "/StatusNotifierItem", "--method",
                 "org.kde.StatusNotifierItem.Activate", "640", "20")
+
+    def diagnose(self):
+        records = []
+        for app in self.ax.Registry.getDesktop(0):
+            pid = app.get_process_id()
+            for node in walk(app, defunct_flag=self.ax.STATE_DEFUNCT):
+                if node.getState().contains(self.ax.STATE_SHOWING):
+                    records.append({"pid": pid, "name": node.name,
+                        "role": int(node.getRole()), "role_name": node.getRoleName()})
+                if len(records) >= 500:
+                    break
+            if len(records) >= 500:
+                break
+        data = {"windows": command("xwininfo", "-root", "-tree"), "showing_accessibles": records}
+        (self.out / "failure-state.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("NATIVE FAILURE STATE:", json.dumps(data, ensure_ascii=False), flush=True)
 
     def close(self):
         errors = []
@@ -336,6 +358,10 @@ def inside(args):
         except Exception as error:
             result["error"] = f"{type(error).__name__}: {error}"
             screenshot(args.out / "failure.png")
+            try:
+                check.diagnose()
+            except Exception as diagnostic_error:
+                result["diagnostic_error"] = f"{type(diagnostic_error).__name__}: {diagnostic_error}"
             raise
         finally:
             cleanup_error = None
