@@ -1,6 +1,6 @@
 # 原生窗口运行时：下一阶段的实验边界
 
-Lite 已在 Linux 默认构建采用主窗口按需创建，保留托盘面板预加载。[原版与 Lite 同负载对照](benchmarks/2026-12-03-linux/README.md#默认-linux-桌面主窗口按需创建)使用两种插件与真实 WebKit 进程。下文同时延后两个窗口的补丁仍单独保留为实验。
+Lite 的 Linux 默认构建从托盘启动时按需创建主窗口。[与原版的配对](benchmarks/2026-12-03-linux/README.md#默认-linux-桌面主窗口按需创建)覆盖两种插件与真实 WebKit 进程。直接启动主窗口时，面板按需创建，常用面板按托盘和 Lightweight 偏好预热。[主窗口负载与面板首次打开](benchmarks/2026-12-03-linux/linux-panel-main-first/README.md)记录了资源和时延。下文同时延后两个窗口的原型是单独的历史实验。
 
 Linux 原生构建与实际渲染已经通过独立 Xvfb/D-Bus 冒烟检查。启动早期、空配置、没有 Bun 插件进程的快照约 492 MiB PSS，其中两个 WebKit WebProcess 与 NetworkProcess 合计约 322 MiB；一分钟后仍约 459 MiB。后续在 Openbox 与托盘 watcher 夹具下完成了首次创建窗口的隔离原型，并对托盘/主窗口两种状态执行 5/30 并发测量。原型仍未启用，不能当作已发布的 Lite 收益。[截图与边界](checks/2026-12-03/README.md)、[原始资源数据](benchmarks/2026-12-03-linux/README.md)均已保留。
 
@@ -9,13 +9,13 @@ Linux 原生构建与实际渲染已经通过独立 Xvfb/D-Bus 冒烟检查。�
 ## 已核实的源码
 
 - 上游 `internal/gui/app.go` 在 Linux/Windows 启动时创建 main 与 panel。源码说明 macOS 已经支持首次使用时再创建，其余平台暂未这么做的原因是未在真实窗口中验证过。
-- `internal/gui/lightweight_rule.go` 的 `panelOnFirstOpen`、`mainOnFirstOpen` 目前仅匹配 Darwin。panel 一旦在这台电脑用过，`makePanelAhead` 又会按条件预热，解决首次点击空白数秒的问题。不能只看冷启动占用而忽略首次打开延迟。
+- `internal/gui/lightweight_rule.go` 的 `panelOnFirstOpen`、`mainOnFirstOpen` 在实验所用原版中匹配 Darwin。panel 一旦在这台电脑用过，`makePanelAhead` 又会按条件预热，解决首次点击空白数秒的问题。不能只看冷启动占用而忽略首次打开延迟。
 - `settings.Lightweight` 是原版已有的 `*bool` 字段，nil 为关闭；此前默认释放窗口曾导致每次打开太慢。不得偷偷更改用户该设置或丢弃尚未保存的页面状态。
 - 固定依赖 Wails `v3.0.0-beta.24` 的 `pkg/application/linux_cgo_gtk3.go:windowNewWebview` 为每个窗口调用 `webkit_web_view_new_with_user_content_manager(manager)`。每个窗口有自己的 content manager、注入脚本、消息处理器和 window ID。
 
 ## 候选实验
 
-1. 对 Linux 的首次窗口创建路径做隔离原型，复用原版已有的 make-again 与 pendingMain 逻辑。先验证首次显示、快速重复打开、关闭/重开、panel/main 切换和状态，再看整个进程树及首次打开延迟。默认源码暂未采用。
+1. 对 Linux 的首次窗口创建路径做隔离原型，复用原版已有的 make-again 与 pendingMain 逻辑。先验证首次显示、快速重复打开、关闭/重开、panel/main 切换和状态，再看整个进程树及首次打开延迟。后续采用了分别覆盖托盘启动和主窗口启动的改动。
 2. `related-view` 已在实际 WebKitGTK 合成窗口中验证。两种创建顺序下，两窗共享少约 30–33 MiB PSS。独立的消息管理器保留了各自的文档输入，但共享时面板渲染崩溃会连带主窗口失效。默认构建保留各自的渲染进程。[实验源码、过程与原始结果](checks/2026-12-03/webkit-related-view.md)。
 
 ## 首次创建原型的结果

@@ -1,0 +1,3537 @@
+{
+  "policy": {
+    "command": [
+      "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+      "test",
+      "-json",
+      "-p",
+      "4",
+      "-tags",
+      "nogui",
+      "-count",
+      "1",
+      "-timeout",
+      "45m",
+      "-run",
+      "^(TestLightStep|TestPanelOnFirstOpen|TestPanelAhead|TestMainOnFirstOpen)$",
+      "-overlay",
+      "/home/runner/work/_temp/lite-panel/overlay.json",
+      "./internal/gui"
+    ],
+    "exit_code": 0,
+    "bun": true,
+    "passed_tests": 4,
+    "skipped_tests": 0,
+    "passed_packages": 1,
+    "failed_packages": 0,
+    "failures": [],
+    "skipped": []
+  },
+  "main_first_timing": {
+    "scope": "tray activation to AX panel content, fresh profile, after Providers settled",
+    "first_panel_ax_content_ms": {
+      "control": {
+        "values": [
+          183.65969900003165,
+          185.91017699998247,
+          185.9984010000062
+        ],
+        "median": 185.91017699998247
+      },
+      "candidate": {
+        "values": [
+          688.1899339999791,
+          686.9196330000022,
+          692.0704170000249
+        ],
+        "median": 688.1899339999791
+      }
+    }
+  },
+  "cases": {
+    "default-tray": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 11714,
+              "born": 35694,
+              "cpu_s": 0.48,
+              "name": "candidate",
+              "rss_bytes": 278958080,
+              "pss_bytes": 199692288
+            },
+            {
+              "pid": 11854,
+              "born": 35718,
+              "cpu_s": 0.57,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249032704,
+              "pss_bytes": 171692032
+            },
+            {
+              "pid": 11853,
+              "born": 35718,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66879488,
+              "pss_bytes": 31899648
+            },
+            {
+              "pid": 11826,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2289664,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 11827,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 173056
+            },
+            {
+              "pid": 11828,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6639616,
+              "pss_bytes": 4657152
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 11714,
+              "born": 35694,
+              "cpu_s": 0.52,
+              "name": "candidate",
+              "rss_bytes": 296665088,
+              "pss_bytes": 212450304
+            },
+            {
+              "pid": 11854,
+              "born": 35718,
+              "cpu_s": 0.67,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255029248,
+              "pss_bytes": 177186816
+            },
+            {
+              "pid": 11853,
+              "born": 35718,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66879488,
+              "pss_bytes": 31817728
+            },
+            {
+              "pid": 11826,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2289664,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 11827,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 173056
+            },
+            {
+              "pid": 11828,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6639616,
+              "pss_bytes": 4657152
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 11714,
+              "born": 35694,
+              "cpu_s": 0.54,
+              "name": "candidate",
+              "rss_bytes": 296239104,
+              "pss_bytes": 212016128
+            },
+            {
+              "pid": 11854,
+              "born": 35718,
+              "cpu_s": 0.71,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255090688,
+              "pss_bytes": 177248256
+            },
+            {
+              "pid": 11853,
+              "born": 35718,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66879488,
+              "pss_bytes": 31815680
+            },
+            {
+              "pid": 11826,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2289664,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 11827,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 173056
+            },
+            {
+              "pid": 11828,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6639616,
+              "pss_bytes": 4657152
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 11714,
+              "born": 35694,
+              "cpu_s": 0.55,
+              "name": "candidate",
+              "rss_bytes": 295010304,
+              "pss_bytes": 210787328
+            },
+            {
+              "pid": 11854,
+              "born": 35718,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 253046784,
+              "pss_bytes": 175204352
+            },
+            {
+              "pid": 11853,
+              "born": 35718,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66879488,
+              "pss_bytes": 31815680
+            },
+            {
+              "pid": 11826,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2289664,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 11827,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 173056
+            },
+            {
+              "pid": 11828,
+              "born": 35712,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6639616,
+              "pss_bytes": 4657152
+            }
+          ]
+        }
+      ],
+      "times": {
+        "first_panel_ax_content_ms": 137.49284700003273
+      },
+      "passed": true,
+      "panel_case": "default-tray",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "direct-panel": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 12088,
+              "born": 36334,
+              "cpu_s": 0.49,
+              "name": "candidate",
+              "rss_bytes": 298799104,
+              "pss_bytes": 214638592
+            },
+            {
+              "pid": 12228,
+              "born": 36357,
+              "cpu_s": 0.61,
+              "name": "WebKitWebProces",
+              "rss_bytes": 271917056,
+              "pss_bytes": 193768448
+            },
+            {
+              "pid": 12227,
+              "born": 36357,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67252224,
+              "pss_bytes": 32291840
+            },
+            {
+              "pid": 12200,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2334720,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 12201,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 175104
+            },
+            {
+              "pid": 12202,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6696960,
+              "pss_bytes": 4674560
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 12088,
+              "born": 36334,
+              "cpu_s": 0.51,
+              "name": "candidate",
+              "rss_bytes": 295747584,
+              "pss_bytes": 211574784
+            },
+            {
+              "pid": 12228,
+              "born": 36357,
+              "cpu_s": 0.67,
+              "name": "WebKitWebProces",
+              "rss_bytes": 262258688,
+              "pss_bytes": 184110080
+            },
+            {
+              "pid": 12227,
+              "born": 36357,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67252224,
+              "pss_bytes": 32279552
+            },
+            {
+              "pid": 12200,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2334720,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 12201,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 175104
+            },
+            {
+              "pid": 12202,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6696960,
+              "pss_bytes": 4674560
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 12088,
+              "born": 36334,
+              "cpu_s": 0.53,
+              "name": "candidate",
+              "rss_bytes": 293994496,
+              "pss_bytes": 209821696
+            },
+            {
+              "pid": 12228,
+              "born": 36357,
+              "cpu_s": 0.72,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255709184,
+              "pss_bytes": 177560576
+            },
+            {
+              "pid": 12227,
+              "born": 36357,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67244032,
+              "pss_bytes": 32271360
+            },
+            {
+              "pid": 12200,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2334720,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 12201,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 175104
+            },
+            {
+              "pid": 12202,
+              "born": 36351,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6696960,
+              "pss_bytes": 4674560
+            }
+          ]
+        }
+      ],
+      "times": {
+        "direct_panel_from_process_start_ax_content_ms": 970.4254910000145
+      },
+      "passed": true,
+      "panel_case": "direct-panel",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "history-lightweight": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 13333,
+              "born": 38231,
+              "cpu_s": 0.67,
+              "name": "candidate",
+              "rss_bytes": 296751104,
+              "pss_bytes": 212212736
+            },
+            {
+              "pid": 13473,
+              "born": 38254,
+              "cpu_s": 1.51,
+              "name": "WebKitWebProces",
+              "rss_bytes": 304521216,
+              "pss_bytes": 225356800
+            },
+            {
+              "pid": 13472,
+              "born": 38254,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67010560,
+              "pss_bytes": 31888384
+            },
+            {
+              "pid": 13445,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2310144,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 13446,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 178176
+            },
+            {
+              "pid": 13447,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6680576,
+              "pss_bytes": 4659200
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 13333,
+              "born": 38231,
+              "cpu_s": 0.86,
+              "name": "candidate",
+              "rss_bytes": 306241536,
+              "pss_bytes": 211650560
+            },
+            {
+              "pid": 13623,
+              "born": 38920,
+              "cpu_s": 0.63,
+              "name": "WebKitWebProces",
+              "rss_bytes": 258564096,
+              "pss_bytes": 144246784
+            },
+            {
+              "pid": 13473,
+              "born": 38254,
+              "cpu_s": 1.64,
+              "name": "WebKitWebProces",
+              "rss_bytes": 304492544,
+              "pss_bytes": 193189888
+            },
+            {
+              "pid": 13472,
+              "born": 38254,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67096576,
+              "pss_bytes": 24604672
+            },
+            {
+              "pid": 13445,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2310144,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 13446,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 13447,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6680576,
+              "pss_bytes": 4658176
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 13333,
+              "born": 38231,
+              "cpu_s": 0.92,
+              "name": "candidate",
+              "rss_bytes": 301051904,
+              "pss_bytes": 206460928
+            },
+            {
+              "pid": 13623,
+              "born": 38920,
+              "cpu_s": 0.71,
+              "name": "WebKitWebProces",
+              "rss_bytes": 256331776,
+              "pss_bytes": 141981696
+            },
+            {
+              "pid": 13473,
+              "born": 38254,
+              "cpu_s": 1.78,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306581504,
+              "pss_bytes": 195246080
+            },
+            {
+              "pid": 13472,
+              "born": 38254,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67092480,
+              "pss_bytes": 24600576
+            },
+            {
+              "pid": 13445,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2310144,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 13446,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 13447,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6680576,
+              "pss_bytes": 4658176
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 13333,
+              "born": 38231,
+              "cpu_s": 0.96,
+              "name": "candidate",
+              "rss_bytes": 302166016,
+              "pss_bytes": 207575040
+            },
+            {
+              "pid": 13623,
+              "born": 38920,
+              "cpu_s": 0.76,
+              "name": "WebKitWebProces",
+              "rss_bytes": 252112896,
+              "pss_bytes": 137664512
+            },
+            {
+              "pid": 13473,
+              "born": 38254,
+              "cpu_s": 1.92,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305942528,
+              "pss_bytes": 194508800
+            },
+            {
+              "pid": 13472,
+              "born": 38254,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67084288,
+              "pss_bytes": 24592384
+            },
+            {
+              "pid": 13445,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2310144,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 13446,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 13447,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6680576,
+              "pss_bytes": 4658176
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 13333,
+              "born": 38231,
+              "cpu_s": 0.97,
+              "name": "candidate",
+              "rss_bytes": 301469696,
+              "pss_bytes": 206878720
+            },
+            {
+              "pid": 13623,
+              "born": 38920,
+              "cpu_s": 0.77,
+              "name": "WebKitWebProces",
+              "rss_bytes": 251359232,
+              "pss_bytes": 136910848
+            },
+            {
+              "pid": 13473,
+              "born": 38254,
+              "cpu_s": 2.0,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305930240,
+              "pss_bytes": 194496512
+            },
+            {
+              "pid": 13472,
+              "born": 38254,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67084288,
+              "pss_bytes": 24592384
+            },
+            {
+              "pid": 13445,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2310144,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 13446,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 13447,
+              "born": 38248,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6680576,
+              "pss_bytes": 4658176
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1171.7671190000374,
+        "first_panel_ax_content_ms": 709.4177139999829
+      },
+      "passed": true,
+      "panel_case": "history-lightweight",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "history-panel": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 12435,
+              "born": 36522,
+              "cpu_s": 0.85,
+              "name": "candidate",
+              "rss_bytes": 298921984,
+              "pss_bytes": 204566528
+            },
+            {
+              "pid": 12678,
+              "born": 36851,
+              "cpu_s": 0.56,
+              "name": "WebKitWebProces",
+              "rss_bytes": 245338112,
+              "pss_bytes": 131600384
+            },
+            {
+              "pid": 12575,
+              "born": 36545,
+              "cpu_s": 1.61,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305352704,
+              "pss_bytes": 194565120
+            },
+            {
+              "pid": 12574,
+              "born": 36545,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66785280,
+              "pss_bytes": 23950336
+            },
+            {
+              "pid": 12547,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2285568,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 12548,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 12549,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6631424,
+              "pss_bytes": 4628480
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 12435,
+              "born": 36522,
+              "cpu_s": 0.89,
+              "name": "candidate",
+              "rss_bytes": 301182976,
+              "pss_bytes": 206767104
+            },
+            {
+              "pid": 12678,
+              "born": 36851,
+              "cpu_s": 0.65,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250826752,
+              "pss_bytes": 136450048
+            },
+            {
+              "pid": 12575,
+              "born": 36545,
+              "cpu_s": 1.69,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305680384,
+              "pss_bytes": 194286592
+            },
+            {
+              "pid": 12574,
+              "born": 36545,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66785280,
+              "pss_bytes": 23944192
+            },
+            {
+              "pid": 12547,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2285568,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 12548,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 12549,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6631424,
+              "pss_bytes": 4628480
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 12435,
+              "born": 36522,
+              "cpu_s": 0.93,
+              "name": "candidate",
+              "rss_bytes": 300851200,
+              "pss_bytes": 206435328
+            },
+            {
+              "pid": 12678,
+              "born": 36851,
+              "cpu_s": 0.7,
+              "name": "WebKitWebProces",
+              "rss_bytes": 248410112,
+              "pss_bytes": 134000640
+            },
+            {
+              "pid": 12575,
+              "born": 36545,
+              "cpu_s": 1.82,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306266112,
+              "pss_bytes": 194839552
+            },
+            {
+              "pid": 12574,
+              "born": 36545,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66785280,
+              "pss_bytes": 23944192
+            },
+            {
+              "pid": 12547,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2285568,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 12548,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 12549,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6631424,
+              "pss_bytes": 4628480
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 12435,
+              "born": 36522,
+              "cpu_s": 0.97,
+              "name": "candidate",
+              "rss_bytes": 301879296,
+              "pss_bytes": 207463424
+            },
+            {
+              "pid": 12678,
+              "born": 36851,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249524224,
+              "pss_bytes": 135016448
+            },
+            {
+              "pid": 12575,
+              "born": 36545,
+              "cpu_s": 1.95,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306475008,
+              "pss_bytes": 194950144
+            },
+            {
+              "pid": 12574,
+              "born": 36545,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66785280,
+              "pss_bytes": 23944192
+            },
+            {
+              "pid": 12547,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2285568,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 12548,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 12549,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6631424,
+              "pss_bytes": 4628480
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 12435,
+              "born": 36522,
+              "cpu_s": 1.0,
+              "name": "candidate",
+              "rss_bytes": 302034944,
+              "pss_bytes": 207619072
+            },
+            {
+              "pid": 12678,
+              "born": 36851,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249360384,
+              "pss_bytes": 134852608
+            },
+            {
+              "pid": 12575,
+              "born": 36545,
+              "cpu_s": 2.05,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307073024,
+              "pss_bytes": 195548160
+            },
+            {
+              "pid": 12574,
+              "born": 36545,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66785280,
+              "pss_bytes": 23944192
+            },
+            {
+              "pid": 12547,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2285568,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 12548,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 12549,
+              "born": 36539,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6631424,
+              "pss_bytes": 4628480
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1150.072797000007,
+        "first_panel_ax_content_ms": 165.48861800004033
+      },
+      "passed": true,
+      "panel_case": "history-panel",
+      "renderers_before_panel": 2,
+      "observed_renderer_counts": [
+        1,
+        2
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "history-window-tray": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 12875,
+              "born": 37349,
+              "cpu_s": 0.67,
+              "name": "candidate",
+              "rss_bytes": 298930176,
+              "pss_bytes": 217711616
+            },
+            {
+              "pid": 13015,
+              "born": 37373,
+              "cpu_s": 1.53,
+              "name": "WebKitWebProces",
+              "rss_bytes": 300134400,
+              "pss_bytes": 216977408
+            },
+            {
+              "pid": 13014,
+              "born": 37373,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67395584,
+              "pss_bytes": 27350016
+            },
+            {
+              "pid": 12987,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2306048,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 12988,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 12989,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6586368,
+              "pss_bytes": 4596736
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 12875,
+              "born": 37349,
+              "cpu_s": 0.87,
+              "name": "candidate",
+              "rss_bytes": 306970624,
+              "pss_bytes": 216049664
+            },
+            {
+              "pid": 13188,
+              "born": 38042,
+              "cpu_s": 0.62,
+              "name": "WebKitWebProces",
+              "rss_bytes": 261754880,
+              "pss_bytes": 145358848
+            },
+            {
+              "pid": 13015,
+              "born": 37373,
+              "cpu_s": 1.64,
+              "name": "WebKitWebProces",
+              "rss_bytes": 300343296,
+              "pss_bytes": 183213056
+            },
+            {
+              "pid": 13014,
+              "born": 37373,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67481600,
+              "pss_bytes": 22656000
+            },
+            {
+              "pid": 12987,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2306048,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 12988,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 12989,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6586368,
+              "pss_bytes": 4594688
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 12875,
+              "born": 37349,
+              "cpu_s": 0.91,
+              "name": "candidate",
+              "rss_bytes": 303902720,
+              "pss_bytes": 212981760
+            },
+            {
+              "pid": 13188,
+              "born": 38042,
+              "cpu_s": 0.68,
+              "name": "WebKitWebProces",
+              "rss_bytes": 256278528,
+              "pss_bytes": 139882496
+            },
+            {
+              "pid": 13015,
+              "born": 37373,
+              "cpu_s": 1.78,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301424640,
+              "pss_bytes": 184294400
+            },
+            {
+              "pid": 13014,
+              "born": 37373,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67481600,
+              "pss_bytes": 22656000
+            },
+            {
+              "pid": 12987,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2306048,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 12988,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 12989,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6586368,
+              "pss_bytes": 4594688
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 12875,
+              "born": 37349,
+              "cpu_s": 0.95,
+              "name": "candidate",
+              "rss_bytes": 302780416,
+              "pss_bytes": 211859456
+            },
+            {
+              "pid": 13188,
+              "born": 38042,
+              "cpu_s": 0.73,
+              "name": "WebKitWebProces",
+              "rss_bytes": 251490304,
+              "pss_bytes": 135094272
+            },
+            {
+              "pid": 13015,
+              "born": 37373,
+              "cpu_s": 1.91,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301125632,
+              "pss_bytes": 183995392
+            },
+            {
+              "pid": 13014,
+              "born": 37373,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67473408,
+              "pss_bytes": 22647808
+            },
+            {
+              "pid": 12987,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2306048,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 12988,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 12989,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6586368,
+              "pss_bytes": 4594688
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 12875,
+              "born": 37349,
+              "cpu_s": 0.97,
+              "name": "candidate",
+              "rss_bytes": 303697920,
+              "pss_bytes": 212776960
+            },
+            {
+              "pid": 13188,
+              "born": 38042,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 251105280,
+              "pss_bytes": 134709248
+            },
+            {
+              "pid": 13015,
+              "born": 37373,
+              "cpu_s": 2.01,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301916160,
+              "pss_bytes": 184785920
+            },
+            {
+              "pid": 13014,
+              "born": 37373,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67473408,
+              "pss_bytes": 22647808
+            },
+            {
+              "pid": 12987,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2306048,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 12988,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 176128
+            },
+            {
+              "pid": 12989,
+              "born": 37367,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6586368,
+              "pss_bytes": 4594688
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1145.894176000013,
+        "first_panel_ax_content_ms": 767.4081139999771
+      },
+      "passed": true,
+      "panel_case": "history-window-tray",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-candidate-1": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 9481,
+              "born": 31373,
+              "cpu_s": 0.68,
+              "name": "candidate",
+              "rss_bytes": 297996288,
+              "pss_bytes": 212737024
+            },
+            {
+              "pid": 9621,
+              "born": 31398,
+              "cpu_s": 1.51,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305131520,
+              "pss_bytes": 224840704
+            },
+            {
+              "pid": 9620,
+              "born": 31397,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67145728,
+              "pss_bytes": 31600640
+            },
+            {
+              "pid": 9593,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 9594,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9595,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6615040,
+              "pss_bytes": 4632576
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 9481,
+              "born": 31373,
+              "cpu_s": 0.87,
+              "name": "candidate",
+              "rss_bytes": 311169024,
+              "pss_bytes": 215922688
+            },
+            {
+              "pid": 9770,
+              "born": 32058,
+              "cpu_s": 0.62,
+              "name": "WebKitWebProces",
+              "rss_bytes": 279740416,
+              "pss_bytes": 165261312
+            },
+            {
+              "pid": 9621,
+              "born": 31398,
+              "cpu_s": 1.64,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305225728,
+              "pss_bytes": 192615424
+            },
+            {
+              "pid": 9620,
+              "born": 31397,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24341504
+            },
+            {
+              "pid": 9593,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 9594,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9595,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6615040,
+              "pss_bytes": 4631552
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 9481,
+              "born": 31373,
+              "cpu_s": 0.91,
+              "name": "candidate",
+              "rss_bytes": 303869952,
+              "pss_bytes": 208623616
+            },
+            {
+              "pid": 9770,
+              "born": 32058,
+              "cpu_s": 0.68,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255139840,
+              "pss_bytes": 140627968
+            },
+            {
+              "pid": 9621,
+              "born": 31398,
+              "cpu_s": 1.78,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306503680,
+              "pss_bytes": 193860608
+            },
+            {
+              "pid": 9620,
+              "born": 31397,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24341504
+            },
+            {
+              "pid": 9593,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 9594,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9595,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6615040,
+              "pss_bytes": 4631552
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 9481,
+              "born": 31373,
+              "cpu_s": 0.96,
+              "name": "candidate",
+              "rss_bytes": 303464448,
+              "pss_bytes": 208218112
+            },
+            {
+              "pid": 9770,
+              "born": 32058,
+              "cpu_s": 0.73,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250552320,
+              "pss_bytes": 136040448
+            },
+            {
+              "pid": 9621,
+              "born": 31398,
+              "cpu_s": 1.92,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306388992,
+              "pss_bytes": 193745920
+            },
+            {
+              "pid": 9620,
+              "born": 31397,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67231744,
+              "pss_bytes": 24333312
+            },
+            {
+              "pid": 9593,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 9594,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9595,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6615040,
+              "pss_bytes": 4631552
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 9481,
+              "born": 31373,
+              "cpu_s": 0.98,
+              "name": "candidate",
+              "rss_bytes": 303910912,
+              "pss_bytes": 208664576
+            },
+            {
+              "pid": 9770,
+              "born": 32058,
+              "cpu_s": 0.74,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249917440,
+              "pss_bytes": 135405568
+            },
+            {
+              "pid": 9621,
+              "born": 31398,
+              "cpu_s": 2.01,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306974720,
+              "pss_bytes": 194331648
+            },
+            {
+              "pid": 9620,
+              "born": 31397,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67231744,
+              "pss_bytes": 24333312
+            },
+            {
+              "pid": 9593,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 9594,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9595,
+              "born": 31391,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6615040,
+              "pss_bytes": 4631552
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1151.62800600001,
+        "first_panel_ax_content_ms": 688.1899339999791
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-candidate-2": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 9912,
+              "born": 32246,
+              "cpu_s": 0.66,
+              "name": "candidate",
+              "rss_bytes": 298311680,
+              "pss_bytes": 213048320
+            },
+            {
+              "pid": 10053,
+              "born": 32269,
+              "cpu_s": 1.54,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307376128,
+              "pss_bytes": 227173376
+            },
+            {
+              "pid": 10052,
+              "born": 32269,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67301376,
+              "pss_bytes": 31655936
+            },
+            {
+              "pid": 10025,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 10026,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10027,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6668288,
+              "pss_bytes": 4649984
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 9912,
+              "born": 32246,
+              "cpu_s": 0.85,
+              "name": "candidate",
+              "rss_bytes": 310648832,
+              "pss_bytes": 215409664
+            },
+            {
+              "pid": 10194,
+              "born": 32932,
+              "cpu_s": 0.62,
+              "name": "WebKitWebProces",
+              "rss_bytes": 276754432,
+              "pss_bytes": 162245632
+            },
+            {
+              "pid": 10053,
+              "born": 32269,
+              "cpu_s": 1.66,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307699712,
+              "pss_bytes": 195210240
+            },
+            {
+              "pid": 10052,
+              "born": 32269,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67391488,
+              "pss_bytes": 24337408
+            },
+            {
+              "pid": 10025,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 10026,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10027,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6668288,
+              "pss_bytes": 4648960
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 9912,
+              "born": 32246,
+              "cpu_s": 0.9,
+              "name": "candidate",
+              "rss_bytes": 302735360,
+              "pss_bytes": 207496192
+            },
+            {
+              "pid": 10194,
+              "born": 32932,
+              "cpu_s": 0.69,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255700992,
+              "pss_bytes": 141159424
+            },
+            {
+              "pid": 10053,
+              "born": 32269,
+              "cpu_s": 1.8,
+              "name": "WebKitWebProces",
+              "rss_bytes": 308101120,
+              "pss_bytes": 195578880
+            },
+            {
+              "pid": 10052,
+              "born": 32269,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67391488,
+              "pss_bytes": 24337408
+            },
+            {
+              "pid": 10025,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 10026,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10027,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6668288,
+              "pss_bytes": 4648960
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 9912,
+              "born": 32246,
+              "cpu_s": 0.94,
+              "name": "candidate",
+              "rss_bytes": 301936640,
+              "pss_bytes": 206697472
+            },
+            {
+              "pid": 10194,
+              "born": 32932,
+              "cpu_s": 0.73,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250863616,
+              "pss_bytes": 136322048
+            },
+            {
+              "pid": 10053,
+              "born": 32269,
+              "cpu_s": 1.93,
+              "name": "WebKitWebProces",
+              "rss_bytes": 308224000,
+              "pss_bytes": 195701760
+            },
+            {
+              "pid": 10052,
+              "born": 32269,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67383296,
+              "pss_bytes": 24329216
+            },
+            {
+              "pid": 10025,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 10026,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10027,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6668288,
+              "pss_bytes": 4648960
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 9912,
+              "born": 32246,
+              "cpu_s": 0.96,
+              "name": "candidate",
+              "rss_bytes": 302067712,
+              "pss_bytes": 206828544
+            },
+            {
+              "pid": 10194,
+              "born": 32932,
+              "cpu_s": 0.74,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250478592,
+              "pss_bytes": 135937024
+            },
+            {
+              "pid": 10053,
+              "born": 32269,
+              "cpu_s": 2.02,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307941376,
+              "pss_bytes": 195419136
+            },
+            {
+              "pid": 10052,
+              "born": 32269,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67383296,
+              "pss_bytes": 24329216
+            },
+            {
+              "pid": 10025,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 195584
+            },
+            {
+              "pid": 10026,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10027,
+              "born": 32263,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6668288,
+              "pss_bytes": 4648960
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1104.8193360000482,
+        "first_panel_ax_content_ms": 686.9196330000022
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-candidate-3": {
+      "binary": "/home/runner/work/_temp/lite-panel/candidate",
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 11286,
+              "born": 34805,
+              "cpu_s": 0.69,
+              "name": "candidate",
+              "rss_bytes": 297803776,
+              "pss_bytes": 216486912
+            },
+            {
+              "pid": 11429,
+              "born": 34829,
+              "cpu_s": 1.67,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301883392,
+              "pss_bytes": 218469376
+            },
+            {
+              "pid": 11427,
+              "born": 34829,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66772992,
+              "pss_bytes": 26586112
+            },
+            {
+              "pid": 11401,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 200704
+            },
+            {
+              "pid": 11402,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 171008
+            },
+            {
+              "pid": 11403,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6569984,
+              "pss_bytes": 4563968
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 11286,
+              "born": 34805,
+              "cpu_s": 0.88,
+              "name": "candidate",
+              "rss_bytes": 306724864,
+              "pss_bytes": 215662592
+            },
+            {
+              "pid": 11560,
+              "born": 35505,
+              "cpu_s": 0.62,
+              "name": "WebKitWebProces",
+              "rss_bytes": 277729280,
+              "pss_bytes": 161472512
+            },
+            {
+              "pid": 11429,
+              "born": 34829,
+              "cpu_s": 1.8,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301969408,
+              "pss_bytes": 184588288
+            },
+            {
+              "pid": 11427,
+              "born": 34829,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66863104,
+              "pss_bytes": 22259712
+            },
+            {
+              "pid": 11401,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 199680
+            },
+            {
+              "pid": 11402,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 11403,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6569984,
+              "pss_bytes": 4562944
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 11286,
+              "born": 34805,
+              "cpu_s": 0.94,
+              "name": "candidate",
+              "rss_bytes": 302039040,
+              "pss_bytes": 210976768
+            },
+            {
+              "pid": 11560,
+              "born": 35505,
+              "cpu_s": 0.69,
+              "name": "WebKitWebProces",
+              "rss_bytes": 255877120,
+              "pss_bytes": 139587584
+            },
+            {
+              "pid": 11429,
+              "born": 34829,
+              "cpu_s": 1.93,
+              "name": "WebKitWebProces",
+              "rss_bytes": 303054848,
+              "pss_bytes": 185640960
+            },
+            {
+              "pid": 11427,
+              "born": 34829,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66863104,
+              "pss_bytes": 22259712
+            },
+            {
+              "pid": 11401,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 199680
+            },
+            {
+              "pid": 11402,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 11403,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6569984,
+              "pss_bytes": 4562944
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 11286,
+              "born": 34805,
+              "cpu_s": 0.97,
+              "name": "candidate",
+              "rss_bytes": 301215744,
+              "pss_bytes": 210153472
+            },
+            {
+              "pid": 11560,
+              "born": 35505,
+              "cpu_s": 0.74,
+              "name": "WebKitWebProces",
+              "rss_bytes": 251305984,
+              "pss_bytes": 135016448
+            },
+            {
+              "pid": 11429,
+              "born": 34829,
+              "cpu_s": 2.07,
+              "name": "WebKitWebProces",
+              "rss_bytes": 303030272,
+              "pss_bytes": 185616384
+            },
+            {
+              "pid": 11427,
+              "born": 34829,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66854912,
+              "pss_bytes": 22251520
+            },
+            {
+              "pid": 11401,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 199680
+            },
+            {
+              "pid": 11402,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 11403,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6569984,
+              "pss_bytes": 4562944
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 11286,
+              "born": 34805,
+              "cpu_s": 0.99,
+              "name": "candidate",
+              "rss_bytes": 301449216,
+              "pss_bytes": 210386944
+            },
+            {
+              "pid": 11560,
+              "born": 35505,
+              "cpu_s": 0.76,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250675200,
+              "pss_bytes": 134385664
+            },
+            {
+              "pid": 11429,
+              "born": 34829,
+              "cpu_s": 2.16,
+              "name": "WebKitWebProces",
+              "rss_bytes": 303706112,
+              "pss_bytes": 186292224
+            },
+            {
+              "pid": 11427,
+              "born": 34829,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66854912,
+              "pss_bytes": 22251520
+            },
+            {
+              "pid": 11401,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2347008,
+              "pss_bytes": 199680
+            },
+            {
+              "pid": 11402,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 11403,
+              "born": 34823,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6569984,
+              "pss_bytes": 4562944
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1140.6078999999636,
+        "first_panel_ax_content_ms": 692.0704170000249
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        1
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": true,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-control-1": {
+      "binary": "/home/runner/work/_temp/lite-panel/control",
+      "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 8994,
+              "born": 30531,
+              "cpu_s": 0.91,
+              "name": "control",
+              "rss_bytes": 297877504,
+              "pss_bytes": 204728320
+            },
+            {
+              "pid": 9154,
+              "born": 30561,
+              "cpu_s": 1.57,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305225728,
+              "pss_bytes": 195491840
+            },
+            {
+              "pid": 9134,
+              "born": 30556,
+              "cpu_s": 0.59,
+              "name": "WebKitWebProces",
+              "rss_bytes": 244584448,
+              "pss_bytes": 130913280
+            },
+            {
+              "pid": 9133,
+              "born": 30555,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24398848
+            },
+            {
+              "pid": 9106,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2297856,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 9107,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9108,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6426624,
+              "pss_bytes": 4419584
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 8994,
+              "born": 30531,
+              "cpu_s": 0.95,
+              "name": "control",
+              "rss_bytes": 300978176,
+              "pss_bytes": 207769600
+            },
+            {
+              "pid": 9154,
+              "born": 30561,
+              "cpu_s": 1.65,
+              "name": "WebKitWebProces",
+              "rss_bytes": 305430528,
+              "pss_bytes": 195090432
+            },
+            {
+              "pid": 9134,
+              "born": 30556,
+              "cpu_s": 0.69,
+              "name": "WebKitWebProces",
+              "rss_bytes": 250499072,
+              "pss_bytes": 136188928
+            },
+            {
+              "pid": 9133,
+              "born": 30555,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24393728
+            },
+            {
+              "pid": 9106,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2297856,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 9107,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9108,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6426624,
+              "pss_bytes": 4419584
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 8994,
+              "born": 30531,
+              "cpu_s": 1.0,
+              "name": "control",
+              "rss_bytes": 300752896,
+              "pss_bytes": 207544320
+            },
+            {
+              "pid": 9154,
+              "born": 30561,
+              "cpu_s": 1.79,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306098176,
+              "pss_bytes": 195627008
+            },
+            {
+              "pid": 9134,
+              "born": 30556,
+              "cpu_s": 0.76,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249733120,
+              "pss_bytes": 135291904
+            },
+            {
+              "pid": 9133,
+              "born": 30555,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24393728
+            },
+            {
+              "pid": 9106,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2297856,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 9107,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9108,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6426624,
+              "pss_bytes": 4419584
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 8994,
+              "born": 30531,
+              "cpu_s": 1.04,
+              "name": "control",
+              "rss_bytes": 300953600,
+              "pss_bytes": 207745024
+            },
+            {
+              "pid": 9154,
+              "born": 30561,
+              "cpu_s": 1.93,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306241536,
+              "pss_bytes": 194983936
+            },
+            {
+              "pid": 9134,
+              "born": 30556,
+              "cpu_s": 0.81,
+              "name": "WebKitWebProces",
+              "rss_bytes": 252514304,
+              "pss_bytes": 137286656
+            },
+            {
+              "pid": 9133,
+              "born": 30555,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24393728
+            },
+            {
+              "pid": 9106,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2297856,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 9107,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9108,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6426624,
+              "pss_bytes": 4419584
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 8994,
+              "born": 30531,
+              "cpu_s": 1.06,
+              "name": "control",
+              "rss_bytes": 301993984,
+              "pss_bytes": 208785408
+            },
+            {
+              "pid": 9154,
+              "born": 30561,
+              "cpu_s": 2.03,
+              "name": "WebKitWebProces",
+              "rss_bytes": 306921472,
+              "pss_bytes": 195663872
+            },
+            {
+              "pid": 9134,
+              "born": 30556,
+              "cpu_s": 0.82,
+              "name": "WebKitWebProces",
+              "rss_bytes": 252006400,
+              "pss_bytes": 136778752
+            },
+            {
+              "pid": 9133,
+              "born": 30555,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67239936,
+              "pss_bytes": 24393728
+            },
+            {
+              "pid": 9106,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2297856,
+              "pss_bytes": 196608
+            },
+            {
+              "pid": 9107,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 9108,
+              "born": 30549,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6426624,
+              "pss_bytes": 4419584
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1312.3943800000006,
+        "first_panel_ax_content_ms": 183.65969900003165
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 2,
+      "observed_renderer_counts": [
+        2
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": false,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-control-2": {
+      "binary": "/home/runner/work/_temp/lite-panel/control",
+      "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 10347,
+              "born": 33117,
+              "cpu_s": 0.89,
+              "name": "control",
+              "rss_bytes": 298192896,
+              "pss_bytes": 203357184
+            },
+            {
+              "pid": 10508,
+              "born": 33146,
+              "cpu_s": 1.54,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307425280,
+              "pss_bytes": 190091264
+            },
+            {
+              "pid": 10488,
+              "born": 33141,
+              "cpu_s": 0.58,
+              "name": "WebKitWebProces",
+              "rss_bytes": 248848384,
+              "pss_bytes": 133051392
+            },
+            {
+              "pid": 10487,
+              "born": 33141,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67006464,
+              "pss_bytes": 28898304
+            },
+            {
+              "pid": 10460,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 10461,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 10462,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6598656,
+              "pss_bytes": 4590592
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 10347,
+              "born": 33117,
+              "cpu_s": 0.93,
+              "name": "control",
+              "rss_bytes": 301211648,
+              "pss_bytes": 206315520
+            },
+            {
+              "pid": 10508,
+              "born": 33146,
+              "cpu_s": 1.62,
+              "name": "WebKitWebProces",
+              "rss_bytes": 307855360,
+              "pss_bytes": 189915136
+            },
+            {
+              "pid": 10488,
+              "born": 33141,
+              "cpu_s": 0.68,
+              "name": "WebKitWebProces",
+              "rss_bytes": 254693376,
+              "pss_bytes": 138257408
+            },
+            {
+              "pid": 10487,
+              "born": 33141,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67006464,
+              "pss_bytes": 28892160
+            },
+            {
+              "pid": 10460,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 10461,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 10462,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6598656,
+              "pss_bytes": 4590592
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 10347,
+              "born": 33117,
+              "cpu_s": 0.98,
+              "name": "control",
+              "rss_bytes": 300597248,
+              "pss_bytes": 205701120
+            },
+            {
+              "pid": 10508,
+              "born": 33146,
+              "cpu_s": 1.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 308215808,
+              "pss_bytes": 190242816
+            },
+            {
+              "pid": 10488,
+              "born": 33141,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 253202432,
+              "pss_bytes": 136733696
+            },
+            {
+              "pid": 10487,
+              "born": 33141,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67006464,
+              "pss_bytes": 28892160
+            },
+            {
+              "pid": 10460,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 10461,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 10462,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6598656,
+              "pss_bytes": 4590592
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 10347,
+              "born": 33117,
+              "cpu_s": 1.02,
+              "name": "control",
+              "rss_bytes": 300679168,
+              "pss_bytes": 205783040
+            },
+            {
+              "pid": 10508,
+              "born": 33146,
+              "cpu_s": 1.88,
+              "name": "WebKitWebProces",
+              "rss_bytes": 308400128,
+              "pss_bytes": 189542400
+            },
+            {
+              "pid": 10488,
+              "born": 33141,
+              "cpu_s": 0.81,
+              "name": "WebKitWebProces",
+              "rss_bytes": 257044480,
+              "pss_bytes": 139691008
+            },
+            {
+              "pid": 10487,
+              "born": 33141,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67006464,
+              "pss_bytes": 28892160
+            },
+            {
+              "pid": 10460,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 10461,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 10462,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6598656,
+              "pss_bytes": 4590592
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 10347,
+              "born": 33117,
+              "cpu_s": 1.03,
+              "name": "control",
+              "rss_bytes": 301547520,
+              "pss_bytes": 206651392
+            },
+            {
+              "pid": 10508,
+              "born": 33146,
+              "cpu_s": 1.98,
+              "name": "WebKitWebProces",
+              "rss_bytes": 308858880,
+              "pss_bytes": 190001152
+            },
+            {
+              "pid": 10488,
+              "born": 33141,
+              "cpu_s": 0.81,
+              "name": "WebKitWebProces",
+              "rss_bytes": 256716800,
+              "pss_bytes": 139363328
+            },
+            {
+              "pid": 10487,
+              "born": 33141,
+              "cpu_s": 0.02,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67006464,
+              "pss_bytes": 28892160
+            },
+            {
+              "pid": 10460,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2338816,
+              "pss_bytes": 194560
+            },
+            {
+              "pid": 10461,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 177152
+            },
+            {
+              "pid": 10462,
+              "born": 33135,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6598656,
+              "pss_bytes": 4590592
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1303.540752999993,
+        "first_panel_ax_content_ms": 185.91017699998247
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 2,
+      "observed_renderer_counts": [
+        2
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": false,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "main-first-control-3": {
+      "binary": "/home/runner/work/_temp/lite-panel/control",
+      "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 10807,
+              "born": 33961,
+              "cpu_s": 0.91,
+              "name": "control",
+              "rss_bytes": 297656320,
+              "pss_bytes": 205028352
+            },
+            {
+              "pid": 10969,
+              "born": 33990,
+              "cpu_s": 1.53,
+              "name": "WebKitWebProces",
+              "rss_bytes": 300888064,
+              "pss_bytes": 187493376
+            },
+            {
+              "pid": 10948,
+              "born": 33985,
+              "cpu_s": 0.59,
+              "name": "WebKitWebProces",
+              "rss_bytes": 245534720,
+              "pss_bytes": 133390336
+            },
+            {
+              "pid": 10947,
+              "born": 33985,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67407872,
+              "pss_bytes": 29465600
+            },
+            {
+              "pid": 10920,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2326528,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 10921,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10922,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6664192,
+              "pss_bytes": 4672512
+            }
+          ]
+        },
+        {
+          "name": "first-panel",
+          "processes": [
+            {
+              "pid": 10807,
+              "born": 33961,
+              "cpu_s": 0.94,
+              "name": "control",
+              "rss_bytes": 300699648,
+              "pss_bytes": 208006144
+            },
+            {
+              "pid": 10969,
+              "born": 33990,
+              "cpu_s": 1.6,
+              "name": "WebKitWebProces",
+              "rss_bytes": 301207552,
+              "pss_bytes": 187136000
+            },
+            {
+              "pid": 10948,
+              "born": 33985,
+              "cpu_s": 0.7,
+              "name": "WebKitWebProces",
+              "rss_bytes": 251383808,
+              "pss_bytes": 138505216
+            },
+            {
+              "pid": 10947,
+              "born": 33985,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67407872,
+              "pss_bytes": 29460480
+            },
+            {
+              "pid": 10920,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2326528,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 10921,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10922,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6664192,
+              "pss_bytes": 4672512
+            }
+          ]
+        },
+        {
+          "name": "panel-after-Escape",
+          "processes": [
+            {
+              "pid": 10807,
+              "born": 33961,
+              "cpu_s": 0.99,
+              "name": "control",
+              "rss_bytes": 299859968,
+              "pss_bytes": 207166464
+            },
+            {
+              "pid": 10969,
+              "born": 33990,
+              "cpu_s": 1.74,
+              "name": "WebKitWebProces",
+              "rss_bytes": 302231552,
+              "pss_bytes": 188127232
+            },
+            {
+              "pid": 10948,
+              "born": 33985,
+              "cpu_s": 0.75,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249290752,
+              "pss_bytes": 136379392
+            },
+            {
+              "pid": 10947,
+              "born": 33985,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67407872,
+              "pss_bytes": 29460480
+            },
+            {
+              "pid": 10920,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2326528,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 10921,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10922,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6664192,
+              "pss_bytes": 4672512
+            }
+          ]
+        },
+        {
+          "name": "panel-after-alt-F4",
+          "processes": [
+            {
+              "pid": 10807,
+              "born": 33961,
+              "cpu_s": 1.04,
+              "name": "control",
+              "rss_bytes": 299913216,
+              "pss_bytes": 207219712
+            },
+            {
+              "pid": 10969,
+              "born": 33990,
+              "cpu_s": 1.87,
+              "name": "WebKitWebProces",
+              "rss_bytes": 303104000,
+              "pss_bytes": 188999680
+            },
+            {
+              "pid": 10948,
+              "born": 33985,
+              "cpu_s": 0.8,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249622528,
+              "pss_bytes": 136711168
+            },
+            {
+              "pid": 10947,
+              "born": 33985,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67407872,
+              "pss_bytes": 29460480
+            },
+            {
+              "pid": 10920,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2326528,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 10921,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10922,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6664192,
+              "pss_bytes": 4672512
+            }
+          ]
+        },
+        {
+          "name": "retained-main-draft",
+          "processes": [
+            {
+              "pid": 10807,
+              "born": 33961,
+              "cpu_s": 1.06,
+              "name": "control",
+              "rss_bytes": 299950080,
+              "pss_bytes": 207257600
+            },
+            {
+              "pid": 10969,
+              "born": 33990,
+              "cpu_s": 1.97,
+              "name": "WebKitWebProces",
+              "rss_bytes": 302784512,
+              "pss_bytes": 188681216
+            },
+            {
+              "pid": 10948,
+              "born": 33985,
+              "cpu_s": 0.81,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249839616,
+              "pss_bytes": 136929280
+            },
+            {
+              "pid": 10947,
+              "born": 33985,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 67407872,
+              "pss_bytes": 29460480
+            },
+            {
+              "pid": 10920,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2326528,
+              "pss_bytes": 193536
+            },
+            {
+              "pid": 10921,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1519616,
+              "pss_bytes": 172032
+            },
+            {
+              "pid": 10922,
+              "born": 33979,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6664192,
+              "pss_bytes": 4672512
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 1290.1479779999931,
+        "first_panel_ax_content_ms": 185.9984010000062
+      },
+      "passed": true,
+      "panel_case": "main-first",
+      "renderers_before_panel": 2,
+      "observed_renderer_counts": [
+        2
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": false,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    },
+    "old-red": {
+      "binary": "/home/runner/work/_temp/lite-panel/control",
+      "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+      "python": "3.14.4",
+      "tool_sha256": "8459126be68898eff4e5f389722c59261a50144fc37da72052d6cadc4fea48c2",
+      "helper_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "lang": "en",
+      "hidden_seconds": 0,
+      "exercise_lightweight": false,
+      "expect_main_on_first_open": false,
+      "fixture": "empty synthetic profile; no real provider or plugin workload",
+      "timing_scope": "native AX content-ready with accessibility and process tracking; not pure first paint",
+      "checks": [
+        {
+          "name": "before-first-panel",
+          "processes": [
+            {
+              "pid": 8633,
+              "born": 29575,
+              "cpu_s": 0.93,
+              "name": "control",
+              "rss_bytes": 297259008,
+              "pss_bytes": 203585536
+            },
+            {
+              "pid": 8797,
+              "born": 29735,
+              "cpu_s": 0.6,
+              "name": "WebKitWebProces",
+              "rss_bytes": 249843712,
+              "pss_bytes": 140778496
+            },
+            {
+              "pid": 8777,
+              "born": 29698,
+              "cpu_s": 1.5,
+              "name": "WebKitWebProces",
+              "rss_bytes": 299622400,
+              "pss_bytes": 185539584
+            },
+            {
+              "pid": 8776,
+              "born": 29698,
+              "cpu_s": 0.03,
+              "name": "WebKitNetworkPr",
+              "rss_bytes": 66953216,
+              "pss_bytes": 24128512
+            },
+            {
+              "pid": 8749,
+              "born": 29648,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 2342912,
+              "pss_bytes": 197632
+            },
+            {
+              "pid": 8750,
+              "born": 29648,
+              "cpu_s": 0.0,
+              "name": "bwrap",
+              "rss_bytes": 1515520,
+              "pss_bytes": 169984
+            },
+            {
+              "pid": 8751,
+              "born": 29648,
+              "cpu_s": 0.0,
+              "name": "glycin-image-rs",
+              "rss_bytes": 6316032,
+              "pss_bytes": 4325376
+            }
+          ]
+        }
+      ],
+      "times": {
+        "main_from_process_start_ax_content_ms": 2995.6679189999704
+      },
+      "passed": false,
+      "error": "RendererCountMismatch: expected 1 before panel open, observed [2], current=2",
+      "panel_case": "main-first",
+      "renderers_before_panel": 1,
+      "observed_renderer_counts": [
+        2
+      ],
+      "observe_seconds": 5,
+      "expect_history_marker": false,
+      "panel_test_sha256": "8a31bf116201ebad11bc90cf568ed39023f411966fee4cb9ae5d61e1d0c25caf"
+    }
+  }
+}

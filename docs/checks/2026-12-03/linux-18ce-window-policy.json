@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "3",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestLightStep|TestMainOnFirstOpen|TestPanelOnFirstOpen|TestPanelAhead)$",
+    "./internal/gui"
+  ],
+  "exit_code": 0,
+  "bun": false,
+  "passed_tests": 4,
+  "skipped_tests": 0,
+  "passed_packages": 1,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

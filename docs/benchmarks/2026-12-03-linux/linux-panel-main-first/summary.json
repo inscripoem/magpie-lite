@@ -1,0 +1,78 @@
+{
+  "headless": {
+    "5": {
+      "control": {
+        "idle_pss_mib": 211.07,
+        "peak_load_pss_mib": 270.67,
+        "post_load_pss_mib": 214.61,
+        "load_cpu_s": 2.31,
+        "request_total_p95_ms": 1438.34,
+        "request_first_byte_p95_ms": 36.56
+      },
+      "candidate": {
+        "idle_pss_mib": 209.72,
+        "peak_load_pss_mib": 275.56,
+        "post_load_pss_mib": 242.68,
+        "load_cpu_s": 2.34,
+        "request_total_p95_ms": 1455.54,
+        "request_first_byte_p95_ms": 46.33
+      }
+    },
+    "30": {
+      "control": {
+        "idle_pss_mib": 211.41,
+        "peak_load_pss_mib": 425.54,
+        "post_load_pss_mib": 318.35,
+        "load_cpu_s": 13.68,
+        "request_total_p95_ms": 3985.67,
+        "request_first_byte_p95_ms": 1593.74
+      },
+      "candidate": {
+        "idle_pss_mib": 210.66,
+        "peak_load_pss_mib": 416.92,
+        "post_load_pss_mib": 242.81,
+        "load_cpu_s": 13.81,
+        "request_total_p95_ms": 3975.97,
+        "request_first_byte_p95_ms": 1601.94
+      }
+    }
+  },
+  "native-main": {
+    "5": {
+      "control": {
+        "idle_pss_mib": 583.62,
+        "peak_load_pss_mib": 650.63,
+        "post_load_pss_mib": 583.51,
+        "load_cpu_s": 2.5,
+        "request_total_p95_ms": 1467.92,
+        "request_first_byte_p95_ms": 40.72
+      },
+      "candidate": {
+        "idle_pss_mib": 496.68,
+        "peak_load_pss_mib": 560.2,
+        "post_load_pss_mib": 498.68,
+        "load_cpu_s": 2.38,
+        "request_total_p95_ms": 1443.2,
+        "request_first_byte_p95_ms": 28.8
+      }
+    },
+    "30": {
+      "control": {
+        "idle_pss_mib": 582.27,
+        "peak_load_pss_mib": 780.32,
+        "post_load_pss_mib": 681.33,
+        "load_cpu_s": 15.53,
+        "request_total_p95_ms": 4700.57,
+        "request_first_byte_p95_ms": 1658.41
+      },
+      "candidate": {
+        "idle_pss_mib": 495.13,
+        "peak_load_pss_mib": 653.87,
+        "post_load_pss_mib": 586.17,
+        "load_cpu_s": 15.52,
+        "request_total_p95_ms": 4546.71,
+        "request_first_byte_p95_ms": 1639.77
+      }
+    }
+  }
+}

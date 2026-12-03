@@ -1,0 +1,3998 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "profile": "native Linux with the Providers window visible and no panel requested + real upstream Bun plugin host",
+  "collected_at_utc": "2026-12-03T02:22:55.026701+00:00",
+  "no_stats_setting": false,
+  "telemetry_enabled": false,
+  "local_usage_settings": "upstream defaults, unchanged on both variants",
+  "post_load_idle_seconds": 10,
+  "limits": "RSS sums shared pages; PSS apportions them. CPU is sampled. Window-open latency is measured separately.",
+  "python": "3.14.4",
+  "comparison": "Lite control versus Linux panel deferral overlay, main visible without a panel request",
+  "runtimes": {
+    "upstream": {
+      "version": "1.4.2",
+      "launcher_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+    },
+    "lite": {
+      "version": "1.4.2",
+      "launcher_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+    }
+  },
+  "gomaxprocs": 4,
+  "cpu_affinity_count": 4,
+  "fixture_plugin_sha256": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+  "content_bytes_per_request": 4194304,
+  "pause_per_16k_ms": 5,
+  "binaries": {
+    "upstream": {
+      "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "bytes": 104492304
+    },
+    "lite": {
+      "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "bytes": 104496400
+    }
+  },
+  "runs": [
+    {
+      "variant": "upstream",
+      "trial": 1,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 370.499627000072,
+      "idle": {
+        "samples": 17,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 996376576,
+        "median_rss_bytes": 996376576,
+        "peak_pss_bytes": 621120512,
+        "median_pss_bytes": 621120512,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29925376,
+            "peak_pss_bytes": 29925376
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 287287296,
+            "peak_pss_bytes": 287287296
+          },
+          "bun": {
+            "median_pss_bytes": 78032896,
+            "peak_pss_bytes": 78032896
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 220939264,
+            "peak_pss_bytes": 220939264
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4568064,
+            "peak_pss_bytes": 4568064
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1057488896,
+        "median_rss_bytes": 1040936960.0,
+        "peak_pss_bytes": 682232832,
+        "median_pss_bytes": 665680896.0,
+        "sampled_cpu_s": 2.5,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29925376.0,
+            "peak_pss_bytes": 29925376
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 287287296.0,
+            "peak_pss_bytes": 287287296
+          },
+          "bun": {
+            "median_pss_bytes": 101691392.0,
+            "peak_pss_bytes": 111181824
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616.0,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 241841152.0,
+            "peak_pss_bytes": 252240896
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4568064.0,
+            "peak_pss_bytes": 4568064
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 31.666637000057563,
+          "total_ms": 1425.6503510000584
+        },
+        {
+          "first_byte_ms": 8.272597999962272,
+          "total_ms": 1425.9617049999633
+        },
+        {
+          "first_byte_ms": 8.306624000056217,
+          "total_ms": 1411.2003700000741
+        },
+        {
+          "first_byte_ms": 13.8092139999344,
+          "total_ms": 1411.299324999959
+        },
+        {
+          "first_byte_ms": 5.711076000011417,
+          "total_ms": 1411.245043000008
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 3,
+        "synthetic-alternate-key": 2
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 88,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1041068032,
+          "median_rss_bytes": 1010061312.0,
+          "peak_pss_bytes": 665811968,
+          "median_pss_bytes": 634481664.0,
+          "sampled_cpu_s": 0.050000000000000044,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 29929472.0,
+              "peak_pss_bytes": 29929472
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 261076992.0,
+              "peak_pss_bytes": 287287296
+            },
+            "bun": {
+              "median_pss_bytes": 101408768.0,
+              "peak_pss_bytes": 101933056
+            },
+            "bwrap": {
+              "median_pss_bytes": 367616.0,
+              "peak_pss_bytes": 367616
+            },
+            "gateway": {
+              "median_pss_bytes": 241251328.0,
+              "peak_pss_bytes": 242131968
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4568064.0,
+              "peak_pss_bytes": 4568064
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194309,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 1,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 388.54973000002246,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 719519744,
+        "median_rss_bytes": 719519744.0,
+        "peak_pss_bytes": 508640256,
+        "median_pss_bytes": 508640256.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 27691008.0,
+            "peak_pss_bytes": 27691008
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 177487872.0,
+            "peak_pss_bytes": 177487872
+          },
+          "bun": {
+            "median_pss_bytes": 72985600.0,
+            "peak_pss_bytes": 72985600
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616.0,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 225446912.0,
+            "peak_pss_bytes": 225446912
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4661248.0,
+            "peak_pss_bytes": 4661248
+          }
+        }
+      },
+      "load": {
+        "samples": 13,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 784744448,
+        "median_rss_bytes": 768741376,
+        "peak_pss_bytes": 573864960,
+        "median_pss_bytes": 557861888,
+        "sampled_cpu_s": 2.4999999999999996,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 27691008,
+            "peak_pss_bytes": 27691008
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 177487872,
+            "peak_pss_bytes": 177487872
+          },
+          "bun": {
+            "median_pss_bytes": 102333440,
+            "peak_pss_bytes": 106064896
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 245296128,
+            "peak_pss_bytes": 258788352
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4661248,
+            "peak_pss_bytes": 4661248
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 4.300355999930616,
+          "total_ms": 1409.939406000035
+        },
+        {
+          "first_byte_ms": 28.79707900001449,
+          "total_ms": 1431.073645999959
+        },
+        {
+          "first_byte_ms": 5.3591150000329435,
+          "total_ms": 1425.3483659999802
+        },
+        {
+          "first_byte_ms": 4.814151999994465,
+          "total_ms": 1436.8826520000084
+        },
+        {
+          "first_byte_ms": 13.364690000003066,
+          "total_ms": 1410.4989259999456
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 3,
+        "synthetic-alternate-key": 2
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 89,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 768716800,
+          "median_rss_bytes": 722493440,
+          "peak_pss_bytes": 557837312,
+          "median_pss_bytes": 511226880,
+          "sampled_cpu_s": 0.040000000000000646,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 27695104,
+              "peak_pss_bytes": 27695104
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 165093376,
+              "peak_pss_bytes": 177487872
+            },
+            "bun": {
+              "median_pss_bytes": 71361536,
+              "peak_pss_bytes": 102333440
+            },
+            "bwrap": {
+              "median_pss_bytes": 367616,
+              "peak_pss_bytes": 367616
+            },
+            "gateway": {
+              "median_pss_bytes": 244628480,
+              "peak_pss_bytes": 245361664
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4661248,
+              "peak_pss_bytes": 4661248
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "upstream",
+      "trial": 1,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 397.03320900002836,
+      "idle": {
+        "samples": 17,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 981258240,
+        "median_rss_bytes": 981258240,
+        "peak_pss_bytes": 610741248,
+        "median_pss_bytes": 610741248,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29849600,
+            "peak_pss_bytes": 29849600
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 287681536,
+            "peak_pss_bytes": 287681536
+          },
+          "bun": {
+            "median_pss_bytes": 70790144,
+            "peak_pss_bytes": 70790144
+          },
+          "bwrap": {
+            "median_pss_bytes": 370688,
+            "peak_pss_bytes": 370688
+          },
+          "gateway": {
+            "median_pss_bytes": 217331712,
+            "peak_pss_bytes": 217331712
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4717568,
+            "peak_pss_bytes": 4717568
+          }
+        }
+      },
+      "load": {
+        "samples": 36,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1186824192,
+        "median_rss_bytes": 1128863744.0,
+        "peak_pss_bytes": 816243712,
+        "median_pss_bytes": 758022144.0,
+        "sampled_cpu_s": 15.77,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29849600.0,
+            "peak_pss_bytes": 29853696
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 287681536.0,
+            "peak_pss_bytes": 287681536
+          },
+          "bun": {
+            "median_pss_bytes": 177013760.0,
+            "peak_pss_bytes": 224162816
+          },
+          "bwrap": {
+            "median_pss_bytes": 370688.0,
+            "peak_pss_bytes": 370688
+          },
+          "gateway": {
+            "median_pss_bytes": 266820608.0,
+            "peak_pss_bytes": 276606976
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4717568.0,
+            "peak_pss_bytes": 4717568
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1657.0772079999188,
+          "total_ms": 4681.866919999948
+        },
+        {
+          "first_byte_ms": 1409.2278019999185,
+          "total_ms": 4612.168881999992
+        },
+        {
+          "first_byte_ms": 1388.519245999987,
+          "total_ms": 4501.889849999998
+        },
+        {
+          "first_byte_ms": 1669.2583150000928,
+          "total_ms": 4584.193930000083
+        },
+        {
+          "first_byte_ms": 1658.4081849999848,
+          "total_ms": 4588.127616999941
+        },
+        {
+          "first_byte_ms": 30.217825000022458,
+          "total_ms": 2774.9871610000127
+        },
+        {
+          "first_byte_ms": 64.88716399996974,
+          "total_ms": 3109.6551099999488
+        },
+        {
+          "first_byte_ms": 1397.30914200004,
+          "total_ms": 4596.280234000005
+        },
+        {
+          "first_byte_ms": 1392.008677999911,
+          "total_ms": 4608.594982
+        },
+        {
+          "first_byte_ms": 55.91101599998183,
+          "total_ms": 3097.4292649999597
+        },
+        {
+          "first_byte_ms": 1177.094282999974,
+          "total_ms": 4449.351007000018
+        },
+        {
+          "first_byte_ms": 1192.8950330000134,
+          "total_ms": 4425.687210999968
+        },
+        {
+          "first_byte_ms": 54.00682100002996,
+          "total_ms": 3094.4905659999904
+        },
+        {
+          "first_byte_ms": 60.58953600006589,
+          "total_ms": 2994.863857000041
+        },
+        {
+          "first_byte_ms": 74.61172799992255,
+          "total_ms": 3070.917589999908
+        },
+        {
+          "first_byte_ms": 1158.068567999976,
+          "total_ms": 4386.057270999913
+        },
+        {
+          "first_byte_ms": 43.281812000032005,
+          "total_ms": 3098.023800000078
+        },
+        {
+          "first_byte_ms": 62.92704199995569,
+          "total_ms": 2995.0053730000263
+        },
+        {
+          "first_byte_ms": 1080.0059340000416,
+          "total_ms": 4325.502148000055
+        },
+        {
+          "first_byte_ms": 1392.5361179999527,
+          "total_ms": 4499.756869999942
+        },
+        {
+          "first_byte_ms": 1187.096094000026,
+          "total_ms": 4402.573813000004
+        },
+        {
+          "first_byte_ms": 107.61219099993014,
+          "total_ms": 3092.514446999985
+        },
+        {
+          "first_byte_ms": 16.21896699998615,
+          "total_ms": 2720.8980419999307
+        },
+        {
+          "first_byte_ms": 1156.0603180000726,
+          "total_ms": 4389.585203000024
+        },
+        {
+          "first_byte_ms": 1162.4791980000282,
+          "total_ms": 4401.393703000053
+        },
+        {
+          "first_byte_ms": 1376.448977999985,
+          "total_ms": 4529.610247999926
+        },
+        {
+          "first_byte_ms": 86.70706899999914,
+          "total_ms": 3109.793841999931
+        },
+        {
+          "first_byte_ms": 94.35220199998184,
+          "total_ms": 3107.8192049999416
+        },
+        {
+          "first_byte_ms": 47.3045370000591,
+          "total_ms": 2977.489234000018
+        },
+        {
+          "first_byte_ms": 1180.816789000005,
+          "total_ms": 4401.457112000003
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 88,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1089867776,
+          "median_rss_bytes": 1082050560.0,
+          "peak_pss_bytes": 718896128,
+          "median_pss_bytes": 711078912.0,
+          "sampled_cpu_s": 0.0500000000000016,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 29853696.0,
+              "peak_pss_bytes": 29853696
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 262446080.0,
+              "peak_pss_bytes": 270105600
+            },
+            "bun": {
+              "median_pss_bytes": 169300992.0,
+              "peak_pss_bytes": 170099712
+            },
+            "bwrap": {
+              "median_pss_bytes": 369664.0,
+              "peak_pss_bytes": 369664
+            },
+            "gateway": {
+              "median_pss_bytes": 244433920.0,
+              "peak_pss_bytes": 246797312
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4717568.0,
+              "peak_pss_bytes": 4717568
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 1,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 359.9256960000048,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 723722240,
+        "median_rss_bytes": 723722240.0,
+        "peak_pss_bytes": 521568256,
+        "median_pss_bytes": 521568256.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 31961088.0,
+            "peak_pss_bytes": 31961088
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 187411456.0,
+            "peak_pss_bytes": 187411456
+          },
+          "bun": {
+            "median_pss_bytes": 73825280.0,
+            "peak_pss_bytes": 73825280
+          },
+          "bwrap": {
+            "median_pss_bytes": 366592.0,
+            "peak_pss_bytes": 366592
+          },
+          "gateway": {
+            "median_pss_bytes": 223309824.0,
+            "peak_pss_bytes": 223309824
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4694016.0,
+            "peak_pss_bytes": 4694016
+          }
+        }
+      },
+      "load": {
+        "samples": 36,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 917647360,
+        "median_rss_bytes": 879697920.0,
+        "peak_pss_bytes": 715429888,
+        "median_pss_bytes": 677156864.0,
+        "sampled_cpu_s": 15.550000000000002,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 31961088.0,
+            "peak_pss_bytes": 31965184
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 187411456.0,
+            "peak_pss_bytes": 187411456
+          },
+          "bun": {
+            "median_pss_bytes": 179912704.0,
+            "peak_pss_bytes": 228459520
+          },
+          "bwrap": {
+            "median_pss_bytes": 366592.0,
+            "peak_pss_bytes": 366592
+          },
+          "gateway": {
+            "median_pss_bytes": 274440192.0,
+            "peak_pss_bytes": 283074560
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4694016.0,
+            "peak_pss_bytes": 4694016
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 80.36135100007868,
+          "total_ms": 2497.9669310000645
+        },
+        {
+          "first_byte_ms": 1630.5691929999284,
+          "total_ms": 4500.338079999892
+        },
+        {
+          "first_byte_ms": 90.19040599991968,
+          "total_ms": 2512.421613000015
+        },
+        {
+          "first_byte_ms": 1615.2443490000223,
+          "total_ms": 4497.015293000004
+        },
+        {
+          "first_byte_ms": 1476.900023999974,
+          "total_ms": 4446.605092000027
+        },
+        {
+          "first_byte_ms": 1629.6789250000074,
+          "total_ms": 4520.846387999995
+        },
+        {
+          "first_byte_ms": 43.29633199995442,
+          "total_ms": 2401.586830000042
+        },
+        {
+          "first_byte_ms": 1140.955171000087,
+          "total_ms": 4221.340551000026
+        },
+        {
+          "first_byte_ms": 1132.5219020000077,
+          "total_ms": 4369.282357999964
+        },
+        {
+          "first_byte_ms": 1139.7217140000748,
+          "total_ms": 4164.53114400008
+        },
+        {
+          "first_byte_ms": 1154.2970060000926,
+          "total_ms": 4219.461116000048
+        },
+        {
+          "first_byte_ms": 78.55900100003055,
+          "total_ms": 2417.4100769999995
+        },
+        {
+          "first_byte_ms": 1416.3562960000036,
+          "total_ms": 4463.180120000061
+        },
+        {
+          "first_byte_ms": 1425.8915460000026,
+          "total_ms": 4423.237922999988
+        },
+        {
+          "first_byte_ms": 1162.5805239999636,
+          "total_ms": 4197.874534999983
+        },
+        {
+          "first_byte_ms": 1634.0479120000282,
+          "total_ms": 4542.415173999984
+        },
+        {
+          "first_byte_ms": 1629.7479570000633,
+          "total_ms": 4646.830610000052
+        },
+        {
+          "first_byte_ms": 77.18272099998558,
+          "total_ms": 2468.9127830000643
+        },
+        {
+          "first_byte_ms": 1440.1489350000247,
+          "total_ms": 4482.485440999994
+        },
+        {
+          "first_byte_ms": 1453.984097999978,
+          "total_ms": 4530.587405999995
+        },
+        {
+          "first_byte_ms": 1153.9150500000233,
+          "total_ms": 4252.5364020000325
+        },
+        {
+          "first_byte_ms": 64.90501300004325,
+          "total_ms": 2510.128745999964
+        },
+        {
+          "first_byte_ms": 1140.5745699998988,
+          "total_ms": 4204.584601999954
+        },
+        {
+          "first_byte_ms": 34.51588699999775,
+          "total_ms": 2289.4154649999336
+        },
+        {
+          "first_byte_ms": 88.32033999999567,
+          "total_ms": 2522.4899229999664
+        },
+        {
+          "first_byte_ms": 1433.8301500000625,
+          "total_ms": 4562.553520000051
+        },
+        {
+          "first_byte_ms": 67.80199100001028,
+          "total_ms": 2473.497519000034
+        },
+        {
+          "first_byte_ms": 1630.8436360000087,
+          "total_ms": 4511.753561999967
+        },
+        {
+          "first_byte_ms": 37.19878799995513,
+          "total_ms": 2423.779483999965
+        },
+        {
+          "first_byte_ms": 18.366551999974945,
+          "total_ms": 1968.405569999959
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 90,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 825282560,
+          "median_rss_bytes": 817188864.0,
+          "peak_pss_bytes": 622741504,
+          "median_pss_bytes": 614647808.0,
+          "sampled_cpu_s": 0.039999999999999925,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 31965184.0,
+              "peak_pss_bytes": 31965184
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 174885888.0,
+              "peak_pss_bytes": 180317184
+            },
+            "bun": {
+              "median_pss_bytes": 155702272.0,
+              "peak_pss_bytes": 156845056
+            },
+            "bwrap": {
+              "median_pss_bytes": 366592.0,
+              "peak_pss_bytes": 366592
+            },
+            "gateway": {
+              "median_pss_bytes": 249536512.0,
+              "peak_pss_bytes": 249868288
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4694016.0,
+              "peak_pss_bytes": 4694016
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 2,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 371.6272830000662,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 726413312,
+        "median_rss_bytes": 726409216.0,
+        "peak_pss_bytes": 523815936,
+        "median_pss_bytes": 523811840.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32299008.0,
+            "peak_pss_bytes": 32299008
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 187694080.0,
+            "peak_pss_bytes": 187694080
+          },
+          "bun": {
+            "median_pss_bytes": 73866240.0,
+            "peak_pss_bytes": 73870336
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616.0,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 224910336.0,
+            "peak_pss_bytes": 224910336
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4674560.0,
+            "peak_pss_bytes": 4674560
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 795660288,
+        "median_rss_bytes": 781475840.0,
+        "peak_pss_bytes": 593062912,
+        "median_pss_bytes": 578878464.0,
+        "sampled_cpu_s": 2.35,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32299008.0,
+            "peak_pss_bytes": 32299008
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 187694080.0,
+            "peak_pss_bytes": 187694080
+          },
+          "bun": {
+            "median_pss_bytes": 98446336.0,
+            "peak_pss_bytes": 110193664
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616.0,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 255228928.0,
+            "peak_pss_bytes": 257833984
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4674560.0,
+            "peak_pss_bytes": 4674560
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 18.168821000017488,
+          "total_ms": 1417.3307300000033
+        },
+        {
+          "first_byte_ms": 5.319073000009666,
+          "total_ms": 1443.1975069999226
+        },
+        {
+          "first_byte_ms": 24.890045000006467,
+          "total_ms": 1427.581463000024
+        },
+        {
+          "first_byte_ms": 6.123833000060586,
+          "total_ms": 1417.340577999994
+        },
+        {
+          "first_byte_ms": 23.00696399993285,
+          "total_ms": 1427.9791010000054
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 2,
+        "synthetic-key": 3
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 90,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 775802880,
+          "median_rss_bytes": 738291712.0,
+          "peak_pss_bytes": 573205504,
+          "median_pss_bytes": 535318528.0,
+          "sampled_cpu_s": 0.039999999999999813,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 32303104.0,
+              "peak_pss_bytes": 32303104
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 175115264.0,
+              "peak_pss_bytes": 187694080
+            },
+            "bun": {
+              "median_pss_bytes": 74429440.0,
+              "peak_pss_bytes": 96640000
+            },
+            "bwrap": {
+              "median_pss_bytes": 367616.0,
+              "peak_pss_bytes": 367616
+            },
+            "gateway": {
+              "median_pss_bytes": 250902528.0,
+              "peak_pss_bytes": 251746304
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4674560.0,
+              "peak_pss_bytes": 4674560
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "upstream",
+      "trial": 2,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 401.8559710000318,
+      "idle": {
+        "samples": 17,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 977723392,
+        "median_rss_bytes": 977723392,
+        "peak_pss_bytes": 611974144,
+        "median_pss_bytes": 611974144,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 24606720,
+            "peak_pss_bytes": 24606720
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 292571136,
+            "peak_pss_bytes": 292571136
+          },
+          "bun": {
+            "median_pss_bytes": 72087552,
+            "peak_pss_bytes": 72087552
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 217889792,
+            "peak_pss_bytes": 217889792
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4451328,
+            "peak_pss_bytes": 4451328
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1042128896,
+        "median_rss_bytes": 1017321472.0,
+        "peak_pss_bytes": 676379648,
+        "median_pss_bytes": 651572224.0,
+        "sampled_cpu_s": 2.58,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 24606720.0,
+            "peak_pss_bytes": 24606720
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 292571136.0,
+            "peak_pss_bytes": 292571136
+          },
+          "bun": {
+            "median_pss_bytes": 82544640.0,
+            "peak_pss_bytes": 104536064
+          },
+          "bwrap": {
+            "median_pss_bytes": 367616.0,
+            "peak_pss_bytes": 367616
+          },
+          "gateway": {
+            "median_pss_bytes": 247712768.0,
+            "peak_pss_bytes": 251390976
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4451328.0,
+            "peak_pss_bytes": 4451328
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 6.317526999964684,
+          "total_ms": 1429.237607999994
+        },
+        {
+          "first_byte_ms": 18.308374000071126,
+          "total_ms": 1433.6124190000419
+        },
+        {
+          "first_byte_ms": 24.1829220000227,
+          "total_ms": 1429.317613999956
+        },
+        {
+          "first_byte_ms": 6.2392290000161665,
+          "total_ms": 1422.709106999946
+        },
+        {
+          "first_byte_ms": 27.598222000051464,
+          "total_ms": 1445.0790719999986
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 2,
+        "synthetic-key": 3
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 88,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1006317568,
+          "median_rss_bytes": 978051072.0,
+          "peak_pss_bytes": 640568320,
+          "median_pss_bytes": 611853824.0,
+          "sampled_cpu_s": 0.06000000000000072,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 24611840.0,
+              "peak_pss_bytes": 24611840
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 267181056.0,
+              "peak_pss_bytes": 292571136
+            },
+            "bun": {
+              "median_pss_bytes": 70727680.0,
+              "peak_pss_bytes": 70791168
+            },
+            "bwrap": {
+              "median_pss_bytes": 366592.0,
+              "peak_pss_bytes": 367616
+            },
+            "gateway": {
+              "median_pss_bytes": 246994944.0,
+              "peak_pss_bytes": 247843840
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4450304.0,
+              "peak_pss_bytes": 4451328
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 2,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 382.0524850000311,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 720785408,
+        "median_rss_bytes": 720785408.0,
+        "peak_pss_bytes": 510016512,
+        "median_pss_bytes": 510016512.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 27486208.0,
+            "peak_pss_bytes": 27486208
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 177234944.0,
+            "peak_pss_bytes": 177234944
+          },
+          "bun": {
+            "median_pss_bytes": 72996864.0,
+            "peak_pss_bytes": 72996864
+          },
+          "bwrap": {
+            "median_pss_bytes": 365568.0,
+            "peak_pss_bytes": 365568
+          },
+          "gateway": {
+            "median_pss_bytes": 227374080.0,
+            "peak_pss_bytes": 227374080
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4558848.0,
+            "peak_pss_bytes": 4558848
+          }
+        }
+      },
+      "load": {
+        "samples": 37,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 896790528,
+        "median_rss_bytes": 857042944,
+        "peak_pss_bytes": 685634560,
+        "median_pss_bytes": 646228992,
+        "sampled_cpu_s": 15.52,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 27486208,
+            "peak_pss_bytes": 27490304
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 177234944,
+            "peak_pss_bytes": 177234944
+          },
+          "bun": {
+            "median_pss_bytes": 177647616,
+            "peak_pss_bytes": 215973888
+          },
+          "bwrap": {
+            "median_pss_bytes": 365568,
+            "peak_pss_bytes": 365568
+          },
+          "gateway": {
+            "median_pss_bytes": 275649536,
+            "peak_pss_bytes": 281510912
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4558848,
+            "peak_pss_bytes": 4558848
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1146.942813999999,
+          "total_ms": 4184.601463000035
+        },
+        {
+          "first_byte_ms": 1634.151435999911,
+          "total_ms": 4546.713941999997
+        },
+        {
+          "first_byte_ms": 108.97509599999466,
+          "total_ms": 2588.3126249999577
+        },
+        {
+          "first_byte_ms": 1147.5853900000175,
+          "total_ms": 4182.852421000007
+        },
+        {
+          "first_byte_ms": 1138.6277940000582,
+          "total_ms": 4215.460005000068
+        },
+        {
+          "first_byte_ms": 1617.4482930000522,
+          "total_ms": 4459.020134999946
+        },
+        {
+          "first_byte_ms": 1121.2192479999885,
+          "total_ms": 4198.785353999938
+        },
+        {
+          "first_byte_ms": 1165.0911059999771,
+          "total_ms": 4206.03100400001
+        },
+        {
+          "first_byte_ms": 67.29299899996022,
+          "total_ms": 2460.362046
+        },
+        {
+          "first_byte_ms": 47.394965999956185,
+          "total_ms": 2485.5585169999586
+        },
+        {
+          "first_byte_ms": 34.99042999999347,
+          "total_ms": 2039.1939070000262
+        },
+        {
+          "first_byte_ms": 1360.6906600000457,
+          "total_ms": 4420.193502000075
+        },
+        {
+          "first_byte_ms": 94.46563199992397,
+          "total_ms": 2534.124234999922
+        },
+        {
+          "first_byte_ms": 57.12197100001504,
+          "total_ms": 2458.705968000004
+        },
+        {
+          "first_byte_ms": 1380.5821160000278,
+          "total_ms": 4536.217346000058
+        },
+        {
+          "first_byte_ms": 1132.95275400003,
+          "total_ms": 4203.560633000052
+        },
+        {
+          "first_byte_ms": 1154.2906070000072,
+          "total_ms": 4362.359763999962
+        },
+        {
+          "first_byte_ms": 97.7100470000778,
+          "total_ms": 2554.088235999984
+        },
+        {
+          "first_byte_ms": 1634.1942490000747,
+          "total_ms": 4534.871722000048
+        },
+        {
+          "first_byte_ms": 1616.8343929999764,
+          "total_ms": 4618.712027000015
+        },
+        {
+          "first_byte_ms": 82.64406499995403,
+          "total_ms": 2468.4506449999617
+        },
+        {
+          "first_byte_ms": 1369.7408470000028,
+          "total_ms": 4433.5737289999315
+        },
+        {
+          "first_byte_ms": 1375.2125799999249,
+          "total_ms": 4464.626215999942
+        },
+        {
+          "first_byte_ms": 27.81332699998984,
+          "total_ms": 1921.5113250000968
+        },
+        {
+          "first_byte_ms": 1619.1275599999244,
+          "total_ms": 4433.016051999971
+        },
+        {
+          "first_byte_ms": 1358.953251999992,
+          "total_ms": 4515.401711999971
+        },
+        {
+          "first_byte_ms": 46.628326000018205,
+          "total_ms": 2559.5934670000133
+        },
+        {
+          "first_byte_ms": 1617.733467999983,
+          "total_ms": 4544.441448000043
+        },
+        {
+          "first_byte_ms": 91.81513900000482,
+          "total_ms": 2586.7466560000594
+        },
+        {
+          "first_byte_ms": 1374.495235999916,
+          "total_ms": 4493.179854999994
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 89,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 838152192,
+          "median_rss_bytes": 831754240,
+          "peak_pss_bytes": 626996224,
+          "median_pss_bytes": 620598272,
+          "sampled_cpu_s": 0.04000000000000159,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 27490304,
+              "peak_pss_bytes": 27490304
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 164570112,
+              "peak_pss_bytes": 168653824
+            },
+            "bun": {
+              "median_pss_bytes": 169693184,
+              "peak_pss_bytes": 170356736
+            },
+            "bwrap": {
+              "median_pss_bytes": 365568,
+              "peak_pss_bytes": 365568
+            },
+            "gateway": {
+              "median_pss_bytes": 256013312,
+              "peak_pss_bytes": 256242688
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4558848,
+              "peak_pss_bytes": 4558848
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "upstream",
+      "trial": 2,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 413.1900319999886,
+      "idle": {
+        "samples": 18,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 979152896,
+        "median_rss_bytes": 979144704.0,
+        "peak_pss_bytes": 608420864,
+        "median_pss_bytes": 608412672.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29584384.0,
+            "peak_pss_bytes": 29584384
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 286887936.0,
+            "peak_pss_bytes": 286887936
+          },
+          "bun": {
+            "median_pss_bytes": 70489088.0,
+            "peak_pss_bytes": 70497280
+          },
+          "bwrap": {
+            "median_pss_bytes": 370688.0,
+            "peak_pss_bytes": 370688
+          },
+          "gateway": {
+            "median_pss_bytes": 216425472.0,
+            "peak_pss_bytes": 216425472
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4655104.0,
+            "peak_pss_bytes": 4655104
+          }
+        }
+      },
+      "load": {
+        "samples": 36,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1189019648,
+        "median_rss_bytes": 1129826304.0,
+        "peak_pss_bytes": 818224128,
+        "median_pss_bytes": 758769664.0,
+        "sampled_cpu_s": 15.23,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29584384.0,
+            "peak_pss_bytes": 29588480
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 286875648.0,
+            "peak_pss_bytes": 286887936
+          },
+          "bun": {
+            "median_pss_bytes": 184896000.0,
+            "peak_pss_bytes": 230427648
+          },
+          "bwrap": {
+            "median_pss_bytes": 370688.0,
+            "peak_pss_bytes": 370688
+          },
+          "gateway": {
+            "median_pss_bytes": 265801728.0,
+            "peak_pss_bytes": 275706880
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4655104.0,
+            "peak_pss_bytes": 4655104
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 35.598850999917886,
+          "total_ms": 2787.8429830000186
+        },
+        {
+          "first_byte_ms": 1130.028474000028,
+          "total_ms": 4242.460570000048
+        },
+        {
+          "first_byte_ms": 147.6350770000181,
+          "total_ms": 2935.1149560000067
+        },
+        {
+          "first_byte_ms": 2206.7523839999694,
+          "total_ms": 4700.566928999933
+        },
+        {
+          "first_byte_ms": 63.45083999997314,
+          "total_ms": 2855.7122689999233
+        },
+        {
+          "first_byte_ms": 94.92589800004225,
+          "total_ms": 2975.879309999982
+        },
+        {
+          "first_byte_ms": 8.377575000054094,
+          "total_ms": 2461.6888380001
+        },
+        {
+          "first_byte_ms": 81.00911199994698,
+          "total_ms": 2992.5833269999202
+        },
+        {
+          "first_byte_ms": 54.00923799993507,
+          "total_ms": 2957.642580999959
+        },
+        {
+          "first_byte_ms": 1363.7565180000593,
+          "total_ms": 4386.523940000075
+        },
+        {
+          "first_byte_ms": 1141.8871660000605,
+          "total_ms": 4240.94203300001
+        },
+        {
+          "first_byte_ms": 107.43468099997244,
+          "total_ms": 3017.0079969999506
+        },
+        {
+          "first_byte_ms": 76.21559599999728,
+          "total_ms": 2809.344431999989
+        },
+        {
+          "first_byte_ms": 109.74959500003933,
+          "total_ms": 3002.000004000024
+        },
+        {
+          "first_byte_ms": 1347.24750700002,
+          "total_ms": 4439.496419999955
+        },
+        {
+          "first_byte_ms": 123.88712699998905,
+          "total_ms": 2991.8822890000456
+        },
+        {
+          "first_byte_ms": 1638.8214209999887,
+          "total_ms": 4527.0657620000065
+        },
+        {
+          "first_byte_ms": 1147.8389600000583,
+          "total_ms": 4295.565119999992
+        },
+        {
+          "first_byte_ms": 1115.6428509999614,
+          "total_ms": 4257.242935999898
+        },
+        {
+          "first_byte_ms": 1364.9242180000556,
+          "total_ms": 4419.839421000006
+        },
+        {
+          "first_byte_ms": 1144.6915020000006,
+          "total_ms": 4256.4545769999995
+        },
+        {
+          "first_byte_ms": 1582.8937410000208,
+          "total_ms": 4516.2517919999345
+        },
+        {
+          "first_byte_ms": 88.70749799996247,
+          "total_ms": 2995.0836499999696
+        },
+        {
+          "first_byte_ms": 1127.8226770000401,
+          "total_ms": 4313.708517999999
+        },
+        {
+          "first_byte_ms": 2278.221493999922,
+          "total_ms": 4666.4355859999205
+        },
+        {
+          "first_byte_ms": 29.456413999923825,
+          "total_ms": 2698.013365999941
+        },
+        {
+          "first_byte_ms": 1375.1106170000185,
+          "total_ms": 4382.945702000029
+        },
+        {
+          "first_byte_ms": 1335.321864999969,
+          "total_ms": 4469.466810999961
+        },
+        {
+          "first_byte_ms": 1347.849182999994,
+          "total_ms": 4444.318378000048
+        },
+        {
+          "first_byte_ms": 2203.2925649999697,
+          "total_ms": 4722.750153999982
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 88,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1103687680,
+          "median_rss_bytes": 1091092480.0,
+          "peak_pss_bytes": 732502016,
+          "median_pss_bytes": 719906816.0,
+          "sampled_cpu_s": 0.08000000000000163,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 29588480.0,
+              "peak_pss_bytes": 29588480
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 262207488.0,
+              "peak_pss_bytes": 269944832
+            },
+            "bun": {
+              "median_pss_bytes": 176596992.0,
+              "peak_pss_bytes": 176924672
+            },
+            "bwrap": {
+              "median_pss_bytes": 369664.0,
+              "peak_pss_bytes": 369664
+            },
+            "gateway": {
+              "median_pss_bytes": 251305984.0,
+              "peak_pss_bytes": 251346944
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4655104.0,
+              "peak_pss_bytes": 4655104
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "upstream",
+      "trial": 3,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 394.6378239999149,
+      "idle": {
+        "samples": 18,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 973045760,
+        "median_rss_bytes": 973045760.0,
+        "peak_pss_bytes": 607132672,
+        "median_pss_bytes": 607132672.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 24783872.0,
+            "peak_pss_bytes": 24783872
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 292339712.0,
+            "peak_pss_bytes": 292339712
+          },
+          "bun": {
+            "median_pss_bytes": 67210240.0,
+            "peak_pss_bytes": 67210240
+          },
+          "bwrap": {
+            "median_pss_bytes": 364544.0,
+            "peak_pss_bytes": 364544
+          },
+          "gateway": {
+            "median_pss_bytes": 217655296.0,
+            "peak_pss_bytes": 217655296
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4779008.0,
+            "peak_pss_bytes": 4779008
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1050062848,
+        "median_rss_bytes": 1023008768.0,
+        "peak_pss_bytes": 684149760,
+        "median_pss_bytes": 657095680.0,
+        "sampled_cpu_s": 2.32,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 24783872.0,
+            "peak_pss_bytes": 24783872
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 292339712.0,
+            "peak_pss_bytes": 292339712
+          },
+          "bun": {
+            "median_pss_bytes": 93957120.0,
+            "peak_pss_bytes": 111275008
+          },
+          "bwrap": {
+            "median_pss_bytes": 364544.0,
+            "peak_pss_bytes": 364544
+          },
+          "gateway": {
+            "median_pss_bytes": 240871424.0,
+            "peak_pss_bytes": 250607616
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4779008.0,
+            "peak_pss_bytes": 4779008
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 20.85014199997204,
+          "total_ms": 1431.4403439999523
+        },
+        {
+          "first_byte_ms": 40.72133399995437,
+          "total_ms": 1467.919916000028
+        },
+        {
+          "first_byte_ms": 13.566577000005964,
+          "total_ms": 1431.6675299999133
+        },
+        {
+          "first_byte_ms": 6.16775800006053,
+          "total_ms": 1432.6736630000596
+        },
+        {
+          "first_byte_ms": 5.3078619999951115,
+          "total_ms": 1426.3381949999712
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 3,
+        "synthetic-alternate-key": 2
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 89,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1018343424,
+          "median_rss_bytes": 969568256,
+          "peak_pss_bytes": 652430336,
+          "median_pss_bytes": 603265024,
+          "sampled_cpu_s": 0.060000000000000664,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 24787968,
+              "peak_pss_bytes": 24787968
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 267659264,
+              "peak_pss_bytes": 292339712
+            },
+            "bun": {
+              "median_pss_bytes": 69475328,
+              "peak_pss_bytes": 92900352
+            },
+            "bwrap": {
+              "median_pss_bytes": 363520,
+              "peak_pss_bytes": 364544
+            },
+            "gateway": {
+              "median_pss_bytes": 236610560,
+              "peak_pss_bytes": 237262848
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4777984,
+              "peak_pss_bytes": 4779008
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 3,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 400.48480500001915,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 723189760,
+        "median_rss_bytes": 723185664.0,
+        "peak_pss_bytes": 520814592,
+        "median_pss_bytes": 520810496.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32355328.0,
+            "peak_pss_bytes": 32355328
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 186561536.0,
+            "peak_pss_bytes": 186561536
+          },
+          "bun": {
+            "median_pss_bytes": 72056832.0,
+            "peak_pss_bytes": 72060928
+          },
+          "bwrap": {
+            "median_pss_bytes": 374784.0,
+            "peak_pss_bytes": 374784
+          },
+          "gateway": {
+            "median_pss_bytes": 224816128.0,
+            "peak_pss_bytes": 224816128
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4645888.0,
+            "peak_pss_bytes": 4645888
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 789790720,
+        "median_rss_bytes": 770637824.0,
+        "peak_pss_bytes": 587415552,
+        "median_pss_bytes": 568262656.0,
+        "sampled_cpu_s": 2.3799999999999994,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32355328.0,
+            "peak_pss_bytes": 32355328
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 186561536.0,
+            "peak_pss_bytes": 186561536
+          },
+          "bun": {
+            "median_pss_bytes": 100720640.0,
+            "peak_pss_bytes": 106500096
+          },
+          "bwrap": {
+            "median_pss_bytes": 374784.0,
+            "peak_pss_bytes": 374784
+          },
+          "gateway": {
+            "median_pss_bytes": 246537216.0,
+            "peak_pss_bytes": 258001920
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4645888.0,
+            "peak_pss_bytes": 4645888
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 25.775179999982356,
+          "total_ms": 1428.1600049999952
+        },
+        {
+          "first_byte_ms": 5.810105999898951,
+          "total_ms": 1434.3183799999224
+        },
+        {
+          "first_byte_ms": 7.723085000066021,
+          "total_ms": 1418.0603690000453
+        },
+        {
+          "first_byte_ms": 8.59754200007501,
+          "total_ms": 1422.8684419999809
+        },
+        {
+          "first_byte_ms": 17.235097000025235,
+          "total_ms": 1412.9569540000375
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 2,
+        "synthetic-key": 3
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 90,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 770637824,
+          "median_rss_bytes": 725663744.0,
+          "peak_pss_bytes": 568262656,
+          "median_pss_bytes": 522901504.0,
+          "sampled_cpu_s": 0.040000000000000646,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 32359424.0,
+              "peak_pss_bytes": 32359424
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 173884416.0,
+              "peak_pss_bytes": 186561536
+            },
+            "bun": {
+              "median_pss_bytes": 71047168.0,
+              "peak_pss_bytes": 100720640
+            },
+            "bwrap": {
+              "median_pss_bytes": 374784.0,
+              "peak_pss_bytes": 374784
+            },
+            "gateway": {
+              "median_pss_bytes": 242981888.0,
+              "peak_pss_bytes": 243833856
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4645888.0,
+              "peak_pss_bytes": 4645888
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "upstream",
+      "trial": 3,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 383.41028299998925,
+      "idle": {
+        "samples": 18,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 980123648,
+        "median_rss_bytes": 980123648.0,
+        "peak_pss_bytes": 610555904,
+        "median_pss_bytes": 610555904.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29797376.0,
+            "peak_pss_bytes": 29797376
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 287741952.0,
+            "peak_pss_bytes": 287741952
+          },
+          "bun": {
+            "median_pss_bytes": 71493632.0,
+            "peak_pss_bytes": 71493632
+          },
+          "bwrap": {
+            "median_pss_bytes": 364544.0,
+            "peak_pss_bytes": 364544
+          },
+          "gateway": {
+            "median_pss_bytes": 216656896.0,
+            "peak_pss_bytes": 216656896
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4501504.0,
+            "peak_pss_bytes": 4501504
+          }
+        }
+      },
+      "load": {
+        "samples": 36,
+        "max_processes": 8,
+        "webkit_web_process_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "peak_rss_bytes": 1223340032,
+        "median_rss_bytes": 1137743872.0,
+        "peak_pss_bytes": 853708800,
+        "median_pss_bytes": 767820288.0,
+        "sampled_cpu_s": 15.53,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 29797376.0,
+            "peak_pss_bytes": 29801472
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 286943232.0,
+            "peak_pss_bytes": 287741952
+          },
+          "bun": {
+            "median_pss_bytes": 196091904.0,
+            "peak_pss_bytes": 265920512
+          },
+          "bwrap": {
+            "median_pss_bytes": 364544.0,
+            "peak_pss_bytes": 364544
+          },
+          "gateway": {
+            "median_pss_bytes": 273746944.0,
+            "peak_pss_bytes": 275921920
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4501504.0,
+            "peak_pss_bytes": 4501504
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 157.22825000000284,
+          "total_ms": 4170.899039000005
+        },
+        {
+          "first_byte_ms": 85.8224070000233,
+          "total_ms": 4103.678306999996
+        },
+        {
+          "first_byte_ms": 29.209839000031934,
+          "total_ms": 4077.1173699999963
+        },
+        {
+          "first_byte_ms": 171.81997700004104,
+          "total_ms": 4136.109278000049
+        },
+        {
+          "first_byte_ms": 111.99957300004826,
+          "total_ms": 4152.967773
+        },
+        {
+          "first_byte_ms": 1168.7153689999832,
+          "total_ms": 4645.272098000078
+        },
+        {
+          "first_byte_ms": 1190.6152380000776,
+          "total_ms": 4641.141022000056
+        },
+        {
+          "first_byte_ms": 52.69444500004283,
+          "total_ms": 4042.9269669999712
+        },
+        {
+          "first_byte_ms": 26.43699399993693,
+          "total_ms": 4062.6067199999625
+        },
+        {
+          "first_byte_ms": 111.11814499997763,
+          "total_ms": 4160.745047999967
+        },
+        {
+          "first_byte_ms": 1393.7857659999509,
+          "total_ms": 4750.143084000001
+        },
+        {
+          "first_byte_ms": 33.030995999979496,
+          "total_ms": 4100.957260999962
+        },
+        {
+          "first_byte_ms": 121.91015899998092,
+          "total_ms": 4158.347346000028
+        },
+        {
+          "first_byte_ms": 1365.358868000044,
+          "total_ms": 4843.880096000021
+        },
+        {
+          "first_byte_ms": 142.813187999991,
+          "total_ms": 4152.44286799998
+        },
+        {
+          "first_byte_ms": 1363.8287640000044,
+          "total_ms": 4724.2800960000295
+        },
+        {
+          "first_byte_ms": 105.33474399994702,
+          "total_ms": 4186.023354999975
+        },
+        {
+          "first_byte_ms": 14.511696999988999,
+          "total_ms": 3887.7403109999022
+        },
+        {
+          "first_byte_ms": 129.71798900002796,
+          "total_ms": 4157.568970000057
+        },
+        {
+          "first_byte_ms": 170.08368699998755,
+          "total_ms": 4174.458495999943
+        },
+        {
+          "first_byte_ms": 1172.6875350000228,
+          "total_ms": 4660.904081000012
+        },
+        {
+          "first_byte_ms": 1177.0191179999756,
+          "total_ms": 4609.951022000018
+        },
+        {
+          "first_byte_ms": 1151.7516629999136,
+          "total_ms": 4641.865140999926
+        },
+        {
+          "first_byte_ms": 126.19527300000755,
+          "total_ms": 4172.303344999932
+        },
+        {
+          "first_byte_ms": 158.60282100004497,
+          "total_ms": 4169.6501560001025
+        },
+        {
+          "first_byte_ms": 1169.1647780000949,
+          "total_ms": 4608.986377000065
+        },
+        {
+          "first_byte_ms": 38.182964000043285,
+          "total_ms": 4100.530634000052
+        },
+        {
+          "first_byte_ms": 59.54410399999688,
+          "total_ms": 4032.236495999996
+        },
+        {
+          "first_byte_ms": 155.10028500000317,
+          "total_ms": 4157.822388999989
+        },
+        {
+          "first_byte_ms": 112.20614499995918,
+          "total_ms": 4160.392274999936
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 88,
+          "max_processes": 8,
+          "webkit_web_process_counts": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "peak_rss_bytes": 1106796544,
+          "median_rss_bytes": 1084440576.0,
+          "peak_pss_bytes": 736777216,
+          "median_pss_bytes": 714421248.0,
+          "sampled_cpu_s": 0.08999999999999952,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 29801472.0,
+              "peak_pss_bytes": 29801472
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 262389760.0,
+              "peak_pss_bytes": 269987840
+            },
+            "bun": {
+              "median_pss_bytes": 177758208.0,
+              "peak_pss_bytes": 196100096
+            },
+            "bwrap": {
+              "median_pss_bytes": 363520.0,
+              "peak_pss_bytes": 363520
+            },
+            "gateway": {
+              "median_pss_bytes": 241273856.0,
+              "peak_pss_bytes": 248577024
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4501504.0,
+              "peak_pss_bytes": 4501504
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    },
+    {
+      "variant": "lite",
+      "trial": 3,
+      "concurrency": 30,
+      "startup_to_plugin_ready_ms": 388.5537529999965,
+      "idle": {
+        "samples": 18,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 721797120,
+        "median_rss_bytes": 721797120.0,
+        "peak_pss_bytes": 519181312,
+        "median_pss_bytes": 519181312.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32060416.0,
+            "peak_pss_bytes": 32060416
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 185452544.0,
+            "peak_pss_bytes": 185452544
+          },
+          "bun": {
+            "median_pss_bytes": 73162752.0,
+            "peak_pss_bytes": 73162752
+          },
+          "bwrap": {
+            "median_pss_bytes": 363520.0,
+            "peak_pss_bytes": 363520
+          },
+          "gateway": {
+            "median_pss_bytes": 223692800.0,
+            "peak_pss_bytes": 223692800
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4449280.0,
+            "peak_pss_bytes": 4449280
+          }
+        }
+      },
+      "load": {
+        "samples": 37,
+        "max_processes": 7,
+        "webkit_web_process_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "peak_rss_bytes": 887713792,
+        "median_rss_bytes": 855543808,
+        "peak_pss_bytes": 684836864,
+        "median_pss_bytes": 652537856,
+        "sampled_cpu_s": 15.46,
+        "by_process_role": {
+          "WebKitNetworkPr": {
+            "median_pss_bytes": 32060416,
+            "peak_pss_bytes": 32064512
+          },
+          "WebKitWebProces": {
+            "median_pss_bytes": 185452544,
+            "peak_pss_bytes": 185452544
+          },
+          "bun": {
+            "median_pss_bytes": 160425984,
+            "peak_pss_bytes": 200783872
+          },
+          "bwrap": {
+            "median_pss_bytes": 363520,
+            "peak_pss_bytes": 363520
+          },
+          "gateway": {
+            "median_pss_bytes": 275559424,
+            "peak_pss_bytes": 279827456
+          },
+          "glycin-image-rs": {
+            "median_pss_bytes": 4449280,
+            "peak_pss_bytes": 4449280
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 1626.6235459999052,
+          "total_ms": 4431.254040999988
+        },
+        {
+          "first_byte_ms": 1135.3026330000375,
+          "total_ms": 4172.189222000043
+        },
+        {
+          "first_byte_ms": 1409.9217430000408,
+          "total_ms": 4341.204334000054
+        },
+        {
+          "first_byte_ms": 73.29848800009131,
+          "total_ms": 2077.9982410000457
+        },
+        {
+          "first_byte_ms": 28.407442999991872,
+          "total_ms": 1800.5119790000208
+        },
+        {
+          "first_byte_ms": 1641.1326579999468,
+          "total_ms": 4447.513055999934
+        },
+        {
+          "first_byte_ms": 1379.7449070000312,
+          "total_ms": 4481.9976979999865
+        },
+        {
+          "first_byte_ms": 1401.5866810000261,
+          "total_ms": 4455.099581000013
+        },
+        {
+          "first_byte_ms": 81.22145900006217,
+          "total_ms": 2144.735980000064
+        },
+        {
+          "first_byte_ms": 61.815291999892,
+          "total_ms": 2068.5353639998993
+        },
+        {
+          "first_byte_ms": 2046.991036999998,
+          "total_ms": 4649.776266999993
+        },
+        {
+          "first_byte_ms": 61.244175000069845,
+          "total_ms": 2123.1168440000374
+        },
+        {
+          "first_byte_ms": 1142.1622539999134,
+          "total_ms": 4276.339518999976
+        },
+        {
+          "first_byte_ms": 1642.8000580000344,
+          "total_ms": 4486.5208319999965
+        },
+        {
+          "first_byte_ms": 15.139427999997679,
+          "total_ms": 1887.6242300000285
+        },
+        {
+          "first_byte_ms": 1135.5868219999365,
+          "total_ms": 4081.3853509999944
+        },
+        {
+          "first_byte_ms": 1136.626027000034,
+          "total_ms": 4182.476572000041
+        },
+        {
+          "first_byte_ms": 1137.0938679999654,
+          "total_ms": 4189.231484999937
+        },
+        {
+          "first_byte_ms": 82.00513799999953,
+          "total_ms": 2103.5028740000143
+        },
+        {
+          "first_byte_ms": 1155.394427000033,
+          "total_ms": 4159.2404990000205
+        },
+        {
+          "first_byte_ms": 1645.7468269999254,
+          "total_ms": 4515.098213999977
+        },
+        {
+          "first_byte_ms": 40.99950299996635,
+          "total_ms": 1943.6797829999932
+        },
+        {
+          "first_byte_ms": 1369.976792999978,
+          "total_ms": 4302.582263999966
+        },
+        {
+          "first_byte_ms": 1639.7734359999276,
+          "total_ms": 4528.373440999985
+        },
+        {
+          "first_byte_ms": 1155.5479299998979,
+          "total_ms": 4130.912830999932
+        },
+        {
+          "first_byte_ms": 82.56115199992564,
+          "total_ms": 2137.7394879999656
+        },
+        {
+          "first_byte_ms": 1421.7147299999624,
+          "total_ms": 4369.567636999932
+        },
+        {
+          "first_byte_ms": 1631.5188529999887,
+          "total_ms": 4458.180193999965
+        },
+        {
+          "first_byte_ms": 1431.2177630000633,
+          "total_ms": 4339.436353999986
+        },
+        {
+          "first_byte_ms": 13.003956000034123,
+          "total_ms": 2000.9536570000819
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 15,
+        "synthetic-alternate-key": 15
+      },
+      "post_load_idle": [
+        {
+          "elapsed_seconds": 10,
+          "samples": 89,
+          "max_processes": 7,
+          "webkit_web_process_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "peak_rss_bytes": 821940224,
+          "median_rss_bytes": 812085248,
+          "peak_pss_bytes": 618934272,
+          "median_pss_bytes": 609079296,
+          "sampled_cpu_s": 0.07000000000000106,
+          "by_process_role": {
+            "WebKitNetworkPr": {
+              "median_pss_bytes": 32064512,
+              "peak_pss_bytes": 32064512
+            },
+            "WebKitWebProces": {
+              "median_pss_bytes": 173512704,
+              "peak_pss_bytes": 178894848
+            },
+            "bun": {
+              "median_pss_bytes": 150303744,
+              "peak_pss_bytes": 150828032
+            },
+            "bwrap": {
+              "median_pss_bytes": 363520,
+              "peak_pss_bytes": 363520
+            },
+            "gateway": {
+              "median_pss_bytes": 248386560,
+              "peak_pss_bytes": 253047808
+            },
+            "glycin-image-rs": {
+              "median_pss_bytes": 4448256,
+              "peak_pss_bytes": 4448256
+            }
+          }
+        }
+      ],
+      "main_window_xid": 4194308,
+      "pre_load_settle_seconds": 5
+    }
+  ],
+  "second_plugin_sha256": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+}

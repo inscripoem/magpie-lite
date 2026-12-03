@@ -1,0 +1,26 @@
+{
+  "workflow_run": "https://github.com/inscripoem/magpie-lite/actions/runs/47018137409",
+  "artifact": "https://github.com/inscripoem/magpie-lite/actions/runs/47018137409/artifacts/15676519453",
+  "artifact_sha256": "a670e197b326805af12c1790f22844d82eb2c0be4b7bb637a61f1e8fd981a643",
+  "lite_checkout": "c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2",
+  "upstream_pin_at_checkout": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "go": "go version go1.26.8 linux/amd64",
+  "python": "Python 3.14.4",
+  "gtk": "3.24.52",
+  "webkitgtk": "2.52.6",
+  "bun": {
+    "version": "1.4.2",
+    "launcher_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+  },
+  "control": {
+    "sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+    "bytes": 104492304
+  },
+  "candidate": {
+    "sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+    "bytes": 104496400
+  },
+  "verified_native_sessions_including_expected_old_red": 12,
+  "verified_load_runs": 24
+}
