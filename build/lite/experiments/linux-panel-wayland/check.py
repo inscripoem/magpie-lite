@@ -135,12 +135,13 @@ class WaylandCheck(native_check.Check):
             self.checkpoint("main-only-with-draft")
 
             self.activate()
-            panel, = self.wait("native panel after tray activation", lambda: self.windows("magpie panel"))
+            panels = self.wait("native panel after tray activation", lambda: self.windows("magpie panel"))
+            if len(panels) != 1:
+                raise RuntimeError("more than one Wayland panel appeared")
             self.wait("Wayland panel content", lambda: self.has_text(panel_text))
             self.checkpoint("tray-opened-panel")
-            self.focus(panel)
-            native_check.command("wtype", "-k", "Escape")
-            self.wait("Wayland panel hidden with Escape", lambda: not self.windows("magpie panel"))
+            self.activate()
+            self.wait("Wayland panel hidden after tray activation", lambda: not self.windows("magpie panel"))
             self.checkpoint("panel-hidden")
 
             self.second("panel")

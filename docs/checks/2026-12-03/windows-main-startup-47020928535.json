@@ -1,0 +1,48 @@
+{
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47020928535",
+  "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47020928535/job/143962133300",
+  "scope": "checks",
+  "workflow_commit": "42027a965260d62c69ac5d98ae4e53bbedddd0cf",
+  "lite_source": "04c0875ce2db9d10924c069a2933e594d3607c6a",
+  "upstream": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "runner": "Windows/X64 win25-vs2026 20261123.321.1",
+  "go": "1.26.8",
+  "bun": "1.4.2",
+  "webview2": "157.0.4341.60",
+  "sha256": {
+    "control": "7be166e933bdaccfaa60a0893d9bf444b90fff8fd97613d6bceca3920e8a720e",
+    "candidate": "2dafca4656c0bb86b0fb0a18adc0567e90d7c10820abc28dc94c30a7e15308f9",
+    "packed_assets": "06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26"
+  },
+  "passed_modes_per_side": ["tray", "tray-early-double", "tray-window-pref", "panel", "app", "minimised-max"],
+  "native_go_passed": 11,
+  "native_go_skipped": 0,
+  "control": {
+    "main_hwnd_before_first_open": true,
+    "main_target_before_first_open": true,
+    "renderers_before_first_open": 2,
+    "renderers_after_panel_open": 2,
+    "renderers_after_providers_open": 2,
+    "before_first_open_checkpoint_ms_since_resume": 3234,
+    "first_panel_checkpoint_ms_since_resume": 3703,
+    "first_panel_content_ms_since_click": 219,
+    "first_providers_content_ms_since_handoff": 1094
+  },
+  "candidate": {
+    "main_hwnd_before_first_open": false,
+    "main_target_before_first_open": false,
+    "renderers_before_first_open": 1,
+    "renderers_after_panel_open": 1,
+    "renderers_after_providers_open": 2,
+    "before_first_open_checkpoint_ms_since_resume": 1234,
+    "first_panel_checkpoint_ms_since_resume": 2546,
+    "first_panel_content_ms_since_click": 1171,
+    "first_providers_content_ms_since_handoff": 1469
+  },
+  "timing_scope": "One lifecycle trial per side. The first click was issued after the tray and panel were ready. The control additionally waited for the eager main page. Timing includes page-state polling. The raw Providers checkpoint was taken after editing the draft.",
+  "artifact": {
+    "id": 15678997357,
+    "size_bytes": 31480,
+    "sha256": "bb0010cacc655bcfede066121060f111db25b3e6908e14e5fff7ccf4f219bcbd"
+  }
+}
