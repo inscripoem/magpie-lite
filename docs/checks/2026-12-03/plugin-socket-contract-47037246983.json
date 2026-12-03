@@ -1,0 +1,194 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run_id": 47037246983,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47037246983",
+  "source_commit": "9772a01fd4a869bf4f09575a52913a7e49e3a627",
+  "transport_input": "socket",
+  "scope": "Go/Bun nogui CLI; four sequential loopback gateway contract cases per mode/platform",
+  "modes": {
+    "control": "original framed RPC (--reference control)",
+    "socket": "graceful socket carrier (--graceful-errors)"
+  },
+  "toolchain": {
+    "go": "1.26.8",
+    "bun": "1.4.2"
+  },
+  "common_cases": {
+    "complete": {
+      "events": 24673,
+      "done": true,
+      "sha256": "d47b2b26eda5d8eb49f46fb53d8571d79c4d5d10ae6dad67e158d3035550926f",
+      "errors": [],
+      "disconnect": null,
+      "upstream_bytes": 104860408
+    },
+    "truncated": {
+      "events": 3,
+      "done": true,
+      "sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+      "errors": [
+        {
+          "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+          "type": "api_error"
+        }
+      ],
+      "disconnect": null,
+      "upstream_declared": 1061326,
+      "gateway_failure": "(The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+    },
+    "recovered": {
+      "events": 2,
+      "done": true,
+      "sha256": "d281ea21d2bc15d0f737288a081f5982ad6e08d836af73ca013ab00e469cf27f",
+      "errors": [],
+      "disconnect": null
+    }
+  },
+  "platforms": {
+    "Linux": {
+      "go_target": "linux/amd64",
+      "job_id": 144016432752,
+      "conclusion": "success",
+      "artifact": {
+        "id": 15685839467,
+        "size_bytes": 8374,
+        "sha256": "bf194449adcbf5b1681f8eee631ca6a5034ba8fd782ec34731ced32cb6c8e9f9",
+        "zip_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47037246983/artifacts/15685839467"
+      },
+      "socket_route_events": [
+        "opened",
+        "opened",
+        "opened",
+        "complete",
+        "opened",
+        "complete"
+      ],
+      "modes": {
+        "control": {
+          "cancel": {
+            "stalled_at": 8419250,
+            "sent_before_disconnect": 8419250,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 0,
+          "complete_uploads": 0
+        },
+        "socket": {
+          "cancel": {
+            "stalled_at": 9528500,
+            "sent_before_disconnect": 9528500,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 4,
+          "complete_uploads": 2
+        }
+      },
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace"
+      ]
+    },
+    "macOS": {
+      "go_target": "darwin/arm64",
+      "job_id": 144016433158,
+      "conclusion": "success",
+      "artifact": {
+        "id": 15684869922,
+        "size_bytes": 8351,
+        "sha256": "67f1d4da7d811c01cda49e5120b64ccda48d3e21c23dc90e72ce9fb2b78c02cf",
+        "zip_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47037246983/artifacts/15684869922"
+      },
+      "socket_route_events": [
+        "opened",
+        "opened",
+        "opened",
+        "complete",
+        "opened",
+        "complete"
+      ],
+      "modes": {
+        "control": {
+          "cancel": {
+            "stalled_at": 3030250,
+            "sent_before_disconnect": 3030250,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 0,
+          "complete_uploads": 0
+        },
+        "socket": {
+          "cancel": {
+            "stalled_at": 3404250,
+            "sent_before_disconnect": 3404250,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 4,
+          "complete_uploads": 2
+        }
+      },
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace"
+      ]
+    },
+    "Windows": {
+      "go_target": "windows/amd64",
+      "job_id": 144016433055,
+      "conclusion": "success",
+      "artifact": {
+        "id": 15686582399,
+        "size_bytes": 8650,
+        "sha256": "7498ccf3b886b74d33368c3a3c68caedcde4c324b0bad4cfbe4b78d60bcab224",
+        "zip_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47037246983/artifacts/15686582399"
+      },
+      "socket_route_events": [
+        "opened",
+        "opened",
+        "opened",
+        "complete",
+        "opened",
+        "complete"
+      ],
+      "modes": {
+        "control": {
+          "cancel": {
+            "stalled_at": 1674500,
+            "sent_before_disconnect": 1678750,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 0,
+          "complete_uploads": 0
+        },
+        "socket": {
+          "cancel": {
+            "stalled_at": 1105000,
+            "sent_before_disconnect": 1109250,
+            "advertised_bytes": 104860408,
+            "upstream_stopped": true
+          },
+          "upload_opens": 4,
+          "complete_uploads": 2
+        }
+      },
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace",
+        "conptypair"
+      ]
+    }
+  },
+  "pinned_graceful_error_output_sha256": {
+    "internal/plugin/host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812"
+  }
+}

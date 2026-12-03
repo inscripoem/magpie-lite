@@ -1,0 +1,46 @@
+{
+  "tree": "a2676b0c000fb8f9364728a08e543366e9ba58c2",
+  "before": {
+    "internal/plugin/host.go": "6089cf1cf5ac5bd6c0f65c04f6d5542901b52e4662259899168364750b098274",
+    "internal/plugin/host.js": "f65681bfd37a538e4a0bde05e1cbf57ba86025f21769fd2e625a0c6dddd4156e",
+    "internal/plugin/native_upload_probe.go": null
+  },
+  "stages": [
+    {
+      "patch": "/workspace/magpie-lite/build/lite/experiments/plugin-body-transport/transport.patch",
+      "patch_sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41",
+      "check_exit": 0,
+      "check_stderr": "",
+      "apply_exit": 0,
+      "after": {
+        "internal/plugin/host.go": "61d896c65498bafc815a66d682f862be1b966c5345f80ec83345a264aa80db2f",
+        "internal/plugin/host.js": "1eb1b66a933cf60bc0746a8dd39ce37d4d0d9d12b4d85fa52b8d967a55217cb1",
+        "internal/plugin/native_upload_probe.go": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+      }
+    },
+    {
+      "patch": "/workspace/magpie-lite/build/lite/experiments/plugin-socket-transport/carrier.patch",
+      "patch_sha256": "f2893efc35812282eba1c757fbb20c6cfee34098ff55ae523a526722220e488c",
+      "check_exit": 0,
+      "check_stderr": "",
+      "apply_exit": 0,
+      "after": {
+        "internal/plugin/host.go": "61d896c65498bafc815a66d682f862be1b966c5345f80ec83345a264aa80db2f",
+        "internal/plugin/host.js": "a3d266fd89fb921af2297cfe4ce00763bdbabf7c2c4f35a5671099d9bbddbb15",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    },
+    {
+      "patch": "/workspace/magpie-lite/build/lite/experiments/plugin-socket-transport/half-close.patch",
+      "patch_sha256": "4b51f45e997e9e671068eda64dbb63e6894aeeeea2ca00b6c2aa98ec4f3970fa",
+      "check_exit": 0,
+      "check_stderr": "",
+      "apply_exit": 0,
+      "after": {
+        "internal/plugin/host.go": "61d896c65498bafc815a66d682f862be1b966c5345f80ec83345a264aa80db2f",
+        "internal/plugin/host.js": "66624954650e30f75df53cd68e49eed7164fe7a649c22e33f50763e2970b005b",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    }
+  ]
+}
