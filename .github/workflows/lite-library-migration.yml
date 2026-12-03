@@ -1,0 +1,112 @@
+name: Lite upstream Library migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: Exact upstream candidate commit
+        required: true
+        default: 18ce2cf158a380e46b0d6f941343f9bf4b4901fb
+      legacy_sha:
+        description: Exact upstream commit with a v1-only backup reader
+        required: true
+        default: f2bc054267f7e2ea024f1b327b09e99059d20f5c
+      lite_base:
+        description: Exact Lite base commit with the current upstream lock
+        required: true
+        default: 3a376a0920388a509cb6c9db15a5758c452d7f42
+      merged_tree:
+        description: Expected trial merge tree from git merge-tree --write-tree
+        required: true
+        default: 0b5f17e991ebd00dd2fd59b0ef16efd3fa45349a
+
+permissions:
+  contents: read
+
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      UPSTREAM_SHA: ${{ inputs.upstream_sha }}
+      LEGACY_SHA: ${{ inputs.legacy_sha }}
+      LITE_BASE: ${{ inputs.lite_base }}
+      MERGED_TREE: ${{ inputs.merged_tree }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve three exact sources
+        id: sources
+        run: |
+          for sha in "$UPSTREAM_SHA" "$LEGACY_SHA" "$LITE_BASE" "$MERGED_TREE"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          done
+          TRIAL="$RUNNER_TEMP/magpie-library-trial"
+          mkdir -p "$TRIAL/report"
+          printf 'TRIAL=%s\n' "$TRIAL" >> "$GITHUB_ENV"
+          git cat-file -e "$LITE_BASE^{commit}"
+          git fetch --no-tags https://github.com/yetone/magpie.git "$UPSTREAM_SHA" "$LEGACY_SHA"
+          git cat-file -e "$UPSTREAM_SHA^{commit}"
+          git cat-file -e "$LEGACY_SHA^{commit}"
+          git merge-base --is-ancestor "$LEGACY_SHA" "$UPSTREAM_SHA"
+          tree=$(git merge-tree --write-tree "$LITE_BASE" "$UPSTREAM_SHA")
+          test "$tree" = "$MERGED_TREE"
+          # A disposable commit records the exact tree and both parents in Go's build metadata.
+          trial_commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \
+            commit-tree "$tree" -p "$LITE_BASE" -p "$UPSTREAM_SHA" -m 'Isolated Library migration trial')
+          git worktree add --detach "$TRIAL/legacy" "$LEGACY_SHA"
+          git worktree add --detach "$TRIAL/upstream" "$UPSTREAM_SHA"
+          git worktree add --detach "$TRIAL/lite" "$trial_commit"
+          go_version=$(awk '$1 == "go" { print $2; exit }' "$TRIAL/upstream/go.mod")
+          [[ "$go_version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          printf 'go_version=%s\n' "$go_version" >> "$GITHUB_OUTPUT"
+          {
+            printf 'legacy=%s\nupstream=%s\nlite_base=%s\nlite_merge=%s\nlite_tree=%s\n' \
+              "$LEGACY_SHA" "$UPSTREAM_SHA" "$LITE_BASE" "$trial_commit" "$tree"
+            sha256sum build/lite/library_version_roundtrip.py
+          } | tee "$TRIAL/report/sources.txt"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ steps.sources.outputs.go_version }}
+      - name: Build equivalent packed headless binaries
+        id: build
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          make -C "$TRIAL/legacy" build-release TAGS=nogui VERSION=dev
+          make -C "$TRIAL/upstream" build-release TAGS=nogui VERSION=dev
+          make -C "$TRIAL/lite" -f Makefile.lite lite-cli LITE_VERSION=dev
+          for item in legacy/magpie upstream/magpie lite/dist/magpie-lite-cli; do
+            go version -m "$TRIAL/$item" > "$TRIAL/report/${item%%/*}.go.txt"
+          done
+      - name: Check real Library migration through local sync backends
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rclone
+          python -O build/lite/library_version_roundtrip.py \
+            "$TRIAL/legacy/magpie" "$TRIAL/upstream/magpie" "$TRIAL/lite/dist/magpie-lite-cli" \
+            --backend webdav --backend s3 --backend github 2>&1 | tee "$TRIAL/report/binaries.txt"
+      - name: Check scheduled backups and platform-specific Library behavior
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          test -d "$TRIAL/lite"
+          cd "$TRIAL/lite"
+          # The inherited tests create mock agent installations and isolated homes.
+          go mod download
+          python build/lite/verify.py --report "$TRIAL/report/go" \
+            --run '^(TestBackupLeavesLibraryParts|TestAutoBackupLeavesLibraryParts|TestBackupRestoreLibraryPartsCLI|TestSyncLeavesMCPOut|TestSyncFirstWriterLeftMCPOut|TestSyncSkillsOffAndBackOn|TestAgentOnAnotherComputerThroughSync|TestServersLinuxIntoWindows|TestServersWindowsIntoLinux|TestServerPathInOtherHome|TestSkillFolderBetweenSystems|TestSkillFolderInOtherHome|TestBundleWithout|TestBundleJoined)$' \
+            ./internal/backup ./internal/cli ./internal/davsync ./internal/library
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-library-migration
+          path: ${{ runner.temp }}/magpie-library-trial/report
+          if-no-files-found: ignore
