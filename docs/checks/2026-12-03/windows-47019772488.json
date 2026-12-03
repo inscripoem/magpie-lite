@@ -1,0 +1,61 @@
+{
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "arch": "AMD64",
+  "command": [
+    "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+    "test",
+    "-json",
+    "-tags",
+    "production,grpcnotrace",
+    "-p",
+    "3",
+    "-parallel",
+    "1",
+    "-count",
+    "1",
+    "-timeout",
+    "12m",
+    "-run",
+    "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+    "./internal/gui"
+  ],
+  "commit": "f90988cbe5793182d1f508a7d618e9d47c644ad7",
+  "go_version": "go1.26.8",
+  "status": "passed",
+  "package_status": "pass",
+  "go_exit_code": 0,
+  "tests": {
+    "TestRestartMinimisedComesBackMinimised/minimised": {
+      "status": "pass",
+      "seconds": 11.87
+    },
+    "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+      "status": "pass",
+      "seconds": 2.15
+    },
+    "TestRestartMinimisedComesBackMinimised/shown": {
+      "status": "pass",
+      "seconds": 1.02
+    },
+    "TestRestartMinimisedComesBackMinimised": {
+      "status": "pass",
+      "seconds": 15.04
+    },
+    "TestRestartWaitsForTheOldWebView/quick": {
+      "status": "pass",
+      "seconds": 4.32
+    },
+    "TestRestartWaitsForTheOldWebView/slow": {
+      "status": "pass",
+      "seconds": 33.59
+    },
+    "TestRestartWaitsForTheOldWebView": {
+      "status": "pass",
+      "seconds": 37.91
+    }
+  },
+  "package_output": [
+    "PASS",
+    "ok  \tgithub.com/yetone/magpie/internal/gui\t53.124s"
+  ]
+}

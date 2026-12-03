@@ -143,3 +143,5 @@ S3 夹具核验 SigV4、首次 `If-None-Match`、后续 `If-Match` 及 ETag 读�
 合并 `eed6e9a5f` 后使用 Go 1.26.8、Bun 1.4.2 和隔离配置，普通与竞态检查各通过 31 项，零跳过。覆盖原有流控、取消、SOCKS 代理、新版按账号查询，以及真实宿主 100 MiB 普通响应、SSE 和慢读恢复。[普通模式](plugin-18ce-normal.json) · [竞态模式](plugin-18ce-race.json)
 
 新版 `internal/gateway` 的供应商插件路由通过 239 个测试事件，零跳过。合入主窗口先开时延后面板的改动后，当前分支的四项启动策略复验通过。[供应商路由](plugin-18ce-gateway-routing.json) · [窗口策略](linux-18ce-window-policy.json)
+
+锁定 `18ce2cf1` 后，真实 AppKit/WKWebView 专项通过 5 项，Windows/WebView2 专项通过 7 项，零跳过。Windows 的普通和最大化窗口均能从旧版交接的最小化状态恢复页面。[macOS 记录](macos-47019772488.json) · [Windows 记录](windows-47019772488.json) · [运行](https://github.com/inscripoem/magpie-lite/actions/runs/47019772488)
