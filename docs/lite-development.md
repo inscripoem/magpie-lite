@@ -65,6 +65,8 @@ S3 和 GitHub 也用相同的原版/Lite 二进制在本机完成加密交换。
 
 默认构建使用 Go 和 Bun。Linux 的 Rust 候选复用实际 Bun 插件加载，在同一二进制验证了普通插件账号双向回读与 Chat 差分。该候选与一个可见 Providers 窗口一起跑 30 并发，开启账号持久化的三轮峰值 PSS 中位数为 104.21 MB，最高 113.69 MB。完整桌面、全部插件与完整同步仍需要在正式候选上验收。[同一二进制的实测与复现](benchmarks/2026-12-03-linux/rust-native-roster/persistence-paired/README.md) · [Go 目录索引对照](benchmarks/2026-12-03-linux/go-catalog-index/integrated/README.md)
 
+在 Ubuntu、macOS 和 Windows 上，合成候选两种传输均通过无窗进程验收，覆盖流式截断与取消、非流式 Chat 差分，以及账号持久化重启与备份。三平台以两份实际 Go 正例为 Chat 对照，并对隔离的 Go 格式账号文件执行真实 Bun 派发。[三平台核验](checks/2026-12-03/rust-composed-platform-47044801085.json)
+
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。
 
 Windows 从托盘启动时只预备面板，收到打开请求才建立主窗口。显式主窗口和最小化接力恢复走启动时创建路径。[Windows 资源对照](checks/2026-12-03/windows-main-startup-47022165123.json)记录了托盘启动时的峰值和请求耗时。Linux 从托盘启动时预备面板，主窗口按需创建。直接启动主窗口时，面板在需要时创建。设备已打开过面板、托盘点击打开面板且 Lightweight 关闭时，会在启动就绪后预热。[原生窗口验收与资源对照](../build/lite/README-native.md)使用独立 Xvfb/D-Bus，分别测量真实窗口行为、草稿生命周期和带 WebKit 的整进程树。`benchmark.py --mixed-plugins` 核对两个实际参与请求的提供商插件。AX 内容就绪时间与资源采样分开运行。

@@ -1,0 +1,295 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run_id": 47044801085,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085",
+  "commit": "056b6fdce990b621e832455663417470c3a2931a",
+  "requested_profile": "composed",
+  "conclusion": "success",
+  "scope": "Native headless Rust/Bun on each runner, original two Bun provider fixtures, four synthetic accounts, and isolated loopback. Composed account restart uses synthetic Go-schema seed records. Positive Chat cases compare against an archived real Go run. Visible desktop, 30-concurrency platform memory, a live cross-runtime round-trip on macOS/Windows, and complete plugin/sync compatibility are separate gates.",
+  "inputs": {
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "bun": "1.4.2",
+    "json_c": "0.18, statically linked",
+    "compose_sources": {
+      "chat_tail.rs": "fe9555bb79d1e7c9b1916361918d0aa047e3057c23d97590f8c8ea19e8c0a0ee",
+      "chat_unary.rs": "1590141a89994c4ac697649b7e9ea830042193cf58a734fb9bd06b8663c67e0f",
+      "host.rs": "79880ebbfcfa28066fa73e770618c386c5df960aa46ead29b343488aa2bf0e74",
+      "json.rs": "9d5a54405d9dd33ad0a4fd2386e277d6f763b7bfd57ee1b664ad9d26d96589dc",
+      "main.rs": "c835a9300079198e194d24ca4792743fc84356bdddde1df783b1672f5d8a8732",
+      "platform.rs": "7eb687a5de85d41e2b496e311128cec4047eb742439c5285b626d02504726a9b",
+      "roster.rs": "fc3d94edd6301697586ad7cf67788b085ebde75dd7a2eca5bb04e3378ca6b835",
+      "socket-host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+      "store.rs": "0aecbfcddf791f7ccc90af8957b883317933e482ed1c9b45ec6443c25a69d822",
+      "upload.rs": "976cc30f9452f023ab0b9849fcce4c81e3784563a1aa0d947e4254b44b61e0a8"
+    },
+    "measured_original_binary_sha256": "2d38dee24d81d445e1c3ac3cc1c62ff7e068fc2ac11358fab56bf9c960934abf",
+    "archive_go_reference_sha256": "2a52bcb232ef3e6605bedf72648beb9b5ff08e33d09f2d1c8eae68d47c6ea1b6",
+    "windows_and_macos_store_sha256": "0aecbfcddf791f7ccc90af8957b883317933e482ed1c9b45ec6443c25a69d822"
+  },
+  "common_verified_contract": {
+    "cut": {
+      "client_pause_ms": 300,
+      "complete_frames": 3,
+      "one_api_error": {
+        "type": "api_error",
+        "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+      },
+      "done": 1,
+      "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+    },
+    "chat": {
+      "positive_go_fields": [
+        "status",
+        "headers",
+        "calls",
+        "body excluding created timestamp"
+      ],
+      "error_status": 502,
+      "errors_omit_partial_answer": true
+    },
+    "account_scenarios": {
+      "session": {
+        "choice_applied_to_bun": "fakeco#second",
+        "choice_after_restart": "fakeco",
+        "logins_file_unchanged": true,
+        "backup_created": false
+      },
+      "persisted": {
+        "choice_applied_to_bun": "fakeco#second",
+        "choice_after_restart": "fakeco#second",
+        "original_backup_verified": true,
+        "backup_and_existing_target_replaced": true
+      }
+    }
+  },
+  "platforms": {
+    "Linux": {
+      "job": 144041807891,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/job/144041807891",
+      "target": "x86_64-unknown-linux-gnu",
+      "runner": "ubuntu-26.04",
+      "runner_version": "20261122.9.1",
+      "json_c_compiler": "GNU 15.2.0",
+      "artifact_id": 15688634497,
+      "zip_bytes": 12419,
+      "zip_sha256": "d4c07d92e6d5643e2ce8edab5c5fe8d579ef34e42d31c23b6c37a1baf7677613",
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/artifacts/15688634497",
+      "zip_sha_crc_source_manifest_verified": true,
+      "sets": {
+        "socket": {
+          "complete": true,
+          "origin_frames_before_cancel": 2,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 3349,
+          "orderly_exit": true,
+          "uploads": {
+            "opened": 5,
+            "complete": 3,
+            "source_cut": 1
+          }
+        },
+        "compound-socket": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 3421,
+            "session": 3451,
+            "session-restart": 3478,
+            "persisted": 3501,
+            "persisted-restart": 3527
+          }
+        },
+        "framed": {
+          "complete": true,
+          "origin_frames_before_cancel": 2,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 3386,
+          "orderly_exit": true
+        },
+        "compound-framed": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 3555,
+            "session": 3584,
+            "session-restart": 3609,
+            "persisted": 3632,
+            "persisted-restart": 3658
+          }
+        }
+      },
+      "binary_sha256": "04a2af5a93d0a55d33d5c968eeb4ff5ecc8563b5f093ab5679415da390137ea9",
+      "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+    },
+    "macOS": {
+      "job": 144041807575,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/job/144041807575",
+      "target": "aarch64-apple-darwin",
+      "runner": "macos-26-arm64",
+      "runner_version": "20261123.0526.1",
+      "json_c_compiler": "AppleClang 21.0.0.21000101",
+      "artifact_id": 15690417062,
+      "zip_bytes": 12419,
+      "zip_sha256": "885411247c65562ff70e1d527608326f600adbcfedcac5dfe7aa10f507fbde20",
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/artifacts/15690417062",
+      "zip_sha_crc_source_manifest_verified": true,
+      "sets": {
+        "socket": {
+          "complete": true,
+          "origin_frames_before_cancel": 3,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 8790,
+          "orderly_exit": true,
+          "uploads": {
+            "opened": 5,
+            "complete": 3,
+            "source_cut": 1
+          }
+        },
+        "compound-socket": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 10233,
+            "session": 10322,
+            "session-restart": 10363,
+            "persisted": 10367,
+            "persisted-restart": 10370
+          }
+        },
+        "framed": {
+          "complete": true,
+          "origin_frames_before_cancel": 3,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 9447,
+          "orderly_exit": true
+        },
+        "compound-framed": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 11009,
+            "session": 11013,
+            "session-restart": 11016,
+            "persisted": 11019,
+            "persisted-restart": 11021
+          }
+        }
+      },
+      "binary_sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880",
+      "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5"
+    },
+    "Windows": {
+      "job": 144041807911,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/job/144041807911",
+      "target": "x86_64-pc-windows-msvc",
+      "runner": "windows-2025-vs2026",
+      "runner_version": "20261123.321.1",
+      "json_c_compiler": "MSVC 19.52.37029.0",
+      "artifact_id": 15690297219,
+      "zip_bytes": 12492,
+      "zip_sha256": "eb813aa454020f8e9f663bf7a22469c53c2545a5f4c8bafdccddb71816249720",
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044801085/artifacts/15690297219",
+      "zip_sha_crc_source_manifest_verified": true,
+      "sets": {
+        "socket": {
+          "complete": true,
+          "origin_frames_before_cancel": 2,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 1792,
+          "orderly_exit": true,
+          "uploads": {
+            "opened": 5,
+            "complete": 3,
+            "source_cut": 1
+          }
+        },
+        "compound-socket": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 816,
+            "session": 8960,
+            "session-restart": 8768,
+            "persisted": 7856,
+            "persisted-restart": 1456
+          }
+        },
+        "framed": {
+          "complete": true,
+          "origin_frames_before_cancel": 2,
+          "verified_4mib_streams_after_cancel": 2,
+          "post_switch_vendor_slot": "fakeco#second",
+          "bun_pid": 4592,
+          "orderly_exit": true
+        },
+        "compound-framed": {
+          "complete": true,
+          "chat_statuses": {
+            "unary-missing": 200,
+            "unary-false-length": 200,
+            "unary-cut": 502,
+            "unary-error": 502,
+            "unary-invalid": 502,
+            "unary-ignored-mode": 502
+          },
+          "session_and_persisted_restart_verified": true,
+          "orderly_bun_exits": {
+            "chat": 5812,
+            "session": 4432,
+            "session-restart": 4164,
+            "persisted": 4412,
+            "persisted-restart": 6592
+          }
+        }
+      },
+      "binary_sha256": "75ed68cf3a0f915ff96562f9dc2510fc163f5a3002fef8a9f1221070f8829cc2",
+      "bun_sha256": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4"
+    }
+  }
+}
