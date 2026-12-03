@@ -50,7 +50,7 @@ jobs:
             -DDISABLE_WERROR=ON -DHAVE_BSD_STDLIB_H=OFF)
           if [ "$RUNNER_OS" = Windows ]; then
             binary="$binary.exe"
-            cmake_args+=(-G "Visual Studio 17 2022" -A x64)
+            cmake_args+=(-G "Visual Studio 18 2026" -A x64)
             system_link=(-l advapi32)
           else
             system_link=(-l m)
