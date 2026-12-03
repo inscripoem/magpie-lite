@@ -1,0 +1,44 @@
+package plugin
+
+import (
+	"bytes"
+	"encoding/base64"
+	"math/rand"
+	"testing"
+)
+
+func TestLiteWireDecodeDifferential(t *testing.T) {
+	check := func(encoded []byte) {
+		t.Helper()
+		want, wantErr := base64.StdEncoding.DecodeString(string(encoded))
+		got := make([]byte, base64.StdEncoding.DecodedLen(len(encoded)))
+		n, gotErr := decodeBorrowed(got, encoded)
+		if gotErr != wantErr || !bytes.Equal(got[:n], want) {
+			t.Fatalf("decode %.100q (%d bytes) returned (%d, %v), want (%d, %v)", encoded, len(encoded), n, gotErr, len(want), wantErr)
+		}
+	}
+	for _, s := range []string{
+		"", "A", "QUFB", "AA==", "AAA=", "AB==", "AAZ=", "AA\r\n==", "A\rA\rA\n=\r\n", "=AAA", "AAAA====",
+		"A=AA", "AA=A", "AA==AA==", "AB=", "AB--", "AA\tA", "ÀAAAA==", "\xffAAAA", "\x00AAAA", "AAAAA===",
+	} {
+		check([]byte(s))
+	}
+	rng := rand.New(rand.NewSource(50785))
+	for _, size := range []int{1, 2, 3, 4, 7, 257, 16 << 10, (64 << 10) - 1, 64 << 10, (64 << 10) + 1} {
+		payload := make([]byte, size)
+		_, _ = rng.Read(payload)
+		check(base64.StdEncoding.AppendEncode(nil, payload))
+	}
+	for range 20_000 {
+		payload := make([]byte, rng.Intn(256))
+		_, _ = rng.Read(payload)
+		encoded := base64.StdEncoding.AppendEncode(nil, payload)
+		check(encoded)
+		if len(encoded) != 0 {
+			encoded[rng.Intn(len(encoded))] = byte(rng.Int())
+			check(encoded)
+			at := rng.Intn(len(encoded))
+			check(append(append(append([]byte(nil), encoded[:at]...), '\r', '\n'), encoded[at:]...))
+		}
+	}
+}

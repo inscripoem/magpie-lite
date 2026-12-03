@@ -1,0 +1,175 @@
+package plugin
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"io"
+	"strings"
+	"testing"
+)
+
+func liteChunkLine(id int64, data string) string {
+	return fmt.Sprintf("{\"id\":%d,\"event\":\"chunk\",\"data\":\"%s\"}\n", id, data)
+}
+
+func TestLiteWireFramesSurviveBufferReuse(t *testing.T) {
+	f := newFakeHost(t)
+	id, c := f.begin(t, true)
+	body := readBody(f, id, c, context.Background())
+	if head := reply(t, f, id, c, func() {}); head.Status != 200 {
+		t.Fatalf("unexpected stream head: %+v", head)
+	}
+	var want bytes.Buffer
+	var lines strings.Builder
+	for i := range 36 {
+		payload := bytes.Repeat([]byte{byte(i), 0xff, 0x00, 0xc0}, (4<<10)/4-i)
+		want.Write(payload)
+		encoded := base64.StdEncoding.EncodeToString(payload)
+		if i%3 == 0 {
+			// An escaped string requires the exact existing JSON fallback.
+			encoded = fmt.Sprintf("\\u%04x%s", encoded[0], encoded[1:])
+		}
+		line := liteChunkLine(id, encoded)
+		if i%3 == 1 {
+			line = strings.TrimSuffix(line, "\n") + "\r\n"
+		}
+		lines.WriteString(line)
+	}
+	if lines.Len() <= readBuf {
+		t.Fatal("fixture never refills the stdout buffer")
+	}
+	if _, err := io.WriteString(f.pw, lines.String()); err != nil {
+		t.Fatal(err)
+	}
+	f.answer(id, "fixture terminal error")
+	got, err := io.ReadAll(body)
+	if err == nil || !strings.Contains(err.Error(), "fixture terminal error") {
+		t.Fatalf("first read after the last byte returned %v", err)
+	}
+	if !bytes.Equal(got, want.Bytes()) {
+		t.Fatalf("buffer refills changed the queued stream: %d bytes, want %d", len(got), want.Len())
+	}
+}
+
+func TestLiteWireProtocolErrorLeavesNeighborHealthy(t *testing.T) {
+	f := newFakeHost(t)
+	badID, bad := f.begin(t, true)
+	goodID, good := f.begin(t, true)
+	badBody := readBody(f, badID, bad, context.Background())
+	goodBody := readBody(f, goodID, good, context.Background())
+	for id, c := range map[int64]*call{badID: bad, goodID: good} {
+		if h := reply(t, f, id, c, func() {}); h.Status != 200 {
+			t.Fatalf("unexpected head for %d: %+v", id, h)
+		}
+	}
+	if _, err := io.WriteString(f.pw, liteChunkLine(badID, "AA=A")+liteChunkLine(goodID, "YQ==")); err != nil {
+		t.Fatal(err)
+	}
+	f.answer(goodID, "")
+	if got, err := io.ReadAll(badBody); len(got) != 0 || !errors.Is(err, errProtocolOverrun) {
+		t.Fatalf("bad frame returned %q, %v", got, err)
+	}
+	if got, err := io.ReadAll(goodBody); string(got) != "a" || err != nil {
+		t.Fatalf("neighbor returned %q, %v", got, err)
+	}
+}
+
+type liteTerminalReader struct {
+	*strings.Reader
+	terminal error
+}
+
+func (r *liteTerminalReader) Read(p []byte) (int, error) {
+	n, err := r.Reader.Read(p)
+	if r.Reader.Len() == 0 && r.terminal != nil {
+		err = r.terminal
+		r.terminal = nil
+	}
+	return n, err
+}
+
+func TestLiteWireReadEndAndCap(t *testing.T) {
+	large := strings.Repeat("x", 43) + "\n"
+	r := bufio.NewReaderSize(&liteTerminalReader{
+		Reader: strings.NewReader("head\r\n" + large + "tail"), terminal: io.ErrUnexpectedEOF,
+	}, 16)
+	for i, want := range []struct {
+		line string
+		err  error
+	}{{"head\r\n", nil}, {large, nil}, {"tail", io.ErrUnexpectedEOF}, {"", io.EOF}} {
+		line, err := readLine(r, len(large))
+		if string(line) != want.line || !errors.Is(err, want.err) {
+			t.Fatalf("read %d: got %q / %v, want %q / %v", i, line, err, want.line, want.err)
+		}
+	}
+	r = bufio.NewReaderSize(strings.NewReader(large), 16)
+	if line, err := readLine(r, len(large)-1); len(line) != 0 || !errors.Is(err, errLineTooLong) {
+		t.Fatalf("oversized line returned %d bytes / %v", len(line), err)
+	}
+}
+
+func liteCodecBacklog(b *testing.B, concurrent, frames, size int) {
+	// The real host reads a single serial stdout even with many active streams.
+	// Interleave distinct call IDs and leave a legal backlog in every queue.
+	payload := bytes.Repeat([]byte{0x23}, size)
+	encoded := base64.StdEncoding.EncodeToString(payload)
+	var lines strings.Builder
+	for range frames {
+		for i := range concurrent {
+			lines.WriteString(liteChunkLine(int64(i+1), encoded))
+		}
+	}
+	wire := lines.String()
+	b.ReportAllocs()
+	b.SetBytes(int64(concurrent * frames * size))
+	for b.Loop() {
+		h := &host{
+			calls:   make(map[int64]*call, concurrent),
+			dead:    make(chan struct{}),
+			slots:   make(chan struct{}, concurrent),
+			streams: make(chan struct{}, concurrent),
+			cancel:  func() {},
+		}
+		for i := range concurrent {
+			id := int64(i + 1)
+			h.calls[id] = &call{
+				h: h, id: id, stream: true, state: callActive, window: streamWindow,
+				wake: make(chan struct{}, 1), done: make(chan message, 1),
+			}
+			h.slots <- struct{}{}
+			h.streams <- struct{}{}
+		}
+		h.waited = func() error {
+			for id, c := range h.calls {
+				if len(c.queue) != frames || c.queued != frames*size || c.owed != frames*(size+frameOverhead) {
+					b.Fatalf("call %d: queued %d frames, %d bytes; credit spent %d", id, len(c.queue), c.queued, c.owed)
+				}
+			}
+			return nil
+		}
+		h.read(strings.NewReader(wire))
+	}
+}
+
+func TestLiteWireAllocationBudget(t *testing.T) {
+	r := testing.Benchmark(func(b *testing.B) { liteCodecBacklog(b, 1, 12, 16<<10) })
+	const budget = 550 << 10
+	t.Log(r.MemString())
+	if r.AllocedBytesPerOp() >= budget {
+		t.Fatalf("12 ordinary wire frames allocate %d bytes, budget %d", r.AllocedBytesPerOp(), budget)
+	}
+}
+
+func BenchmarkLiteWireBacklog(b *testing.B) {
+	for _, n := range []int{5, 30} {
+		for _, size := range []int{4 << 10, 64 << 10} {
+			b.Run(fmt.Sprintf("calls=%d/frame=%d", n, size), func(b *testing.B) {
+				liteCodecBacklog(b, n, streamWindow/(size+frameOverhead), size)
+			})
+		}
+	}
+}

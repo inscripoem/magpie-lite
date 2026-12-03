@@ -1,0 +1,14 @@
+package plugin
+
+import "testing"
+
+func TestLiteWireRustCodecIsActive(t *testing.T) {
+	got := make([]byte, 6)
+	n := rustDecodeBorrowed(got, []byte("YWJjZA=="))
+	if n != 4 || string(got[:n]) != "abcd" {
+		t.Fatalf("Rust canonical codec returned %d, %q", n, got)
+	}
+	if n := rustDecodeBorrowed(got, []byte("AAA\n=")); n != -1 {
+		t.Fatalf("Rust decoder did not route a line break back to Go: %d", n)
+	}
+}
