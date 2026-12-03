@@ -6,6 +6,8 @@
 
 采样使用原 macOS `Reader` 和 `rusage_info_v0` 结构，通过 `proc_listpids(PROC_PPID_ONLY)` 独立发现 Rust 和窗口的全部后代。每个采样核对根进程出生时间与可执行文件、Bun 文件身份、前后进程集合。其他已归属的后代计入总和。窗口 Python 解释器的开支也计入。指标为每进程的 `ri_phys_footprint` 之和，resident bytes 和 CPU 另列。这个指标与 Linux PSS 各有含义。WindowServer 是系统共享服务，没有列为应用自己的进程。
 
+CPython 3.12.10 的 Aqua 启动会在同一 PID 和出生时间下交接到 Framework 内的 `Python.app`。夹具在窗口启动前独立执行所选 CLI 解释器，以其隔离的 sysconfig 元数据定位这个具体 runtime，再核对已审查的 launcher/runtime SHA 对和本机架构。实际采样继续核对该 runtime 的设备、inode、出生时间和完整子树。最初两轮因尚未识别这项交接而拒绝采样，30 条流通过但资源总数不可用。映像清单保存了第二轮原始产物的摘要和运行链接。[已审查的 Python 映像](python-runtime-images.json)
+
 这份首次原生预算采用完整目录。它记录当前 100,000,000 字节参考线的中位和最高比较结果，命令成功表示行为和采样有效。`summary.json` 的数字和比较字段用于判定资源目标。
 
 运行前按[组合与编译说明](../rust-portable-combined/README.md)创建可移植组合，并用 macOS 静态 json-c 的既有 CI 参数编译。`gateway_source` 指向带 `source-hashes.json` 的生成目录。`binary` 必须来自该构建。UI 使用的 Python 必须带 Aqua Tk 和可见的登录桌面。

@@ -71,6 +71,46 @@ def verify_sources(args):
             "window_probe_source_sha256": digest(HERE / "window-visible.m")}
 
 
+def resolve_ui_runtime(launcher):
+    # Ask the selected interpreter independently of the window process.
+    script = """import json, platform, sys, sysconfig
+print(json.dumps({"executable": sys.executable, "base_prefix": sys.base_prefix,
+                  "version": list(sys.version_info[:3]), "architecture": platform.machine(),
+                  "framework": sysconfig.get_config_var("PYTHONFRAMEWORK"),
+                  "framework_prefix": sysconfig.get_config_var("PYTHONFRAMEWORKPREFIX")}))
+"""
+    metadata = json.loads(subprocess.check_output([str(launcher), "-I", "-S", "-c", script], text=True, timeout=10))
+    profiles_file = HERE / "python-runtime-images.json"
+    profiles = json.loads(profiles_file.read_bytes())["profiles"]
+    launcher_hash = digest(launcher)
+    profile = next((row for row in profiles if row["launcher_sha256"] == launcher_hash
+                    and row["version"] == metadata["version"] and row["framework"] == metadata["framework"]
+                    and row["architecture"] == metadata["architecture"]), None)
+    require(profile is not None, "the selected Python launcher is not a reviewed native runtime profile")
+    require(metadata["architecture"] == platform.machine(), "the UI interpreter uses a different architecture")
+    prefix = Path(metadata["base_prefix"]).resolve(strict=True)
+    version = ".".join(str(value) for value in metadata["version"][:2])
+    require(prefix.name == version and prefix.parent.name == "Versions"
+            and prefix.parent.parent.name == metadata["framework"] + ".framework"
+            and launcher.parent == prefix / "bin", "the selected interpreter is outside its declared Framework")
+    relative = Path(profile["runtime_relative_path"])
+    require(not relative.is_absolute() and ".." not in relative.parts, "invalid reviewed Framework runtime path")
+    runtime = (prefix / relative).resolve(strict=True)
+    require(runtime.is_relative_to(prefix), "the Aqua runtime leaves the selected interpreter Framework")
+    require(Path(metadata["executable"]).resolve(strict=True) in {launcher, runtime},
+            "the isolated interpreter reported another executable")
+    runtime_hash = digest(runtime)
+    require(runtime_hash == profile["runtime_sha256"], "the Aqua runtime differs from the reviewed image")
+    architectures = {name: subprocess.check_output(["/usr/bin/lipo", "-archs", str(path)], text=True, timeout=5).split()
+                     for name, path in (("launcher", launcher), ("runtime", runtime))}
+    require(all(metadata["architecture"] in values for values in architectures.values()),
+            "the launcher or Aqua runtime does not contain the native architecture")
+    return runtime, {"metadata": metadata, "framework": str(prefix), "launcher_path": str(launcher),
+                     "launcher_sha256": launcher_hash, "runtime_path": str(runtime), "runtime_sha256": runtime_hash,
+                     "image_architectures": architectures, "reviewed_profile_sha256": digest(profiles_file),
+                     "profile_evidence": profile["evidence"]}
+
+
 class Footprints:
     def __init__(self, native, roots, images):
         self.native = native
@@ -432,7 +472,7 @@ def run_one(args, trial, dependencies, helper):
                     state["warmup"] = [stream_request(bench, base, model) for model in models]
                     require(vendor_counts(vendor, reset=True) == {bench.FAKE_KEYS[0]: 1, bench.ALT_KEY: 1}, "the warmup used other credentials")
                     footprints = Footprints(native, {"rust": gateway.pid, "tk_python": app.pid},
-                                            {"rust": args.binary, "tk_python": args.ui_python, "bun": args.bun})
+                                            {"rust": args.binary, "tk_python": args.ui_runtime, "bun": args.bun})
                     state["root_identities"] = footprints.root_images
                     sampler = Sampler(footprints)
                     try:
@@ -516,6 +556,7 @@ def main():
             setattr(args, name, value.resolve(strict=name != "out"))
     require(not args.out.exists(), "use a new output directory for each independent run")
     provenance = verify_sources(args)
+    args.ui_runtime, ui_interpreter = resolve_ui_runtime(args.ui_python)
     args.out.mkdir(parents=True)
     os.environ["MAGPIE_LITE_REPO"] = str(args.repo)
     sys.path.insert(0, str(args.repo / "build/lite"))
@@ -535,6 +576,7 @@ def main():
               "catalog_mode": "stock complete catalog", "concurrency": 30, "bytes_per_stream": 4 * 1024 * 1024,
               "reference_budget_bytes": 100_000_000,
               "provenance": provenance, "ui_python_sha256": digest(args.ui_python), "runs": []}
+    report["ui_interpreter"] = ui_interpreter
     try:
         for trial in range(1, args.trials + 1):
             state = run_one(args, trial, (bench, contract, compound, native), helper)

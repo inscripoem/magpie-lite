@@ -1,0 +1,23 @@
+{
+  "profiles": [
+    {
+      "architecture": "arm64",
+      "version": [3, 12, 10],
+      "framework": "Python",
+      "launcher_sha256": "d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b",
+      "runtime_relative_path": "Resources/Python.app/Contents/MacOS/Python",
+      "runtime_sha256": "93d04da16de15e537a76fa1278accf982dd35ff1107e06460433315512eb381f",
+      "evidence": {
+        "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47066893232",
+        "head": "7e1279eca0a31e28d86ae0b748f2b32e64f4dc78",
+        "artifact_id": 15700785787,
+        "artifact_sha256": "b8b0cbf1fbd1964f5e8423641b4b727a030be03c0b82b364d71a593f3a326207",
+        "role": "tk_python",
+        "observed_pid": 12637,
+        "expected_birth": 8088189650,
+        "actual_birth": 8088189650,
+        "measurement_valid": false
+      }
+    }
+  ]
+}
