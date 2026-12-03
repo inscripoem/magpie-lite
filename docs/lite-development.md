@@ -68,11 +68,16 @@ CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检�
 ## 跟进上游
 
 ```sh
-git fetch --depth=1 upstream main
+git fetch --no-tags upstream main
 python3 build/lite/compat.py changes upstream/main > upstream-changes.json
+python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 ```
 
-`Lite upstream change report` 手动工作流也执行这个只读检查。报告以锁定提交为起点，分别列出运行时契约和其他文件变化。它不会合并代码、改兼容版本、发布版本或向上游发送消息。
+`Lite upstream change report` 手动工作流也生成这两份报告。变更报告列出锁定提交到目标提交的运行时契约和其他文件变化。试合并报告使用 Git 的 `merge-tree --write-tree` 对已提交的 Lite 与上游对象进行三方合并，记录输入提交 ID、两侧都改过的路径、冲突文件和候选树 ID。合并干净时，对照候选树内实际文件的 SHA-256，区分仍匹配已审查摘要的 Lite 补丁和需重新审查的差异。两个命令都可以离线运行，使用已获取的对象。
+
+试合并只读取已提交的快照，默认 `HEAD`，也可用 `--lite-ref` 指定。Git 将结果写成树对象，工作区、索引、分支及兼容基线均不变。若仓库是浅克隆，需先获取包含共同祖先的历史。`status: conflicts` 指示本次试合并有冲突，`status: clean` 表示可在隔离工作树复现候选合并。将报告的 `lite_commit` 和 `upstream_commit` 分别传给 `git worktree add --detach` 与 `git merge --no-commit --no-ff`，再用 `git write-tree` 核对候选树 ID。
+
+本机试合并 `d85a496253179dba639ebea091469b3cf5cc8987` 与 `e2e385c8fc3b7579e024654fcbbc7347b16fa113` 得到候选树 `2267ec91de76138fced97a15f9e0f867a5736cdd`。上游 9 个提交涉及 24 个运行时契约文件和 25 个其他文件。唯一两侧都改过的文件是插件文档，合并后仍保留插件宿主已审查的 `host.go` 修改。上游还改了账号与便携备份语义，升版前需用候选构建重新跑对应的插件和双向同步验证。本次记录仅覆盖 Git 合并及摘要检查。
 
 移植在隔离分支中进行：记录当前锁定提交与候选提交，先审查候选的契约变化，再合入上游与必要的 Lite 改动。重新检查装饰资源变换的锚点、插件流控和持久化语义；更新 lock 时逐项审查每个允许差异及其 SHA-256，不能批量将新差异全部列为例外。之后重新构建两侧二进制并执行完整测试、平台检查、往返和同负载性能回归，完成后才宣称兼容候选版本。任何红项保留在报告中。
 
