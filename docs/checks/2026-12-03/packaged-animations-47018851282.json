@@ -1,0 +1,280 @@
+{
+  "conclusion": "success",
+  "headBranch": "work",
+  "headSha": "eed6e9a5f865a1e21708116027dff3a2ea588a30",
+  "status": "completed",
+  "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47018851282",
+  "upstream_pin": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "jobs": [
+    {
+      "name": "package (windows-latest)",
+      "id": 143957522830,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser verification tools",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "browser_runs": {
+        "chromium": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 2304.2797
+        },
+        "webkit": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 2494.3483
+        }
+      },
+      "log_excerpt": [
+        "2026-12-03T02:35:49.8324015Z   ✔ chromium en 1100px (850.1991ms)",
+        "2026-12-03T02:35:50.4882670Z   ✔ chromium en 420px (656.5957ms)",
+        "2026-12-03T02:35:51.4691399Z   ✔ chromium zh 1100px (982.0135ms)",
+        "2026-12-03T02:35:52.1347816Z   ✔ chromium zh 420px (665.0185ms)",
+        "2026-12-03T02:35:53.2572960Z   ✔ chromium zh-TW 1100px (1122.0893ms)",
+        "2026-12-03T02:35:53.9890245Z   ✔ chromium zh-TW 420px (731.4083ms)",
+        "2026-12-03T02:35:54.8220736Z   ✔ chromium ja 1100px (832.5844ms)",
+        "2026-12-03T02:35:55.5444923Z   ✔ chromium ja 420px (721.9362ms)",
+        "2026-12-03T02:35:56.4069940Z   ✔ chromium de 1100px (861.4616ms)",
+        "2026-12-03T02:35:57.0909913Z   ✔ chromium de 420px (684.6269ms)",
+        "2026-12-03T02:35:57.1366345Z ✔ Lite's packaged masking page retains request details in every language and width (8276.1298ms)",
+        "2026-12-03T02:35:59.4390265Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2304.2797ms)",
+        "2026-12-03T02:35:59.4837536Z ℹ tests 12",
+        "2026-12-03T02:35:59.4838128Z ℹ suites 0",
+        "2026-12-03T02:35:59.4838580Z ℹ pass 12",
+        "2026-12-03T02:35:59.4839038Z ℹ fail 0",
+        "2026-12-03T02:35:59.4839461Z ℹ cancelled 0",
+        "2026-12-03T02:35:59.4839909Z ℹ skipped 0",
+        "2026-12-03T02:35:59.4840370Z ℹ todo 0",
+        "2026-12-03T02:36:01.5871741Z   ✔ webkit en 1100px (1456.8623ms)",
+        "2026-12-03T02:36:02.6882709Z   ✔ webkit en 420px (1102.2981ms)",
+        "2026-12-03T02:36:03.8700680Z   ✔ webkit zh 1100px (1182.0727ms)",
+        "2026-12-03T02:36:04.9866358Z   ✔ webkit zh 420px (1116.2509ms)",
+        "2026-12-03T02:36:06.1313209Z   ✔ webkit zh-TW 1100px (1143.944ms)",
+        "2026-12-03T02:36:07.2264760Z   ✔ webkit zh-TW 420px (1095.0324ms)",
+        "2026-12-03T02:36:08.4279392Z   ✔ webkit ja 1100px (1201.1073ms)",
+        "2026-12-03T02:36:09.5703077Z   ✔ webkit ja 420px (1142.092ms)",
+        "2026-12-03T02:36:10.7254371Z   ✔ webkit de 1100px (1154.3245ms)",
+        "2026-12-03T02:36:11.8741626Z   ✔ webkit de 420px (1148.9938ms)",
+        "2026-12-03T02:36:11.9117706Z ✔ Lite's packaged masking page retains request details in every language and width (11919.4247ms)",
+        "2026-12-03T02:36:14.3931951Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2494.3483ms)",
+        "2026-12-03T02:36:14.4284428Z ℹ tests 12",
+        "2026-12-03T02:36:14.4284973Z ℹ suites 0",
+        "2026-12-03T02:36:14.4285567Z ℹ pass 12",
+        "2026-12-03T02:36:14.4286127Z ℹ fail 0",
+        "2026-12-03T02:36:14.4286537Z ℹ cancelled 0",
+        "2026-12-03T02:36:14.4286859Z ℹ skipped 0",
+        "2026-12-03T02:36:14.4287523Z ℹ todo 0"
+      ]
+    },
+    {
+      "name": "package (ubuntu-latest)",
+      "id": 143957523098,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser verification tools",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "browser_runs": {
+        "chromium": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 1916.070572
+        },
+        "webkit": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 3024.126844
+        }
+      },
+      "log_excerpt": [
+        "2026-12-03T02:30:25.1653581Z   ✔ chromium en 1100px (679.673018ms)",
+        "2026-12-03T02:30:25.7569827Z   ✔ chromium en 420px (593.995206ms)",
+        "2026-12-03T02:30:26.3914898Z   ✔ chromium zh 1100px (632.527674ms)",
+        "2026-12-03T02:30:26.9707768Z   ✔ chromium zh 420px (581.076067ms)",
+        "2026-12-03T02:30:27.5915187Z   ✔ chromium zh-TW 1100px (620.475151ms)",
+        "2026-12-03T02:30:28.1729975Z   ✔ chromium zh-TW 420px (580.417032ms)",
+        "2026-12-03T02:30:28.7539575Z   ✔ chromium ja 1100px (581.396328ms)",
+        "2026-12-03T02:30:29.3597923Z   ✔ chromium ja 420px (605.926641ms)",
+        "2026-12-03T02:30:29.9549814Z   ✔ chromium de 1100px (594.424967ms)",
+        "2026-12-03T02:30:30.5057784Z   ✔ chromium de 420px (550.651839ms)",
+        "2026-12-03T02:30:30.5247811Z ✔ Lite's packaged masking page retains request details in every language and width (7236.285866ms)",
+        "2026-12-03T02:30:32.4405961Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (1916.070572ms)",
+        "2026-12-03T02:30:32.4775280Z ℹ tests 12",
+        "2026-12-03T02:30:32.4776114Z ℹ suites 0",
+        "2026-12-03T02:30:32.4776709Z ℹ pass 12",
+        "2026-12-03T02:30:32.4777132Z ℹ fail 0",
+        "2026-12-03T02:30:32.4777488Z ℹ cancelled 0",
+        "2026-12-03T02:30:32.4777746Z ℹ skipped 0",
+        "2026-12-03T02:30:32.4778013Z ℹ todo 0",
+        "2026-12-03T02:30:40.2689405Z   ✔ webkit en 1100px (6550.794808ms)",
+        "2026-12-03T02:30:42.0360693Z   ✔ webkit en 420px (1768.189831ms)",
+        "2026-12-03T02:30:43.3863137Z   ✔ webkit zh 1100px (1349.365597ms)",
+        "2026-12-03T02:30:45.0304378Z   ✔ webkit zh 420px (1644.640727ms)",
+        "2026-12-03T02:30:46.3328859Z   ✔ webkit zh-TW 1100px (1301.493038ms)",
+        "2026-12-03T02:30:47.8065737Z   ✔ webkit zh-TW 420px (1473.828224ms)",
+        "2026-12-03T02:30:49.1406138Z   ✔ webkit ja 1100px (1334.01853ms)",
+        "2026-12-03T02:30:50.3909542Z   ✔ webkit ja 420px (1250.095217ms)",
+        "2026-12-03T02:30:51.6285563Z   ✔ webkit de 1100px (1237.212431ms)",
+        "2026-12-03T02:30:52.9038602Z   ✔ webkit de 420px (1274.850974ms)",
+        "2026-12-03T02:30:52.9421628Z ✔ Lite's packaged masking page retains request details in every language and width (20080.87544ms)",
+        "2026-12-03T02:30:55.9657316Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (3024.126844ms)",
+        "2026-12-03T02:30:56.0227336Z ℹ tests 12",
+        "2026-12-03T02:30:56.0228262Z ℹ suites 0",
+        "2026-12-03T02:30:56.0228661Z ℹ pass 12",
+        "2026-12-03T02:30:56.0229014Z ℹ fail 0",
+        "2026-12-03T02:30:56.0229250Z ℹ cancelled 0",
+        "2026-12-03T02:30:56.0229510Z ℹ skipped 0",
+        "2026-12-03T02:30:56.0229736Z ℹ todo 0"
+      ]
+    },
+    {
+      "name": "package (macos-latest)",
+      "id": 143957523164,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser verification tools",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "browser_runs": {
+        "chromium": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 2316.643041
+        },
+        "webkit": {
+          "result": "success",
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_test_duration_ms": 5710.640333
+        }
+      },
+      "log_excerpt": [
+        "2026-12-03T02:33:45.0621110Z   ✔ chromium en 1100px (1398.091083ms)",
+        "2026-12-03T02:33:45.5965270Z   ✔ chromium en 420px (546.2775ms)",
+        "2026-12-03T02:33:46.2633820Z   ✔ chromium zh 1100px (667.393625ms)",
+        "2026-12-03T02:33:46.8142000Z   ✔ chromium zh 420px (550.696458ms)",
+        "2026-12-03T02:33:47.4835610Z   ✔ chromium zh-TW 1100px (668.61375ms)",
+        "2026-12-03T02:33:48.0277970Z   ✔ chromium zh-TW 420px (544.109875ms)",
+        "2026-12-03T02:33:48.6098300Z   ✔ chromium ja 1100px (582.566917ms)",
+        "2026-12-03T02:33:49.1738090Z   ✔ chromium ja 420px (563.936125ms)",
+        "2026-12-03T02:33:49.7866580Z   ✔ chromium de 1100px (611.574667ms)",
+        "2026-12-03T02:33:50.4059840Z   ✔ chromium de 420px (619.521708ms)",
+        "2026-12-03T02:33:50.4602810Z ✔ Lite's packaged masking page retains request details in every language and width (7546.565417ms)",
+        "2026-12-03T02:33:52.7773550Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2316.643041ms)",
+        "2026-12-03T02:33:52.8211030Z ℹ tests 12",
+        "2026-12-03T02:33:52.8298530Z ℹ suites 0",
+        "2026-12-03T02:33:52.8336200Z ℹ pass 12",
+        "2026-12-03T02:33:52.8342810Z ℹ fail 0",
+        "2026-12-03T02:33:52.8343920Z ℹ cancelled 0",
+        "2026-12-03T02:33:52.8344390Z ℹ skipped 0",
+        "2026-12-03T02:33:52.8344810Z ℹ todo 0",
+        "2026-12-03T02:33:59.6943730Z   ✔ webkit en 1100px (4015.113334ms)",
+        "2026-12-03T02:34:01.8238180Z   ✔ webkit en 420px (2131.120916ms)",
+        "2026-12-03T02:34:03.8683490Z   ✔ webkit zh 1100px (2044.952209ms)",
+        "2026-12-03T02:34:06.3691070Z   ✔ webkit zh 420px (2501.367958ms)",
+        "2026-12-03T02:34:08.3907880Z   ✔ webkit zh-TW 1100px (2018.302167ms)",
+        "2026-12-03T02:34:10.3267590Z   ✔ webkit zh-TW 420px (1941.920917ms)",
+        "2026-12-03T02:34:12.3235080Z   ✔ webkit ja 1100px (1990.119208ms)",
+        "2026-12-03T02:34:14.3835750Z   ✔ webkit ja 420px (2059.223167ms)",
+        "2026-12-03T02:34:16.9031340Z   ✔ webkit de 1100px (2524.736125ms)",
+        "2026-12-03T02:34:18.9504410Z   ✔ webkit de 420px (2041.277959ms)",
+        "2026-12-03T02:34:19.0323010Z ✔ Lite's packaged masking page retains request details in every language and width (25742.031125ms)",
+        "2026-12-03T02:34:24.7346810Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (5710.640333ms)",
+        "2026-12-03T02:34:24.7884690Z ℹ tests 12",
+        "2026-12-03T02:34:24.7886060Z ℹ suites 0",
+        "2026-12-03T02:34:24.7886850Z ℹ pass 12",
+        "2026-12-03T02:34:24.7887880Z ℹ fail 0",
+        "2026-12-03T02:34:24.7888600Z ℹ cancelled 0",
+        "2026-12-03T02:34:24.7889570Z ℹ skipped 0",
+        "2026-12-03T02:34:24.7889970Z ℹ todo 0"
+      ]
+    }
+  ]
+}

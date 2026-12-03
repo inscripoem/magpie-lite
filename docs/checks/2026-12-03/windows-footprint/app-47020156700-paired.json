@@ -1,0 +1,386 @@
+{
+  "run_id": 47020156700,
+  "artifact_id": 15677639929,
+  "artifact_zip_sha256": "9d6a8342a7dc1883bf644585c9d02510650cfba98270b0a7ab9f1a7171ac9dac",
+  "complete": true,
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "machine": "AMD64",
+  "runner_image": "win25-vs2026 20261123.321.1",
+  "mode": "portable Windows native app",
+  "comparison": "pinned-upstream",
+  "tools": {
+    "go": "go1.26.8 windows/amd64",
+    "python": "3.12.10",
+    "bun": "1.4.2",
+    "bun_sha256": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4",
+    "webview2": "157.0.4341.60"
+  },
+  "binaries": {
+    "upstream": {
+      "commit": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+      "bytes": 113411584,
+      "sha256": "b4b1ef3c992a2a90006dfb4dd9e7d1849ebf14fb88a2f71585c4b9456928a315"
+    },
+    "lite": {
+      "commit": "04c0875ce2db9d10924c069a2933e594d3607c6a",
+      "bytes": 110086144,
+      "sha256": "796606e7199c1790f640fb50312c812f615ee42a8c472c7cad6b332dce90635f"
+    }
+  },
+  "fixture_sha256": {
+    "index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "configured_synthetic_accounts": 4,
+  "streams_verified": 210,
+  "verified_text_body_bytes": 880803840,
+  "raw_samples_recomputed_and_match": true,
+  "trials_per_variant_per_concurrency": 3,
+  "verified_text_body_bytes_per_stream": 4194304,
+  "post_idle_seconds": 0,
+  "observed_sample_affiliations": [
+    "job"
+  ],
+  "measurements_by_concurrency_in_trial_order": {
+    "5": {
+      "upstream": {
+        "accounts_used": [
+          2,
+          2,
+          2
+        ],
+        "idle_samples": [
+          19,
+          19,
+          20
+        ],
+        "load_samples": [
+          16,
+          15,
+          15
+        ],
+        "idle_median_private_working_set_bytes": [
+          159801344,
+          261292032,
+          271515648.0
+        ],
+        "load_median_private_working_set_bytes": [
+          290822144.0,
+          305201152,
+          310853632
+        ],
+        "load_peak_private_working_set_bytes": [
+          313602048,
+          309714944,
+          319733760
+        ],
+        "load_peak_private_commit_bytes": [
+          624177152,
+          624189440,
+          640131072
+        ],
+        "load_peak_summed_working_set_bytes": [
+          653492224,
+          650493952,
+          670363648
+        ],
+        "max_sampling_gap_ms": [
+          125.0,
+          125.0,
+          125.0
+        ],
+        "load_sampled_process_cpu_s": [
+          5.25,
+          3.20312,
+          2.98438
+        ],
+        "request_first_byte_median_ms": [
+          47.0,
+          31.0,
+          31.0
+        ],
+        "request_total_median_ms": [
+          1656.0,
+          1516.0,
+          1515.0
+        ],
+        "load_peak_private_working_set_bytes_by_group": {
+          "gateway": [
+            70680576,
+            66994176,
+            70225920
+          ],
+          "bun": [
+            77348864,
+            79056896,
+            79695872
+          ],
+          "webview2": [
+            164679680,
+            162775040,
+            168910848
+          ],
+          "other": [
+            892928,
+            888832,
+            901120
+          ]
+        }
+      },
+      "lite": {
+        "accounts_used": [
+          2,
+          2,
+          2
+        ],
+        "idle_samples": [
+          19,
+          20,
+          20
+        ],
+        "load_samples": [
+          15,
+          16,
+          15
+        ],
+        "idle_median_private_working_set_bytes": [
+          255012864,
+          278638592.0,
+          270987264.0
+        ],
+        "load_median_private_working_set_bytes": [
+          294432768,
+          303134720.0,
+          305401856
+        ],
+        "load_peak_private_working_set_bytes": [
+          304123904,
+          320929792,
+          311660544
+        ],
+        "load_peak_private_commit_bytes": [
+          614408192,
+          635359232,
+          609292288
+        ],
+        "load_peak_summed_working_set_bytes": [
+          647970816,
+          662183936,
+          669450240
+        ],
+        "max_sampling_gap_ms": [
+          125.0,
+          125.0,
+          110.0
+        ],
+        "load_sampled_process_cpu_s": [
+          3.42188,
+          3.25,
+          3.15625
+        ],
+        "request_first_byte_median_ms": [
+          32.0,
+          47.0,
+          32.0
+        ],
+        "request_total_median_ms": [
+          1532.0,
+          1531.0,
+          1516.0
+        ],
+        "load_peak_private_working_set_bytes_by_group": {
+          "gateway": [
+            68280320,
+            75489280,
+            68235264
+          ],
+          "bun": [
+            76623872,
+            77950976,
+            79568896
+          ],
+          "webview2": [
+            158310400,
+            166576128,
+            162963456
+          ],
+          "other": [
+            909312,
+            913408,
+            892928
+          ]
+        }
+      }
+    },
+    "30": {
+      "upstream": {
+        "accounts_used": [
+          2,
+          3,
+          3
+        ],
+        "idle_samples": [
+          19,
+          20,
+          20
+        ],
+        "load_samples": [
+          63,
+          61,
+          65
+        ],
+        "idle_median_private_working_set_bytes": [
+          273383424,
+          265472000.0,
+          259072000.0
+        ],
+        "load_median_private_working_set_bytes": [
+          405635072,
+          393027584,
+          396836864
+        ],
+        "load_peak_private_working_set_bytes": [
+          427978752,
+          424525824,
+          437567488
+        ],
+        "load_peak_private_commit_bytes": [
+          727060480,
+          725921792,
+          740487168
+        ],
+        "load_peak_summed_working_set_bytes": [
+          782319616,
+          772456448,
+          788004864
+        ],
+        "max_sampling_gap_ms": [
+          125.0,
+          125.0,
+          125.0
+        ],
+        "load_sampled_process_cpu_s": [
+          20.375,
+          21.10938,
+          21.14062
+        ],
+        "request_first_byte_median_ms": [
+          281.0,
+          500.0,
+          656.0
+        ],
+        "request_total_median_ms": [
+          6086.0,
+          6188.0,
+          6554.5
+        ],
+        "load_peak_private_working_set_bytes_by_group": {
+          "gateway": [
+            101625856,
+            103342080,
+            101662720
+          ],
+          "bun": [
+            163467264,
+            158670848,
+            173084672
+          ],
+          "webview2": [
+            162009088,
+            161615872,
+            161927168
+          ],
+          "other": [
+            876544,
+            897024,
+            892928
+          ]
+        }
+      },
+      "lite": {
+        "accounts_used": [
+          2,
+          3,
+          2
+        ],
+        "idle_samples": [
+          19,
+          19,
+          20
+        ],
+        "load_samples": [
+          60,
+          87,
+          65
+        ],
+        "idle_median_private_working_set_bytes": [
+          268369920,
+          161890304,
+          271355904.0
+        ],
+        "load_median_private_working_set_bytes": [
+          390600704.0,
+          374812672,
+          400347136
+        ],
+        "load_peak_private_working_set_bytes": [
+          409370624,
+          422416384,
+          430002176
+        ],
+        "load_peak_private_commit_bytes": [
+          707727360,
+          694562816,
+          722059264
+        ],
+        "load_peak_summed_working_set_bytes": [
+          757592064,
+          781422592,
+          780599296
+        ],
+        "max_sampling_gap_ms": [
+          125.0,
+          141.0,
+          125.0
+        ],
+        "load_sampled_process_cpu_s": [
+          20.5625,
+          24.85938,
+          20.71875
+        ],
+        "request_first_byte_median_ms": [
+          367.5,
+          476.0,
+          476.5
+        ],
+        "request_total_median_ms": [
+          6351.5,
+          8937.0,
+          6812.0
+        ],
+        "load_peak_private_working_set_bytes_by_group": {
+          "gateway": [
+            100016128,
+            99405824,
+            96653312
+          ],
+          "bun": [
+            149942272,
+            143024128,
+            172355584
+          ],
+          "webview2": [
+            158523392,
+            179089408,
+            160096256
+          ],
+          "other": [
+            888832,
+            897024,
+            897024
+          ]
+        }
+      }
+    }
+  }
+}
