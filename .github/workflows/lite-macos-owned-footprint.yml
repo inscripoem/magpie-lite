@@ -1,0 +1,77 @@
+name: Lite macOS owned-process footprint
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Record ordinary runner prerequisites
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/macos-owned-footprint"
+          mkdir -p "$evidence"
+          {
+            printf 'uid=%s arch=%s\n' "$(id -u)" "$(uname -m)"
+            sw_vers
+            xcrun --sdk macosx --show-sdk-version
+            xcrun --sdk macosx clang --version | sed -n '1p'
+          } 2>&1 | tee "$evidence/runner.txt"
+          test "$(id -u)" -ne 0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Compare the verified process subset
+        shell: bash
+        env:
+          CGO_CFLAGS: -mmacosx-version-min=12.0
+          CGO_LDFLAGS: -mmacosx-version-min=12.0
+        run: |
+          evidence="$RUNNER_TEMP/macos-owned-footprint"
+          pin=$(python3 -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')
+          git worktree add --detach "$RUNNER_TEMP/macos-footprint-upstream" "$pin"
+          go version
+          bun --version
+          python3 build/lite/experiments/macos-footprint/compare.py \
+            --upstream "$RUNNER_TEMP/macos-footprint-upstream" --bun "$(command -v bun)" --out "$evidence"
+      - name: Report measured scope and result
+        if: always()
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/macos-owned-footprint"
+          python3 - "$evidence/comparison.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          path = Path(sys.argv[1])
+          if not path.is_file():
+              print("No owned-process comparison was produced.")
+              raise SystemExit(0)
+          report = json.loads(path.read_text(encoding="utf-8"))
+          print(report["scope"])
+          if report["status"] != "passed":
+              print(report.get("error", "Comparison did not finish."))
+              raise SystemExit(0)
+          for row in report["runs"]:
+              print(f"{row['variant']} concurrency={row['concurrency']} "
+                    f"idle_subset_median={row['idle']['subset_median_bytes'] / 2**20:.1f} MiB "
+                    f"load_subset_peak={row['load']['subset_peak_bytes'] / 2**20:.1f} MiB")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-owned-footprint-evidence
+          path: ${{ runner.temp }}/macos-owned-footprint
+          if-no-files-found: error

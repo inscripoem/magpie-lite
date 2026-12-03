@@ -1,0 +1,100 @@
+// Diagnostic source installed in both builds through a Go overlay.
+package gui
+
+/*
+#cgo CFLAGS: -x objective-c
+#cgo LDFLAGS: -framework AppKit -framework WebKit
+#import <AppKit/AppKit.h>
+#import <WebKit/WebKit.h>
+#include <stdlib.h>
+#include <string.h>
+
+static BOOL loadedWebView(NSView *view) {
+    if ([view isKindOfClass:[WKWebView class]]) {
+        WKWebView *web = (WKWebView *)view;
+        return !web.loading && web.URL != nil;
+    }
+    for (NSView *child in view.subviews) {
+        if (loadedWebView(child)) return YES;
+    }
+    return NO;
+}
+
+static NSArray<NSNumber *> *ownedProcessIDs(NSString *name, BOOL one) {
+    Class pool = [WKProcessPool class];
+    SEL selector = NSSelectorFromString(name);
+    if (![pool respondsToSelector:selector]) return nil;
+    id (*fetch)(id, SEL) = (id (*)(id, SEL))[pool methodForSelector:selector];
+    id info = fetch(pool, selector);
+    NSArray *records = one ? (info ? @[info] : @[]) : info;
+    if (![records isKindOfClass:[NSArray class]]) return nil;
+    NSMutableSet<NSNumber *> *pids = [NSMutableSet set];
+    SEL pidSelector = NSSelectorFromString(@"pid");
+    for (id record in records) {
+        if (![record respondsToSelector:pidSelector]) return nil;
+        pid_t (*getPID)(id, SEL) = (pid_t (*)(id, SEL))[record methodForSelector:pidSelector];
+        pid_t pid = getPID(record, pidSelector);
+        if (pid <= 0) return nil;
+        [pids addObject:@(pid)];
+    }
+    return [pids.allObjects sortedArrayUsingSelector:@selector(compare:)];
+}
+
+static char *ownedWebKitSnapshot(void) {
+    @autoreleasepool {
+        NSArray *web = ownedProcessIDs(@"_webContentProcessInfo", NO);
+        NSArray *network = ownedProcessIDs(@"_networkingProcessInfo", NO);
+        NSArray *gpu = ownedProcessIDs(@"_gpuProcessInfo", YES);
+        if (!web || !network || !gpu) return NULL;
+        BOOL ready = NO;
+        for (NSWindow *window in NSApp.windows) {
+            if (window.visible && !window.miniaturized && loadedWebView(window.contentView)) {
+                ready = YES;
+                break;
+            }
+        }
+        NSDictionary *result = @{@"ready": @(ready), @"web": web, @"network": network, @"gpu": gpu};
+        NSData *json = [NSJSONSerialization dataWithJSONObject:result options:0 error:NULL];
+        if (!json) return NULL;
+        NSString *text = [[[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding] autorelease];
+        return strdup(text.UTF8String);
+    }
+}
+*/
+import "C"
+
+import (
+	"encoding/json"
+	"os"
+	"time"
+	"unsafe"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+)
+
+func startLiteFootprintProbe() {
+	path := os.Getenv("MAGPIE_LITE_MAC_FOOTPRINT")
+	if path == "" {
+		return
+	}
+	go func() {
+		for range time.Tick(250 * time.Millisecond) {
+			payload := application.InvokeSyncWithResult(func() string {
+				result := C.ownedWebKitSnapshot()
+				if result == nil {
+					return "null"
+				}
+				defer C.free(unsafe.Pointer(result))
+				return C.GoString(result)
+			})
+			result, err := json.Marshal(struct {
+				PID   int             `json:"pid"`
+				At    int64           `json:"unix_ns"`
+				Views json.RawMessage `json:"views"`
+			}{os.Getpid(), time.Now().UnixNano(), json.RawMessage(payload)})
+			if err == nil && os.WriteFile(path+".tmp", result, 0o600) == nil {
+				_ = os.Rename(path+".tmp", path)
+			}
+		}
+	}()
+}
