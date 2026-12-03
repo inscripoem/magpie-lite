@@ -1,0 +1,14 @@
+test_claimed_counts_without_raw_activation_rejected (test_checks.CarrierGateTests.test_claimed_counts_without_raw_activation_rejected) ... ok
+test_different_late_error_rejected (test_checks.CarrierGateTests.test_different_late_error_rejected) ... ok
+test_disabled_carrier_rejected_despite_identical_payloads (test_checks.CarrierGateTests.test_disabled_carrier_rejected_despite_identical_payloads) ... ok
+test_expected_positive_trace_for_each_carrier (test_checks.CarrierGateTests.test_expected_positive_trace_for_each_carrier) ... ok
+test_json_count_and_stream_failure_rejected (test_checks.CarrierGateTests.test_json_count_and_stream_failure_rejected) ... ok
+test_optimized_reference_cannot_replace_ordinary_control (test_checks.CarrierGateTests.test_optimized_reference_cannot_replace_ordinary_control) ... ok
+test_unknown_extra_or_out_of_order_events_rejected (test_checks.CarrierGateTests.test_unknown_extra_or_out_of_order_events_rejected) ... ok
+test_changed_source_or_patch_bytes_rejected (test_checks.SourceGuardTests.test_changed_source_or_patch_bytes_rejected) ... ok
+test_only_exact_reviewed_bytes_accepted (test_checks.SourceGuardTests.test_only_exact_reviewed_bytes_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

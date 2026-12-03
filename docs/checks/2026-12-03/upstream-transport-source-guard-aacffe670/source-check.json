@@ -1,0 +1,216 @@
+{
+  "status": "source_only_passed_pending_behavior_review",
+  "behavior_executed": false,
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "old_body_guard": {
+    "internal/plugin/host.go": {
+      "expected": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+      "actual": "0dacfaed216a683900582e29d4c6d16cc04b581443b3d7cbe90ef11046f470e5"
+    },
+    "internal/plugin/host.js": {
+      "expected": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+      "actual": "5c77d8027b10f289931252f30e495766d7d0a5b2f904f05da79e0db0a5470bf2"
+    }
+  },
+  "stages": [
+    {
+      "patch": "build/lite/experiments/plugin-body-transport/transport.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41",
+      "context_check_exit_code": 0,
+      "context_stderr": "",
+      "applied": true,
+      "candidate_outputs": {
+        "internal/plugin/host.go": {
+          "expected": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+          "actual": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6"
+        },
+        "internal/plugin/host.js": {
+          "expected": "ccdd10bb3e1d56b8dc1a0b2994440a4657496dbc073890adf919fe1b6a4c530b",
+          "actual": "ccdd10bb3e1d56b8dc1a0b2994440a4657496dbc073890adf919fe1b6a4c530b"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030",
+          "actual": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+        }
+      },
+      "old_socket_guard": {
+        "internal/plugin/host.go": {
+          "expected": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+          "actual": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6"
+        },
+        "internal/plugin/host.js": {
+          "expected": "bd8cb5b09eee152c99820603b80f38730446e209e40a89c5b1321799a34e72a3",
+          "actual": "ccdd10bb3e1d56b8dc1a0b2994440a4657496dbc073890adf919fe1b6a4c530b"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030",
+          "actual": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+        }
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/carrier.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "f2893efc35812282eba1c757fbb20c6cfee34098ff55ae523a526722220e488c",
+      "context_check_exit_code": 0,
+      "context_stderr": "",
+      "applied": true,
+      "candidate_outputs": {
+        "internal/plugin/host.go": {
+          "expected": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+          "actual": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6"
+        },
+        "internal/plugin/host.js": {
+          "expected": "2618e4c9a5dbcbf792266ccf9126c90f85cbaeb3e01afd9fd610fdc93f2fd3d3",
+          "actual": "2618e4c9a5dbcbf792266ccf9126c90f85cbaeb3e01afd9fd610fdc93f2fd3d3"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d",
+          "actual": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+        }
+      },
+      "old_socket_guard": {
+        "internal/plugin/host.go": {
+          "expected": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+          "actual": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6"
+        },
+        "internal/plugin/host.js": {
+          "expected": "3c871a8de95b62f843bc0a3fc5ea0cb9e0e9ffbf73966a9926c2201d63187439",
+          "actual": "2618e4c9a5dbcbf792266ccf9126c90f85cbaeb3e01afd9fd610fdc93f2fd3d3"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d",
+          "actual": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+        }
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/half-close.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "4b51f45e997e9e671068eda64dbb63e6894aeeeea2ca00b6c2aa98ec4f3970fa",
+      "context_check_exit_code": 0,
+      "context_stderr": "",
+      "applied": true,
+      "candidate_outputs": {
+        "internal/plugin/host.go": {
+          "expected": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+          "actual": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6"
+        },
+        "internal/plugin/host.js": {
+          "expected": "817579db2b450b4ec34133df8ea1126c3567a21cf7e3133d49f6bbac5ad5390f",
+          "actual": "817579db2b450b4ec34133df8ea1126c3567a21cf7e3133d49f6bbac5ad5390f"
+        },
+        "internal/plugin/native_upload_probe.go": {
+          "expected": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d",
+          "actual": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+        }
+      },
+      "old_socket_guard": {
+        "internal/plugin/host.js": {
+          "expected": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+          "actual": "817579db2b450b4ec34133df8ea1126c3567a21cf7e3133d49f6bbac5ad5390f"
+        }
+      }
+    }
+  ],
+  "textually_unchanged_contract_functions": [
+    {
+      "path": "internal/plugin/host.go",
+      "function": "savedAgain",
+      "sha256": "38c41480fe5d5889519aea9989d963dd92feb95dc50e412ff23b14954959b87d"
+    },
+    {
+      "path": "internal/plugin/host.go",
+      "function": "addedOrRemoved",
+      "sha256": "6b629f0651f29dc3b74f2e02d7c7eacc7cbf9f53fef5d61947aa369ef277fb13"
+    },
+    {
+      "path": "internal/plugin/host.go",
+      "function": "RestartFor",
+      "sha256": "2ee9ceeb9e1121855a4b7f96aad901feae0d58998800b98af7aed2314ecc238e"
+    },
+    {
+      "path": "internal/plugin/host.go",
+      "function": "startOn",
+      "sha256": "a6d728a23887cc0d4bdd13ad10a64f38163d38af5cc391170cc535ca7f7fac6e"
+    },
+    {
+      "path": "internal/plugin/host.go",
+      "function": "dispatch",
+      "sha256": "a48477e66cdad5624a98eba19d1f0bdcab1add2c20c51cb19addcc7562f22e83"
+    },
+    {
+      "path": "internal/plugin/host.go",
+      "function": "fetchLine",
+      "sha256": "7d1c1541577fdb333416be07088683c469166c4f64bddb72fc194a1f17ecd4d0"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "makeClient",
+      "sha256": "e07d3b4c2f986e37f0b936120570674da24208ab11e74e2b560d94b79ec57630"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "loadPlugins",
+      "sha256": "538d2b6073834453f78e7eeace6f867c05a78eaedfcfc1b9c8b30f43367b4394"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "inScope",
+      "sha256": "71c2b36b4332173ed9611dbe55f6ff0aac95fbcb41555b0e84a3b7b94a0b1b34"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "info",
+      "sha256": "e604c5d8091e341a51b28b1be73c75a44816a1a3d034c992ade0dfef21039468"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "providers",
+      "sha256": "0ed10a389fb11bbd8bdbfe47b1e26458f3fdb4b651fe7c48d574f2868438b181"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "usage",
+      "sha256": "90b35d94c1a6f402ed755eebb7d1a57133f88817469004f08205f64c13423787"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "usageOptions",
+      "sha256": "d2eda2a42cb3f83ac71c01d5840e4f0e9cd4ae70ddeff3d082b53b2db2bda095"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "usageOf",
+      "sha256": "00468997f4f8ca7955e4d9bf0767fe6f36cbb12fd7f53e1aa81f8b16cc39688b"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "doFetch",
+      "sha256": "13cc7fb2d880d1b187ff5cc20bb48424d93695edea496b6ab6aea9059d55994f"
+    },
+    {
+      "path": "internal/plugin/host.js",
+      "function": "staleAccess",
+      "sha256": "949a4951c5c6e8e80a323ac6ac9628236b4b76a6e36b74737bac264005eeb844"
+    }
+  ],
+  "helper_patch": {
+    "path": "build/lite/experiments/plugin-socket-transport/helpers.patch",
+    "patch_sha256": "739dfa3f94f9da8fe3547aad9bd48595cf6c08b5bd0ae973bd03333908caa284",
+    "outputs": {
+      "measure.py": {
+        "expected": "6bc845c3f8b6c2a811ce334f0d2ddf805b1b9511a3b4f1710bbe794020dbc6f2",
+        "actual": "6bc845c3f8b6c2a811ce334f0d2ddf805b1b9511a3b4f1710bbe794020dbc6f2"
+      },
+      "verify_gateway.py": {
+        "expected": "b7ef1015ce4b93953c51164caeaa3732fabb727b57a2276df5ff27443cb8aac5",
+        "actual": "b7ef1015ce4b93953c51164caeaa3732fabb727b57a2276df5ff27443cb8aac5"
+      }
+    }
+  },
+  "interpretation": "Exact frozen sources and patch outputs only; old strict guards remain unchanged and mismatched. No behavior compatibility or resource verdict."
+}

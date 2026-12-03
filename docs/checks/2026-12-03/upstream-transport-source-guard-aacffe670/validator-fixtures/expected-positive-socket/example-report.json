@@ -1,0 +1,52 @@
+{
+  "control": {
+    "cancel": {
+      "upstream_stopped": true
+    },
+    "complete": {
+      "events": 3,
+      "done": true,
+      "errors": [],
+      "disconnect": null,
+      "sha256": "fixture-only-not-a-real-body"
+    },
+    "truncated": {
+      "events": 3,
+      "done": false
+    },
+    "recovered": {
+      "events": 3,
+      "done": true,
+      "errors": [],
+      "disconnect": null,
+      "sha256": "fixture-only-not-a-real-body"
+    },
+    "upload_opens": 0,
+    "complete_uploads": 0
+  },
+  "socket": {
+    "cancel": {
+      "upstream_stopped": true
+    },
+    "complete": {
+      "events": 3,
+      "done": true,
+      "errors": [],
+      "disconnect": null,
+      "sha256": "fixture-only-not-a-real-body"
+    },
+    "truncated": {
+      "events": 3,
+      "done": false
+    },
+    "recovered": {
+      "events": 3,
+      "done": true,
+      "errors": [],
+      "disconnect": null,
+      "sha256": "fixture-only-not-a-real-body"
+    },
+    "upload_opens": 4,
+    "complete_uploads": 2
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "evidence_kind": "offline_source_and_validator_checks_only",
+  "go_or_bun_started": false,
+  "worktree_or_index_modified": false,
+  "source_preparation": "source_only_passed_pending_behavior_review",
+  "guarded_transport_patches": 3,
+  "separate_helper_patch": 1,
+  "whole_function_text_preservation": 16,
+  "original_guards_changed": false,
+  "compatibility_lock_changed": false,
+  "unit_tests": {
+    "count": 9,
+    "passed": true,
+    "log": "validator-unit-tests.txt"
+  },
+  "activation_gate_fixtures": [
+    {
+      "name": "expected-positive-iterator",
+      "fixture_only_no_carrier_executed": true,
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "gate_result": {
+        "passed": true,
+        "mode": "iterator",
+        "raw_trace_counts": {
+          "control": {
+            "opened": 0,
+            "complete": 0
+          },
+          "iterator": {
+            "opened": 4,
+            "complete": 2
+          }
+        },
+        "interpretation": "Carrier activation and the existing four-case gateway fixture only; not complete compatibility."
+      }
+    },
+    {
+      "name": "expected-positive-socket",
+      "fixture_only_no_carrier_executed": true,
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "gate_result": {
+        "passed": true,
+        "mode": "socket",
+        "raw_trace_counts": {
+          "control": {
+            "opened": 0,
+            "complete": 0
+          },
+          "socket": {
+            "opened": 4,
+            "complete": 2
+          }
+        },
+        "interpretation": "Carrier activation and the existing four-case gateway fixture only; not complete compatibility."
+      }
+    },
+    {
+      "name": "deliberately-disabled-socket",
+      "fixture_only_no_carrier_executed": true,
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "gate_result": {
+        "passed": false,
+        "error": "socket: require opened/complete (4, 2), got (0, 0)"
+      }
+    }
+  ],
+  "selected_upstream_tests": "28 named declarations and their source blobs were checked in the frozen upstream/candidate; none executed",
+  "actual_carrier_execution": "not run; blocked pending reviewed runner/fixture work",
+  "wrong_candidate_checkout_rejection": {
+    "expected_exit_code": 2,
+    "actual_exit_code": 2,
+    "out_created": false,
+    "error": "--candidate-root does not have the frozen candidate tree"
+  },
+  "python_ast_and_json_parse": "passed"
+}

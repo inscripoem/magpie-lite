@@ -1,0 +1,276 @@
+{
+  "status": "proposal_only_not_executed",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "go_version": "1.26.8",
+  "bun_version": "1.4.2",
+  "first_runner": "ubuntu-latest",
+  "required_tests": {
+    "internal/plugin": [
+      "TestAskedOnlyListedWhenAsked",
+      "TestRestartForListsTheChangedPlugin",
+      "TestUserRefreshTellsTheModelsHook",
+      "TestFailedAuthSetIsLogged",
+      "TestReloadKeepsPluginModels",
+      "TestReloadDropsRemovedPlugin",
+      "TestReloadTakesAnotherMagpiesList",
+      "TestSaveWhileListedListsOnce",
+      "TestLastLoadedIsTheListsOwn",
+      "TestRestartFinishesTheReply",
+      "TestPluginProxy",
+      "TestHostStreamRefusesRepeatedHeadAndUnknownEvents",
+      "TestHostStreamRefusesBadFrames",
+      "TestHostStreamHeadChunksFinal",
+      "TestHostStreamCreditIsPerDeliveredByte",
+      "TestHostFinalBeforeDrainHoldsTheSlot",
+      "TestHostBodyCancelEndsAStalledRead",
+      "TestHostBodyCloseDuringRead",
+      "TestHostStreamKeepsChunkOrderAndAnswer",
+      "TestFetchBodyWireIsUnchanged"
+    ],
+    "internal/provider": [
+      "TestFetchNewLeavesAskedOnly",
+      "TestAskedOnlyFetchedWhenAsked",
+      "TestRefreshListsTellsPluginsToRefresh",
+      "TestAgyRefreshTellsItIsAsked",
+      "TestSignInSaidOfAnUnlistedProviderIsNotListedAgain"
+    ],
+    "internal/gateway": [
+      "TestAskedOnlyPluginSearchesOnlyWhenNamed",
+      "TestPluginModelsListedWhileTheHostReloads",
+      "TestPluginModelListThroughAccountProxy"
+    ]
+  },
+  "required_top_level_tests": 28,
+  "required_packages": 3,
+  "expected_child_pass_counts_from_source": {
+    "internal/plugin/TestReloadKeepsPluginModels": 2,
+    "internal/plugin/TestReloadDropsRemovedPlugin": 2,
+    "internal/plugin/TestHostStreamRefusesRepeatedHeadAndUnknownEvents": 2,
+    "internal/plugin/TestHostStreamRefusesBadFrames": 5,
+    "internal/plugin/TestFetchBodyWireIsUnchanged": 8
+  },
+  "expected_child_pass_events_from_source": 19,
+  "expected_total_test_pass_events_from_source": 47,
+  "carrier_mode_for_this_batch": "disabled; all tests use the same compiled final overlay; do not globally enable probe for these generic fixtures",
+  "additional_real_bun_flow_tests_per_enabled_carrier": [
+    "TestFlowSlowReaderGetsTheWholeReply",
+    "TestFlowCancelAfterHeadStopsTheVendor",
+    "TestFlowEarlyCancellationStressStaysHealthy"
+  ],
+  "selector": "^(TestAskedOnlyListedWhenAsked|TestRestartForListsTheChangedPlugin|TestUserRefreshTellsTheModelsHook|TestFailedAuthSetIsLogged|TestReloadKeepsPluginModels|TestReloadDropsRemovedPlugin|TestReloadTakesAnotherMagpiesList|TestSaveWhileListedListsOnce|TestLastLoadedIsTheListsOwn|TestRestartFinishesTheReply|TestPluginProxy|TestHostStreamRefusesRepeatedHeadAndUnknownEvents|TestHostStreamRefusesBadFrames|TestHostStreamHeadChunksFinal|TestHostStreamCreditIsPerDeliveredByte|TestHostFinalBeforeDrainHoldsTheSlot|TestHostBodyCancelEndsAStalledRead|TestHostBodyCloseDuringRead|TestHostStreamKeepsChunkOrderAndAnswer|TestFetchBodyWireIsUnchanged|TestFetchNewLeavesAskedOnly|TestAskedOnlyFetchedWhenAsked|TestRefreshListsTellsPluginsToRefresh|TestAgyRefreshTellsItIsAsked|TestSignInSaidOfAnUnlistedProviderIsNotListedAgain|TestAskedOnlyPluginSearchesOnlyWhenNamed|TestPluginModelsListedWhileTheHostReloads|TestPluginModelListThroughAccountProxy)$",
+  "selected_test_sources": [
+    {
+      "package": "internal/plugin",
+      "test": "TestAskedOnlyListedWhenAsked",
+      "path": "internal/plugin/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "c6586ec4b4f3299e8c1934d55ee99ab46ee92e32",
+      "sha256": "0443e92f7732973f0abf2700d38497664e0803b5f1fe4ac3d72c1e4a2bd4fc47"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestRestartForListsTheChangedPlugin",
+      "path": "internal/plugin/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "c6586ec4b4f3299e8c1934d55ee99ab46ee92e32",
+      "sha256": "0443e92f7732973f0abf2700d38497664e0803b5f1fe4ac3d72c1e4a2bd4fc47"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestUserRefreshTellsTheModelsHook",
+      "path": "internal/plugin/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "c6586ec4b4f3299e8c1934d55ee99ab46ee92e32",
+      "sha256": "0443e92f7732973f0abf2700d38497664e0803b5f1fe4ac3d72c1e4a2bd4fc47"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestFailedAuthSetIsLogged",
+      "path": "internal/plugin/authset_fail_test.go",
+      "candidate_and_upstream_blob": "4d525a171ba28f07c9704aa1e77bfee74068674a",
+      "sha256": "8ea8c08b9fd403428d2afea1fb3ff85a08e04f193bbc71aa58b924124d6c0ae0"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestReloadKeepsPluginModels",
+      "path": "internal/plugin/reload_models_test.go",
+      "candidate_and_upstream_blob": "bcbaa06ca06fe4c293aa62e449ff2341b3ab6387",
+      "sha256": "ccaf93ca409a57ba83dbd4300e7f3701bc1124637a43fc0cec690aae8c67c7d4"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestReloadDropsRemovedPlugin",
+      "path": "internal/plugin/reload_models_test.go",
+      "candidate_and_upstream_blob": "bcbaa06ca06fe4c293aa62e449ff2341b3ab6387",
+      "sha256": "ccaf93ca409a57ba83dbd4300e7f3701bc1124637a43fc0cec690aae8c67c7d4"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestReloadTakesAnotherMagpiesList",
+      "path": "internal/plugin/reload_models_test.go",
+      "candidate_and_upstream_blob": "bcbaa06ca06fe4c293aa62e449ff2341b3ab6387",
+      "sha256": "ccaf93ca409a57ba83dbd4300e7f3701bc1124637a43fc0cec690aae8c67c7d4"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestSaveWhileListedListsOnce",
+      "path": "internal/plugin/relist_pace_test.go",
+      "candidate_and_upstream_blob": "d76e369b702a92a23fb64c20dceed101724b9c58",
+      "sha256": "8225e1025c83017edb488548f9309a99bd3acf647ac7326201033845241b6d87"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestLastLoadedIsTheListsOwn",
+      "path": "internal/plugin/lastloaded_test.go",
+      "candidate_and_upstream_blob": "410cba1f02ec090ba9de794af1298e422a430567",
+      "sha256": "c5ca4161b3e6fbaa4526da109eed9736599c00475b8faeffd400bff33702d55e"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestRestartFinishesTheReply",
+      "path": "internal/plugin/updates_test.go",
+      "candidate_and_upstream_blob": "dacc7270e6e1289c1b68001a19abd5e4f362ccd6",
+      "sha256": "e4982444ce941a993f1230ae6411efec82d6bbe998855af81fbe4f35f04d1dd6"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestPluginProxy",
+      "path": "internal/plugin/plugin_test.go",
+      "candidate_and_upstream_blob": "32d30b7d8ab799f02792af554b2b8f72a4219acc",
+      "sha256": "c31a1c58ada6a5620bd4db810d146d3deee455cff755286bd8779a85fc038e00"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostStreamRefusesRepeatedHeadAndUnknownEvents",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostStreamRefusesBadFrames",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostStreamHeadChunksFinal",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostStreamCreditIsPerDeliveredByte",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostFinalBeforeDrainHoldsTheSlot",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostBodyCancelEndsAStalledRead",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostBodyCloseDuringRead",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestHostStreamKeepsChunkOrderAndAnswer",
+      "path": "internal/plugin/host_test.go",
+      "candidate_and_upstream_blob": "30ad4e67dfda85997404a9ee458c4b9da1511903",
+      "sha256": "fbd6b727815f4cea77360af56483df8898219a43f4fb5f257ea42c5b23002f61"
+    },
+    {
+      "package": "internal/plugin",
+      "test": "TestFetchBodyWireIsUnchanged",
+      "path": "internal/plugin/host_send_test.go",
+      "candidate_and_upstream_blob": "dc258ef7bf48da3b0451e8dc942bd367fb18390a",
+      "sha256": "47a2d4ce1d702ae9e5902f1cd908aeb962c6915f19d1452feb2b7e6cd68c9c3d"
+    },
+    {
+      "package": "internal/provider",
+      "test": "TestFetchNewLeavesAskedOnly",
+      "path": "internal/provider/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "e69b7974f0e936940248e0d4de0218ea0ae7862b",
+      "sha256": "ec8789867f7f2b3f62d706ae8651874460d98571a0bf4255f9cfa58727fe7192"
+    },
+    {
+      "package": "internal/provider",
+      "test": "TestAskedOnlyFetchedWhenAsked",
+      "path": "internal/provider/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "e69b7974f0e936940248e0d4de0218ea0ae7862b",
+      "sha256": "ec8789867f7f2b3f62d706ae8651874460d98571a0bf4255f9cfa58727fe7192"
+    },
+    {
+      "package": "internal/provider",
+      "test": "TestRefreshListsTellsPluginsToRefresh",
+      "path": "internal/provider/asked_only_listing_test.go",
+      "candidate_and_upstream_blob": "e69b7974f0e936940248e0d4de0218ea0ae7862b",
+      "sha256": "ec8789867f7f2b3f62d706ae8651874460d98571a0bf4255f9cfa58727fe7192"
+    },
+    {
+      "package": "internal/provider",
+      "test": "TestAgyRefreshTellsItIsAsked",
+      "path": "internal/provider/agy_asked_test.go",
+      "candidate_and_upstream_blob": "dc52c304dbb1eeb46b9a6d62c32677fff7428f82",
+      "sha256": "cf2d2e6cbf4d553cc3aefcad09d549da2d449495a20d11b32396e60541fb69c5"
+    },
+    {
+      "package": "internal/provider",
+      "test": "TestSignInSaidOfAnUnlistedProviderIsNotListedAgain",
+      "path": "internal/provider/plugin_signin_paced_test.go",
+      "candidate_and_upstream_blob": "24641a24344736058c215ecdb4815b695c4a0673",
+      "sha256": "e1a71598275bd08f8080bd364b8fb9e04f56e4d41248dde6bcee488860da85ad"
+    },
+    {
+      "package": "internal/gateway",
+      "test": "TestAskedOnlyPluginSearchesOnlyWhenNamed",
+      "path": "internal/gateway/search_plugin_model_test.go",
+      "candidate_and_upstream_blob": "46c8cb86a46ddcf273810f39b814718723be4c02",
+      "sha256": "f52393a1b6de8f8ea821dc146922cc4b6d77ee154dec31965bdf71580ba387e2"
+    },
+    {
+      "package": "internal/gateway",
+      "test": "TestPluginModelsListedWhileTheHostReloads",
+      "path": "internal/gateway/plugin_reload_models_test.go",
+      "candidate_and_upstream_blob": "3148d474c11610796a9f58eca7da56958ca9cf00",
+      "sha256": "732f955ad8fcd22761ad735bad20a297d1f32d68bc0364527c806e44c27af64e"
+    },
+    {
+      "package": "internal/gateway",
+      "test": "TestPluginModelListThroughAccountProxy",
+      "path": "internal/gateway/plugin_listing_proxy_test.go",
+      "candidate_and_upstream_blob": "e3c11ff365ffe215bf55feaeab61f6a474b8ca21",
+      "sha256": "546de2c90836150b6f9f3bdd023f6e70140a722a6089dd15d2a5d1d89c1b55ad"
+    }
+  ],
+  "blocking_conditions_before_real_ci": [
+    "verify.py calls sandbox.environment, which drops outer MAGPIE_LITE_NATIVE_UPLOAD and its report variable; an explicit isolated runner must inject only these fixture-only values after environment construction or tests may silently exercise the control route.",
+    "Every enabled carrier invocation must produce raw opened/complete traces and pass check-carrier.py; a deliberately disabled carrier must be rejected even if the response comparisons pass.",
+    "No Go/Bun or live carrier run has been executed for this proposal. The expected 28+19 counts are from fixed source only.",
+    "All real binaries, Go tests and transport helpers must resolve the same candidate tree and final three-patch overlay; the existing body-contract HEAD checkout is insufficient."
+  ],
+  "carrier_enabled_go_flow_runner_status": "Not implemented; requires explicit isolated fixture env injection and activation evidence, not a shell prefix.",
+  "new_carrier_fixtures_required_before_lock_acceptance": [
+    "Permit/frame lifecycle: disabled/before-head/duplicate/mixed chunk/missing permit/late frame; invalid and reused token, wrong POST/path and per-call cleanup.",
+    "Two-account concurrent paused streams plus asked/auth/models RPC: correct account/proxy/options, new-versus-again auth notifications, no scope or permit crossover, unrelated plugin untouched.",
+    "Real carrier restart while first stream held: new request uses new host; previous host stream finishes, source error/cancel still releases permits and slots.",
+    "auth.set failure before Response: exact error logged/rejected; no carrier opened, permit removed and next healthy request succeeds.",
+    "Original/retained body identity and unlocked/used/can-read observations equal control; clone/consumed/repacked/custom reader paths demonstrably fall back.",
+    "Socket partial write/drain, normal 204, source throw with write-half-close and 502 preserving complete chunks/original source error, malformed/oversized/premature ack and cancel while waiting must terminate within explicit bounds."
+  ]
+}

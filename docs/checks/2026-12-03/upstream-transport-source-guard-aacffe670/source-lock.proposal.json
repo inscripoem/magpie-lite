@@ -1,0 +1,96 @@
+{
+  "status": "isolated_trial_proposal_not_a_compatibility_or_production_lock",
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "previous_compatibility_pin": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "old_body_inputs": {
+    "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+    "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+  },
+  "old_socket_stage_guards": {
+    "carrier_inputs": {
+      "internal/plugin/host.go": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+      "internal/plugin/host.js": "bd8cb5b09eee152c99820603b80f38730446e209e40a89c5b1321799a34e72a3",
+      "internal/plugin/native_upload_probe.go": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+    },
+    "carrier_outputs": {
+      "internal/plugin/host.go": "ecfebf2cf5aa683b5a67434912725da2b4d39158cf21c2a7fcef5727653bd461",
+      "internal/plugin/host.js": "3c871a8de95b62f843bc0a3fc5ea0cb9e0e9ffbf73966a9926c2201d63187439",
+      "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+    },
+    "graceful_error_outputs": {
+      "internal/plugin/host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812"
+    },
+    "helper_inputs": {
+      "measure.py": "06b054e748228720759292182dc56e91f504b7c27444329d28e8183c6a9de611",
+      "verify_gateway.py": "5f3b5923561cc48d329fd0c8c97da9da57769855384c974c4e375b9e284ca484"
+    }
+  },
+  "candidate_inputs": {
+    "internal/plugin/host.go": "0dacfaed216a683900582e29d4c6d16cc04b581443b3d7cbe90ef11046f470e5",
+    "internal/plugin/host.js": "5c77d8027b10f289931252f30e495766d7d0a5b2f904f05da79e0db0a5470bf2"
+  },
+  "stages": [
+    {
+      "patch": "build/lite/experiments/plugin-body-transport/transport.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41",
+      "expected_outputs": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "ccdd10bb3e1d56b8dc1a0b2994440a4657496dbc073890adf919fe1b6a4c530b",
+        "internal/plugin/native_upload_probe.go": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/carrier.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "f2893efc35812282eba1c757fbb20c6cfee34098ff55ae523a526722220e488c",
+      "expected_outputs": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "2618e4c9a5dbcbf792266ccf9126c90f85cbaeb3e01afd9fd610fdc93f2fd3d3",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/half-close.patch",
+      "patch_source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "patch_sha256": "4b51f45e997e9e671068eda64dbb63e6894aeeeea2ca00b6c2aa98ec4f3970fa",
+      "expected_outputs": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "817579db2b450b4ec34133df8ea1126c3567a21cf7e3133d49f6bbac5ad5390f",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    }
+  ],
+  "sealed_report_sha256": "78edc5756ec5b6943712d3c268058f3cad82614a66dd1cf8c1a6be229ca95ce6",
+  "unchanged_go_functions": [
+    "savedAgain",
+    "addedOrRemoved",
+    "RestartFor",
+    "startOn",
+    "dispatch",
+    "fetchLine"
+  ],
+  "unchanged_js_functions": [
+    "makeClient",
+    "loadPlugins",
+    "inScope",
+    "info",
+    "providers",
+    "usage",
+    "usageOptions",
+    "usageOf",
+    "doFetch",
+    "staleAccess"
+  ],
+  "helper_patch": {
+    "path": "build/lite/experiments/plugin-socket-transport/helpers.patch",
+    "source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "sha256": "739dfa3f94f9da8fe3547aad9bd48595cf6c08b5bd0ae973bd03333908caa284",
+    "expected_outputs": {
+      "measure.py": "6bc845c3f8b6c2a811ce334f0d2ddf805b1b9511a3b4f1710bbe794020dbc6f2",
+      "verify_gateway.py": "b7ef1015ce4b93953c51164caeaa3732fabb727b57a2276df5ff27443cb8aac5"
+    }
+  }
+}

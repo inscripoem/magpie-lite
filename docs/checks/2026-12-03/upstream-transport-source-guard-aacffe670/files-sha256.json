@@ -1,0 +1,116 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All evidence directory files except this manifest itself",
+  "files": [
+    {
+      "path": "README.md",
+      "size_in_bytes": 15183,
+      "sha256": "175c8ef87da95336d5c838d3b07f9b0db7e174e5be236589fa462d0d530f4923"
+    },
+    {
+      "path": "check-carrier.py",
+      "size_in_bytes": 3447,
+      "sha256": "058ed24117ecc91f99a4a78c17160c354f31f255dd7385dc73714dde4f9f6706"
+    },
+    {
+      "path": "check-sources.py",
+      "size_in_bytes": 7566,
+      "sha256": "a80637fc1d78773589d9b880c000b7c2c427f7df0a3d8d93107a0de2526045df"
+    },
+    {
+      "path": "offline-checks.json",
+      "size_in_bytes": 2447,
+      "sha256": "6ee228d89f4bece4f9928e840be8033be5dec164dfa0820607cb7d4c93bca0cb"
+    },
+    {
+      "path": "source-check.json",
+      "size_in_bytes": 9181,
+      "sha256": "0f18a08bc4897cd47ce3f9c7f41347c7e3c444511afe2b1cd1a7a390bbeb4b05"
+    },
+    {
+      "path": "source-lock.proposal.json",
+      "size_in_bytes": 4628,
+      "sha256": "29790d4c96b0ee4c5bb53f621210bd17d0ad18ac3c4c38389f5895a21113dcee"
+    },
+    {
+      "path": "test-plan.json",
+      "size_in_bytes": 14467,
+      "sha256": "57ecc7dfabee40e1712eb1c46fca6422551ab34e7511a79b37b403ea618e3522"
+    },
+    {
+      "path": "test_checks.py",
+      "size_in_bytes": 3478,
+      "sha256": "525141f7853697f660a5ff8b733e745f0466728951b42660cb6e0d91cf2c19e0"
+    },
+    {
+      "path": "validator-fixtures/deliberately-disabled-socket/control.route.log",
+      "size_in_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validator-fixtures/deliberately-disabled-socket/example-report.json",
+      "size_in_bytes": 1008,
+      "sha256": "dadecd57171f9e97526b03874659122be5c966826c366166855cc0fc895789ef"
+    },
+    {
+      "path": "validator-fixtures/deliberately-disabled-socket/gate-result.json",
+      "size_in_bytes": 87,
+      "sha256": "e210e83a8c00505170bdcac13c2d58fdb1a7efa388cf675976eee53afa7cff73"
+    },
+    {
+      "path": "validator-fixtures/deliberately-disabled-socket/socket.route.log",
+      "size_in_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-iterator/control.route.log",
+      "size_in_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-iterator/example-report.json",
+      "size_in_bytes": 1010,
+      "sha256": "11ebf2af6ec7fc67674f2e910dfb3226ab6be5efb2f0d3ce476217ebc31f1733"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-iterator/gate-result.json",
+      "size_in_bytes": 317,
+      "sha256": "364436071d1936322c33775868ac668b3cd6fbc503ae86311ab307f871daea7b"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-iterator/iterator.route.log",
+      "size_in_bytes": 46,
+      "sha256": "1da3d3161f427e51de72ab9993f66d45af83e7a2bf063fffa1ee684128f19f48"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-socket/control.route.log",
+      "size_in_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-socket/example-report.json",
+      "size_in_bytes": 1008,
+      "sha256": "3cee0b3eb5b2846534e3b27549171686103c794f93bc37b850b71bd5e17a7ec2"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-socket/gate-result.json",
+      "size_in_bytes": 313,
+      "sha256": "a307221f7e094a725af8b1ddaf58853ffb7340f670dec802fd0192f3cd219f50"
+    },
+    {
+      "path": "validator-fixtures/expected-positive-socket/socket.route.log",
+      "size_in_bytes": 46,
+      "sha256": "1da3d3161f427e51de72ab9993f66d45af83e7a2bf063fffa1ee684128f19f48"
+    },
+    {
+      "path": "validator-fixtures/index.json",
+      "size_in_bytes": 1360,
+      "sha256": "f066421b7425f09401c8a9f4bcd1ba25001184942b795b6f8f2fff85c8bebf2b"
+    },
+    {
+      "path": "validator-unit-tests.txt",
+      "size_in_bytes": 1294,
+      "sha256": "24604ba9e8ed690db0876fce79cddf89f8751a3ca28d56af391b15e1e9eb20b9"
+    }
+  ]
+}

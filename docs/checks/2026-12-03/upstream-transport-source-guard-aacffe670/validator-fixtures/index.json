@@ -1,0 +1,54 @@
+[
+  {
+    "name": "expected-positive-iterator",
+    "fixture_only_no_carrier_executed": true,
+    "expected_exit_code": 0,
+    "actual_exit_code": 0,
+    "gate_result": {
+      "passed": true,
+      "mode": "iterator",
+      "raw_trace_counts": {
+        "control": {
+          "opened": 0,
+          "complete": 0
+        },
+        "iterator": {
+          "opened": 4,
+          "complete": 2
+        }
+      },
+      "interpretation": "Carrier activation and the existing four-case gateway fixture only; not complete compatibility."
+    }
+  },
+  {
+    "name": "expected-positive-socket",
+    "fixture_only_no_carrier_executed": true,
+    "expected_exit_code": 0,
+    "actual_exit_code": 0,
+    "gate_result": {
+      "passed": true,
+      "mode": "socket",
+      "raw_trace_counts": {
+        "control": {
+          "opened": 0,
+          "complete": 0
+        },
+        "socket": {
+          "opened": 4,
+          "complete": 2
+        }
+      },
+      "interpretation": "Carrier activation and the existing four-case gateway fixture only; not complete compatibility."
+    }
+  },
+  {
+    "name": "deliberately-disabled-socket",
+    "fixture_only_no_carrier_executed": true,
+    "expected_exit_code": 1,
+    "actual_exit_code": 1,
+    "gate_result": {
+      "passed": false,
+      "error": "socket: require opened/complete (4, 2), got (0, 0)"
+    }
+  }
+]
