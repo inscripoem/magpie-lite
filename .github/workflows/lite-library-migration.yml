@@ -59,7 +59,7 @@ jobs:
           git merge-base --is-ancestor "$LEGACY_SHA" "$UPSTREAM_SHA"
           tree=$(git merge-tree --write-tree "$LITE_BASE" "$UPSTREAM_SHA")
           test "$tree" = "$MERGED_TREE"
-          # A disposable commit records the exact tree and both parents in Go's build metadata.
+          # A disposable commit ties the exact tree to both parents in the source report.
           trial_commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \
             commit-tree "$tree" -p "$LITE_BASE" -p "$UPSTREAM_SHA" -m 'Isolated Library migration trial')
           git worktree add --detach "$TRIAL/legacy" "$LEGACY_SHA"

@@ -1,0 +1,52 @@
+{
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47018137404",
+  "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47018137404/job/143952758953",
+  "workflow_commit": "c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2",
+  "conclusion": "success",
+  "sources": {
+    "legacy": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+    "upstream": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+    "lite_base": "3a376a0920388a509cb6c9db15a5758c452d7f42",
+    "lite_merge": "9c3e4d6b4b512ea2073bb33e92691dfe347e518b",
+    "lite_tree": "0b5f17e991ebd00dd2fd59b0ef16efd3fa45349a",
+    "fixture_sha256": "43afb61e3d3b2a5dff7631ae43fbbc8fc4c694d689727517aba7c3a95a770aa0"
+  },
+  "build": {
+    "platform": "linux/amd64",
+    "go": "1.26.8",
+    "tags": ["nogui", "packedassets", "grpcnotrace"],
+    "trimpath": true,
+    "cgo_enabled": false,
+    "provenance": "The source report identifies the exact checkout commits and Lite merge tree. Go 1.26.8 did not embed Git revision fields for the linked worktrees.",
+    "binary_sha256": {
+      "legacy": "f30abf552ce436c8b9216cd93896ae3d02bb8e7bc93c3f62c960ce424af74ebc",
+      "upstream": "7837e0cab32ddc81f395df0fa708eb541f7966f4b42902b353f77baceb766de4",
+      "lite": "17fbeed6810304171c963764a408273dfed09bbf5d1945ccd305e1b9944c4fdf"
+    }
+  },
+  "binary_results": [
+    "PASS backup upstream: legacy v1 full import",
+    "PASS backup lite: legacy v1 full import",
+    "PASS backup upstream-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+    "PASS webdav upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+    "PASS s3 upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+    "PASS github upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+    "PASS backup lite-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+    "PASS webdav lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+    "PASS s3 lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+    "PASS github lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1"
+  ],
+  "focused_go_result": {
+    "passed_named_tests": 14,
+    "passed_tests_and_subtests": 18,
+    "skipped_tests": 0,
+    "passed_packages": 4,
+    "failed_packages": 0
+  },
+  "artifact": {
+    "id": 15676673945,
+    "name": "lite-library-migration",
+    "size_bytes": 21058,
+    "sha256": "ba79b563d9381b675794647a5a9d26653122750aec25fce4bfe2a3244df5a13a"
+  }
+}
