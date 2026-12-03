@@ -1,0 +1,130 @@
+{
+  "run_id": 47024734246,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246",
+  "commit": "ad728fb3b0605ee590c051c55ddfd78496b3fa45",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "runner": "Windows",
+      "job_id": 143974757219,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246/job/143974757219",
+      "artifact_id": 15680986356,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246/artifacts/15680986356",
+      "artifact_sha256": "a2c93fa24efff27ad2abc777b78fce98c7fc8a69de03a53b76166f5e37d1017c",
+      "result_member": "lite/result.json",
+      "result_sha256": "d6bc6dfe40cee672eb570e5b706954547e67a2a529b47842265ae28d474b5dd2",
+      "os": "Windows-2025Server-10.0.26100-SP0",
+      "arch": "AMD64",
+      "go_version": "go1.26.8",
+      "command": [
+        "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+        "test",
+        "-json",
+        "-tags",
+        "production,grpcnotrace",
+        "-p",
+        "3",
+        "-parallel",
+        "1",
+        "-count",
+        "1",
+        "-timeout",
+        "12m",
+        "-run",
+        "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+        "./internal/gui"
+      ],
+      "package_status": "pass",
+      "go_exit_code": 0,
+      "passed_tests": 7,
+      "skipped_tests": 0,
+      "tests": {
+        "TestRestartMinimisedComesBackMinimised/minimised": {
+          "status": "pass",
+          "seconds": 8.08
+        },
+        "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+          "status": "pass",
+          "seconds": 1.76
+        },
+        "TestRestartMinimisedComesBackMinimised/shown": {
+          "status": "pass",
+          "seconds": 0.62
+        },
+        "TestRestartMinimisedComesBackMinimised": {
+          "status": "pass",
+          "seconds": 10.46
+        },
+        "TestRestartWaitsForTheOldWebView/quick": {
+          "status": "pass",
+          "seconds": 4.49
+        },
+        "TestRestartWaitsForTheOldWebView/slow": {
+          "status": "pass",
+          "seconds": 31.57
+        },
+        "TestRestartWaitsForTheOldWebView": {
+          "status": "pass",
+          "seconds": 36.06
+        }
+      }
+    },
+    {
+      "runner": "macOS",
+      "job_id": 143974756824,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246/job/143974756824",
+      "artifact_id": 15681715395,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47024734246/artifacts/15681715395",
+      "artifact_sha256": "ac6fe038e6b109b83fc0d82d1a9151a11e03fec9aabb202a53cf6e192c16dd5a",
+      "result_member": "lite/result.json",
+      "result_sha256": "1461d63db1cc437c778a7c92e12f5375b10a414e959b8aa3c86d1678a646993b",
+      "os": "macOS-26.7.2-arm64-arm-64bit",
+      "arch": "arm64",
+      "go_version": "go1.26.8",
+      "command": [
+        "/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go",
+        "test",
+        "-json",
+        "-tags",
+        "production,grpcnotrace",
+        "-p",
+        "3",
+        "-parallel",
+        "1",
+        "-count",
+        "1",
+        "-timeout",
+        "12m",
+        "-run",
+        "^(TestPanelMadeAhead|TestPanelCloseHidesIt|TestClosingWindowMarksPageOutOfSight|TestPanelHiddenByWailsMarksPageOutOfSight|TestPluginPageLoadsItsFilesInTheWindow)$",
+        "./internal/gui"
+      ],
+      "package_status": "pass",
+      "go_exit_code": 0,
+      "passed_tests": 5,
+      "skipped_tests": 0,
+      "tests": {
+        "TestPanelMadeAhead": {
+          "status": "pass",
+          "seconds": 6.04
+        },
+        "TestPanelCloseHidesIt": {
+          "status": "pass",
+          "seconds": 0.94
+        },
+        "TestPluginPageLoadsItsFilesInTheWindow": {
+          "status": "pass",
+          "seconds": 2.45
+        },
+        "TestClosingWindowMarksPageOutOfSight": {
+          "status": "pass",
+          "seconds": 2.61
+        },
+        "TestPanelHiddenByWailsMarksPageOutOfSight": {
+          "status": "pass",
+          "seconds": 2.56
+        }
+      }
+    }
+  ]
+}
