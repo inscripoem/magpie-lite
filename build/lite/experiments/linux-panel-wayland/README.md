@@ -1,0 +1,25 @@
+# Native Wayland panel smoke
+
+Run **Lite Linux Wayland panel smoke** manually in GitHub Actions. It builds
+the same archived Lite checkout and main-first panel overlay used by the X11
+experiment, then runs each binary in its own headless Sway and D-Bus session.
+Sway disables XWayland and uses the software Pixman renderer.
+
+The fixture uses Sway IPC to confirm native Wayland windows and keeps watch
+for an unrequested visible panel. AT-SPI reads the real Providers editor and
+panel contents. The synthetic draft is typed with `wtype`. The fixture opens
+the panel through its real StatusNotifierItem `Activate`, hides it with
+Escape, reopens it with `magpie panel` and activates the tray again to hide it.
+The same main window then contains the original draft.
+
+The workflow preserves per-binary logs, Sway outputs and checkpoint window
+state. These checks cover headless Sway interaction. Desktop-specific panel
+placement, first-paint timing and memory use require separate measurements.
+
+On a Linux machine with Sway, `wtype`, AT-SPI and the application dependencies,
+run the same comparison as a regular user from the repository.
+
+```sh
+bash build/lite/experiments/linux-panel-wayland/run.sh \
+  /absolute/control /absolute/candidate /absolute/bun /absolute/results
+```

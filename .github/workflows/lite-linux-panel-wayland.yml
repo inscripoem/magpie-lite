@@ -1,0 +1,77 @@
+name: Lite Linux Wayland panel smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lite-linux-panel-wayland-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      CHECKS: dist/checks/linux-panel-wayland
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2
+          fetch-depth: 0
+          path: panel-source
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: panel-source/go.mod
+          cache-dependency-path: panel-source/go.sum
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Install GTK3 and Wayland fixture dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev pkg-config sway wtype \
+            dbus-daemon python3-pyatspi python3-dbus at-spi2-core fonts-dejavu-core
+      - name: Build the archived native control and its panel overlay
+        working-directory: panel-source
+        run: |
+          checks="$GITHUB_WORKSPACE/$CHECKS"
+          mkdir -p "$checks"
+          {
+            git rev-parse HEAD
+            go version
+            bun --version
+            sway --version
+            pkg-config --modversion gtk+-3.0 webkit2gtk-4.1
+          } | tee "$checks/environment.log"
+          python3 build/lite/compat.py check
+          go mod download
+          base="$RUNNER_TEMP/lite-panel-wayland"
+          python3 build/lite/experiments/linux-panel-startup/prepare.py "$PWD" "$base"
+          make assets-pack ASSET_FLAGS=--lite VERSION=dev
+          flags=(-buildvcs=false -trimpath -tags 'production gtk3 packedassets grpcnotrace' -ldflags '-s -w -X main.version=dev')
+          CGO_ENABLED=1 go build "${flags[@]}" -o "$base/control" .
+          CGO_ENABLED=1 go build "${flags[@]}" -overlay "$base/overlay.json" -o "$base/candidate" .
+          sha256sum "$base/control" "$base/candidate" | tee "$checks/binaries.sha256"
+      - name: Verify native Wayland tray and retained draft
+        run: |
+          base="$RUNNER_TEMP/lite-panel-wayland"
+          bash build/lite/experiments/linux-panel-wayland/run.sh \
+            "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-linux-panel-wayland
+          path: dist/checks/linux-panel-wayland
+          if-no-files-found: warn
