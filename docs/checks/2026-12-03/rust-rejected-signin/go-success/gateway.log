@@ -1,0 +1,7 @@
+● magpie web on http://127.0.0.1:48801/?k=[fixture key]
+  the link carries MAGPIE_WEB_KEY · gateway http://127.0.0.1:51393 · Ctrl-C to stop
+2026/12/03 18:39:12 partners: the list couldn't be fetched from https://usemagpie.ai/api/partners, asked again in 10m0s: https://usemagpie.ai/api/partners: Get "https://usemagpie.ai/api/partners": the local fixture refuses outside services
+2026/12/03 18:39:13 plugin: host starts with HTTPS_PROXY=http://127.0.0.1:34909 HTTP_PROXY=http://127.0.0.1:34909 NO_PROXY=127.0.0.1,localhost NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1 SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+2026/12/03 18:39:13 catalog: Get "https://models.dev/api.json": the local fixture refuses outside services
+2026/12/03 18:39:13 gateway: Python-urllib's call to renewco/renew-1 on (none) failed: 404 after 0s: account pinned: fakeco/ba71bd75de23fa0b
+2026/12/03 18:39:13 gateway: Python-urllib's call to fakeco/fake-1 on (none) failed: 404 after 0s: account pinned: 7b6260487de5aac1

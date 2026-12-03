@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "sourceInputs": 24,
+  "unitTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "originalRedRetained": {
+    "goBunPID": 379714,
+    "old3a09BunPID": 379880
+  },
+  "refusalGreen": {
+    "actualBunPID": 382535,
+    "sameOriginalGoLoginBytes": true,
+    "persistedLapsedAndAllOtherLoginFields": "exact Go match",
+    "complete401ErrorResponse": "exact Go match"
+  },
+  "completeSuccessRegressions": {
+    "framed": {
+      "actualBunPID": 382651,
+      "positiveStreams": 13,
+      "namespaceRejections": 2,
+      "modelRows": 5,
+      "accountRows": 4
+    },
+    "socket": {
+      "actualBunPID": 382710,
+      "positiveStreams": 13,
+      "namespaceRejections": 2,
+      "modelRows": 5,
+      "accountRows": 4
+    }
+  },
+  "allThreeNewBunPIDsExited": true,
+  "resources": "not measured; no30-concurrent workload"
+}

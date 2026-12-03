@@ -1,0 +1,12 @@
+{
+  "errors": [
+    {
+      "stage": "initial new-binary refusal driver",
+      "exitCode": 2,
+      "runtimeStarted": false,
+      "reason": "argparse allowed --binary to abbreviate --binary-sha256, consuming the original binary option",
+      "capturedStderr": "usage: expired_failure.py [-h] --binary BINARY --bun BUN --catalog CATALOG\n                          --host HOST [--reference REFERENCE] --out OUT\n                          {go,current}\nexpired_failure.py: error: the following arguments are required: --binary\n",
+      "fix": "allow_abbrev=False in the new driver only; same compiled source-v2 binary then passed first actual case"
+    }
+  ]
+}

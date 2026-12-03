@@ -1,0 +1,54 @@
+{
+  "candidateSHA256": "4896d6059449cc32aaae576a760b8f2436b51e7d9522b2af66f8f7868c593e85",
+  "candidateBytes": 1580152,
+  "base3a09SHA256": "3a09ef59312a71529033a72437b2a429bb853baf780b1a4f61d3e870910817ff",
+  "sourceManifestSHA256": "ef7786d7a189b2f70a5199e7df7c959d70386d91703cd9f936925853acb0579b",
+  "sourceV1": {
+    "manifestSHA256": "993ad8441698bdf04fd76640e73fbe2f6bbb7b14e3836b13e6fad5ed41862f9f",
+    "compiledBinarySHA256": "ceb88dc6636167a58600a2bed53603f0c8d3833332adfb09437669e62bccd187",
+    "unitTests": {
+      "passed": 8,
+      "failed": 1
+    },
+    "runtimeStarted": false,
+    "failure": "kept_error unknown-field preservation: object-leading whitespace not skipped"
+  },
+  "sourceV2": {
+    "unitTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "actualRuntimeCases": [
+      "refusal-green",
+      "framed",
+      "socket"
+    ]
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "flags": [
+    "--edition=2024",
+    "-C opt-level=2",
+    "-C codegen-units=1",
+    "-C strip=symbols"
+  ],
+  "inheritedIncludes": {
+    "internal/plugin/opens.js": "7457bb2fb573fed3ee1afe203ac41f591c6f4abf6d1217c9dcc02579d2136a37",
+    "internal/plugin/pi.js": "f1950b4832339c86282d7267d919dd5625c38f9d31ac5facad3f495b6f2053c8",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "originalVerifiers": {
+    "multiple": "6934247947b44830f1c320787bba8055029af8712661587609f0d723f9d4107f",
+    "refusal": "6eae4cd546e1c9ad21f1539ece5ff0fa6bbbc808eaad89d81dbf23892d22a26c"
+  },
+  "toolSHA256": {
+    "apply.py": "1b30204525c7ca2683d838a08b52fe5b337411e4f2ab32607c4931f2d4ebcd54",
+    "notices.rs": "9b4619bdd2b7f45d475314498a28bf00bf585720e9a617b75d728135eff5cefe",
+    "lapse_store.rs": "9be9c2e95b3e23c57ab17c0990de6fe71a724c8f736e2075d39e7d619f7400e0",
+    "kept_error.rs": "fb72fb80cfde5e5354377a0432dd7961b3cdd0f1fa96134cdc4c5e4d2f5de13d",
+    "fixed_failure.py": "af19582bd3aed88503eb2ed563f74397c1772f3fc6046a7b7ddd79c3afea1b8f",
+    "verify.py": "28b8544b3aebe4fb3dc84a647bd2234c98bc5d9c35a00d7a1452c43788b92b2f"
+  },
+  "resourceMeasurements": "none; no30-concurrent run",
+  "newRuntimeBodies": "unchanged actual B6 modules/hosts; current normal carriers preserved"
+}

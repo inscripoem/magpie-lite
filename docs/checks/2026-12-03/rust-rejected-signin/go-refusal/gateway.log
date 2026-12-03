@@ -1,0 +1,7 @@
+● magpie web on http://127.0.0.1:49303/?k=[fixture key]
+  the link carries MAGPIE_WEB_KEY · gateway http://127.0.0.1:33515 · Ctrl-C to stop
+2026/12/03 19:05:46 partners: the list couldn't be fetched from https://usemagpie.ai/api/partners, asked again in 10m0s: https://usemagpie.ai/api/partners: Get "https://usemagpie.ai/api/partners": the local fixture refuses outside services
+2026/12/03 19:05:46 plugin: host starts with HTTPS_PROXY=http://127.0.0.1:34671 HTTP_PROXY=http://127.0.0.1:34671 NO_PROXY=127.0.0.1,localhost NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1 SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+2026/12/03 19:05:46 catalog: Get "https://models.dev/api.json": the local fixture refuses outside services
+2026/12/03 19:05:47 plugin [error]: @fixture/opencode-renew@1.2.3: auth.refresh: RenewCo turned the refresh token away
+2026/12/03 19:05:47 gateway: Python-urllib's call to renewco/renew-1 on renewco failed: 401 after 323ms: RenewCo: synthetic expired OAuth credential
