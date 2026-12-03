@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "source": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "scope": "Linux headless Rust gateway and exact Bun, one installed provider, two original Go pins",
+  "concurrency": 30,
+  "content_bytes_per_stream": 32768,
+  "read_chunk_bytes": 16384,
+  "read_pause_seconds": 0.005,
+  "sha256": {
+    "go": "362b4683bee4964a23abb4a5d621a93e7ba721ca611620fe702411ca380163e1",
+    "rust": "9332f2902562391e637b63c0619f01aa5814f7066396d622471fb0b6b0c9a267",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "host": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f",
+    "contract": "52d23cda01efbd47071c200d35b984040e08c7b96d3f851e86a255ac0a6e81f8",
+    "measure": "9003ea7d36d79351b97b242057fa467b900781b553fc9e2ad93c64a1eeb02529",
+    "reference": "8bd5a5c365e78bfb6b21db79a2f40936c6fb3dc7ea28b02be7c5cd674d64d666"
+  },
+  "adapters": {
+    "baseHostSha256": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f",
+    "bunSha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "catalogSha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "sourceSha256": {
+      "prepare-host.mjs": "8a3080f0c9070595b19ce40b7609ab3f560625465aa147f5e1a5635a046c63f3",
+      "host-sidecar.inc.js": "3cb784b5dfa9e6eb8035399b1db609df0d44d09e3cda97208aaa7fa462f38dde",
+      "scan.mjs": "8ac0dc93b29559c3337b5cb1ff3cc65f4defb4f5f4142854e14a9ab5de4e2f4c",
+      "fixture-bun.py": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c"
+    },
+    "modes": {
+      "raw": {
+        "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91.catalog.json": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+        "host.js": "8657f4ec591da63841a376e5c8a43aec4aef379c26565b35df02cb242040fd8c",
+        "fixture-bun": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "config.json": "48435f96eda9749910d4df5f5e064ddc0a0b755f3511bed08d419422c2a26e5d"
+      },
+      "indexed": {
+        "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91.catalog.json": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+        "manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+        "host.js": "8657f4ec591da63841a376e5c8a43aec4aef379c26565b35df02cb242040fd8c",
+        "fixture-bun": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+        "config.json": "abbd3c611b8947488c32e104666068d57cbfce97a4c6b00919f600ee75c3f89b"
+      }
+    }
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "file": "01-raw/load.json",
+      "bun_pid": 341056
+    },
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "file": "01-indexed/load.json",
+      "bun_pid": 341230
+    }
+  ],
+  "metrics": {
+    "raw": {
+      "streams": 30,
+      "peaks_mib": [
+        67.107421875
+      ],
+      "median_peak_mib": 67.107421875,
+      "max_peak_mib": 67.107421875,
+      "cpu_median_s": 0.07000000000000002,
+      "p95_first_byte_ms": 1481.321653998748,
+      "p95_total_ms": 1497.3230629984755
+    },
+    "indexed": {
+      "streams": 30,
+      "peaks_mib": [
+        53.3359375
+      ],
+      "median_peak_mib": 53.3359375,
+      "max_peak_mib": 53.3359375,
+      "cpu_median_s": 0.06,
+      "p95_first_byte_ms": 1250.5236880024313,
+      "p95_total_ms": 1268.5553769988474
+    }
+  }
+}
