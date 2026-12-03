@@ -153,6 +153,8 @@ def run(bench, api, binary, bun, output, mode, concurrency, post_idle):
                     if len(versions) != 1:
                         raise RuntimeError(f"expected one observed WebView2 Runtime version, found {sorted(versions)}")
                     stats["webview2_file_version"] = versions.pop()
+                    print(f"{output.name} verified {len(requests)} streams and process coverage; checking cleanup",
+                          flush=True)
                 return stats
         finally:
             server.shutdown()
@@ -216,13 +218,14 @@ def main():
                     one = run(bench, api, bins[side], bun, args.out / name, args.mode, n, args.post_idle)
                     report["runs"].append({"variant": side, "trial": trial + 1, **one})
                     save()
-                    peak = one["load"]
+                    idle, load = one["idle"], one["load"]
                     mib = 1024 ** 2
                     print(f"{name} WebView2={one['webview2_file_version']} streams={one['stream_checks_passed']} "
-                          f"load_samples={peak['samples']} roles={','.join(peak['by_role'])} "
-                          f"peak_private_ws_mib={peak['peak_private_working_set_bytes'] / mib:.2f} "
-                          f"peak_private_commit_mib={peak['peak_private_commit_bytes'] / mib:.2f} "
-                          f"peak_summed_ws_mib={peak['peak_working_set_bytes'] / mib:.2f}", flush=True)
+                          f"idle_samples={idle['samples']} load_samples={load['samples']} roles={','.join(load['by_role'])} "
+                          f"idle_private_ws_mib={idle['median_private_working_set_bytes'] / mib:.2f} "
+                          f"load_peak_private_ws_mib={load['peak_private_working_set_bytes'] / mib:.2f} "
+                          f"load_peak_private_commit_mib={load['peak_private_commit_bytes'] / mib:.2f} "
+                          f"load_peak_summed_ws_mib={load['peak_working_set_bytes'] / mib:.2f}", flush=True)
         runtimes = {r["webview2_file_version"] for r in report["runs"]}
         if len(runtimes) != 1:
             raise RuntimeError(f"the WebView2 Runtime changed between trials: {sorted(runtimes)}")

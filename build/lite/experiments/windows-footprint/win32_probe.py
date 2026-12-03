@@ -67,6 +67,10 @@ def failure(api):
     return err
 
 
+def remaining_ms(deadline):
+    return max(0, int((deadline - time.monotonic()) * 1000))
+
+
 class Windows:
     def __init__(self):
         k = C.WinDLL("kernel32", use_last_error=True)
@@ -138,11 +142,21 @@ class Windows:
             raise err
         return handle
 
-    def running(self, handle):
-        state = self.wait(handle, 0)
+    def running(self, handle, timeout_ms=0):
+        state = self.wait(handle, timeout_ms)
         if state not in (0, WAIT_TIMEOUT):
             raise failure("WaitForSingleObject")
         return state == WAIT_TIMEOUT
+
+    def terminate_and_wait(self, handle, deadline, description):
+        # A process already terminating can return ERROR_ACCESS_DENIED before
+        # Windows signals the handle. A confirmed exit still satisfies cleanup.
+        error = None if self.end_process(handle, 1) else failure(f"TerminateProcess({description})")
+        if not self.running(handle, remaining_ms(deadline)):
+            return
+        if error is not None:
+            raise error
+        raise RuntimeError(f"{description} did not stop")
 
     def clock(self, handle):
         # Native FILETIME holds two DWORDs. The memory representation also
@@ -384,17 +398,16 @@ class FixtureJob:
 
     def close(self):
         api = self.api
+        deadline = time.monotonic() + 10
         try:
             if self.hjob and api.job_members(self.hjob):
                 if not api.end_job(self.hjob, 1):
                     raise failure("TerminateJobObject")
             if self.hprocess and not self.assigned and api.running(self.hprocess):
                 # Also handles a failure during job assignment.
-                if not api.end_process(self.hprocess, 1) and api.running(self.hprocess):
-                    raise failure("TerminateProcess(fixture)")
-            if self.hprocess and api.wait(self.hprocess, 5000) != 0:
+                api.terminate_and_wait(self.hprocess, deadline, "fixture process")
+            if self.hprocess and api.running(self.hprocess, remaining_ms(deadline)):
                 raise RuntimeError("fixture process did not stop")
-            deadline = time.monotonic() + 5
             while self.hjob and api.job_members(self.hjob):
                 if time.monotonic() >= deadline:
                     raise RuntimeError("fixture job still has live processes after termination")
@@ -402,8 +415,8 @@ class FixtureJob:
             # Some WebView2 processes can start through a broker outside the
             # job. End only exact identities observed in this fixture.
             for p in self.detached.values():
-                self.stop_detached(p.pid, p.born)
-            self.verify_no_detached_profile()
+                self.stop_detached(p.pid, p.born, deadline)
+            self.verify_no_detached_profile(deadline)
         finally:
             if self.hprocess:
                 api.close(self.hprocess)
@@ -412,7 +425,7 @@ class FixtureJob:
                 api.close(self.hjob)
                 self.hjob = None
 
-    def stop_detached(self, pid, born):
+    def stop_detached(self, pid, born, deadline):
         api = self.api
         probe = api.open_pid(pid)
         if not probe:
@@ -426,16 +439,13 @@ class FixtureJob:
             if end:
                 try:
                     if api.running(end) and api.clock(end)[0] == born:
-                        if not api.end_process(end, 1) and api.running(end):
-                            raise failure("TerminateProcess(detached WebView2)")
-                        if api.wait(end, 5000) != 0:
-                            raise RuntimeError(f"detached process {pid} did not stop")
+                        api.terminate_and_wait(end, deadline, f"detached WebView2 PID {pid}")
                 finally:
                     api.close(end)
         finally:
             api.close(probe)
 
-    def verify_no_detached_profile(self):
+    def verify_no_detached_profile(self, deadline):
         # A broker may have launched a new WebView2 right at teardown.
         # Diagnose a remaining exact-fixture browser before the temporary
         # directory is removed. Its exact profile proves it belongs here.
@@ -455,15 +465,23 @@ class FixtureJob:
                 born, _ = api.clock(h)
                 if born < self.root.born:
                     continue
+                key = pid, born
+                if key in self.known and key not in self.detached:
+                    # Job membership can disappear before Windows signals a
+                    # terminated child's handle. Its identity was already verified.
+                    if api.running(h, remaining_ms(deadline)):
+                        raise RuntimeError(f"job-owned WebView2 PID {pid} did not stop")
+                    continue
                 try:
                     argv = api.args_of(h)
                 except RuntimeError:
-                    if not api.running(h):
+                    if not api.running(h, remaining_ms(deadline)):
                         continue
                     raise
                 if owned_edge_profile(Process(pid, parent, born, self.root.session, exe, argv), self.profile):
-                    self.stop_detached(pid, born)
-                    unexpected.append(pid)
+                    self.stop_detached(pid, born, deadline)
+                    if key not in self.known:
+                        unexpected.append(pid)
             finally:
                 api.close(h)
         if unexpected:
