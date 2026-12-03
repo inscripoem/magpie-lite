@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "scope": "offline observer functions, small loopback TCP and installer guards only",
+  "formal_overhead_measured": false,
+  "thirty_concurrency_run": false,
+  "bun_revision": "1.4.2+744846f84",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "base_host_sha256": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+  "overlay": {
+    "format": 1,
+    "source_profile": "portable socket with catalog adapter",
+    "source_id": "b4acf8979f3fc92718a49ec30e2e6541388586da78fc32306852eb90f518b892",
+    "base_sha256": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+    "control_sha256": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+    "diagnostic_sha256": "ab29b3987c1eabba327d1584e7956712f5765c09dfd1c371cf848a19a2ce57a7",
+    "source_sha256": {
+      "prepare.py": "150fa72c7458e755f17d0b9391c6522653ac66f689c9fd9b4be6faf179294bdd",
+      "collector.mjs": "0a717147162815df51392ed40af69b10bec4606b2cf6c5d318e38d44bb62661e",
+      "install.inc.js": "3510ee13027aab3eca54221861ab84444143fe55a8f853b6f8439f3af7cd3c67"
+    },
+    "await_token_occurrences": 121,
+    "diagnostic_directory": "/workspace/scratch/lite-bun-stream-diagnostics/final-offline/overlay/stream-diag",
+    "instrumentation": "numeric-only scalar hooks; fixed preallocation; no added await/explicit GC/body read; output at process exit",
+    "formal_overhead_measured": false
+  },
+  "checks": [
+    {
+      "script": "test.mjs",
+      "source_sha256": "c28aa41d39fa20b6c74a638998f28dc522a41c9d8bb5a4c9645d69e6b4ca1f7e",
+      "result": {
+        "passed": true,
+        "runtime": "1.4.2+744846f844374847c902b5e7fd59b4342a51ef99",
+        "formalTiming": false,
+        "checks": [
+          "identical full wire/write requests/zero and partial writes/drains",
+          "source error and write errors",
+          "abort wakes original waiter",
+          "source half-close preserves original error",
+          "bad acknowledgement",
+          "real Bun Response/ReadableStream head path",
+          "invalid observer preserves complete original body",
+          "slot reuse retains 100 IDs",
+          "large exact scalar and unbounded final histogram bin",
+          "active/history/time/integer/incomplete failures reject"
+        ],
+        "preallocatedBytes": 204928
+      }
+    },
+    {
+      "script": "test-network.mjs",
+      "source_sha256": "50cbd006eb0538905f58b3f5de6d0ee21847b034cde300bf9d163f734a0377b4",
+      "result": {
+        "passed": true,
+        "runtime": "1.4.2+744846f844374847c902b5e7fd59b4342a51ef99",
+        "formalTiming": false,
+        "maxConcurrentRequests": 1,
+        "checks": [
+          "real Bun TCP API",
+          "receiver pause/resume",
+          "complete chunk framing",
+          "write half-close and 502 acknowledgement preserve exact source error",
+          "identical normalized wire hashes"
+        ]
+      }
+    },
+    {
+      "script": "check_guards.py",
+      "source_sha256": "2b46598495c2ea6e597d4eef69649359574178608c76df1ea59db6397514e191",
+      "result": {
+        "passed": true,
+        "formalTiming": false,
+        "realBunInstallerPid": 376869,
+        "checks": [
+          "real Bun exit-only report and split hrtime anchors",
+          "normal independent verifier",
+          "10 incomplete/identity/clock/histogram rejection cases",
+          "private synthetic output scope",
+          "changed host and reused output rejected",
+          "full generated host JS syntax"
+        ]
+      }
+    }
+  ]
+}

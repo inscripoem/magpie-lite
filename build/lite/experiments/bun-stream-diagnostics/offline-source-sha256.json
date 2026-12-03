@@ -1,0 +1,17 @@
+{
+  "scope": "source snapshot of successful offline functional run; not a memory/timing acceptance",
+  "execution_platform": "linux",
+  "execution_architecture": "x86_64",
+  "result_sha256": "fa7459bea6cb701fefee81c0041bd220a4e7dc0b23cc6ba6ed8ea595c86b86f8",
+  "source_sha256": {
+    "check_guards.py": "2b46598495c2ea6e597d4eef69649359574178608c76df1ea59db6397514e191",
+    "collector.mjs": "0a717147162815df51392ed40af69b10bec4606b2cf6c5d318e38d44bb62661e",
+    "install.inc.js": "3510ee13027aab3eca54221861ab84444143fe55a8f853b6f8439f3af7cd3c67",
+    "pins.json": "8777cbc850bc4a0b7cf34d0483d97cc6e0b2a394e2fedfcb034dbbeb7b061c91",
+    "prepare.py": "150fa72c7458e755f17d0b9391c6522653ac66f689c9fd9b4be6faf179294bdd",
+    "run-offline.py": "e3be4f291834a2bd8fa49c09cca4ff6c25599abba831e66738941ccec96e00cc",
+    "test-network.mjs": "50cbd006eb0538905f58b3f5de6d0ee21847b034cde300bf9d163f734a0377b4",
+    "test.mjs": "c28aa41d39fa20b6c74a638998f28dc522a41c9d8bb5a4c9645d69e6b4ca1f7e",
+    "verify.py": "37eabd40cf1b903abbe2ac284adef3e13886265f5dbfbf674b52f760cce143de"
+  }
+}
