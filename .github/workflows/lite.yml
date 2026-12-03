@@ -100,10 +100,22 @@ jobs:
           sudo apt-get install -y xvfb xauth dbus-x11 openbox xdotool python3-pyatspi python3-dbus at-spi2-core fonts-dejavu-core fonts-noto-cjk
           for lang in en zh; do
             # pyatspi is installed for the system Python, not setup-python's.
-            /usr/bin/python3 build/lite/native_check.py dist/magpie-linux-amd64 \
+            if /usr/bin/python3 build/lite/native_check.py dist/magpie-linux-amd64 \
               --bun "$(command -v bun)" --out "dist/checks/native-$lang" \
               --lang "$lang" --hidden-seconds 65 --exercise-lightweight \
-              > "dist/checks/native-$lang.log" 2>&1
+              > "dist/checks/native-$lang.log" 2>&1; then
+              cat "dist/checks/native-$lang/result.json"
+            else
+              # Keep the actual failure readable even if artifact downloads
+              # are unavailable to the reviewer. This profile is synthetic.
+              cat "dist/checks/native-$lang.log"
+              for file in result.json app.log wm.log watcher.jsonl; do
+                if [ -f "dist/checks/native-$lang/$file" ]; then
+                  tail -n 120 "dist/checks/native-$lang/$file"
+                fi
+              done
+              exit 1
+            fi
           done
       - uses: actions/upload-artifact@v4
         if: always()
