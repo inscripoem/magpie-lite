@@ -1,0 +1,80 @@
+{
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "arch": "AMD64",
+  "command": [
+    "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+    "test",
+    "-json",
+    "-tags",
+    "production,grpcnotrace",
+    "-p",
+    "3",
+    "-parallel",
+    "1",
+    "-count",
+    "1",
+    "-timeout",
+    "12m",
+    "-run",
+    "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+    "./internal/gui"
+  ],
+  "commit": "10dacd9d1928557f2f1a8a4c1d36c76a3f728438",
+  "go_version": "go1.26.8",
+  "status": "failed",
+  "package_status": "fail",
+  "go_exit_code": 1,
+  "tests": {
+    "TestRestartMinimisedComesBackMinimised/minimised": {
+      "status": "fail",
+      "seconds": 17.46,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised/minimised",
+        "    minimised_windows_test.go:52: minimised: exit status 1",
+        "        2026/12/03 01:46:43 [WebView2] Environment created successfully",
+        "        minimised: restored: the page isn't visible",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised/minimised (17.46s)"
+      ]
+    },
+    "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+      "status": "fail",
+      "seconds": 11.68,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised/minimised-maximised",
+        "    minimised_windows_test.go:52: minimised-maximised: exit status 1",
+        "        2026/12/03 01:47:00 [WebView2] Environment created successfully",
+        "        minimised: restored: the page isn't visible",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised/minimised-maximised (11.68s)"
+      ]
+    },
+    "TestRestartMinimisedComesBackMinimised/shown": {
+      "status": "pass",
+      "seconds": 0.63
+    },
+    "TestRestartMinimisedComesBackMinimised": {
+      "status": "fail",
+      "seconds": 29.77,
+      "output": [
+        "=== RUN   TestRestartMinimisedComesBackMinimised",
+        "--- FAIL: TestRestartMinimisedComesBackMinimised (29.77s)"
+      ]
+    },
+    "TestRestartWaitsForTheOldWebView/quick": {
+      "status": "pass",
+      "seconds": 3.73
+    },
+    "TestRestartWaitsForTheOldWebView/slow": {
+      "status": "pass",
+      "seconds": 30.95
+    },
+    "TestRestartWaitsForTheOldWebView": {
+      "status": "pass",
+      "seconds": 34.69
+    }
+  },
+  "package_output": [
+    "FAIL",
+    "FAIL\tgithub.com/yetone/magpie/internal/gui\t64.676s"
+  ],
+  "stderr": []
+}

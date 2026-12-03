@@ -8,6 +8,14 @@
 
 新构建的 [英文](native-main-on-demand-en.json)和[中文](native-main-on-demand-zh.json)检查各 12 项通过、退出 0。操作包括托盘显示面板、Escape/Alt+F4 关闭与重开、此时仅一个 WebKit 内容进程，再由真实 CLI 打开 Providers，输入未保存草稿并隐藏 65 秒，随后验证草稿和窗口 ID 保留。显式开启 Lightweight 后，窗口确实销毁且可重建。网关贯穿各阶段可用。另有[三组首次打开配对](native-main-on-demand-timing.json)和[双插件 5/30 并发资源对照](../../benchmarks/2026-12-03-linux/README.md#默认-linux-桌面主窗口按需创建)。当前验证覆盖 Linux Xvfb 的 GTK 3，Wayland 实机行为仍待验证。
 
+默认实现提交 `fa140f858433e1ad79c655a7539caf5900e6ecb3` 的[三平台 CI](https://github.com/inscripoem/magpie-lite/actions/runs/47013383321)全部通过。Linux 真实原生检查启用了一个面板内容进程的断言，英文、中文分别 12 项通过、退出 0。[英文结果](native-main-on-demand-ci-en.json) · [中文结果](native-main-on-demand-ci-zh.json)。
+
+## macOS 与 Windows 原生专项
+
+[运行 47013805859](https://github.com/inscripoem/magpie-lite/actions/runs/47013805859)中，macOS 的 5 项原生 AppKit/WKWebView 检查全部通过，覆盖托盘面板预热、关闭重开、隐藏页面的可见状态和插件 iframe。[macOS 结果](macos-47013805859.json)。
+
+Windows 同一个 2025 x64 runner 上，[Lite](windows-47013805859-lite.json)和[固定上游](windows-47013805859-upstream.json)的真实 WebView2 交接测试均通过快、慢两种加载流程。已显示窗口的恢复通过；从最小化及最大化后最小化恢复的两个子用例均在两侧失败，原因是页面未报告可见。这两个失败涉及旧版传递最小化状态的升级路径，报告保留实际失败。[原生检查复现工具](../../../build/lite/README-native-platform.md)。
+
 ## Linux Go 测试
 
 - 首次未充分隔离环境的完整运行：110 个包通过、7 个包失败。失败涉及容器提示、umask、npm 环境、容器 PID 1 未回收 fixture 孤儿，以及 Bun 1.4.5 的 SOCKS CONNECT 表现。随后改进了测试隔离、容器内的测试断言，并使用上游指定的 Bun 1.4.2。未修改对应产品语义。
