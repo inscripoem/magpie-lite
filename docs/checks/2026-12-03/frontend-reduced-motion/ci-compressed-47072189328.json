@@ -1,0 +1,635 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "workflow": ".github/workflows/lite.yml",
+  "run": {
+    "id": 47072189328,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47072189328",
+    "head_sha": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T09:03:03Z",
+    "updated_at": "2026-12-03T09:18:01Z"
+  },
+  "existing_decoded_content_evidence": {
+    "proof_file": "build/lite/experiments/package-resources/evidence/production-2026-12-03/verification.json",
+    "proof_sha256": "6613801911bc01ee9e2678dbae1bface4f44df7dc7cd51a8b11095b4f6119ae5",
+    "entries": 409,
+    "frozen_compressed_zip_sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+    "frozen_compressed_zip_bytes": 3546863,
+    "compression_source_matches_tested_head": true,
+    "ui_test_source_matches_prior_138_test_run": true,
+    "prior_run": 47068672558,
+    "main_source_sha256": "b80b092eca3440f80327148841144d0a73eb9ce6c1af0ccf19230b42ecd029ed",
+    "note": "Existing production compression record was read and its source locks checked against this head; the 409-entry local experiment was not rerun by this CI monitor."
+  },
+  "coverage": {
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "languages": [
+      "en",
+      "zh",
+      "zh-TW",
+      "ja",
+      "de"
+    ],
+    "widths": [
+      1100,
+      420
+    ],
+    "tests_per_engine_and_platform": 23,
+    "node_reported_tests_total": 138,
+    "reported_failures_total": 0,
+    "backups": "Both upstream \u2192 Lite \u2192 upstream and Lite \u2192 upstream \u2192 Lite on every platform",
+    "sync": "Local S3 in both directions on every platform; local GitHub and WebDAV in both directions on Linux"
+  },
+  "jobs": [
+    {
+      "platform": "linux",
+      "job_id": 144134169652,
+      "name": "package (ubuntu-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47072189328/job/144134169652",
+      "status": "completed",
+      "conclusion": "success",
+      "checkout_head_confirmed_in_job_log": true,
+      "steps": [
+        {
+          "number": 8,
+          "name": "Modules and source contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Buffer, archive and window policy regressions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Build equivalent CLI profiles",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Round-trip real encrypted backups",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Exchange encrypted changes through a local S3 fixture",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Exchange encrypted changes through a local GitHub fixture",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Verify the packaged UI in both engines",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Exchange encrypted changes over WebDAV",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Build native Lite using upstream platform recipes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Check native Linux windows and retained drafts",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 42183.270446
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 65811.945134
+        }
+      ],
+      "stdout_evidence": {
+        "source_guard": "PASS: 2921 runtime/data/asset files match Magpie 18ce2cf158a3 with 6 explicitly reviewed optimization(s).",
+        "backups": [
+          "PASS: 'magpie-lite-baseline.exe' -> 'magpie-lite-cli' -> 'magpie-lite-baseline.exe': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)",
+          "PASS: 'magpie-lite-cli' -> 'magpie-lite-baseline.exe' -> 'magpie-lite-cli': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)"
+        ],
+        "s3": [
+          "PASS s3: 'magpie-lite-baseline.exe' and 'magpie-lite-cli' exchanged encrypted changes both ways",
+          "PASS s3: 'magpie-lite-cli' and 'magpie-lite-baseline.exe' exchanged encrypted changes both ways"
+        ],
+        "github": [
+          "PASS github: 'magpie-lite-baseline.exe' and 'magpie-lite-cli' exchanged encrypted changes both ways",
+          "PASS github: 'magpie-lite-cli' and 'magpie-lite-baseline.exe' exchanged encrypted changes both ways"
+        ],
+        "webdav": [
+          "PASS: 'magpie-lite-baseline.exe' and 'magpie-lite-cli' exchanged encrypted WebDAV changes both ways",
+          "PASS: 'magpie-lite-cli' and 'magpie-lite-baseline.exe' exchanged encrypted WebDAV changes both ways"
+        ]
+      },
+      "artifact": {
+        "id": 15703830536,
+        "name": "lite-verification-Linux",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15703830536",
+        "head_sha": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+        "size_in_bytes": 1388544,
+        "digest": "sha256:0aceafaae6b7823cbe3b501d5dcf3c729633325c7e443290f09f9e442c71ebea",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "screenshot_review": {
+        "new_run_files_opened": 0,
+        "checks": "All 8 PNG names, dimensions and per-file SHA-256 digests recorded from the hash-verified artifact; no repeated manual visual review in this run.",
+        "prior_manual_visual_review_run": 47068672558,
+        "prior_manual_visual_review_files": 24,
+        "prior_record": "docs/checks/2026-12-03/frontend-reduced-motion/ci-verification.json",
+        "automated_visual_comparison": "This run independently passed the original reduced-motion canvas pixel/layout assertions in both engines."
+      },
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "9afe62dc1b31988b3a208ad5aa334f6eb1f9274d8bbb4339fe38bc41b0227400",
+          "size_in_bytes": 96173,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "d0ffa48d21ae82cfcf5fa349690d3f7e53cb3775fd49ae91f9dab9b304a6e564",
+          "size_in_bytes": 96278,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "ac4926782774bb2324fd4c6834ce264ef4854ed8dcf8ec358b8c09df73992779",
+          "size_in_bytes": 48897,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "b36d05d8dd5aea54b973a8d8ef0a0c31d27ea30e6d654675b4ebc584d562f3f8",
+          "size_in_bytes": 47948,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "1499edce2c30086d57c7de20ea3a74ee0e110c2892fd014566672ea9908a2302",
+          "size_in_bytes": 80895,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "95bf8e050da8a45973a3fdc8d95930141d2375c0f9695aafbf0533e9a42b1c6f",
+          "size_in_bytes": 81264,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "4478f692c7e26358bdf62bbb1a8891ad07159f2983c593c8783879fba5077525",
+          "size_in_bytes": 44122,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "46b08f0dcda12cc8f596fb280e5aa678cea0c6caf90e468cc134be7dec58b458",
+          "size_in_bytes": 44411,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "job_id": 144134170055,
+      "name": "package (windows-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47072189328/job/144134170055",
+      "status": "completed",
+      "conclusion": "success",
+      "checkout_head_confirmed_in_job_log": true,
+      "steps": [
+        {
+          "number": 8,
+          "name": "Modules and source contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Buffer, archive and window policy regressions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Build equivalent CLI profiles",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Round-trip real encrypted backups",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Exchange encrypted changes through a local S3 fixture",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Exchange encrypted changes through a local GitHub fixture",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 15,
+          "name": "Verify the packaged UI in both engines",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Exchange encrypted changes over WebDAV",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 18,
+          "name": "Build native Lite using upstream platform recipes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Check native Linux windows and retained drafts",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 45792.5644
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 55225.4424
+        }
+      ],
+      "stdout_evidence": {
+        "source_guard": "PASS: 2921 runtime/data/asset files match Magpie 18ce2cf158a3 with 6 explicitly reviewed optimization(s).",
+        "backups": [
+          "PASS: 'magpie-lite-baseline.exe' -> 'magpie-lite-cli.exe' -> 'magpie-lite-baseline.exe': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)",
+          "PASS: 'magpie-lite-cli.exe' -> 'magpie-lite-baseline.exe' -> 'magpie-lite-cli.exe': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)"
+        ],
+        "s3": [
+          "PASS s3: 'magpie-lite-baseline.exe' and 'magpie-lite-cli.exe' exchanged encrypted changes both ways",
+          "PASS s3: 'magpie-lite-cli.exe' and 'magpie-lite-baseline.exe' exchanged encrypted changes both ways"
+        ],
+        "github": [],
+        "webdav": []
+      },
+      "artifact": {
+        "id": 15702996977,
+        "name": "lite-verification-Windows",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15702996977",
+        "head_sha": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+        "size_in_bytes": 421651,
+        "digest": "sha256:fee9a0cd7d6b27b2ce6f0e2522687e89cc90d854ccd785ecd8d78690a08ea42a",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "screenshot_review": {
+        "new_run_files_opened": 0,
+        "checks": "All 8 PNG names, dimensions and per-file SHA-256 digests recorded from the hash-verified artifact; no repeated manual visual review in this run.",
+        "prior_manual_visual_review_run": 47068672558,
+        "prior_manual_visual_review_files": 24,
+        "prior_record": "docs/checks/2026-12-03/frontend-reduced-motion/ci-verification.json",
+        "automated_visual_comparison": "This run independently passed the original reduced-motion canvas pixel/layout assertions in both engines."
+      },
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "a4bb2d53294f6596bdb100b9cfe9ca87d55f0e71366402ee116db044d0a8b1a0",
+          "size_in_bytes": 90758,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "feb9a5ec266fe54bef6f353f79535bde697cdbde4f27731b6d1423055a785089",
+          "size_in_bytes": 91899,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "7f83ef32c87619dfb11c9627b2bf7bc9ebe5ab2c4b9b4655f080c198e1510f53",
+          "size_in_bytes": 42734,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "2b505e285ef3eb7eb9fbf6ff75acc1198710d0178a45530268171ffb5657abf6",
+          "size_in_bytes": 43385,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "0eaa1354d37762e2b85abd5ea2f63d5c90315e2ead01c75531da608561394072",
+          "size_in_bytes": 56915,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "d9c0ad39122d87fc43afded09aae65dad62d6adc44cb74889bb7376336740ed2",
+          "size_in_bytes": 57417,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "3747a327e462cb0717e29113d8dfb74ec21b47fad324277435b3800c3ac10afd",
+          "size_in_bytes": 30681,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "c638a961d102ff98c059a9d42d462187f9298c8adbd5d4d7a2f3eb56d16e97a9",
+          "size_in_bytes": 31056,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "job_id": 144134170225,
+      "name": "package (macos-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47072189328/job/144134170225",
+      "status": "completed",
+      "conclusion": "success",
+      "checkout_head_confirmed_in_job_log": true,
+      "steps": [
+        {
+          "number": 8,
+          "name": "Modules and source contract",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Buffer, archive and window policy regressions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Build equivalent CLI profiles",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Round-trip real encrypted backups",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Exchange encrypted changes through a local S3 fixture",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Exchange encrypted changes through a local GitHub fixture",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 15,
+          "name": "Verify the packaged UI in both engines",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Exchange encrypted changes over WebDAV",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 18,
+          "name": "Build native Lite using upstream platform recipes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Check native Linux windows and retained drafts",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 57931.048417
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 106669.2775
+        }
+      ],
+      "stdout_evidence": {
+        "source_guard": "PASS: 2921 runtime/data/asset files match Magpie 18ce2cf158a3 with 6 explicitly reviewed optimization(s).",
+        "backups": [
+          "PASS: 'magpie-lite-baseline.exe' -> 'magpie-lite-cli' -> 'magpie-lite-baseline.exe': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)",
+          "PASS: 'magpie-lite-cli' -> 'magpie-lite-baseline.exe' -> 'magpie-lite-cli': settings, provider keys/models/headers, plugin options and OAuth credentials (including Unicode)"
+        ],
+        "s3": [
+          "PASS s3: 'magpie-lite-baseline.exe' and 'magpie-lite-cli' exchanged encrypted changes both ways",
+          "PASS s3: 'magpie-lite-cli' and 'magpie-lite-baseline.exe' exchanged encrypted changes both ways"
+        ],
+        "github": [],
+        "webdav": []
+      },
+      "artifact": {
+        "id": 15704345989,
+        "name": "lite-verification-macOS",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15704345989",
+        "head_sha": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+        "size_in_bytes": 578826,
+        "digest": "sha256:928aceea61ae17b34b1d533cf5a4bfc88f98abb0e1ae1906aa0edd67ba9300e7",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "screenshot_review": {
+        "new_run_files_opened": 0,
+        "checks": "All 8 PNG names, dimensions and per-file SHA-256 digests recorded from the hash-verified artifact; no repeated manual visual review in this run.",
+        "prior_manual_visual_review_run": 47068672558,
+        "prior_manual_visual_review_files": 24,
+        "prior_record": "docs/checks/2026-12-03/frontend-reduced-motion/ci-verification.json",
+        "automated_visual_comparison": "This run independently passed the original reduced-motion canvas pixel/layout assertions in both engines."
+      },
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "fcc39f07f2a0e0ab0e998e3bdefb36e9c38106a8b1d8dc66c73907f79ac65cf9",
+          "size_in_bytes": 93902,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "e51703cc49d54000980d1830c727db9afba4f74011cc3ed6d8bf416bd335d4e7",
+          "size_in_bytes": 95668,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "de4a9a239a542f2e43879fab98bda6e9889b5a9c6729450b4d97d5ab4dee6af6",
+          "size_in_bytes": 49324,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "eed1705df13492fef95d7288c03d941c082570cc1cd452a8a950532f507353be",
+          "size_in_bytes": 48764,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "6d0143b1203c80c573a9fc9cf1808913b95baedcea451e78914c7555640e0c90",
+          "size_in_bytes": 114059,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "c47b882c548b21cad0d4f47250ce6a43e5c146a5c896dd8dbd76b90a22f8b481",
+          "size_in_bytes": 113839,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "6784a5251d6f75385b08d9a8f4cdac977c7139f435e2601876aa932f99b04e6e",
+          "size_in_bytes": 55243,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "8302952a733010f036d44420b7e1f1f0aa9f1cab3d3d874412f49658b9152bb7",
+          "size_in_bytes": 57673,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Backups use the actual encrypted format with synthetic configuration and credentials; remote sync uses local service fixtures.",
+    "Playwright browser checks do not by themselves verify macOS WKWebView, Linux WebKitGTK or Windows WebView2. The Linux native-window/draft check is recorded separately as a workflow step.",
+    "CI wall times are not product performance measurements; no runtime-memory or application-startup claim is inferred from this run.",
+    "Existing compression byte-equivalence evidence is linked separately. The downloaded workflow artifacts contain verification reports and screenshots, not the full GUI assets ZIP."
+  ],
+  "tested_source_sha256": {
+    ".github/workflows/lite.yml": "f52c1d4852e4a90fd1bbfc58fbe22dbfba2c3fb920549a6529bc8ef74a2f98f9",
+    "lite-upstream.json": "ee02a6a4399803603d77c0041e31157fa35b0bd62a9010a629d28054122a4160",
+    "build/assetpack/main.go": "b80b092eca3440f80327148841144d0a73eb9ce6c1af0ccf19230b42ecd029ed",
+    "build/assetpack/lite.go": "2f3cf49b8b79d995e49e88cd319d7b0e218810e3926cad24a8d13f2c272622a0",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "build/assetpack/lite_test.go": "68a69fedee8aa8c474644a84fe7555440188df478918cbe7a75e09334adb331a",
+    "build/lite/package-browser.test.cjs": "ec5ba5fe48f2a71f9c8e3347a67ec86524e7ce159a8760b3f2b056427783850b",
+    "build/lite/package-lock.json": "eb4b7cce3ac7c24521396c4d0ab54e96499a321c9667c96e71c6f1fcb0661f36",
+    "build/lite/roundtrip.py": "d7396224a9394322ffc85b8f4f9270642d540f8a6e00e588aec70dc1149514dc",
+    "build/lite/remote_sync_roundtrip.py": "0ba37fa8a2e831a544d347118b5b3b04c99d1e437527a6b09d50215ce2b86799",
+    "build/lite/webdav_roundtrip.py": "751ab19797308757942cb1149223469e953b2ded75a492be10ba9a7eaecf1d7a"
+  },
+  "prior_visual_record_sha256": "47b2a72d8c0b89367301617e4eeab176d8c116b88faa409b784dcc951851e141",
+  "artifact_retrieval": "GitHub connector download_workflow_artifact \u2192 Sediment download_file; archive size, SHA-256 digest and CRC checked before extraction."
+}

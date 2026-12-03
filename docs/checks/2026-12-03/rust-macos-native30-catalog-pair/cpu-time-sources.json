@@ -1,0 +1,97 @@
+{
+  "repository": "https://github.com/apple-oss-distributions/xnu",
+  "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "interpretation": "rusage_info user/system CPU counters are Mach absolute-time units, copied from task_power_info Mach counters without an intervening nanosecond conversion. macOS test must behaviorally confirm Mach timebase conversion against process_time_ns and getrusage before claiming CPU seconds. This is a fixed reference revision, not a claim that the runner kernel binary matches it. The fixed libproc wrapper directly invokes __proc_info; proc_pid_rusage calls proc_get_rusage, gathers fill_task_rusage into the requested v0 prefix and copies it to userspace without unit conversion.",
+  "files": [
+    {
+      "path": "bsd/sys/resource.h",
+      "sha256": "7c94d99c05e5b85662acec60bffd0168981ba9d1a98de853bdf56395d147e2a4",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/resource.h",
+      "assignments": [
+        {
+          "line": 208,
+          "text": "struct rusage_info_v0 {"
+        },
+        {
+          "line": 210,
+          "text": "uint64_t ri_user_time;"
+        },
+        {
+          "line": 211,
+          "text": "uint64_t ri_system_time;"
+        }
+      ]
+    },
+    {
+      "path": "osfmk/kern/bsd_kern.c",
+      "sha256": "670dcdf6feb73845b102965c8dfab6175f87893bf0b7ca9fa450f38cc83ba19c",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/bsd_kern.c",
+      "assignments": [
+        {
+          "line": 1260,
+          "text": "ri->ri_user_time = powerinfo.total_user;"
+        },
+        {
+          "line": 1261,
+          "text": "ri->ri_system_time = powerinfo.total_system;"
+        }
+      ]
+    },
+    {
+      "path": "osfmk/kern/task.c",
+      "sha256": "f5ea4822b15aca636c4d940679e878904729b88acf312821d2ebacbf69312f71",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/task.c",
+      "assignments": [
+        {
+          "line": 6811,
+          "text": "info->total_user = usage.ru_metrics[RCT_LVL_USER].rm_time_mach;"
+        },
+        {
+          "line": 6812,
+          "text": "info->total_system = recount_usage_system_time_mach(&usage);"
+        }
+      ]
+    },
+    {
+      "path": "libsyscall/wrappers/libproc/libproc.c",
+      "sha256": "5c8a771427e04c5e1d55c4cdf5a077f3b52c5be4a091683b970084bfdda76df2",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/libsyscall/wrappers/libproc/libproc.c",
+      "assignments": [
+        {
+          "line": 140,
+          "text": "return __proc_info(PROC_INFO_CALL_PIDRUSAGE, pid, flavor, 0, buffer, 0);"
+        }
+      ]
+    },
+    {
+      "path": "bsd/kern/proc_info.c",
+      "sha256": "557092f14fbad3341100f59e0391d2e812c54b79a7404c89b2af97471ad67082",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/proc_info.c",
+      "assignments": [
+        {
+          "line": 3838,
+          "text": "error = proc_get_rusage(p, flavor, buffer, zombie);"
+        }
+      ]
+    },
+    {
+      "path": "bsd/kern/kern_resource.c",
+      "sha256": "ffd547faab964b7860476a3b1e1c82525389666450b08eda19f9f5229eddd054",
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c",
+      "assignments": [
+        {
+          "line": 3408,
+          "text": "fill_task_rusage(proc_task(p), ru);"
+        },
+        {
+          "line": 3463,
+          "text": "gather_rusage_info(p, &ri_current, flavor);"
+        },
+        {
+          "line": 3465,
+          "text": "return copyout(&ri_current, buffer, size);"
+        }
+      ]
+    }
+  ]
+}

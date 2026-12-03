@@ -1,0 +1,312 @@
+{
+  "complete": true,
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "architecture": "arm64",
+  "scope": "native Aqua Providers window plus every Rust/Bun/UI descendant",
+  "measurement": "sum of proc_pid_rusage physical footprint charges; resident bytes separately",
+  "window_input": "actual ttk selection event and button invoke, independent CoreGraphics visibility",
+  "catalog_mode": "paired raw/indexed",
+  "concurrency": 30,
+  "bytes_per_stream": 4194304,
+  "reference_budget_bytes": 100000000,
+  "provenance": {
+    "repository_inputs": {
+      "build/lite/benchmark.py": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+      "build/lite/sandbox.py": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82",
+      "build/lite/experiments/native-provider-roster/harness/providers_api.py": "305d69a6157681e07c3b2e83b62c6a9d8674aed3d3088a6460c2ee59dbdc63b5",
+      "build/lite/experiments/native-provider-roster/lite-native-provider-contract/provider_contract.py": "d404b4fe22e483bba028fc4ba9b4b94e207f8e2cba55cdab5ec717fa53913246",
+      "build/lite/experiments/rust-portable-combined/smoke.py": "feb1016a6db15b6bde2c1f88afab1253770f2fe0c9ccf0842a356033b7a82686",
+      "build/lite/experiments/macos-footprint/compare.py": "6b03998ca3b71f212da78e0b7b2bb563fb951a2b2ef1bbf37ced81e531a88a96",
+      "docs/checks/2026-12-03/rust-portable-combined-linux/source-hashes.json": "d62752991415116a57f9fdfe6f15aa186b9df254d0687063c6bc12b05c759905"
+    },
+    "portable_sources": {
+      "chat_tail.rs": "fe9555bb79d1e7c9b1916361918d0aa047e3057c23d97590f8c8ea19e8c0a0ee",
+      "chat_unary.rs": "1590141a89994c4ac697649b7e9ea830042193cf58a734fb9bd06b8663c67e0f",
+      "host.rs": "79880ebbfcfa28066fa73e770618c386c5df960aa46ead29b343488aa2bf0e74",
+      "json.rs": "9d5a54405d9dd33ad0a4fd2386e277d6f763b7bfd57ee1b664ad9d26d96589dc",
+      "main.rs": "c835a9300079198e194d24ca4792743fc84356bdddde1df783b1672f5d8a8732",
+      "platform.rs": "7eb687a5de85d41e2b496e311128cec4047eb742439c5285b626d02504726a9b",
+      "roster.rs": "fc3d94edd6301697586ad7cf67788b085ebde75dd7a2eca5bb04e3378ca6b835",
+      "socket-host.js": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+      "store.rs": "0aecbfcddf791f7ccc90af8957b883317933e482ed1c9b45ec6443c25a69d822",
+      "upload.rs": "976cc30f9452f023ab0b9849fcce4c81e3784563a1aa0d947e4254b44b61e0a8"
+    },
+    "gateway_manifest_sha256": "536b1adc35e2198ef72facfa40d9bfb931df15307a48cca0dc510921e08818c4",
+    "binary_sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880",
+    "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+    "catalog_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "bun_version": "1.4.2",
+    "runner_sha256": "559f25a2ba919c2dd81ca2cbe664905d5f20ed8fce8a2b71c04c699288c38050",
+    "ui_wrapper_sha256": "052bfc1e9c9cd9941b678e977be85b5692db4f1144d3916ca75bc557a583a39e",
+    "window_probe_source_sha256": "41173b572ef1a1999f353c217a400c4da5a0d2d1127640c4b215ca038e79b380",
+    "runtime_helpers": {
+      "cpu_time.py": "ecf367e41efb395a44bae6bc235bc0e99a4c4306dbffc68b9d8646ed5b50c61d",
+      "cpu-time-sources.json": "8181d4fec5d7394d662cc1e0cfaac3be66c98f6069be5608d953bd92a3f7756e",
+      "catalog_pair.py": "8ed977271d1388558ebaa6349647c88358752bda57ace882959357898434757d",
+      "index-pins.json": "20b153a1804e291b52ec4f26f1d2bc38d953454799e0879798fb9eee1d3fb607"
+    }
+  },
+  "ui_python_sha256": "d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b",
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "result": "01-raw/result.json",
+      "peak_physical_footprint_bytes": 127751744
+    },
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "result": "01-indexed/result.json",
+      "peak_physical_footprint_bytes": 124638720
+    },
+    {
+      "trial": 2,
+      "mode": "indexed",
+      "result": "02-indexed/result.json",
+      "peak_physical_footprint_bytes": 124147264
+    },
+    {
+      "trial": 2,
+      "mode": "raw",
+      "result": "02-raw/result.json",
+      "peak_physical_footprint_bytes": 125654336
+    },
+    {
+      "trial": 3,
+      "mode": "raw",
+      "result": "03-raw/result.json",
+      "peak_physical_footprint_bytes": 122017088
+    },
+    {
+      "trial": 3,
+      "mode": "indexed",
+      "result": "03-indexed/result.json",
+      "peak_physical_footprint_bytes": 96064832
+    }
+  ],
+  "ui_interpreter": {
+    "metadata": {
+      "executable": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "base_prefix": "/Library/Frameworks/Python.framework/Versions/3.12",
+      "version": [
+        3,
+        12,
+        10
+      ],
+      "architecture": "arm64",
+      "framework": "Python",
+      "framework_prefix": "/Library/Frameworks"
+    },
+    "framework": "/Library/Frameworks/Python.framework/Versions/3.12",
+    "launcher_path": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "launcher_sha256": "d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b",
+    "runtime_path": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "runtime_sha256": "93d04da16de15e537a76fa1278accf982dd35ff1107e06460433315512eb381f",
+    "image_architectures": {
+      "launcher": [
+        "x86_64",
+        "arm64"
+      ],
+      "runtime": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    "reviewed_profile_sha256": "2818506b6522da11fc3a8bbcf90ab25760872bfe7fbaf5f961a85409ff117ee2",
+    "profile_evidence": {
+      "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47066893232",
+      "head": "7e1279eca0a31e28d86ae0b748f2b32e64f4dc78",
+      "artifact_id": 15700785787,
+      "artifact_sha256": "b8b0cbf1fbd1964f5e8423641b4b727a030be03c0b82b364d71a593f3a326207",
+      "role": "tk_python",
+      "observed_pid": 12637,
+      "expected_birth": 8088189650,
+      "actual_birth": 8088189650,
+      "measurement_valid": false
+    }
+  },
+  "cpu_calibration": {
+    "valid": true,
+    "counter_unit": "Mach absolute-time ticks",
+    "timebase_numer": 125,
+    "timebase_denom": 3,
+    "target_process_cpu_ns": 200000000,
+    "before": {
+      "process_before_ns": 275991000,
+      "process_after_ns": 276030000,
+      "getrusage_cpu_seconds": 0.27599599999999996,
+      "user_mach_ticks": 4595338,
+      "system_mach_ticks": 2029024
+    },
+    "after": {
+      "process_before_ns": 476039000,
+      "process_after_ns": 476094000,
+      "getrusage_cpu_seconds": 0.47604199999999997,
+      "user_mach_ticks": 7262861,
+      "system_mach_ticks": 4162790
+    },
+    "delta_mach_ticks": 4801289,
+    "converted_cpu_ns": 200053708,
+    "process_cpu_lower_ns": 200009000,
+    "process_cpu_upper_ns": 200103000,
+    "getrusage_cpu_ns": 200046000.0,
+    "tolerance_ns": 6003090.0
+  },
+  "cpu_source_reference": {
+    "repository": "https://github.com/apple-oss-distributions/xnu",
+    "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "interpretation": "rusage_info user/system CPU counters are Mach absolute-time units, copied from task_power_info Mach counters without an intervening nanosecond conversion. macOS test must behaviorally confirm Mach timebase conversion against process_time_ns and getrusage before claiming CPU seconds. This is a fixed reference revision, not a claim that the runner kernel binary matches it. The fixed libproc wrapper directly invokes __proc_info; proc_pid_rusage calls proc_get_rusage, gathers fill_task_rusage into the requested v0 prefix and copies it to userspace without unit conversion.",
+    "files": [
+      {
+        "path": "bsd/sys/resource.h",
+        "sha256": "7c94d99c05e5b85662acec60bffd0168981ba9d1a98de853bdf56395d147e2a4",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/resource.h",
+        "assignments": [
+          {
+            "line": 208,
+            "text": "struct rusage_info_v0 {"
+          },
+          {
+            "line": 210,
+            "text": "uint64_t ri_user_time;"
+          },
+          {
+            "line": 211,
+            "text": "uint64_t ri_system_time;"
+          }
+        ]
+      },
+      {
+        "path": "osfmk/kern/bsd_kern.c",
+        "sha256": "670dcdf6feb73845b102965c8dfab6175f87893bf0b7ca9fa450f38cc83ba19c",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/bsd_kern.c",
+        "assignments": [
+          {
+            "line": 1260,
+            "text": "ri->ri_user_time = powerinfo.total_user;"
+          },
+          {
+            "line": 1261,
+            "text": "ri->ri_system_time = powerinfo.total_system;"
+          }
+        ]
+      },
+      {
+        "path": "osfmk/kern/task.c",
+        "sha256": "f5ea4822b15aca636c4d940679e878904729b88acf312821d2ebacbf69312f71",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/kern/task.c",
+        "assignments": [
+          {
+            "line": 6811,
+            "text": "info->total_user = usage.ru_metrics[RCT_LVL_USER].rm_time_mach;"
+          },
+          {
+            "line": 6812,
+            "text": "info->total_system = recount_usage_system_time_mach(&usage);"
+          }
+        ]
+      },
+      {
+        "path": "libsyscall/wrappers/libproc/libproc.c",
+        "sha256": "5c8a771427e04c5e1d55c4cdf5a077f3b52c5be4a091683b970084bfdda76df2",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/libsyscall/wrappers/libproc/libproc.c",
+        "assignments": [
+          {
+            "line": 140,
+            "text": "return __proc_info(PROC_INFO_CALL_PIDRUSAGE, pid, flavor, 0, buffer, 0);"
+          }
+        ]
+      },
+      {
+        "path": "bsd/kern/proc_info.c",
+        "sha256": "557092f14fbad3341100f59e0391d2e812c54b79a7404c89b2af97471ad67082",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/proc_info.c",
+        "assignments": [
+          {
+            "line": 3838,
+            "text": "error = proc_get_rusage(p, flavor, buffer, zombie);"
+          }
+        ]
+      },
+      {
+        "path": "bsd/kern/kern_resource.c",
+        "sha256": "ffd547faab964b7860476a3b1e1c82525389666450b08eda19f9f5229eddd054",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c",
+        "assignments": [
+          {
+            "line": 3408,
+            "text": "fill_task_rusage(proc_task(p), ru);"
+          },
+          {
+            "line": 3463,
+            "text": "gather_rusage_info(p, &ri_current, flavor);"
+          },
+          {
+            "line": 3465,
+            "text": "return copyout(&ri_current, buffer, size);"
+          }
+        ]
+      }
+    ]
+  },
+  "catalog_adapter": {
+    "pins": {
+      "platform": "darwin",
+      "architecture": "arm64",
+      "bun_version": "1.4.2",
+      "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+      "base_host_sha256": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+      "adapted_host_sha256": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+      "manifest_sha256": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+      "catalog_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "providers": 326,
+      "source_sha256": {
+        "build/lite/experiments/bun-catalog-index/prepare-host.mjs": "8a3080f0c9070595b19ce40b7609ab3f560625465aa147f5e1a5635a046c63f3",
+        "build/lite/experiments/bun-catalog-index/host-sidecar.inc.js": "3cb784b5dfa9e6eb8035399b1db609df0d44d09e3cda97208aaa7fa462f38dde",
+        "build/lite/experiments/bun-catalog-index/scan.mjs": "8ac0dc93b29559c3337b5cb1ff3cc65f4defb4f5f4142854e14a9ab5de4e2f4c",
+        "build/lite/experiments/bun-catalog-index/fixture-bun.py": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+        "build/lite/experiments/bun-catalog-index/test-lifecycle.mjs": "ba1f3e2529e8d093730a90ad978046235113a37acda27742382954fb4635a9c0"
+      },
+      "macos_bun_evidence": {
+        "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47068560364",
+        "head": "0d1a1a11fb5fcfc4fe5ee60cc10fb5667c3135de",
+        "artifact_id": 15700103201,
+        "artifact_sha256": "5587ebc27cc87340655623379a36767d0ecb33a91d171d83bd1325705e33133f"
+      },
+      "implementation": "Existing Bun JSON snapshot and provider-span reader. Offline preparation is outside memory/load sampling; this is separate from the Go cold-preparation experiment."
+    },
+    "pins_sha256": "20b153a1804e291b52ec4f26f1d2bc38d953454799e0879798fb9eee1d3fb607",
+    "generated_sha256": {
+      "host.js": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+      "fixture-bun": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+      "config.json": "320f6e7bfcf9aeeab47659566bdaee51748b53da55a353eb749dcbaec964c615",
+      "manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+      "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91.catalog.json": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91"
+    },
+    "offline_preparation": "before application launch and memory/load sampling",
+    "lifecycle_passed": true,
+    "mode_switch": "fresh HOME catalog-indexed.fixture Boolean"
+  },
+  "catalog_metrics": {
+    "raw": {
+      "median_peak_physical_footprint_bytes": 125654336,
+      "maximum_peak_physical_footprint_bytes": 127751744,
+      "median_at_or_below_reference": false,
+      "maximum_at_or_below_reference": false,
+      "verified_streams": 90,
+      "p95_first_byte_ms": 539.091041000006,
+      "p95_total_ms": 7680.750291999971
+    },
+    "indexed": {
+      "median_peak_physical_footprint_bytes": 124147264,
+      "maximum_peak_physical_footprint_bytes": 124638720,
+      "median_at_or_below_reference": false,
+      "maximum_at_or_below_reference": false,
+      "verified_streams": 90,
+      "p95_first_byte_ms": 411.59808399999065,
+      "p95_total_ms": 7631.784707999997
+    }
+  },
+  "verified_streams": 180
+}

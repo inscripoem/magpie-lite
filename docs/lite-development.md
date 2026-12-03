@@ -72,6 +72,10 @@ S3 和 GitHub 也用相同的原版/Lite 二进制在本机完成加密交换。
 
 另一个 Linux 候选连接上游 B6 的已安装插件，严格保留 Go 原始公开账号 ID 和 pin，并核对模型完整字段、显式刷新、模型别名与错误路由。单个已安装插件、两个账号的 30 并发无窗配对使用同一 Rust 二进制，原目录峰值 PSS 中位数为 108.29 MB，按提供商读取目录后为 84.73 MB，最高 91.53 MB，首字节 P95 增加约 217 ms。两组 180 条流的正文、事件和实际凭证均通过校验，索引生成位于负载采样外。[已安装插件与原版 ID](benchmarks/2026-12-03-linux/rust-installed-provider/README.md) · [目录索引的资源与功能对照](benchmarks/2026-12-03-linux/rust-installed-provider/indexed/README.md)
 
+macOS 的两个仓库插件、四个合成账号与可见 Python/Tk 名单窗口已完成独立的原目录/索引目录配对。30 并发的采样 footprint 峰值中位数为 125.65 → 124.15 MB，Bun 闲时降低约 13 MB，短暂负载峰值仍未达到稳定 100 MB。该窗口用于拆分运行时成本，完整原版前端另需合测；footprint 与 Linux PSS 含义不同。[原始配对、时钟校验与尖峰定位](checks/2026-12-03/rust-macos-native30-catalog-pair/README.md)
+
+账号键的 Unicode 差分发现 Go 与 Rust 工具链的大小写表不同。独立校正覆盖层通过全部标量、原版 ID 查找及已安装插件的三种功能路径；其新二进制尚未重新测量资源，已有 84.73 MB 结果继续绑定原测量版本。[校正及证据](checks/2026-12-03/account-key-unicode/README.md)
+
 在 Ubuntu、macOS 和 Windows 上，合成候选两种传输均通过无窗进程验收，覆盖流式截断与取消、非流式 Chat 差分，以及账号持久化重启与备份。三平台以两份实际 Go 正例为 Chat 对照，并对隔离的 Go 格式账号文件执行真实 Bun 派发。[三平台核验](checks/2026-12-03/rust-composed-platform-47044801085.json)
 
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。

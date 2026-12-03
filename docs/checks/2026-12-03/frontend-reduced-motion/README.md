@@ -22,6 +22,8 @@
 
 后续采用标准 ZIP 的最高 Deflate 级别，409 项资源的解包字节保持一致，资产 zip 为 3,546,863 bytes。实际打包 CPU 中位增加约 347 ms，构建时复用局部压缩器。[压缩阶段的独立核验](../../../../build/lite/experiments/package-resources/README.md)
 
+压缩版提交 `6edf1889b1eb` 也已完成[三平台工作流](https://github.com/inscripoem/magpie-lite/actions/runs/47072189328)，六组浏览器同样报告 138 项通过、0 失败。三平台的双向加密备份与本地 S3、Linux 的 GitHub 与 WebDAV 均通过。新产物截图的名称、尺寸和摘要已核对；本轮未重复人工打开。[压缩版独立记录](ci-compressed-47072189328.json)
+
 ## 验证边界
 
 本机没有 WebKit revision 2336 缓存，官方 CDN 下载被当前环境网络策略以 `403 Domain forbidden` 拒绝。保持现有网络配置后，同一提交已在三平台 CI 完成 Chromium 与 WebKit 验证。这些 headless 浏览器证据覆盖打包页面，真实平台 WebView 内存与全量上游套件仍分别验收。

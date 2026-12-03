@@ -1,0 +1,578 @@
+{
+  "passed": true,
+  "trial": 3,
+  "concurrency": 30,
+  "catalog_mode": "raw",
+  "profile_seed": "isolated Go-format synthetic rows",
+  "window_ready_ms": 1159.7691249999684,
+  "visible_before_load": {
+    "toolkit": {
+      "event": "native_snapshot",
+      "request": "d27541f98edf70ac",
+      "pid": 15527,
+      "toolkit": "aqua",
+      "visible": true,
+      "state": "normal",
+      "selected": "fakeco",
+      "active": "API key \u2026-key",
+      "rows": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "users": [
+        "API key \u2026-key",
+        "API key \u2026cond",
+        "API key \u2026hird"
+      ],
+      "bounds": [
+        16,
+        59,
+        1000,
+        630
+      ]
+    },
+    "coregraphics": {
+      "pid": 15527,
+      "visible_windows": [
+        {
+          "bounds": {
+            "Height": 658,
+            "Width": 1000,
+            "X": 16,
+            "Y": 31
+          },
+          "onscreen": true,
+          "window_id": 50
+        }
+      ]
+    }
+  },
+  "warmup": [
+    {
+      "first_byte_ms": 40.58687499997404,
+      "total_ms": 7065.06058399998,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 38.1002500000136,
+      "total_ms": 6462.185041999987,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    }
+  ],
+  "root_identities": {
+    "rust": {
+      "pid": 15515,
+      "born": 11613841619,
+      "expected": {
+        "path": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "device": 16777231,
+        "inode": 3106491,
+        "sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880"
+      },
+      "actual": {
+        "path": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "device": 16777231,
+        "inode": 3106491,
+        "sha256": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880"
+      }
+    },
+    "tk_python": {
+      "pid": 15527,
+      "born": 11621920920,
+      "expected": {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "device": 16777231,
+        "inode": 2795729,
+        "sha256": "93d04da16de15e537a76fa1278accf982dd35ff1107e06460433315512eb381f"
+      },
+      "actual": {
+        "path": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "device": 16777231,
+        "inode": 2795729,
+        "sha256": "93d04da16de15e537a76fa1278accf982dd35ff1107e06460433315512eb381f"
+      }
+    }
+  },
+  "load_flows": [
+    {
+      "first_byte_ms": 161.11829200002603,
+      "total_ms": 6772.093500000039,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 65.27950000003102,
+      "total_ms": 6587.15487500001,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 161.65291699996942,
+      "total_ms": 6933.480332999978,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 145.17995799997152,
+      "total_ms": 6813.732666000022,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 131.32774999996855,
+      "total_ms": 6952.04795799998,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 36.57004199999392,
+      "total_ms": 6689.661416999968,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 224.2710830000192,
+      "total_ms": 7121.811458000025,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 154.2791250000164,
+      "total_ms": 6641.63741699997,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 287.5065829999812,
+      "total_ms": 7225.219583000012,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 130.1332920000391,
+      "total_ms": 6771.596292000027,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 46.09962500001075,
+      "total_ms": 6580.633207999995,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 186.62466699998959,
+      "total_ms": 6793.330499999967,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 46.09325000001263,
+      "total_ms": 6860.540542000024,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 184.05408400002443,
+      "total_ms": 6735.5215840000255,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 211.67420799997672,
+      "total_ms": 7018.411040999979,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 42.94816700002002,
+      "total_ms": 6618.125582999994,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 186.56966600002534,
+      "total_ms": 6651.725166000006,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 291.0139169999866,
+      "total_ms": 6952.2148749999815,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 160.35579100002906,
+      "total_ms": 6572.514124999998,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 209.85641699996904,
+      "total_ms": 7025.55879199997,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 60.9090829999559,
+      "total_ms": 6537.1109159999605,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 160.93229199998405,
+      "total_ms": 7140.73883399999,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 219.62300000001278,
+      "total_ms": 6899.832041000025,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 289.47600000003604,
+      "total_ms": 7257.856958000048,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 44.57508399997323,
+      "total_ms": 6641.747458999987,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 133.28324999997676,
+      "total_ms": 6871.941833999983,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 415.24912500000255,
+      "total_ms": 7313.921582999967,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 290.9047499999815,
+      "total_ms": 6913.32270800001,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 66.35645899996234,
+      "total_ms": 6427.837124999996,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    },
+    {
+      "first_byte_ms": 188.6552500000107,
+      "total_ms": 6690.995208000004,
+      "content_events": 1024,
+      "finish_events": 1,
+      "done_events": 1,
+      "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+    }
+  ],
+  "memory": {
+    "idle": {
+      "samples": 11,
+      "peak_physical_footprint_bytes": 69522560,
+      "median_physical_footprint_bytes": 69522560,
+      "peak_resident_bytes": 208928768,
+      "peak_sample": {
+        "phase": "idle",
+        "time_ms": 1.068875,
+        "read_span_ms": 0.284917,
+        "discovery_span_ms": 0.149625,
+        "ownership_recheck_span_ms": 0.047042,
+        "processes": [
+          {
+            "role": "rust",
+            "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+            "pid": 15515,
+            "born": 11613841619,
+            "physical_footprint_bytes": 1606528,
+            "resident_bytes": 2752512,
+            "user_time_mach_ticks": 581619,
+            "system_time_mach_ticks": 1964493,
+            "user_time_ns": 24234125,
+            "system_time_ns": 81853875,
+            "cpu_seconds": 0.106088
+          },
+          {
+            "role": "bun",
+            "image": "/Users/runner/.bun/bin/bun",
+            "pid": 15518,
+            "born": 11614279512,
+            "physical_footprint_bytes": 30574272,
+            "resident_bytes": 85360640,
+            "user_time_mach_ticks": 5289235,
+            "system_time_mach_ticks": 2982071,
+            "user_time_ns": 220384791,
+            "system_time_ns": 124252958,
+            "cpu_seconds": 0.344637749
+          },
+          {
+            "role": "tk_python",
+            "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "pid": 15527,
+            "born": 11621920920,
+            "physical_footprint_bytes": 37341760,
+            "resident_bytes": 120815616,
+            "user_time_mach_ticks": 14087440,
+            "system_time_mach_ticks": 4074418,
+            "user_time_ns": 586976666,
+            "system_time_ns": 169767416,
+            "cpu_seconds": 0.756744082
+          }
+        ],
+        "physical_footprint_bytes": 69522560,
+        "resident_bytes": 208928768
+      },
+      "maximum_read_span_ms": 0.897458,
+      "sampled_cpu_seconds": 0.02763883399999996
+    },
+    "load": {
+      "samples": 37,
+      "peak_physical_footprint_bytes": 122017088,
+      "median_physical_footprint_bytes": 75126080,
+      "peak_resident_bytes": 312737792,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2335.70275,
+        "read_span_ms": 2.787541,
+        "discovery_span_ms": 0.44075,
+        "ownership_recheck_span_ms": 0.154959,
+        "processes": [
+          {
+            "role": "rust",
+            "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+            "pid": 15515,
+            "born": 11613841619,
+            "physical_footprint_bytes": 4506560,
+            "resident_bytes": 5636096,
+            "user_time_mach_ticks": 814686,
+            "system_time_mach_ticks": 3380006,
+            "user_time_ns": 33945250,
+            "system_time_ns": 140833583,
+            "cpu_seconds": 0.174778833
+          },
+          {
+            "role": "bun",
+            "image": "/Users/runner/.bun/bin/bun",
+            "pid": 15518,
+            "born": 11614279512,
+            "physical_footprint_bytes": 80217920,
+            "resident_bytes": 150061056,
+            "user_time_mach_ticks": 7013939,
+            "system_time_mach_ticks": 6686287,
+            "user_time_ns": 292247458,
+            "system_time_ns": 278595291,
+            "cpu_seconds": 0.570842749
+          },
+          {
+            "role": "tk_python",
+            "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+            "pid": 15527,
+            "born": 11621920920,
+            "physical_footprint_bytes": 37292608,
+            "resident_bytes": 120782848,
+            "user_time_mach_ticks": 14506096,
+            "system_time_mach_ticks": 4179784,
+            "user_time_ns": 604420666,
+            "system_time_ns": 174157666,
+            "cpu_seconds": 0.778578332
+          }
+        ],
+        "physical_footprint_bytes": 122017088,
+        "resident_bytes": 276480000
+      },
+      "maximum_read_span_ms": 9.062333,
+      "sampled_cpu_seconds": 0.94215821
+    }
+  },
+  "load_accounts": {
+    "synthetic-key": 15,
+    "synthetic-alternate-key": 15
+  },
+  "visible_after_load": {
+    "toolkit": {
+      "event": "native_snapshot",
+      "request": "94b8349166f6832f",
+      "pid": 15527,
+      "toolkit": "aqua",
+      "visible": true,
+      "state": "normal",
+      "selected": "fakeco",
+      "active": "API key \u2026-key",
+      "rows": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "users": [
+        "API key \u2026-key",
+        "API key \u2026cond",
+        "API key \u2026hird"
+      ],
+      "bounds": [
+        16,
+        59,
+        1000,
+        630
+      ]
+    },
+    "coregraphics": {
+      "pid": 15527,
+      "visible_windows": [
+        {
+          "bounds": {
+            "Height": 658,
+            "Width": 1000,
+            "X": 16,
+            "Y": 31
+          },
+          "onscreen": true,
+          "window_id": 50
+        }
+      ]
+    }
+  },
+  "post_switch_flow": {
+    "first_byte_ms": 34.65445799997724,
+    "total_ms": 7631.495208000047,
+    "content_events": 1024,
+    "finish_events": 1,
+    "done_events": 1,
+    "text_sha256": "3cab7815c40973b8fb036c7a2a69b3649882622a4a0a2f1a980efa4ef8545577"
+  },
+  "uploads": {
+    "opened": 33,
+    "complete": 33
+  },
+  "switch": {
+    "toolkit_event": {
+      "event": "switched",
+      "provider": "fakeco",
+      "agent": "fakeco",
+      "user": "API key \u2026cond",
+      "active_label": "API key \u2026cond"
+    },
+    "actual_slot": "fakeco#second",
+    "backup_verified": true
+  },
+  "visible_after_switch": {
+    "toolkit": {
+      "event": "native_snapshot",
+      "request": "7ef839cbcaa6249f",
+      "pid": 15527,
+      "toolkit": "aqua",
+      "visible": true,
+      "state": "normal",
+      "selected": "fakeco",
+      "active": "API key \u2026cond",
+      "rows": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "users": [
+        "API key \u2026-key",
+        "API key \u2026cond",
+        "API key \u2026hird"
+      ],
+      "bounds": [
+        16,
+        59,
+        1000,
+        630
+      ]
+    },
+    "coregraphics": {
+      "pid": 15527,
+      "visible_windows": [
+        {
+          "bounds": {
+            "Height": 658,
+            "Width": 1000,
+            "X": 16,
+            "Y": 31
+          },
+          "onscreen": true,
+          "window_id": 50
+        }
+      ]
+    }
+  },
+  "index_acceptance": {
+    "actual_bun_pid": 15518,
+    "mode": "raw",
+    "records": []
+  }
+}

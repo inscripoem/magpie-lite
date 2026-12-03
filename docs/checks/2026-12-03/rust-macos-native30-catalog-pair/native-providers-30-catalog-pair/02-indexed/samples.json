@@ -1,0 +1,2852 @@
+[
+  {
+    "phase": "idle",
+    "time_ms": 1.515542,
+    "read_span_ms": 0.551416,
+    "discovery_span_ms": 0.251084,
+    "ownership_recheck_span_ms": 0.072417,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 548691,
+        "system_time_mach_ticks": 2056367,
+        "user_time_ns": 22862125,
+        "system_time_ns": 85681958,
+        "cpu_seconds": 0.108544083
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4876638,
+        "system_time_mach_ticks": 2913068,
+        "user_time_ns": 203193250,
+        "system_time_ns": 121377833,
+        "cpu_seconds": 0.324571083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36440832,
+        "resident_bytes": 119947264,
+        "user_time_mach_ticks": 17282143,
+        "system_time_mach_ticks": 5537830,
+        "user_time_ns": 720089291,
+        "system_time_ns": 230742916,
+        "cpu_seconds": 0.950832207
+      }
+    ],
+    "physical_footprint_bytes": 54203712,
+    "resident_bytes": 176783360
+  },
+  {
+    "phase": "idle",
+    "time_ms": 215.343792,
+    "read_span_ms": 0.54225,
+    "discovery_span_ms": 0.230583,
+    "ownership_recheck_span_ms": 0.0755,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 553206,
+        "system_time_mach_ticks": 2076886,
+        "user_time_ns": 23050250,
+        "system_time_ns": 86536916,
+        "cpu_seconds": 0.109587166
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4888032,
+        "system_time_mach_ticks": 2922602,
+        "user_time_ns": 203668000,
+        "system_time_ns": 121775083,
+        "cpu_seconds": 0.325443083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36440832,
+        "resident_bytes": 119947264,
+        "user_time_mach_ticks": 17298148,
+        "system_time_mach_ticks": 5543980,
+        "user_time_ns": 720756166,
+        "system_time_ns": 230999166,
+        "cpu_seconds": 0.951755332
+      }
+    ],
+    "physical_footprint_bytes": 54203712,
+    "resident_bytes": 176783360
+  },
+  {
+    "phase": "idle",
+    "time_ms": 412.327458,
+    "read_span_ms": 0.610209,
+    "discovery_span_ms": 0.191208,
+    "ownership_recheck_span_ms": 0.078708,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 558142,
+        "system_time_mach_ticks": 2100586,
+        "user_time_ns": 23255916,
+        "system_time_ns": 87524416,
+        "cpu_seconds": 0.110780332
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4888032,
+        "system_time_mach_ticks": 2922602,
+        "user_time_ns": 203668000,
+        "system_time_ns": 121775083,
+        "cpu_seconds": 0.325443083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36440832,
+        "resident_bytes": 119947264,
+        "user_time_mach_ticks": 17305921,
+        "system_time_mach_ticks": 5546794,
+        "user_time_ns": 721080041,
+        "system_time_ns": 231116416,
+        "cpu_seconds": 0.952196457
+      }
+    ],
+    "physical_footprint_bytes": 54203712,
+    "resident_bytes": 176783360
+  },
+  {
+    "phase": "idle",
+    "time_ms": 621.803417,
+    "read_span_ms": 1.292416,
+    "discovery_span_ms": 0.195209,
+    "ownership_recheck_span_ms": 0.118167,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 567254,
+        "system_time_mach_ticks": 2117109,
+        "user_time_ns": 23635583,
+        "system_time_ns": 88212875,
+        "cpu_seconds": 0.111848458
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4888032,
+        "system_time_mach_ticks": 2922602,
+        "user_time_ns": 203668000,
+        "system_time_ns": 121775083,
+        "cpu_seconds": 0.325443083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17599171,
+        "system_time_mach_ticks": 5578143,
+        "user_time_ns": 733298791,
+        "system_time_ns": 232422625,
+        "cpu_seconds": 0.965721416
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 873.984375,
+    "read_span_ms": 0.608541,
+    "discovery_span_ms": 0.20575,
+    "ownership_recheck_span_ms": 0.106084,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 573399,
+        "system_time_mach_ticks": 2140808,
+        "user_time_ns": 23891625,
+        "system_time_ns": 89200333,
+        "cpu_seconds": 0.113091958
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4888032,
+        "system_time_mach_ticks": 2922602,
+        "user_time_ns": 203668000,
+        "system_time_ns": 121775083,
+        "cpu_seconds": 0.325443083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17624462,
+        "system_time_mach_ticks": 5586039,
+        "user_time_ns": 734352583,
+        "system_time_ns": 232751625,
+        "cpu_seconds": 0.967104208
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 992.86675,
+    "read_span_ms": 0.695625,
+    "discovery_span_ms": 0.212625,
+    "ownership_recheck_span_ms": 0.072292,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 576061,
+        "system_time_mach_ticks": 2152662,
+        "user_time_ns": 24002541,
+        "system_time_ns": 89694250,
+        "cpu_seconds": 0.113696791
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4888032,
+        "system_time_mach_ticks": 2922602,
+        "user_time_ns": 203668000,
+        "system_time_ns": 121775083,
+        "cpu_seconds": 0.325443083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17632779,
+        "system_time_mach_ticks": 5589296,
+        "user_time_ns": 734699125,
+        "system_time_ns": 232887333,
+        "cpu_seconds": 0.967586458
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1094.848292,
+    "read_span_ms": 1.106375,
+    "discovery_span_ms": 0.191,
+    "ownership_recheck_span_ms": 0.20425,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 578195,
+        "system_time_mach_ticks": 2162260,
+        "user_time_ns": 24091458,
+        "system_time_ns": 90094166,
+        "cpu_seconds": 0.114185624
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4897470,
+        "system_time_mach_ticks": 2925856,
+        "user_time_ns": 204061250,
+        "system_time_ns": 121910666,
+        "cpu_seconds": 0.325971916
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17640875,
+        "system_time_mach_ticks": 5592285,
+        "user_time_ns": 735036458,
+        "system_time_ns": 233011875,
+        "cpu_seconds": 0.968048333
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1248.95825,
+    "read_span_ms": 0.54375,
+    "discovery_span_ms": 0.18775,
+    "ownership_recheck_span_ms": 0.058458,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 582377,
+        "system_time_mach_ticks": 2178361,
+        "user_time_ns": 24265708,
+        "system_time_ns": 90765041,
+        "cpu_seconds": 0.115030749
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4897470,
+        "system_time_mach_ticks": 2925856,
+        "user_time_ns": 204061250,
+        "system_time_ns": 121910666,
+        "cpu_seconds": 0.325971916
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17651485,
+        "system_time_mach_ticks": 5596768,
+        "user_time_ns": 735478541,
+        "system_time_ns": 233198666,
+        "cpu_seconds": 0.968677207
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1496.528833,
+    "read_span_ms": 0.625292,
+    "discovery_span_ms": 0.189333,
+    "ownership_recheck_span_ms": 0.080791,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 587757,
+        "system_time_mach_ticks": 2200251,
+        "user_time_ns": 24489875,
+        "system_time_ns": 91677125,
+        "cpu_seconds": 0.116167
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4897470,
+        "system_time_mach_ticks": 2925856,
+        "user_time_ns": 204061250,
+        "system_time_ns": 121910666,
+        "cpu_seconds": 0.325971916
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17659199,
+        "system_time_mach_ticks": 5599454,
+        "user_time_ns": 735799958,
+        "system_time_ns": 233310583,
+        "cpu_seconds": 0.969110541
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1620.972417,
+    "read_span_ms": 0.662958,
+    "discovery_span_ms": 0.25225,
+    "ownership_recheck_span_ms": 0.075959,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 591011,
+        "system_time_mach_ticks": 2214177,
+        "user_time_ns": 24625458,
+        "system_time_ns": 92257375,
+        "cpu_seconds": 0.116882833
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4898042,
+        "system_time_mach_ticks": 2926598,
+        "user_time_ns": 204085083,
+        "system_time_ns": 121941583,
+        "cpu_seconds": 0.326026666
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17675516,
+        "system_time_mach_ticks": 5604858,
+        "user_time_ns": 736479833,
+        "system_time_ns": 233535750,
+        "cpu_seconds": 0.970015583
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1725.593333,
+    "read_span_ms": 0.558,
+    "discovery_span_ms": 0.185625,
+    "ownership_recheck_span_ms": 0.057625,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 593104,
+        "system_time_mach_ticks": 2223074,
+        "user_time_ns": 24712666,
+        "system_time_ns": 92628083,
+        "cpu_seconds": 0.117340749
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4898042,
+        "system_time_mach_ticks": 2926598,
+        "user_time_ns": 204085083,
+        "system_time_ns": 121941583,
+        "cpu_seconds": 0.326026666
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17683369,
+        "system_time_mach_ticks": 5607433,
+        "user_time_ns": 736807041,
+        "system_time_ns": 233643041,
+        "cpu_seconds": 0.970450082
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 1879.135083,
+    "read_span_ms": 0.587584,
+    "discovery_span_ms": 0.206791,
+    "ownership_recheck_span_ms": 0.068125,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 596596,
+        "system_time_mach_ticks": 2237139,
+        "user_time_ns": 24858166,
+        "system_time_ns": 93214125,
+        "cpu_seconds": 0.118072291
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4898042,
+        "system_time_mach_ticks": 2926598,
+        "user_time_ns": 204085083,
+        "system_time_ns": 121941583,
+        "cpu_seconds": 0.326026666
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17691565,
+        "system_time_mach_ticks": 5610034,
+        "user_time_ns": 737148541,
+        "system_time_ns": 233751416,
+        "cpu_seconds": 0.970899957
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "idle",
+    "time_ms": 2122.4405,
+    "read_span_ms": 0.653875,
+    "discovery_span_ms": 0.201167,
+    "ownership_recheck_span_ms": 0.077041,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 1590144,
+        "resident_bytes": 2736128,
+        "user_time_mach_ticks": 601987,
+        "system_time_mach_ticks": 2259889,
+        "user_time_ns": 25082791,
+        "system_time_ns": 94162041,
+        "cpu_seconds": 0.119244832
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 16172736,
+        "resident_bytes": 54099968,
+        "user_time_mach_ticks": 4906708,
+        "system_time_mach_ticks": 2928904,
+        "user_time_ns": 204446166,
+        "system_time_ns": 122037666,
+        "cpu_seconds": 0.326483832
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17701215,
+        "system_time_mach_ticks": 5613227,
+        "user_time_ns": 737550625,
+        "system_time_ns": 233884458,
+        "cpu_seconds": 0.971435083
+      }
+    ],
+    "physical_footprint_bytes": 54236480,
+    "resident_bytes": 176832512
+  },
+  {
+    "phase": "load",
+    "time_ms": 2250.887292,
+    "read_span_ms": 0.711791,
+    "discovery_span_ms": 1.057417,
+    "ownership_recheck_span_ms": 0.142584,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3818368,
+        "resident_bytes": 4964352,
+        "user_time_mach_ticks": 713322,
+        "system_time_mach_ticks": 2962786,
+        "user_time_ns": 29721750,
+        "system_time_ns": 123449416,
+        "cpu_seconds": 0.153171166
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 44795712,
+        "resident_bytes": 83083264,
+        "user_time_mach_ticks": 6116787,
+        "system_time_mach_ticks": 4020014,
+        "user_time_ns": 254866125,
+        "system_time_ns": 167500583,
+        "cpu_seconds": 0.422366708
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17716723,
+        "system_time_mach_ticks": 5622333,
+        "user_time_ns": 738196791,
+        "system_time_ns": 234263875,
+        "cpu_seconds": 0.972460666
+      }
+    ],
+    "physical_footprint_bytes": 85087680,
+    "resident_bytes": 208044032
+  },
+  {
+    "phase": "load",
+    "time_ms": 2469.543958,
+    "read_span_ms": 5.182292,
+    "discovery_span_ms": 0.738625,
+    "ownership_recheck_span_ms": 0.119416,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4653952,
+        "resident_bytes": 5799936,
+        "user_time_mach_ticks": 856044,
+        "system_time_mach_ticks": 4030777,
+        "user_time_ns": 35668500,
+        "system_time_ns": 167949041,
+        "cpu_seconds": 0.203617541
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 83019712,
+        "resident_bytes": 123486208,
+        "user_time_mach_ticks": 7293384,
+        "system_time_mach_ticks": 6324413,
+        "user_time_ns": 303891000,
+        "system_time_ns": 263517208,
+        "cpu_seconds": 0.567408208
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17746364,
+        "system_time_mach_ticks": 5639414,
+        "user_time_ns": 739431833,
+        "system_time_ns": 234975583,
+        "cpu_seconds": 0.974407416
+      }
+    ],
+    "physical_footprint_bytes": 124147264,
+    "resident_bytes": 249282560
+  },
+  {
+    "phase": "load",
+    "time_ms": 2693.558,
+    "read_span_ms": 2.6845,
+    "discovery_span_ms": 0.498458,
+    "ownership_recheck_span_ms": 0.104042,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 913947,
+        "system_time_mach_ticks": 4457061,
+        "user_time_ns": 38081125,
+        "system_time_ns": 185710875,
+        "cpu_seconds": 0.223792
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 57132992,
+        "resident_bytes": 144359424,
+        "user_time_mach_ticks": 8124473,
+        "system_time_mach_ticks": 7814282,
+        "user_time_ns": 338519708,
+        "system_time_ns": 325595083,
+        "cpu_seconds": 0.664114791
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17765490,
+        "system_time_mach_ticks": 5646644,
+        "user_time_ns": 740228750,
+        "system_time_ns": 235276833,
+        "cpu_seconds": 0.975505583
+      }
+    ],
+    "physical_footprint_bytes": 98276928,
+    "resident_bytes": 270172160
+  },
+  {
+    "phase": "load",
+    "time_ms": 2946.614417,
+    "read_span_ms": 5.303583,
+    "discovery_span_ms": 0.2255,
+    "ownership_recheck_span_ms": 0.148917,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 952076,
+        "system_time_mach_ticks": 4646829,
+        "user_time_ns": 39669833,
+        "system_time_ns": 193617875,
+        "cpu_seconds": 0.233287708
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 54462400,
+        "resident_bytes": 144932864,
+        "user_time_mach_ticks": 8186711,
+        "system_time_mach_ticks": 7911407,
+        "user_time_ns": 341112958,
+        "system_time_ns": 329641958,
+        "cpu_seconds": 0.670754916
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17785884,
+        "system_time_mach_ticks": 5654956,
+        "user_time_ns": 741078500,
+        "system_time_ns": 235623166,
+        "cpu_seconds": 0.976701666
+      }
+    ],
+    "physical_footprint_bytes": 95606336,
+    "resident_bytes": 270745600
+  },
+  {
+    "phase": "load",
+    "time_ms": 3175.782833,
+    "read_span_ms": 2.693125,
+    "discovery_span_ms": 0.237541,
+    "ownership_recheck_span_ms": 0.223667,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 990835,
+        "system_time_mach_ticks": 4804027,
+        "user_time_ns": 41284791,
+        "system_time_ns": 200167791,
+        "cpu_seconds": 0.241452582
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 52070336,
+        "resident_bytes": 145915904,
+        "user_time_mach_ticks": 8365727,
+        "system_time_mach_ticks": 8042862,
+        "user_time_ns": 348571958,
+        "system_time_ns": 335119250,
+        "cpu_seconds": 0.683691208
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17812828,
+        "system_time_mach_ticks": 5664240,
+        "user_time_ns": 742201166,
+        "system_time_ns": 236010000,
+        "cpu_seconds": 0.978211166
+      }
+    ],
+    "physical_footprint_bytes": 93214272,
+    "resident_bytes": 271728640
+  },
+  {
+    "phase": "load",
+    "time_ms": 3343.138292,
+    "read_span_ms": 1.574292,
+    "discovery_span_ms": 2.490792,
+    "ownership_recheck_span_ms": 0.172875,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1032962,
+        "system_time_mach_ticks": 5013355,
+        "user_time_ns": 43040083,
+        "system_time_ns": 208889791,
+        "cpu_seconds": 0.251929874
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 51300288,
+        "resident_bytes": 147881984,
+        "user_time_mach_ticks": 8558379,
+        "system_time_mach_ticks": 8294484,
+        "user_time_ns": 356599125,
+        "system_time_ns": 345603500,
+        "cpu_seconds": 0.702202625
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17832303,
+        "system_time_mach_ticks": 5671085,
+        "user_time_ns": 743012625,
+        "system_time_ns": 236295208,
+        "cpu_seconds": 0.979307833
+      }
+    ],
+    "physical_footprint_bytes": 92444224,
+    "resident_bytes": 273694720
+  },
+  {
+    "phase": "load",
+    "time_ms": 3460.10025,
+    "read_span_ms": 0.540958,
+    "discovery_span_ms": 0.559583,
+    "ownership_recheck_span_ms": 0.074792,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1040983,
+        "system_time_mach_ticks": 5043338,
+        "user_time_ns": 43374291,
+        "system_time_ns": 210139083,
+        "cpu_seconds": 0.253513374
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 49727424,
+        "resident_bytes": 147881984,
+        "user_time_mach_ticks": 8577075,
+        "system_time_mach_ticks": 8300616,
+        "user_time_ns": 357378125,
+        "system_time_ns": 345859000,
+        "cpu_seconds": 0.703237125
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17857604,
+        "system_time_mach_ticks": 5684498,
+        "user_time_ns": 744066833,
+        "system_time_ns": 236854083,
+        "cpu_seconds": 0.980920916
+      }
+    ],
+    "physical_footprint_bytes": 90871360,
+    "resident_bytes": 273694720
+  },
+  {
+    "phase": "load",
+    "time_ms": 3596.57625,
+    "read_span_ms": 1.009875,
+    "discovery_span_ms": 1.732458,
+    "ownership_recheck_span_ms": 0.142334,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1062836,
+        "system_time_mach_ticks": 5146991,
+        "user_time_ns": 44284833,
+        "system_time_ns": 214457958,
+        "cpu_seconds": 0.258742791
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 50513856,
+        "resident_bytes": 148668416,
+        "user_time_mach_ticks": 8664687,
+        "system_time_mach_ticks": 8452395,
+        "user_time_ns": 361028625,
+        "system_time_ns": 352183125,
+        "cpu_seconds": 0.71321175
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17884780,
+        "system_time_mach_ticks": 5695223,
+        "user_time_ns": 745199166,
+        "system_time_ns": 237300958,
+        "cpu_seconds": 0.982500124
+      }
+    ],
+    "physical_footprint_bytes": 91657792,
+    "resident_bytes": 274481152
+  },
+  {
+    "phase": "load",
+    "time_ms": 3719.08725,
+    "read_span_ms": 0.925958,
+    "discovery_span_ms": 2.023333,
+    "ownership_recheck_span_ms": 0.141417,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1098107,
+        "system_time_mach_ticks": 5331124,
+        "user_time_ns": 45754458,
+        "system_time_ns": 222130166,
+        "cpu_seconds": 0.267884624
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 48170944,
+        "resident_bytes": 151863296,
+        "user_time_mach_ticks": 8820424,
+        "system_time_mach_ticks": 8822529,
+        "user_time_ns": 367517666,
+        "system_time_ns": 367605375,
+        "cpu_seconds": 0.735123041
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17884780,
+        "system_time_mach_ticks": 5695223,
+        "user_time_ns": 745199166,
+        "system_time_ns": 237300958,
+        "cpu_seconds": 0.982500124
+      }
+    ],
+    "physical_footprint_bytes": 89314880,
+    "resident_bytes": 277676032
+  },
+  {
+    "phase": "load",
+    "time_ms": 3833.511292,
+    "read_span_ms": 5.040875,
+    "discovery_span_ms": 2.395375,
+    "ownership_recheck_span_ms": 0.578791,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1127071,
+        "system_time_mach_ticks": 5455045,
+        "user_time_ns": 46961291,
+        "system_time_ns": 227293541,
+        "cpu_seconds": 0.274254832
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 47171520,
+        "resident_bytes": 154877952,
+        "user_time_mach_ticks": 9096671,
+        "system_time_mach_ticks": 8971094,
+        "user_time_ns": 379027958,
+        "system_time_ns": 373795583,
+        "cpu_seconds": 0.752823541
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17946250,
+        "system_time_mach_ticks": 5712681,
+        "user_time_ns": 747760416,
+        "system_time_ns": 238028375,
+        "cpu_seconds": 0.985788791
+      }
+    ],
+    "physical_footprint_bytes": 88315456,
+    "resident_bytes": 280690688
+  },
+  {
+    "phase": "load",
+    "time_ms": 4002.676583,
+    "read_span_ms": 1.93225,
+    "discovery_span_ms": 2.536167,
+    "ownership_recheck_span_ms": 0.123667,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1154224,
+        "system_time_mach_ticks": 5575552,
+        "user_time_ns": 48092666,
+        "system_time_ns": 232314666,
+        "cpu_seconds": 0.280407332
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 45451200,
+        "resident_bytes": 154877952,
+        "user_time_mach_ticks": 9183747,
+        "system_time_mach_ticks": 9047892,
+        "user_time_ns": 382656125,
+        "system_time_ns": 376995500,
+        "cpu_seconds": 0.759651625
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 17968719,
+        "system_time_mach_ticks": 5716950,
+        "user_time_ns": 748696625,
+        "system_time_ns": 238206250,
+        "cpu_seconds": 0.986902875
+      }
+    ],
+    "physical_footprint_bytes": 86595136,
+    "resident_bytes": 280690688
+  },
+  {
+    "phase": "load",
+    "time_ms": 4233.073083,
+    "read_span_ms": 4.141916,
+    "discovery_span_ms": 1.237125,
+    "ownership_recheck_span_ms": 0.142667,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1219225,
+        "system_time_mach_ticks": 5833175,
+        "user_time_ns": 50801041,
+        "system_time_ns": 243048958,
+        "cpu_seconds": 0.293849999
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 40699840,
+        "resident_bytes": 154877952,
+        "user_time_mach_ticks": 9340739,
+        "system_time_mach_ticks": 9323070,
+        "user_time_ns": 389197458,
+        "system_time_ns": 388461250,
+        "cpu_seconds": 0.777658708
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18001588,
+        "system_time_mach_ticks": 5728869,
+        "user_time_ns": 750066166,
+        "system_time_ns": 238702875,
+        "cpu_seconds": 0.988769041
+      }
+    ],
+    "physical_footprint_bytes": 81843776,
+    "resident_bytes": 280690688
+  },
+  {
+    "phase": "load",
+    "time_ms": 4389.43125,
+    "read_span_ms": 3.63825,
+    "discovery_span_ms": 4.467833,
+    "ownership_recheck_span_ms": 0.150167,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1247562,
+        "system_time_mach_ticks": 5963396,
+        "user_time_ns": 51981750,
+        "system_time_ns": 248474833,
+        "cpu_seconds": 0.300456583
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 38766528,
+        "resident_bytes": 154877952,
+        "user_time_mach_ticks": 9403986,
+        "system_time_mach_ticks": 9395619,
+        "user_time_ns": 391832750,
+        "system_time_ns": 391484125,
+        "cpu_seconds": 0.783316875
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18009144,
+        "system_time_mach_ticks": 5731260,
+        "user_time_ns": 750381000,
+        "system_time_ns": 238802500,
+        "cpu_seconds": 0.9891835
+      }
+    ],
+    "physical_footprint_bytes": 79910464,
+    "resident_bytes": 280690688
+  },
+  {
+    "phase": "load",
+    "time_ms": 4532.586583,
+    "read_span_ms": 0.380875,
+    "discovery_span_ms": 0.166833,
+    "ownership_recheck_span_ms": 1.445292,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1299571,
+        "system_time_mach_ticks": 6191269,
+        "user_time_ns": 54148791,
+        "system_time_ns": 257969541,
+        "cpu_seconds": 0.312118332
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 34883520,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9520087,
+        "system_time_mach_ticks": 9603832,
+        "user_time_ns": 396670291,
+        "system_time_ns": 400159666,
+        "cpu_seconds": 0.796829957
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18045255,
+        "system_time_mach_ticks": 5747031,
+        "user_time_ns": 751885625,
+        "system_time_ns": 239459625,
+        "cpu_seconds": 0.99134525
+      }
+    ],
+    "physical_footprint_bytes": 76027456,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 4742.518208,
+    "read_span_ms": 0.747791,
+    "discovery_span_ms": 1.538625,
+    "ownership_recheck_span_ms": 0.101375,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1346485,
+        "system_time_mach_ticks": 6408766,
+        "user_time_ns": 56103541,
+        "system_time_ns": 267031916,
+        "cpu_seconds": 0.323135457
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 30820288,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9671490,
+        "system_time_mach_ticks": 9730298,
+        "user_time_ns": 402978750,
+        "system_time_ns": 405429083,
+        "cpu_seconds": 0.808407833
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18083136,
+        "system_time_mach_ticks": 5761246,
+        "user_time_ns": 753464000,
+        "system_time_ns": 240051916,
+        "cpu_seconds": 0.993515916
+      }
+    ],
+    "physical_footprint_bytes": 71964224,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 4988.749417,
+    "read_span_ms": 0.683333,
+    "discovery_span_ms": 0.149167,
+    "ownership_recheck_span_ms": 0.068834,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1397905,
+        "system_time_mach_ticks": 6629348,
+        "user_time_ns": 58246041,
+        "system_time_ns": 276222833,
+        "cpu_seconds": 0.334468874
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 29804480,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9783289,
+        "system_time_mach_ticks": 9827383,
+        "user_time_ns": 407637041,
+        "system_time_ns": 409474291,
+        "cpu_seconds": 0.817111332
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18116710,
+        "system_time_mach_ticks": 5774653,
+        "user_time_ns": 754862916,
+        "system_time_ns": 240610541,
+        "cpu_seconds": 0.995473457
+      }
+    ],
+    "physical_footprint_bytes": 70948416,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5179.243167,
+    "read_span_ms": 0.356666,
+    "discovery_span_ms": 0.859,
+    "ownership_recheck_span_ms": 0.032417,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1427548,
+        "system_time_mach_ticks": 6772906,
+        "user_time_ns": 59481166,
+        "system_time_ns": 282204416,
+        "cpu_seconds": 0.341685582
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 24643520,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9939469,
+        "system_time_mach_ticks": 9879025,
+        "user_time_ns": 414144541,
+        "system_time_ns": 411626041,
+        "cpu_seconds": 0.825770582
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18128596,
+        "system_time_mach_ticks": 5783814,
+        "user_time_ns": 755358166,
+        "system_time_ns": 240992250,
+        "cpu_seconds": 0.996350416
+      }
+    ],
+    "physical_footprint_bytes": 65787456,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5426.001208,
+    "read_span_ms": 4.7225,
+    "discovery_span_ms": 0.084667,
+    "ownership_recheck_span_ms": 0.153083,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1476730,
+        "system_time_mach_ticks": 6929783,
+        "user_time_ns": 61530416,
+        "system_time_ns": 288740958,
+        "cpu_seconds": 0.350271374
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 22022080,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9995151,
+        "system_time_mach_ticks": 9953122,
+        "user_time_ns": 416464625,
+        "system_time_ns": 414713416,
+        "cpu_seconds": 0.831178041
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18156220,
+        "system_time_mach_ticks": 5795220,
+        "user_time_ns": 756509166,
+        "system_time_ns": 241467500,
+        "cpu_seconds": 0.997976666
+      }
+    ],
+    "physical_footprint_bytes": 63166016,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5541.146292,
+    "read_span_ms": 4.236041,
+    "discovery_span_ms": 0.076459,
+    "ownership_recheck_span_ms": 0.111875,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1507371,
+        "system_time_mach_ticks": 7065083,
+        "user_time_ns": 62807125,
+        "system_time_ns": 294378458,
+        "cpu_seconds": 0.357185583
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 22022080,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 9999648,
+        "system_time_mach_ticks": 9954624,
+        "user_time_ns": 416652000,
+        "system_time_ns": 414776000,
+        "cpu_seconds": 0.831428
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18199087,
+        "system_time_mach_ticks": 5804142,
+        "user_time_ns": 758295291,
+        "system_time_ns": 241839250,
+        "cpu_seconds": 1.000134541
+      }
+    ],
+    "physical_footprint_bytes": 63166016,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5766.336042,
+    "read_span_ms": 0.861875,
+    "discovery_span_ms": 0.065041,
+    "ownership_recheck_span_ms": 0.126084,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1573876,
+        "system_time_mach_ticks": 7440947,
+        "user_time_ns": 65578166,
+        "system_time_ns": 310039458,
+        "cpu_seconds": 0.375617624
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 21497792,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 10059533,
+        "system_time_mach_ticks": 9987416,
+        "user_time_ns": 419147208,
+        "system_time_ns": 416142333,
+        "cpu_seconds": 0.835289541
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18217740,
+        "system_time_mach_ticks": 5811962,
+        "user_time_ns": 759072500,
+        "system_time_ns": 242165083,
+        "cpu_seconds": 1.001237583
+      }
+    ],
+    "physical_footprint_bytes": 62641728,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5875.020625,
+    "read_span_ms": 0.964792,
+    "discovery_span_ms": 2.9525,
+    "ownership_recheck_span_ms": 0.077125,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1605186,
+        "system_time_mach_ticks": 7605161,
+        "user_time_ns": 66882750,
+        "system_time_ns": 316881708,
+        "cpu_seconds": 0.383764458
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 21497792,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 10062496,
+        "system_time_mach_ticks": 9988739,
+        "user_time_ns": 419270666,
+        "system_time_ns": 416197458,
+        "cpu_seconds": 0.835468124
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18230890,
+        "system_time_mach_ticks": 5816104,
+        "user_time_ns": 759620416,
+        "system_time_ns": 242337666,
+        "cpu_seconds": 1.001958082
+      }
+    ],
+    "physical_footprint_bytes": 62641728,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 5988.127333,
+    "read_span_ms": 2.698541,
+    "discovery_span_ms": 0.310959,
+    "ownership_recheck_span_ms": 0.105459,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4670336,
+        "resident_bytes": 5816320,
+        "user_time_mach_ticks": 1614882,
+        "system_time_mach_ticks": 7639597,
+        "user_time_ns": 67286750,
+        "system_time_ns": 318316541,
+        "cpu_seconds": 0.385603291
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 21497792,
+        "resident_bytes": 154894336,
+        "user_time_mach_ticks": 10071750,
+        "system_time_mach_ticks": 9994756,
+        "user_time_ns": 419656250,
+        "system_time_ns": 416448166,
+        "cpu_seconds": 0.836104416
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18239407,
+        "system_time_mach_ticks": 5818898,
+        "user_time_ns": 759975291,
+        "system_time_ns": 242454083,
+        "cpu_seconds": 1.002429374
+      }
+    ],
+    "physical_footprint_bytes": 62641728,
+    "resident_bytes": 280707072
+  },
+  {
+    "phase": "load",
+    "time_ms": 6125.583333,
+    "read_span_ms": 2.308375,
+    "discovery_span_ms": 0.39875,
+    "ownership_recheck_span_ms": 0.114792,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4604800,
+        "resident_bytes": 5750784,
+        "user_time_mach_ticks": 1661947,
+        "system_time_mach_ticks": 7943547,
+        "user_time_ns": 69247791,
+        "system_time_ns": 330981125,
+        "cpu_seconds": 0.400228916
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 19924928,
+        "resident_bytes": 154927104,
+        "user_time_mach_ticks": 10195656,
+        "system_time_mach_ticks": 10038680,
+        "user_time_ns": 424819000,
+        "system_time_ns": 418278333,
+        "cpu_seconds": 0.843097333
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18251169,
+        "system_time_mach_ticks": 5821812,
+        "user_time_ns": 760465375,
+        "system_time_ns": 242575500,
+        "cpu_seconds": 1.003040875
+      }
+    ],
+    "physical_footprint_bytes": 61003328,
+    "resident_bytes": 280674304
+  },
+  {
+    "phase": "load",
+    "time_ms": 6304.377375,
+    "read_span_ms": 5.338125,
+    "discovery_span_ms": 2.315833,
+    "ownership_recheck_span_ms": 0.112458,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4490112,
+        "resident_bytes": 5636096,
+        "user_time_mach_ticks": 1697483,
+        "system_time_mach_ticks": 8082278,
+        "user_time_ns": 70728458,
+        "system_time_ns": 336761583,
+        "cpu_seconds": 0.407490041
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 19433408,
+        "resident_bytes": 154927104,
+        "user_time_mach_ticks": 10227350,
+        "system_time_mach_ticks": 10056783,
+        "user_time_ns": 426139583,
+        "system_time_ns": 419032625,
+        "cpu_seconds": 0.845172208
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18256916,
+        "system_time_mach_ticks": 5823829,
+        "user_time_ns": 760704833,
+        "system_time_ns": 242659541,
+        "cpu_seconds": 1.003364374
+      }
+    ],
+    "physical_footprint_bytes": 60397120,
+    "resident_bytes": 280559616
+  },
+  {
+    "phase": "load",
+    "time_ms": 6473.424,
+    "read_span_ms": 1.677916,
+    "discovery_span_ms": 0.423959,
+    "ownership_recheck_span_ms": 0.40425,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4490112,
+        "resident_bytes": 5636096,
+        "user_time_mach_ticks": 1710633,
+        "system_time_mach_ticks": 8138408,
+        "user_time_ns": 71276375,
+        "system_time_ns": 339100333,
+        "cpu_seconds": 0.410376708
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 19433408,
+        "resident_bytes": 154927104,
+        "user_time_mach_ticks": 10235555,
+        "system_time_mach_ticks": 10061844,
+        "user_time_ns": 426481458,
+        "system_time_ns": 419243500,
+        "cpu_seconds": 0.845724958
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18272122,
+        "system_time_mach_ticks": 5828447,
+        "user_time_ns": 761338416,
+        "system_time_ns": 242851958,
+        "cpu_seconds": 1.004190374
+      }
+    ],
+    "physical_footprint_bytes": 60397120,
+    "resident_bytes": 280559616
+  },
+  {
+    "phase": "load",
+    "time_ms": 6675.943417,
+    "read_span_ms": 2.631458,
+    "discovery_span_ms": 4.523167,
+    "ownership_recheck_span_ms": 0.140625,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4293504,
+        "resident_bytes": 5439488,
+        "user_time_mach_ticks": 1774137,
+        "system_time_mach_ticks": 8450538,
+        "user_time_ns": 73922375,
+        "system_time_ns": 352105750,
+        "cpu_seconds": 0.426028125
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 19433408,
+        "resident_bytes": 154927104,
+        "user_time_mach_ticks": 10268254,
+        "system_time_mach_ticks": 10082023,
+        "user_time_ns": 427843916,
+        "system_time_ns": 420084291,
+        "cpu_seconds": 0.847928207
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18305345,
+        "system_time_mach_ticks": 5843355,
+        "user_time_ns": 762722708,
+        "system_time_ns": 243473125,
+        "cpu_seconds": 1.006195833
+      }
+    ],
+    "physical_footprint_bytes": 60200512,
+    "resident_bytes": 280363008
+  },
+  {
+    "phase": "load",
+    "time_ms": 6911.424625,
+    "read_span_ms": 3.818292,
+    "discovery_span_ms": 0.929625,
+    "ownership_recheck_span_ms": 0.15025,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 4047744,
+        "resident_bytes": 5193728,
+        "user_time_mach_ticks": 1837574,
+        "system_time_mach_ticks": 8796473,
+        "user_time_ns": 76565583,
+        "system_time_ns": 366519708,
+        "cpu_seconds": 0.443085291
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 19449792,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10370396,
+        "system_time_mach_ticks": 10117071,
+        "user_time_ns": 432099833,
+        "system_time_ns": 421544625,
+        "cpu_seconds": 0.853644458
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18342407,
+        "system_time_mach_ticks": 5857875,
+        "user_time_ns": 764266958,
+        "system_time_ns": 244078125,
+        "cpu_seconds": 1.008345083
+      }
+    ],
+    "physical_footprint_bytes": 59971136,
+    "resident_bytes": 280133632
+  },
+  {
+    "phase": "load",
+    "time_ms": 7053.655583,
+    "read_span_ms": 0.878125,
+    "discovery_span_ms": 3.948,
+    "ownership_recheck_span_ms": 0.115667,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3982208,
+        "resident_bytes": 5128192,
+        "user_time_mach_ticks": 1862274,
+        "system_time_mach_ticks": 8942966,
+        "user_time_ns": 77594750,
+        "system_time_ns": 372623583,
+        "cpu_seconds": 0.450218333
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10477890,
+        "system_time_mach_ticks": 10137100,
+        "user_time_ns": 436578750,
+        "system_time_ns": 422379166,
+        "cpu_seconds": 0.858957916
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18351887,
+        "system_time_mach_ticks": 5863359,
+        "user_time_ns": 764661958,
+        "system_time_ns": 244306625,
+        "cpu_seconds": 1.008968583
+      }
+    ],
+    "physical_footprint_bytes": 59397696,
+    "resident_bytes": 280068096
+  },
+  {
+    "phase": "load",
+    "time_ms": 7208.22225,
+    "read_span_ms": 2.761917,
+    "discovery_span_ms": 0.555042,
+    "ownership_recheck_span_ms": 0.161541,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3867520,
+        "resident_bytes": 5013504,
+        "user_time_mach_ticks": 1880994,
+        "system_time_mach_ticks": 9027275,
+        "user_time_ns": 78374750,
+        "system_time_ns": 376136458,
+        "cpu_seconds": 0.454511208
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10503747,
+        "system_time_mach_ticks": 10154974,
+        "user_time_ns": 437656125,
+        "system_time_ns": 423123916,
+        "cpu_seconds": 0.860780041
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18360944,
+        "system_time_mach_ticks": 5865800,
+        "user_time_ns": 765039333,
+        "system_time_ns": 244408333,
+        "cpu_seconds": 1.009447666
+      }
+    ],
+    "physical_footprint_bytes": 59283008,
+    "resident_bytes": 279953408
+  },
+  {
+    "phase": "load",
+    "time_ms": 7454.280167,
+    "read_span_ms": 1.274458,
+    "discovery_span_ms": 1.064458,
+    "ownership_recheck_span_ms": 0.090542,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3867520,
+        "resident_bytes": 5013504,
+        "user_time_mach_ticks": 1894869,
+        "system_time_mach_ticks": 9094267,
+        "user_time_ns": 78952875,
+        "system_time_ns": 378927791,
+        "cpu_seconds": 0.457880666
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10506957,
+        "system_time_mach_ticks": 10155315,
+        "user_time_ns": 437789875,
+        "system_time_ns": 423138125,
+        "cpu_seconds": 0.860928
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18386116,
+        "system_time_mach_ticks": 5871739,
+        "user_time_ns": 766088166,
+        "system_time_ns": 244655791,
+        "cpu_seconds": 1.010743957
+      }
+    ],
+    "physical_footprint_bytes": 59283008,
+    "resident_bytes": 279953408
+  },
+  {
+    "phase": "load",
+    "time_ms": 7695.724958,
+    "read_span_ms": 3.813833,
+    "discovery_span_ms": 0.218792,
+    "ownership_recheck_span_ms": 0.287959,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3834752,
+        "resident_bytes": 4980736,
+        "user_time_mach_ticks": 1910018,
+        "system_time_mach_ticks": 9137572,
+        "user_time_ns": 79584083,
+        "system_time_ns": 380732166,
+        "cpu_seconds": 0.460316249
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10517173,
+        "system_time_mach_ticks": 10159667,
+        "user_time_ns": 438215541,
+        "system_time_ns": 423319458,
+        "cpu_seconds": 0.861534999
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18407929,
+        "system_time_mach_ticks": 5876363,
+        "user_time_ns": 766997041,
+        "system_time_ns": 244848458,
+        "cpu_seconds": 1.011845499
+      }
+    ],
+    "physical_footprint_bytes": 59250240,
+    "resident_bytes": 279920640
+  },
+  {
+    "phase": "load",
+    "time_ms": 7938.401958,
+    "read_span_ms": 7.032667,
+    "discovery_span_ms": 1.157583,
+    "ownership_recheck_span_ms": 0.326625,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3769216,
+        "resident_bytes": 4915200,
+        "user_time_mach_ticks": 1935903,
+        "system_time_mach_ticks": 9272727,
+        "user_time_ns": 80662625,
+        "system_time_ns": 386363625,
+        "cpu_seconds": 0.46702625
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10537051,
+        "system_time_mach_ticks": 10166618,
+        "user_time_ns": 439043791,
+        "system_time_ns": 423609083,
+        "cpu_seconds": 0.862652874
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18420089,
+        "system_time_mach_ticks": 5879969,
+        "user_time_ns": 767503708,
+        "system_time_ns": 244998708,
+        "cpu_seconds": 1.012502416
+      }
+    ],
+    "physical_footprint_bytes": 59184704,
+    "resident_bytes": 279855104
+  },
+  {
+    "phase": "load",
+    "time_ms": 8098.173458,
+    "read_span_ms": 6.137084,
+    "discovery_span_ms": 0.554625,
+    "ownership_recheck_span_ms": 0.107,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3769216,
+        "resident_bytes": 4915200,
+        "user_time_mach_ticks": 1953600,
+        "system_time_mach_ticks": 9300558,
+        "user_time_ns": 81400000,
+        "system_time_ns": 387523250,
+        "cpu_seconds": 0.46892325
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10568659,
+        "system_time_mach_ticks": 10176755,
+        "user_time_ns": 440360791,
+        "system_time_ns": 424031458,
+        "cpu_seconds": 0.864392249
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18442173,
+        "system_time_mach_ticks": 5883457,
+        "user_time_ns": 768423875,
+        "system_time_ns": 245144041,
+        "cpu_seconds": 1.013567916
+      }
+    ],
+    "physical_footprint_bytes": 59184704,
+    "resident_bytes": 279855104
+  },
+  {
+    "phase": "load",
+    "time_ms": 8258.726167,
+    "read_span_ms": 8.642,
+    "discovery_span_ms": 1.706125,
+    "ownership_recheck_span_ms": 0.256708,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3769216,
+        "resident_bytes": 4915200,
+        "user_time_mach_ticks": 1960297,
+        "system_time_mach_ticks": 9318845,
+        "user_time_ns": 81679041,
+        "system_time_ns": 388285208,
+        "cpu_seconds": 0.469964249
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154943488,
+        "user_time_mach_ticks": 10575362,
+        "system_time_mach_ticks": 10180440,
+        "user_time_ns": 440640083,
+        "system_time_ns": 424185000,
+        "cpu_seconds": 0.864825083
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18466071,
+        "system_time_mach_ticks": 5889030,
+        "user_time_ns": 769419625,
+        "system_time_ns": 245376250,
+        "cpu_seconds": 1.014795875
+      }
+    ],
+    "physical_footprint_bytes": 59184704,
+    "resident_bytes": 279855104
+  },
+  {
+    "phase": "load",
+    "time_ms": 8508.380875,
+    "read_span_ms": 1.706041,
+    "discovery_span_ms": 0.685917,
+    "ownership_recheck_span_ms": 0.193709,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1973292,
+        "system_time_mach_ticks": 9398527,
+        "user_time_ns": 82220500,
+        "system_time_ns": 391605291,
+        "cpu_seconds": 0.473825791
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10598594,
+        "system_time_mach_ticks": 10189427,
+        "user_time_ns": 441608083,
+        "system_time_ns": 424559458,
+        "cpu_seconds": 0.866167541
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18478920,
+        "system_time_mach_ticks": 5894465,
+        "user_time_ns": 769955000,
+        "system_time_ns": 245602708,
+        "cpu_seconds": 1.015557708
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 8757.468542,
+    "read_span_ms": 7.082042,
+    "discovery_span_ms": 2.392916,
+    "ownership_recheck_span_ms": 0.129042,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1979124,
+        "system_time_mach_ticks": 9423340,
+        "user_time_ns": 82463500,
+        "system_time_ns": 392639166,
+        "cpu_seconds": 0.475102666
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10598594,
+        "system_time_mach_ticks": 10189427,
+        "user_time_ns": 441608083,
+        "system_time_ns": 424559458,
+        "cpu_seconds": 0.866167541
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18505866,
+        "system_time_mach_ticks": 5905086,
+        "user_time_ns": 771077750,
+        "system_time_ns": 246045250,
+        "cpu_seconds": 1.017123
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 8942.825417,
+    "read_span_ms": 0.999875,
+    "discovery_span_ms": 3.678542,
+    "ownership_recheck_span_ms": 0.104833,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1983928,
+        "system_time_mach_ticks": 9464948,
+        "user_time_ns": 82663666,
+        "system_time_ns": 394372833,
+        "cpu_seconds": 0.477036499
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10598594,
+        "system_time_mach_ticks": 10189427,
+        "user_time_ns": 441608083,
+        "system_time_ns": 424559458,
+        "cpu_seconds": 0.866167541
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18522194,
+        "system_time_mach_ticks": 5910873,
+        "user_time_ns": 771758083,
+        "system_time_ns": 246286375,
+        "cpu_seconds": 1.018044458
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9119.46375,
+    "read_span_ms": 1.934791,
+    "discovery_span_ms": 4.646792,
+    "ownership_recheck_span_ms": 0.254084,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1987855,
+        "system_time_mach_ticks": 9481152,
+        "user_time_ns": 82827291,
+        "system_time_ns": 395048000,
+        "cpu_seconds": 0.477875291
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10618234,
+        "system_time_mach_ticks": 10197343,
+        "user_time_ns": 442426416,
+        "system_time_ns": 424889291,
+        "cpu_seconds": 0.867315707
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18545322,
+        "system_time_mach_ticks": 5928013,
+        "user_time_ns": 772721750,
+        "system_time_ns": 247000541,
+        "cpu_seconds": 1.019722291
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9251.673708,
+    "read_span_ms": 0.65,
+    "discovery_span_ms": 4.260125,
+    "ownership_recheck_span_ms": 0.061208,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1991663,
+        "system_time_mach_ticks": 9501623,
+        "user_time_ns": 82985958,
+        "system_time_ns": 395900958,
+        "cpu_seconds": 0.478886916
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10629786,
+        "system_time_mach_ticks": 10204599,
+        "user_time_ns": 442907750,
+        "system_time_ns": 425191625,
+        "cpu_seconds": 0.868099375
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18552868,
+        "system_time_mach_ticks": 5930844,
+        "user_time_ns": 773036166,
+        "system_time_ns": 247118500,
+        "cpu_seconds": 1.020154666
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9407.09575,
+    "read_span_ms": 1.215167,
+    "discovery_span_ms": 0.594042,
+    "ownership_recheck_span_ms": 0.096625,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1995735,
+        "system_time_mach_ticks": 9517505,
+        "user_time_ns": 83155625,
+        "system_time_ns": 396562708,
+        "cpu_seconds": 0.479718333
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10629786,
+        "system_time_mach_ticks": 10204599,
+        "user_time_ns": 442907750,
+        "system_time_ns": 425191625,
+        "cpu_seconds": 0.868099375
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18570185,
+        "system_time_mach_ticks": 5934574,
+        "user_time_ns": 773757708,
+        "system_time_ns": 247273916,
+        "cpu_seconds": 1.021031624
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9568.167833,
+    "read_span_ms": 0.786667,
+    "discovery_span_ms": 1.921667,
+    "ownership_recheck_span_ms": 0.07675,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 1999122,
+        "system_time_mach_ticks": 9531946,
+        "user_time_ns": 83296750,
+        "system_time_ns": 397164416,
+        "cpu_seconds": 0.480461166
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10633292,
+        "system_time_mach_ticks": 10205371,
+        "user_time_ns": 443053833,
+        "system_time_ns": 425223791,
+        "cpu_seconds": 0.868277624
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18579202,
+        "system_time_mach_ticks": 5938137,
+        "user_time_ns": 774133416,
+        "system_time_ns": 247422375,
+        "cpu_seconds": 1.021555791
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9786.912625,
+    "read_span_ms": 1.318833,
+    "discovery_span_ms": 0.394375,
+    "ownership_recheck_span_ms": 0.103292,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 2004598,
+        "system_time_mach_ticks": 9555054,
+        "user_time_ns": 83524916,
+        "system_time_ns": 398127250,
+        "cpu_seconds": 0.481652166
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10633292,
+        "system_time_mach_ticks": 10205371,
+        "user_time_ns": 443053833,
+        "system_time_ns": 425223791,
+        "cpu_seconds": 0.868277624
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18603396,
+        "system_time_mach_ticks": 5947401,
+        "user_time_ns": 775141500,
+        "system_time_ns": 247808375,
+        "cpu_seconds": 1.022949875
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 9953.77875,
+    "read_span_ms": 1.388875,
+    "discovery_span_ms": 0.138292,
+    "ownership_recheck_span_ms": 0.396083,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 2007996,
+        "system_time_mach_ticks": 9567629,
+        "user_time_ns": 83666500,
+        "system_time_ns": 398651208,
+        "cpu_seconds": 0.482317708
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10633292,
+        "system_time_mach_ticks": 10205371,
+        "user_time_ns": 443053833,
+        "system_time_ns": 425223791,
+        "cpu_seconds": 0.868277624
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18611881,
+        "system_time_mach_ticks": 5950635,
+        "user_time_ns": 775495041,
+        "system_time_ns": 247943125,
+        "cpu_seconds": 1.023438166
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  },
+  {
+    "phase": "load",
+    "time_ms": 10557.048625,
+    "read_span_ms": 0.540875,
+    "discovery_span_ms": 80.975625,
+    "ownership_recheck_span_ms": 0.117291,
+    "processes": [
+      {
+        "role": "rust",
+        "image": "/Users/runner/work/_temp/rust-platform/magpie-rust-platform",
+        "pid": 14031,
+        "born": 9978831711,
+        "physical_footprint_bytes": 3736448,
+        "resident_bytes": 4882432,
+        "user_time_mach_ticks": 2010060,
+        "system_time_mach_ticks": 9573288,
+        "user_time_ns": 83752500,
+        "system_time_ns": 398887000,
+        "cpu_seconds": 0.4826395
+      },
+      {
+        "role": "bun",
+        "image": "/Users/runner/.bun/bin/bun",
+        "pid": 14033,
+        "born": 9979220153,
+        "physical_footprint_bytes": 18941888,
+        "resident_bytes": 154959872,
+        "user_time_mach_ticks": 10654300,
+        "system_time_mach_ticks": 10209342,
+        "user_time_ns": 443929166,
+        "system_time_ns": 425389250,
+        "cpu_seconds": 0.869318416
+      },
+      {
+        "role": "tk_python",
+        "image": "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+        "pid": 14039,
+        "born": 9990187905,
+        "physical_footprint_bytes": 36473600,
+        "resident_bytes": 119996416,
+        "user_time_mach_ticks": 18626341,
+        "system_time_mach_ticks": 5956563,
+        "user_time_ns": 776097541,
+        "system_time_ns": 248190125,
+        "cpu_seconds": 1.024287666
+      }
+    ],
+    "physical_footprint_bytes": 59151936,
+    "resident_bytes": 279838720
+  }
+]

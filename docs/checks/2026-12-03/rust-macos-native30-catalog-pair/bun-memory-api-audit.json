@@ -1,0 +1,158 @@
+{
+  "read_only_source_audit": true,
+  "runtime_test_performed": false,
+  "bun_revision": "744846f844374847c902b5e7fd59b4342a51ef99",
+  "bun_version": "1.4.2+744846f84",
+  "measured_macos_binary_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+  "revision_attribution_note": "Existing tracked Bun 1.4.2 experiments fix this source revision; the Mac artifact records version and executable digest but did not separately archive --revision. A future diagnostic must capture --revision and reject unexpected source revision.",
+  "files": [
+    {
+      "path": "src/jsc/bindings/BunProcess.cpp",
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/bindings/BunProcess.cpp",
+      "sha256": "c056180084c08bef7b892dba478a9098a0b168806a692bf403fb7c19c0f5ac85",
+      "excerpts": [
+        {
+          "first_line": 4168,
+          "last_line": 4218,
+          "text": "JSC_DEFINE_HOST_FUNCTION(Process_functionMemoryUsage, (JSC::JSGlobalObject * globalObject, JSC::CallFrame* callFrame))\n{\n    auto& vm = JSC::getVM(globalObject);\n    auto throwScope = DECLARE_THROW_SCOPE(vm);\n    auto* process = getProcessObject(globalObject, callFrame->thisValue());\n\n    size_t current_rss = 0;\n    if (getRSS(&current_rss) != 0) {\n        throwSystemError(throwScope, globalObject, \"Failed to get memory usage\"_s, \"memoryUsage\"_s, errno);\n        return {};\n    }\n\n    JSC::JSObject* result = JSC::constructEmptyObject(vm, process->memoryUsageStructure());\n\n    // Node.js:\n    // {\n    //    rss: 4935680,\n    //    heapTotal: 1826816,\n    //    heapUsed: 650472,\n    //    external: 49879,\n    //    arrayBuffers: 9386\n    // }\n\n    size_t heapTotal = vm.heap.blockBytesAllocated();\n    result->putDirectOffset(vm, 0, JSC::jsNumber(current_rss));\n    result->putDirectOffset(vm, 1, JSC::jsNumber(heapTotal));\n\n    // heap.size() walks every block of the heap, so report the size JSC measured\n    // at the end of the most recent collection instead. Nothing requests a\n    // collection while Bun starts up, and until the first one nothing has been\n    // freed either, so the whole heap counts as used. (external is measured by\n    // collections too and stays 0 until then.)\n    size_t heapUsed = WebCore::clientData(vm)->heapSizeAfterLastCollection();\n    result->putDirectOffset(vm, 2, JSC::jsNumber(heapUsed ? heapUsed : heapTotal));\n\n    result->putDirectOffset(vm, 3, JSC::jsNumber(vm.heap.extraMemorySize() + vm.heap.externalMemorySize()));\n\n    // JSC won't count this number until vm.heap.addReference() is called.\n    // That will only happen in cases like:\n    // - new ArrayBuffer()\n    // - new Uint8Array(42).buffer\n    // - fs.readFile(path, \"utf-8\") (sometimes)\n    // - ...\n    //\n    // But it won't happen in cases like:\n    // - new Uint8Array(42)\n    // - Buffer.alloc(42)\n    // - new Uint8Array(42).slice()\n    result->putDirectOffset(vm, 4, JSC::jsNumber(vm.heap.arrayBufferSize()));\n\n    RELEASE_AND_RETURN(throwScope, JSC::JSValue::encode(result));"
+        }
+      ]
+    },
+    {
+      "path": "src/jsc/modules/BunJSCModule.h",
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/744846f844374847c902b5e7fd59b4342a51ef99/src/jsc/modules/BunJSCModule.h",
+      "sha256": "1a2dff34b5f67d3176b5e45af8cad46ca97c9db07b9d6581488a929ac0c3456a",
+      "excerpts": [
+        {
+          "first_line": 226,
+          "last_line": 235,
+          "text": "JSC_DECLARE_HOST_FUNCTION(functionMemoryUsageStatistics);\nJSC_DEFINE_HOST_FUNCTION(functionMemoryUsageStatistics,\n    (JSGlobalObject * globalObject, CallFrame* callFrame))\n{\n\n    auto& vm = JSC::getVM(globalObject);\n\n    if (vm.heap.size() == 0) {\n        vm.heap.collectNow(Sync, CollectionScope::Full);\n    }"
+        },
+        {
+          "first_line": 277,
+          "last_line": 303,
+          "text": "    JSValue objectTypeCounts = createdSortedTypeCounts(vm.heap.objectTypeCounts());\n\n    // bun_jsc::Strong handles live in StrongRootBlock cells instead of the\n    // HandleSet, so merge those slots into the protected counts.\n    TypeCountSet protectedTypeCounts = vm.heap.protectedObjectTypeCounts();\n    size_t strongRootCount = 0;\n    for (auto* block = WebCore::clientData(vm)->m_strongRootBlockHead; block; block = block->next()) {\n        block->forEachOccupiedCell([&](JSC::JSCell* cell) {\n            protectedTypeCounts.add(cell->classInfo()->className);\n            ++strongRootCount;\n        });\n    }\n    JSValue protectedCounts = createdSortedTypeCounts(WTF::move(protectedTypeCounts));\n\n    JSObject* object = constructEmptyObject(globalObject);\n    object->putDirect(vm, Identifier::fromString(vm, \"objectTypeCounts\"_s),\n        objectTypeCounts);\n\n    object->putDirect(vm,\n        Identifier::fromString(vm, \"protectedObjectTypeCounts\"_s),\n        protectedCounts);\n    object->putDirect(vm, Identifier::fromString(vm, \"heapSize\"_s),\n        jsNumber(vm.heap.size()));\n    object->putDirect(vm, Identifier::fromString(vm, \"heapCapacity\"_s),\n        jsNumber(vm.heap.capacity()));\n    object->putDirect(vm, Identifier::fromString(vm, \"extraMemorySize\"_s),\n        jsNumber(vm.heap.extraMemorySize()));"
+        },
+        {
+          "first_line": 376,
+          "last_line": 384,
+          "text": "    auto scope = DECLARE_THROW_SCOPE(vm);\n    mi_collect(false);\n    if (char* json = mi_stats_get_json(0, nullptr)) {\n        JSValue parsed = JSONParse(globalObject, String::fromUTF8(json));\n        mi_free(json);\n        RETURN_IF_EXCEPTION(scope, {});\n        object->putDirect(vm, Identifier::fromString(vm, \"mimalloc\"_s),\n            parsed.isEmpty() ? jsNull() : parsed);\n    }"
+        }
+      ]
+    },
+    {
+      "path": "src/http/Signals.rs",
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/744846f844374847c902b5e7fd59b4342a51ef99/src/http/Signals.rs",
+      "sha256": "c9ca113ebfb284727fb15fcf7f32c8844b7d0d1a0501c9339cc8bdda00560111",
+      "excerpts": [
+        {
+          "first_line": 15,
+          "last_line": 23,
+          "text": "/// Receive backpressure high-water mark: bytes no consumer has taken, on either side of the\n/// HTTP\u2192JS hop. A body shorter than this completes unread, which frees its connection.\npub const BODY_HIGH_WATER_MARK: usize = 256 * 1024;\n\n/// Receive backpressure for a body handed to JS. Whichever side holds bytes no consumer has\n/// taken moves `Flowing -> Paused` once they reach the high-water mark; whoever takes them\n/// moves `Paused -> Flowing` and schedules a resume. The transport applies `Paused` after the\n/// next read. Two terminal states: `BufferAll` (a consumer wants the whole body) and\n/// `Abandoned` (nothing will read it; the transport is being shut down, drop what arrives)."
+        }
+      ]
+    },
+    {
+      "path": "src/runtime/webcore/fetch/FetchTasklet.rs",
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/744846f844374847c902b5e7fd59b4342a51ef99/src/runtime/webcore/fetch/FetchTasklet.rs",
+      "sha256": "ab4e6b26e9fd2ab08e093b5b7877e70aa1262acd797c5865226f28d92837a13d",
+      "excerpts": [
+        {
+          "first_line": 335,
+          "last_line": 341,
+          "text": "    /// Wrap a borrowed body chunk in a `StreamResult::Temporary*` for\n    /// synchronous delivery to `ByteStream::on_data`.\n    ///\n    /// INVARIANT (module): `chunk` borrows `scheduled_response_buffer` (or\n    /// another tasklet-owned buffer) which strictly outlives the synchronous\n    /// `on_data` call per the `StreamResult::Temporary*` contract \u2014 `on_data`\n    /// copies/consumes before returning and never retains the slice."
+        },
+        {
+          "first_line": 725,
+          "last_line": 737,
+          "text": "        // long-lived &mut borrow of self.\n        let scheduled_buf: *mut MutableString = &raw mut self.scheduled_response_buffer;\n        scopeguard::defer! {\n            if buffer_reset.get() {\n                // SAFETY: `self` outlives this defer (it's a local in this fn) and no other\n                // borrow of scheduled_response_buffer is live at scope exit / `?` unwind.\n                let list = unsafe { &mut (*scheduled_buf).list };\n                if list.capacity() > http::DECODED_BODY_RETAIN_CAP {\n                    *list = Vec::new();\n                } else {\n                    list.clear();\n                }\n            }"
+        },
+        {
+          "first_line": 2413,
+          "last_line": 2444,
+          "text": "        } else if success {\n            let scheduled = &mut task_ref.scheduled_response_buffer;\n            if body.is_empty() && !body_owned.is_empty() && scheduled.list.is_empty() {\n                scheduled.list = body_owned;\n            } else {\n                // Grow to Content-Length once so the per-packet append below\n                // doesn't leave the ~2x doubling over-capacity that the\n                // ArrayBuffer would adopt. Only for a consumer that wants the whole body.\n                if task_ref.signal_store.body_receive_mode() == BodyReceiveMode::BufferAll {\n                    if let http::BodySize::ContentLength(n) = task_ref.body_size {\n                        if n > scheduled.list.capacity() {\n                            let additional = n\n                                .min(SCHEDULED_PRERESERVE_MAX)\n                                .saturating_sub(scheduled.list.len());\n                            let _ = scheduled.list.try_reserve_exact(additional);\n                        }\n                    }\n                }\n                let chunk = if body.is_empty() {\n                    body_owned.as_slice()\n                } else {\n                    body\n                };\n                if !chunk.is_empty() {\n                    bun_core::handle_oom(scheduled.write(chunk));\n                }\n            }\n            if task_ref.result.has_more\n                && task_ref.scheduled_response_buffer.list.len() >= BODY_HIGH_WATER_MARK\n            {\n                task_ref.signal_store.pause_receive();\n            }"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "process_memory_usage": "No explicit collection or mi_collect in the entry point. It allocates a result object, so sampling has overhead and is not guaranteed to prevent naturally scheduled GC. heapUsed is last-collection cached size (or heapTotal before first measurement), external is extraMemorySize plus externalMemorySize, and arrayBuffers excludes backing not registered through addReference.",
+    "heap_stats": "Potential full synchronous GC when heap.size()==0, heap/type traversal and sorting, unconditional mi_collect(false); unsuitable as a no-allocator-collection high-frequency probe.",
+    "existing_preload": "build/lite/bun-memory.mjs samples process.memoryUsage every 500ms by default. Detailed heapStats is only reached after its explicit forced-GC option; do not turn detailed=true on periodic samples without disclosing changed behavior.",
+    "accounting_limit": "These counters overlap and may be stale. Do not add heapUsed, external and arrayBuffers to footprint or label external-arrayBuffers as exact native-fetch memory.",
+    "native_fetch_buffering": "The fixed FetchTasklet source has a Content-Length try_reserve_exact path only in BodyReceiveMode::BufferAll. Do not assume the observed for-await streaming path reserves every full response from Content-Length. Its scheduled response buffer appends/can adopt owned native data, pauses receives at BODY_HIGH_WATER_MARK after a read, synchronously copies/consumes temporary delivery into ByteStream, then may retain or drop capacity by DECODED_BODY_RETAIN_CAP. These are candidate native counters, not measured allocations in this artifact."
+  },
+  "existing_negative_experiments": [
+    "docs/benchmarks/2026-12-03-linux/rust-plugin-gateway/socket-bun-smol.json",
+    "docs/benchmarks/2026-12-03-linux/README.md (--smol on Go fixture)",
+    "docs/benchmarks/2026-12-03-linux/bun-socket-views/README.md",
+    "docs/benchmarks/2026-12-03-linux/bun-native-read.md"
+  ],
+  "proposed_macos_socket_observer": {
+    "implemented": false,
+    "fixed_xnu_reference": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "api": "proc_pidinfo(PROC_PIDLISTFDS) + proc_pidfdinfo(PROC_PIDFDSOCKETINFO)",
+    "scope": "Only FDs owned by the measured stable actual Bun PID; identify upstream vendor and Rust-upload peers by the known fixture addresses. Record fd-close races rather than inventing zero-sized queues.",
+    "counters": "soi_rcv/soi_snd sockbuf_info sbi_cc and sbi_mbcnt; separate from process physical footprint. Do not sum socket kernel memory into app footprint or call it all Bun native-fetch memory.",
+    "files": [
+      {
+        "path": "bsd/kern/socket_info.c",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/socket_info.c",
+        "sha256": "88470bf32e890a99995ac9ecd97283656703a9d8ea21988c8b624848092caf39",
+        "snippets": [
+          {
+            "line": 60,
+            "text": "{\n\tsbi->sbi_cc = sb->sb_cc;\n\tsbi->sbi_hiwat = sb->sb_hiwat;\n\tsbi->sbi_mbcnt = sb->sb_mbcnt;\n\tsbi->sbi_mbmax = sb->sb_mbmax;"
+          },
+          {
+            "line": 62,
+            "text": "\tsbi->sbi_hiwat = sb->sb_hiwat;\n\tsbi->sbi_mbcnt = sb->sb_mbcnt;\n\tsbi->sbi_mbmax = sb->sb_mbmax;\n\tsbi->sbi_lowat = sb->sb_lowat;\n\tsbi->sbi_flags = (short)sb->sb_flags;"
+          },
+          {
+            "line": 98,
+            "text": "\tsi->soi_oobmark = so->so_oobmark;\n\tfill_sockbuf_info(&so->so_snd, &si->soi_snd);\n\tfill_sockbuf_info(&so->so_rcv, &si->soi_rcv);\n}\n"
+          },
+          {
+            "line": 99,
+            "text": "\tfill_sockbuf_info(&so->so_snd, &si->soi_snd);\n\tfill_sockbuf_info(&so->so_rcv, &si->soi_rcv);\n}\n\nerrno_t"
+          }
+        ]
+      },
+      {
+        "path": "bsd/sys/proc_info.h",
+        "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/proc_info.h",
+        "sha256": "f898ba1f6acecf128f6bb960bf07c7029fdd936620e03b6206419834cf2941fa",
+        "snippets": [
+          {
+            "line": 520,
+            "text": "\nstruct sockbuf_info {\n\tuint32_t                sbi_cc;\n\tuint32_t                sbi_hiwat;                      /* SO_RCVBUF, SO_SNDBUF */\n\tuint32_t                sbi_mbcnt;"
+          },
+          {
+            "line": 521,
+            "text": "struct sockbuf_info {\n\tuint32_t                sbi_cc;\n\tuint32_t                sbi_hiwat;                      /* SO_RCVBUF, SO_SNDBUF */\n\tuint32_t                sbi_mbcnt;\n\tuint32_t                sbi_mbmax;"
+          },
+          {
+            "line": 523,
+            "text": "\tuint32_t                sbi_hiwat;                      /* SO_RCVBUF, SO_SNDBUF */\n\tuint32_t                sbi_mbcnt;\n\tuint32_t                sbi_mbmax;\n\tuint32_t                sbi_lowat;\n\tshort                   sbi_flags;"
+          },
+          {
+            "line": 557,
+            "text": "\tuint32_t                                soi_oobmark;\n\tstruct sockbuf_info                     soi_rcv;\n\tstruct sockbuf_info                     soi_snd;\n\tint                                     soi_kind;\n\tuint32_t                                rfu_1;          /* reserved */"
+          },
+          {
+            "line": 558,
+            "text": "\tstruct sockbuf_info                     soi_rcv;\n\tstruct sockbuf_info                     soi_snd;\n\tint                                     soi_kind;\n\tuint32_t                                rfu_1;          /* reserved */\n\tunion {"
+          },
+          {
+            "line": 723,
+            "text": "/* Flavors for proc_pidinfo() */\n#define PROC_PIDLISTFDS                 1\n#define PROC_PIDLISTFD_SIZE             (sizeof(struct proc_fdinfo))\n\n#define PROC_PIDTASKALLINFO             2"
+          },
+          {
+            "line": 786,
+            "text": "\n#define PROC_PIDFDSOCKETINFO            3\n#define PROC_PIDFDSOCKETINFO_SIZE       (sizeof(struct socket_fdinfo))\n\n#define PROC_PIDFDPSEMINFO              4"
+          }
+        ]
+      }
+    ]
+  }
+}

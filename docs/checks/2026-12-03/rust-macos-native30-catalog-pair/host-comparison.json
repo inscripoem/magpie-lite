@@ -1,0 +1,91 @@
+{
+  "read_only": true,
+  "no_new_workload": true,
+  "portable": {
+    "sha256": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "bytes": 201391,
+    "measured_in_run": 47072185189
+  },
+  "b6": {
+    "sha256": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f",
+    "bytes": 202339,
+    "upstream_commit": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+    "snapshot_recipe": "build/lite/experiments/rust-installed-provider/snapshot-b6.py"
+  },
+  "identical_streaming_blocks": [
+    {
+      "name": "sendForFetch",
+      "identical_bytes": true,
+      "portable": {
+        "first_line": 178,
+        "last_line": 193,
+        "bytes": 512,
+        "sha256": "c90ca26239c41fcc29554d6f0ffcc7216afd1f7a8bb6997e2696fcca8c039859"
+      },
+      "b6": {
+        "first_line": 178,
+        "last_line": 193,
+        "bytes": 512,
+        "sha256": "c90ca26239c41fcc29554d6f0ffcc7216afd1f7a8bb6997e2696fcca8c039859"
+      }
+    },
+    {
+      "name": "native_body_identity_and_socket_upload",
+      "identical_bytes": true,
+      "portable": {
+        "first_line": 659,
+        "last_line": 836,
+        "bytes": 7474,
+        "sha256": "8d0c7acf565a5909c0fe05160fc4d51e313a10b5b651eee773414b52791f691c"
+      },
+      "b6": {
+        "first_line": 659,
+        "last_line": 836,
+        "bytes": 7474,
+        "sha256": "8d0c7acf565a5909c0fe05160fc4d51e313a10b5b651eee773414b52791f691c"
+      }
+    },
+    {
+      "name": "uploadResponse",
+      "identical_bytes": true,
+      "portable": {
+        "first_line": 837,
+        "last_line": 912,
+        "bytes": 2294,
+        "sha256": "f682a8086c05c36968789a7d2c011be65539c8b519af962de8f96838a9a03378"
+      },
+      "b6": {
+        "first_line": 837,
+        "last_line": 912,
+        "bytes": 2294,
+        "sha256": "f682a8086c05c36968789a7d2c011be65539c8b519af962de8f96838a9a03378"
+      }
+    },
+    {
+      "name": "fetchAs",
+      "identical_bytes": true,
+      "portable": {
+        "first_line": 4119,
+        "last_line": 4236,
+        "bytes": 5491,
+        "sha256": "91b172809c71fed1fb31cd983a3d7ae0715398a472657ec49b9fec35b4720584"
+      },
+      "b6": {
+        "first_line": 4130,
+        "last_line": 4247,
+        "bytes": 5491,
+        "sha256": "91b172809c71fed1fb31cd983a3d7ae0715398a472657ec49b9fec35b4720584"
+      }
+    }
+  ],
+  "only_changed_functions": [
+    "info(id, key, strict, limit, quiet, signal, refresh)",
+    "providers({proxies, off, only, with: also, ask, refresh}, signal)"
+  ],
+  "change_semantics": [
+    "forward explicit refresh to plugin model hook",
+    "selectively quiet providers by only/with/ask and expose quiet=true",
+    "forward refreshed-provider membership through main/secondary account info calls"
+  ],
+  "finding": "No streaming/Buffer/await implementation difference between these exact host images. Swapping host versions alone has no code evidence for removing the initial Bun memory spike."
+}

@@ -1,0 +1,298 @@
+{
+  "derived_from_unchanged_samples": true,
+  "first_load_sample_is_not_exact_load_start": true,
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "load_sample_span_ms": 7765.3755,
+      "maximum_sample_gap_ms": 250.51637500000015,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 132.64241700000002,
+          "bun_footprint_bytes": 66783040
+        },
+        {
+          "ms_since_first_load_sample": 361.3941669999999,
+          "bun_footprint_bytes": 86951808
+        },
+        {
+          "ms_since_first_load_sample": 607.571625,
+          "bun_footprint_bytes": 80021376
+        },
+        {
+          "ms_since_first_load_sample": 839.2240420000003,
+          "bun_footprint_bytes": 79923072
+        },
+        {
+          "ms_since_first_load_sample": 1086.8130840000003,
+          "bun_footprint_bytes": 80496512
+        },
+        {
+          "ms_since_first_load_sample": 1333.0829170000002,
+          "bun_footprint_bytes": 68142976
+        },
+        {
+          "ms_since_first_load_sample": 1503.260542,
+          "bun_footprint_bytes": 65095552
+        },
+        {
+          "ms_since_first_load_sample": 1679.479792,
+          "bun_footprint_bytes": 62080896
+        },
+        {
+          "ms_since_first_load_sample": 1896.0299170000003,
+          "bun_footprint_bytes": 61147008
+        },
+        {
+          "ms_since_first_load_sample": 2112.010875,
+          "bun_footprint_bytes": 59459456
+        },
+        {
+          "ms_since_first_load_sample": 2237.3783750000002,
+          "bun_footprint_bytes": 55396224
+        },
+        {
+          "ms_since_first_load_sample": 2373.6738750000004,
+          "bun_footprint_bytes": 51201920
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "load_sample_span_ms": 7376.373792,
+      "maximum_sample_gap_ms": 260.2736249999998,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 388.71933400000034,
+          "bun_footprint_bytes": 83822400
+        },
+        {
+          "ms_since_first_load_sample": 545.7987090000001,
+          "bun_footprint_bytes": 61654848
+        },
+        {
+          "ms_since_first_load_sample": 760.9752090000002,
+          "bun_footprint_bytes": 60868416
+        },
+        {
+          "ms_since_first_load_sample": 1010.0625,
+          "bun_footprint_bytes": 55985984
+        },
+        {
+          "ms_since_first_load_sample": 1143.876917,
+          "bun_footprint_bytes": 56002368
+        },
+        {
+          "ms_since_first_load_sample": 1377.75225,
+          "bun_footprint_bytes": 56657728
+        },
+        {
+          "ms_since_first_load_sample": 1620.3911670000002,
+          "bun_footprint_bytes": 55363392
+        },
+        {
+          "ms_since_first_load_sample": 1811.8618340000003,
+          "bun_footprint_bytes": 52201280
+        },
+        {
+          "ms_since_first_load_sample": 1970.767209,
+          "bun_footprint_bytes": 50513728
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "indexed",
+      "load_sample_span_ms": 8306.161333,
+      "maximum_sample_gap_ms": 603.269875,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 218.6566660000003,
+          "bun_footprint_bytes": 83019712
+        },
+        {
+          "ms_since_first_load_sample": 442.6707080000001,
+          "bun_footprint_bytes": 57132992
+        },
+        {
+          "ms_since_first_load_sample": 695.7271249999999,
+          "bun_footprint_bytes": 54462400
+        },
+        {
+          "ms_since_first_load_sample": 924.8955410000003,
+          "bun_footprint_bytes": 52070336
+        },
+        {
+          "ms_since_first_load_sample": 1092.2510000000002,
+          "bun_footprint_bytes": 51300288
+        },
+        {
+          "ms_since_first_load_sample": 1345.6889580000002,
+          "bun_footprint_bytes": 50513856
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "mode": "raw",
+      "load_sample_span_ms": 7466.987875000001,
+      "maximum_sample_gap_ms": 257.2987499999999,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 141.94287499999973,
+          "bun_footprint_bytes": 51939072
+        },
+        {
+          "ms_since_first_load_sample": 387.47320899999977,
+          "bun_footprint_bytes": 84313920
+        },
+        {
+          "ms_since_first_load_sample": 616.5222089999997,
+          "bun_footprint_bytes": 75941696
+        },
+        {
+          "ms_since_first_load_sample": 726.5285839999997,
+          "bun_footprint_bytes": 75761472
+        },
+        {
+          "ms_since_first_load_sample": 836.5415839999996,
+          "bun_footprint_bytes": 76875584
+        },
+        {
+          "ms_since_first_load_sample": 1066.3870419999998,
+          "bun_footprint_bytes": 75958080
+        },
+        {
+          "ms_since_first_load_sample": 1316.9851669999998,
+          "bun_footprint_bytes": 76416832
+        },
+        {
+          "ms_since_first_load_sample": 1559.9507089999997,
+          "bun_footprint_bytes": 75220800
+        },
+        {
+          "ms_since_first_load_sample": 1783.775834,
+          "bun_footprint_bytes": 59426624
+        },
+        {
+          "ms_since_first_load_sample": 2002.3563749999998,
+          "bun_footprint_bytes": 59246400
+        },
+        {
+          "ms_since_first_load_sample": 2115.1519590000003,
+          "bun_footprint_bytes": 56559424
+        },
+        {
+          "ms_since_first_load_sample": 2225.810417,
+          "bun_footprint_bytes": 53692224
+        },
+        {
+          "ms_since_first_load_sample": 2403.6015,
+          "bun_footprint_bytes": 51136320
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "raw",
+      "load_sample_span_ms": 7181.270041999999,
+      "maximum_sample_gap_ms": 260.1258749999988,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 203.3208749999999,
+          "bun_footprint_bytes": 80217920
+        },
+        {
+          "ms_since_first_load_sample": 393.2677920000001,
+          "bun_footprint_bytes": 79775552
+        },
+        {
+          "ms_since_first_load_sample": 614.8275840000001,
+          "bun_footprint_bytes": 69207872
+        },
+        {
+          "ms_since_first_load_sample": 822.037667,
+          "bun_footprint_bytes": 68486976
+        },
+        {
+          "ms_since_first_load_sample": 1075.0645839999997,
+          "bun_footprint_bytes": 67618624
+        },
+        {
+          "ms_since_first_load_sample": 1178.5500419999998,
+          "bun_footprint_bytes": 67569472
+        },
+        {
+          "ms_since_first_load_sample": 1372.2845419999999,
+          "bun_footprint_bytes": 67143488
+        },
+        {
+          "ms_since_first_load_sample": 1611.0343750000002,
+          "bun_footprint_bytes": 60852032
+        },
+        {
+          "ms_since_first_load_sample": 1843.3556669999998,
+          "bun_footprint_bytes": 58328896
+        },
+        {
+          "ms_since_first_load_sample": 2063.176792,
+          "bun_footprint_bytes": 54331200
+        },
+        {
+          "ms_since_first_load_sample": 2282.388084,
+          "bun_footprint_bytes": 51332928
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "mode": "indexed",
+      "load_sample_span_ms": 7123.813958000001,
+      "maximum_sample_gap_ms": 257.03591699999924,
+      "bun_samples_above_50mb": [
+        {
+          "ms_since_first_load_sample": 472.8869999999997,
+          "bun_footprint_bytes": 52987712
+        },
+        {
+          "ms_since_first_load_sample": 677.585,
+          "bun_footprint_bytes": 51054400
+        },
+        {
+          "ms_since_first_load_sample": 913.9897080000001,
+          "bun_footprint_bytes": 54888256
+        },
+        {
+          "ms_since_first_load_sample": 1043.472292,
+          "bun_footprint_bytes": 54576960
+        },
+        {
+          "ms_since_first_load_sample": 1265.425083,
+          "bun_footprint_bytes": 53151552
+        },
+        {
+          "ms_since_first_load_sample": 1503.279083,
+          "bun_footprint_bytes": 52807488
+        },
+        {
+          "ms_since_first_load_sample": 1726.9631249999998,
+          "bun_footprint_bytes": 53593920
+        },
+        {
+          "ms_since_first_load_sample": 1848.9208329999997,
+          "bun_footprint_bytes": 55166784
+        },
+        {
+          "ms_since_first_load_sample": 2096.3446670000003,
+          "bun_footprint_bytes": 52430656
+        },
+        {
+          "ms_since_first_load_sample": 2318.9701669999995,
+          "bun_footprint_bytes": 50907008
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "verified": true,
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47072185189",
+  "head": "6edf1889b1ebb406d0e306c1003fb4637ece7e0a",
+  "artifact_id": 15702837720,
+  "artifact_bytes": 867368,
+  "artifact_sha256": "550f73f3b3497fbe7029f017291a4b1f6ce06bdfa6eaf337b55f0cefa25f237a",
+  "scope": "native Aqua Providers window plus every Rust/Bun/UI descendant",
+  "metric": "sum of proc_pid_rusage physical footprint charges; resident bytes separately",
+  "trials": [
+    {
+      "trial": 1,
+      "mode": "raw",
+      "load_samples": 39,
+      "idle_samples": 10,
+      "peak_physical_footprint_bytes": 127751744,
+      "peak_resident_bytes": 299745280,
+      "at_total_peak_by_role": {
+        "rust": 4522944,
+        "bun": 86951808,
+        "tk_python": 36276992
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1606528.0,
+          "bun": 29247232.0,
+          "tk_python": 36227840.0
+        },
+        "load": {
+          "rust": 4637632,
+          "bun": 33539968,
+          "tk_python": 36276992
+        }
+      },
+      "sampled_load_cpu_seconds": 0.7991263740000001,
+      "window_ready_ms": 2504.398583000011,
+      "actual_bun_pid": 12444,
+      "maximum_sample_gap_ms": 250.51637500000015
+    },
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "load_samples": 39,
+      "idle_samples": 11,
+      "peak_physical_footprint_bytes": 124638720,
+      "peak_resident_bytes": 292208640,
+      "at_total_peak_by_role": {
+        "rust": 4703168,
+        "bun": 83822400,
+        "tk_python": 36113152
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1622912,
+          "bun": 16057920,
+          "tk_python": 36113152
+        },
+        "load": {
+          "rust": 4490176,
+          "bun": 20252480,
+          "tk_python": 36113152
+        }
+      },
+      "sampled_load_cpu_seconds": 0.9722601679999999,
+      "window_ready_ms": 1726.8986249999898,
+      "actual_bun_pid": 13204,
+      "maximum_sample_gap_ms": 260.2736249999998
+    },
+    {
+      "trial": 2,
+      "mode": "indexed",
+      "load_samples": 44,
+      "idle_samples": 13,
+      "peak_physical_footprint_bytes": 124147264,
+      "peak_resident_bytes": 280707072,
+      "at_total_peak_by_role": {
+        "rust": 4653952,
+        "bun": 83019712,
+        "tk_python": 36473600
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1590144,
+          "bun": 16172736,
+          "tk_python": 36473600
+        },
+        "load": {
+          "rust": 4547456.0,
+          "bun": 20711360.0,
+          "tk_python": 36473600.0
+        }
+      },
+      "sampled_load_cpu_seconds": 0.828247042,
+      "window_ready_ms": 1616.4441249999868,
+      "actual_bun_pid": 14033,
+      "maximum_sample_gap_ms": 603.269875
+    },
+    {
+      "trial": 2,
+      "mode": "raw",
+      "load_samples": 39,
+      "idle_samples": 12,
+      "peak_physical_footprint_bytes": 125654336,
+      "peak_resident_bytes": 320389120,
+      "at_total_peak_by_role": {
+        "rust": 4703168,
+        "bun": 84313920,
+        "tk_python": 36637248
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1590144.0,
+          "bun": 29034176.0,
+          "tk_python": 36629056.0
+        },
+        "load": {
+          "rust": 4604864,
+          "bun": 32704320,
+          "tk_python": 36637248
+        }
+      },
+      "sampled_load_cpu_seconds": 0.761872417,
+      "window_ready_ms": 1547.4184590000277,
+      "actual_bun_pid": 14754,
+      "maximum_sample_gap_ms": 257.2987499999999
+    },
+    {
+      "trial": 3,
+      "mode": "raw",
+      "load_samples": 37,
+      "idle_samples": 11,
+      "peak_physical_footprint_bytes": 122017088,
+      "peak_resident_bytes": 312737792,
+      "at_total_peak_by_role": {
+        "rust": 4506560,
+        "bun": 80217920,
+        "tk_python": 37292608
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1606528,
+          "bun": 30574272,
+          "tk_python": 37341760
+        },
+        "load": {
+          "rust": 4539328,
+          "bun": 33195840,
+          "tk_python": 37292608
+        }
+      },
+      "sampled_load_cpu_seconds": 0.94215821,
+      "window_ready_ms": 1159.7691249999684,
+      "actual_bun_pid": 15518,
+      "maximum_sample_gap_ms": 260.1258749999988
+    },
+    {
+      "trial": 3,
+      "mode": "indexed",
+      "load_samples": 36,
+      "idle_samples": 10,
+      "peak_physical_footprint_bytes": 96064832,
+      "peak_resident_bytes": 271007744,
+      "at_total_peak_by_role": {
+        "rust": 4719552,
+        "bun": 55166784,
+        "tk_python": 36178496
+      },
+      "median_footprint_by_phase_and_role": {
+        "idle": {
+          "rust": 1573760.0,
+          "bun": 16664192.0,
+          "tk_python": 36145728.0
+        },
+        "load": {
+          "rust": 4694976.0,
+          "bun": 25913216.0,
+          "tk_python": 36178496.0
+        }
+      },
+      "sampled_load_cpu_seconds": 0.8690015849999999,
+      "window_ready_ms": 1836.1622499999157,
+      "actual_bun_pid": 16029,
+      "maximum_sample_gap_ms": 257.03591699999924
+    }
+  ],
+  "catalog_metrics": {
+    "raw": {
+      "median_peak_physical_footprint_bytes": 125654336,
+      "maximum_peak_physical_footprint_bytes": 127751744,
+      "median_at_or_below_reference": false,
+      "maximum_at_or_below_reference": false,
+      "verified_streams": 90,
+      "p95_first_byte_ms": 539.091041000006,
+      "p95_total_ms": 7680.750291999971
+    },
+    "indexed": {
+      "median_peak_physical_footprint_bytes": 124147264,
+      "maximum_peak_physical_footprint_bytes": 124638720,
+      "median_at_or_below_reference": false,
+      "maximum_at_or_below_reference": false,
+      "verified_streams": 90,
+      "p95_first_byte_ms": 411.59808399999065,
+      "p95_total_ms": 7631.784707999997
+    }
+  },
+  "verified_load_streams": 180,
+  "cpu_calibration": {
+    "valid": true,
+    "counter_unit": "Mach absolute-time ticks",
+    "timebase_numer": 125,
+    "timebase_denom": 3,
+    "target_process_cpu_ns": 200000000,
+    "before": {
+      "process_before_ns": 275991000,
+      "process_after_ns": 276030000,
+      "getrusage_cpu_seconds": 0.27599599999999996,
+      "user_mach_ticks": 4595338,
+      "system_mach_ticks": 2029024
+    },
+    "after": {
+      "process_before_ns": 476039000,
+      "process_after_ns": 476094000,
+      "getrusage_cpu_seconds": 0.47604199999999997,
+      "user_mach_ticks": 7262861,
+      "system_mach_ticks": 4162790
+    },
+    "delta_mach_ticks": 4801289,
+    "converted_cpu_ns": 200053708,
+    "process_cpu_lower_ns": 200009000,
+    "process_cpu_upper_ns": 200103000,
+    "getrusage_cpu_ns": 200046000.0,
+    "tolerance_ns": 6003090.0
+  },
+  "indexed_goal_met": false,
+  "median_peak_reduction_bytes": 1507072,
+  "median_peak_reduction_percent": 1.1993792239688439,
+  "checks": [
+    "ZIP size SHA CRC and versions exact head",
+    "fixed actual Mac Bun and same measured Rust binary in four prior contracts",
+    "same adapted host/launcher/config/manifest bytes on both sides, full source hashes",
+    "actual Mac Bun lifecycle passed",
+    "three stages of Aqua and CoreGraphics visibility for every trial",
+    "all 180 scored 4MiB streams and 18 auxiliary complete streams SHA/finish/DONE",
+    "every trial 15/15 initial credentials and real post-switch credential, persisted primary plus previous backup assertions",
+    "33 normal uploads per trial",
+    "all raw memory sums and group metrics independently recomputed, three stable actual owned roles per trial",
+    "all sampled actual Bun PID matches original acceptance log, raw zero and indexed exactly one",
+    "CPU Mach conversion recomputed from raw ticks and native 200ms cross-calibration",
+    "per-phase sampled CPU deltas recomputed"
+  ],
+  "limitations": [
+    "Runtime Providers harness with Python/Tk; not full upstream front end",
+    "Footprint is distinct from Linux PSS; shared WindowServer excluded",
+    "Sampling not continuous max",
+    "Catalog preparation outside app sampling; distinct from Go cold-preparation format",
+    "Only one of three indexed trials below 100MB; no reliable 100MB result"
+  ]
+}
