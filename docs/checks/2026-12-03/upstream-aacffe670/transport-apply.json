@@ -1,0 +1,105 @@
+{
+  "lite_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream_commit": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "worktree": "/workspace/scratch/lite-transport-export-recheck.dID1fF/replay/candidate-worktree",
+  "checkout_scope": "Full candidate index, only host.go and host.js materialized. No build or behavior suite executed.",
+  "patch_inputs": [
+    {
+      "path": "build/lite/experiments/plugin-body-transport/transport.patch",
+      "source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41"
+    },
+    {
+      "path": "build/lite/experiments/plugin-socket-transport/carrier.patch",
+      "source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "sha256": "f2893efc35812282eba1c757fbb20c6cfee34098ff55ae523a526722220e488c"
+    },
+    {
+      "path": "build/lite/experiments/plugin-socket-transport/half-close.patch",
+      "source_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+      "sha256": "4b51f45e997e9e671068eda64dbb63e6894aeeeea2ca00b6c2aa98ec4f3970fa"
+    }
+  ],
+  "stages": [
+    {
+      "patch": "build/lite/experiments/plugin-body-transport/transport.patch",
+      "patch_sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41",
+      "context_check_exit_code": 0,
+      "stderr": "",
+      "applied": true,
+      "output_sha256": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "ccdd10bb3e1d56b8dc1a0b2994440a4657496dbc073890adf919fe1b6a4c530b",
+        "internal/plugin/native_upload_probe.go": "1fe9577ebe7cf53297bbf5592294c54d12c908aaf3e726b4fbf2ce1939e02030"
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/carrier.patch",
+      "patch_sha256": "f2893efc35812282eba1c757fbb20c6cfee34098ff55ae523a526722220e488c",
+      "context_check_exit_code": 0,
+      "stderr": "",
+      "applied": true,
+      "output_sha256": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "2618e4c9a5dbcbf792266ccf9126c90f85cbaeb3e01afd9fd610fdc93f2fd3d3",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    },
+    {
+      "patch": "build/lite/experiments/plugin-socket-transport/half-close.patch",
+      "patch_sha256": "4b51f45e997e9e671068eda64dbb63e6894aeeeea2ca00b6c2aa98ec4f3970fa",
+      "context_check_exit_code": 0,
+      "stderr": "",
+      "applied": true,
+      "output_sha256": {
+        "internal/plugin/host.go": "da6c70626e08b0cff10a49f841b2456de4f74153b844b170a65aac40712320f6",
+        "internal/plugin/host.js": "817579db2b450b4ec34133df8ea1126c3567a21cf7e3133d49f6bbac5ad5390f",
+        "internal/plugin/native_upload_probe.go": "606f6fca326c562fefa23434ff8130e2e051592f0997a8f34af337205a62884d"
+      }
+    }
+  ],
+  "index_tree_before_patches": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "original_strict_guard": {
+    "internal/plugin/host.go": {
+      "expected": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+      "actual": "0dacfaed216a683900582e29d4c6d16cc04b581443b3d7cbe90ef11046f470e5"
+    },
+    "internal/plugin/host.js": {
+      "expected": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+      "actual": "5c77d8027b10f289931252f30e495766d7d0a5b2f904f05da79e0db0a5470bf2"
+    }
+  },
+  "original_strict_guard_matches": false,
+  "all_context_checks_passed": true,
+  "interpretation": "Patch-context applicability only. Original source digest guards do not match this upstream candidate; do not update them or claim transport compatibility from this result.",
+  "worktree_removed": true,
+  "export": {
+    "command": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--binary",
+      "--src-prefix=a/",
+      "--dst-prefix=b/",
+      "--",
+      "internal/plugin/host.go",
+      "internal/plugin/host.js"
+    ],
+    "paths": [
+      "internal/plugin/host.go",
+      "internal/plugin/host.js"
+    ],
+    "size_in_bytes": 17263,
+    "sha256": "c43cd020e779e72a906f2f7c1980e89ad92d16c9dfdeb5c5c9cf37bd1b73e2d0",
+    "new_helper_excluded_from_diff": "internal/plugin/native_upload_probe.go"
+  },
+  "revalidation": {
+    "previous_report_sha256": "1ca430c924732467f67407243e2a711d2cc3d7d87e191ad63f969f97d860484a",
+    "candidate_base_hashes_unchanged": true,
+    "all_three_stage_statuses_and_hashes_unchanged": true,
+    "index_tree_after_patches": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+    "missing_unmaterialized_paths_excluded_from_export": true
+  }
+}

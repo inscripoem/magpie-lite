@@ -1,0 +1,460 @@
+diff --git a/internal/plugin/host.go b/internal/plugin/host.go
+index aa7e1d8f4..0e22cf3aa 100644
+--- a/internal/plugin/host.go
++++ b/internal/plugin/host.go
+@@ -151,7 +151,8 @@ type call struct {
+ 	owed   int
+ 	// headed is whether the reply's head has been queued: a second one is a
+ 	// broken child, not another free line.
+-	headed bool
++	headed          bool
++	probeUploadSeen bool
+ 
+ 	// h and id are how the call is given up: the child is told to stop its
+ 	// fetch only while the call is still the host's.
+@@ -255,7 +256,15 @@ func (c *call) push(m message) bool {
+ 			return c.rejectFrameLocked()
+ 		}
+ 		c.headed = true
++	case "native-upload":
++		if !probeUploadEnabled() || !c.headed || c.probeUploadSeen || m.Data != "" {
++			return c.rejectFrameLocked()
++		}
++		c.probeUploadSeen = true
+ 	case "chunk":
++		if c.probeUploadSeen {
++			return c.rejectFrameLocked()
++		}
+ 		// a chunk carries the reply's bytes: it must be base64 of one to
+ 		// maxFrame bytes. An empty, malformed or oversized frame is refused
+ 		// before it is queued, so a flood of empty chunks cannot grow the
+@@ -2076,7 +2085,8 @@ type FetchRequest struct {
+ 	// Proxy is the provider's or the account's own proxy (netproxy.With):
+ 	// "direct", or its URL; "" follows magpie's. Fetch takes it from ctx
+ 	// when it isn't set.
+-	Proxy string `json:"proxy,omitempty"`
++	Proxy  string             `json:"proxy,omitempty"`
++	Upload *probeUploadPermit `json:"nativeUpload,omitempty"`
+ }
+ 
+ // proxyOf is the proxy ctx names for the host: "" when it names none,
+@@ -2276,6 +2286,20 @@ func Fetch(ctx context.Context, r FetchRequest) (*http.Response, error) {
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	upload, err := newProbeUpload(ctx, r.URL)
++	if err != nil {
++		c.settle(err)
++		return nil, err
++	}
++	var keepUpload bool
++	if upload != nil {
++		r.Upload = &upload.permit
++		defer func() {
++			if !keepUpload {
++				upload.finish(errBodyClosed)
++			}
++		}()
++	}
+ 	line, err := fetchLine(id, r)
+ 	if err != nil {
+ 		c.settle(err)
+@@ -2293,7 +2317,8 @@ func Fetch(ctx context.Context, r FetchRequest) (*http.Response, error) {
+ 		c.settle(err)
+ 		return nil, err
+ 	}
+-	b := &body{h: h, id: id, c: c, ctx: ctx, answer: answer, closed: make(chan struct{})}
++	keepUpload = true
++	b := &body{h: h, id: id, c: c, ctx: ctx, answer: answer, closed: make(chan struct{}), upload: upload}
+ 	res := &http.Response{
+ 		StatusCode: head.Status,
+ 		Status:     fmt.Sprintf("%d %s", head.Status, http.StatusText(head.Status)),
+@@ -2398,15 +2423,18 @@ func (c *call) headRead(ctx context.Context) (head message, answer *message, err
+ // nor closes is not waited on, and the stall watchdog gives it up when its
+ // backlog passes the watermark.
+ type body struct {
+-	h      *host
+-	id     int64
+-	c      *call
+-	ctx    context.Context
+-	buf    []byte        // the chunk in hand, not yet read
+-	frame  int           // the frame in hand's overhead, credited when it is done
+-	answer *message      // the call's answer, once it came
+-	closed chan struct{} // closed when the body is closed or given up on
+-	once   sync.Once
++	h          *host
++	id         int64
++	c          *call
++	ctx        context.Context
++	buf        []byte        // the chunk in hand, not yet read
++	frame      int           // the frame in hand's overhead, credited when it is done
++	answer     *message      // the call's answer, once it came
++	closed     chan struct{} // closed when the body is closed or given up on
++	once       sync.Once
++	upload     *probeUpload
++	uploadBody io.ReadCloser
++	uploadErr  error
+ }
+ 
+ func (b *body) Read(p []byte) (int, error) {
+@@ -2432,6 +2460,22 @@ func (b *body) Read(p []byte) (int, error) {
+ 			b.giveUp()
+ 			return 0, err
+ 		}
++		if b.uploadBody != nil {
++			n, err := b.uploadBody.Read(p)
++			if err == nil {
++				return n, nil
++			}
++			if err == io.EOF {
++				err = nil
++			}
++			b.uploadBody = nil
++			b.uploadErr = err
++			b.upload.finish(err)
++			if n > 0 {
++				return n, nil
++			}
++			continue
++		}
+ 		if len(b.buf) > 0 {
+ 			n := copy(p, b.buf)
+ 			b.buf = b.buf[n:]
+@@ -2442,6 +2486,15 @@ func (b *body) Read(p []byte) (int, error) {
+ 			return n, nil
+ 		}
+ 		if m, ok := b.c.pop(); ok {
++			if m.Event == "native-upload" {
++				reader, err := b.upload.reader(b.ctx)
++				if err != nil {
++					b.giveUp()
++					return 0, err
++				}
++				b.uploadBody = reader
++				continue
++			}
+ 			if b.frame > 0 {
+ 				// the frame that was in hand is done: its overhead comes back
+ 				// with the bytes already credited for it
+@@ -2461,6 +2514,9 @@ func (b *body) Read(p []byte) (int, error) {
+ 			if b.answer.Error != nil {
+ 				return 0, errors.New(b.answer.Error.Message)
+ 			}
++			if b.uploadErr != nil {
++				return 0, b.uploadErr
++			}
+ 			return 0, io.EOF
+ 		}
+ 		if m := b.c.result(); m != nil {
+@@ -2512,6 +2568,7 @@ func (b *body) giveUp() {
+ 		if err := context.Cause(b.ctx); err != nil {
+ 			why = err
+ 		}
++		b.upload.finish(why)
+ 		b.c.settle(why)
+ 	})
+ }
+diff --git a/internal/plugin/host.js b/internal/plugin/host.js
+index 50816d417..7cce82952 100644
+--- a/internal/plugin/host.js
++++ b/internal/plugin/host.js
+@@ -656,11 +656,265 @@ function said(res, url) {
+   return res
+ }
+ 
++// The existing fetch still creates the actual upstream Response. Keep its
++// first body identity so clone, tee, custom streams and consumed bodies can
++// go through the existing host protocol.
++const uploadScope = new AsyncLocalStorage()
++const uploadBodies = new WeakMap()
++const nativeBody = Object.getOwnPropertyDescriptor(Response.prototype, "body").get
++const nativeBodyUsed = Object.getOwnPropertyDescriptor(Response.prototype, "bodyUsed").get
++const nativeStreamIterator = ReadableStream.prototype[Symbol.asyncIterator]
++const nativeStreamReader = ReadableStream.prototype.getReader
++
++function uploadFetch(input, init) {
++  const permit = uploadScope.getStore()
++  const response = bunFetch(input, init)
++  if (!permit || hostOf(input)?.host !== "127.0.0.1") return response
++  const url = new URL(String(input instanceof Request ? input.url : input))
++  if (url.origin !== permit.Origin) return response
++  return response.then((res) => {
++    uploadBodies.set(res, nativeBody.call(res))
++    return res
++  })
++}
++
++function uploadBodyOf(res) {
++  const original = uploadBodies.get(res)
++  if (!original || Object.hasOwn(res, "body") || Object.hasOwn(res, "bodyUsed")) return null
++  if (Object.getOwnPropertyDescriptor(Response.prototype, "body")?.get !== nativeBody ||
++      Object.getOwnPropertyDescriptor(Response.prototype, "bodyUsed")?.get !== nativeBodyUsed ||
++      ReadableStream.prototype[Symbol.asyncIterator] !== nativeStreamIterator ||
++      ReadableStream.prototype.getReader !== nativeStreamReader) return null
++  if (original !== nativeBody.call(res) || nativeBodyUsed.call(res) || original.locked ||
++      original[Symbol.asyncIterator] !== nativeStreamIterator || original.getReader !== nativeStreamReader) return null
++  return original
++}
++
++// Synthetic experiment only. The same Go permit and native-upload event
++// select this carrier after the host authenticated the original Response.
++async function uploadSocketResponse(id, record, permit, body) {
++  checkFetch(record)
++  const endpoint = new URL(permit.URL)
++  if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" ||
++      !endpoint.port || endpoint.pathname !== "/upload" || endpoint.username ||
++      endpoint.password || endpoint.search || endpoint.hash || !/^[A-Z2-7]+$/.test(permit.Token)) {
++    throw new Error("socket upload requires its granted numeric loopback endpoint")
++  }
++  const signal = record.controller.signal
++  let socket, wakeWriter
++  let failed = false, sourceEnded = false, confirmed = false
++  let readingSource = false, sourceFailed = false
++  let uploadError, reply = ""
++  const ack = Promise.withResolvers()
++  // Failure may arrive while the source or a partial socket write is pending.
++  ack.promise.catch(() => {})
++
++  const fail = (error) => {
++    if (failed || confirmed) return
++    failed = true
++    uploadError = error
++    ack.reject(error)
++    const wake = wakeWriter
++    wakeWriter = null
++    wake?.()
++    if (!signal.aborted) record.controller.abort(error)
++    socket?.terminate()
++  }
++  const onAbort = () => fail(signal.reason)
++  const disconnected = () => fail(new Error("socket upload closed before its acknowledgement"))
++  signal.addEventListener("abort", onAbort, { once: true })
++
++  const check = () => {
++    if (failed) throw uploadError
++    checkFetch(record)
++  }
++  const writeAll = async (data) => {
++    for (let offset = 0; offset < data.byteLength;) {
++      check()
++      const sent = socket.write(data.subarray(offset))
++      if (sent < 0) throw new Error("socket upload write failed")
++      offset += sent
++      if (offset < data.byteLength) await new Promise((resolve) => { wakeWriter = resolve })
++    }
++  }
++  const connect = () => Bun.connect({
++    hostname: endpoint.hostname,
++    port: Number(endpoint.port),
++    socket: {
++      open(connected) {
++        socket = connected
++        if (failed) connected.terminate()
++      },
++      data(_socket, data) {
++        if (failed || confirmed) return
++        if (reply.length + data.byteLength > 8192) {
++          fail(new Error("socket upload acknowledgement exceeded its header limit"))
++          return
++        }
++        reply += data.toString("latin1")
++        const end = reply.indexOf("\r\n\r\n")
++        if (end < 0) return
++        const status = /^HTTP\/1\.1 (\d{3})[^\r\n]*\r\n/.exec(reply)?.[1]
++        // On a source error, the demux sends 502 after reading the queued
++        // complete chunks and observing end-of-socket without the final zero.
++        // Its small error body need not be read back into the host.
++        const rejectedSource = sourceFailed && status === "502"
++        const uploaded = sourceEnded && status === "204" && end + 4 === reply.length
++        if (!rejectedSource && !uploaded) {
++          fail(new Error(`socket upload failed with acknowledgement ${status ?? "invalid"}`))
++          return
++        }
++        confirmed = true
++        ack.resolve()
++      },
++      drain() {
++        const wake = wakeWriter
++        wakeWriter = null
++        wake?.()
++      },
++      error(_socket, error) { fail(error) },
++      timeout() { fail(new Error("socket upload timed out waiting for the receiver")) },
++      close: disconnected,
++      end: disconnected,
++    },
++  })
++
++  try {
++    await Promise.all([sendForFetch(record, { id, event: "native-upload" }), connect()])
++    const head = `POST /upload HTTP/1.1\r\nHost: ${endpoint.host}\r\nAuthorization: Bearer ${permit.Token}\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n`
++    await writeAll(Buffer.from(head))
++    // This is the same async iteration as the original JSON/base64 route.
++    // Fully send this yielded view before pulling a second one. No wrapper
++    // ReadableStream, Bun.fetch upload, concatenation, or userland body queue.
++    readingSource = true
++    for await (const chunk of body) {
++      try {
++        const bytes = Buffer.isBuffer(chunk) ? chunk : ArrayBuffer.isView(chunk)
++          ? Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength) : Buffer.from(chunk)
++        if (!bytes.length) continue
++        await writeAll(Buffer.from(bytes.length.toString(16) + "\r\n"))
++        await writeAll(bytes)
++        await writeAll(Buffer.from("\r\n"))
++      } catch (error) {
++        // Unblock the source before the async iterator's implicit return().
++        fail(error)
++        throw uploadError
++      }
++    }
++    readingSource = false
++    sourceEnded = true
++    await writeAll(Buffer.from("0\r\n\r\n"))
++    await ack.promise
++    check()
++  } catch (error) {
++    if (readingSource && !failed) {
++      // The source async iterator itself threw. Writes of earlier complete
++      // HTTP chunks are already accepted locally. A reset could discard
++      // those still in the kernel queue, so finish the TCP write half and
++      // let Go read the queued bytes before its own unexpected EOF.
++      sourceFailed = true
++      try {
++        socket.timeout(30 * 60) // Match the Go reader's native upload silence limit.
++        // Bun 1.4.2 uses the no-argument form for write shutdown.
++        // Passing true shuts down reads, including the status we need.
++        socket.shutdown()
++        await ack.promise
++      } catch (transportError) {
++        // Keep the source error even if the peer or fetch canceled while
++        // the receiver was draining. Cancellation still closes immediately.
++        fail(transportError)
++      }
++      throw error
++    }
++    fail(error)
++    throw failed ? uploadError : error
++  } finally {
++    signal.removeEventListener("abort", onAbort)
++    socket?.terminate()
++  }
++}
++
++async function uploadResponse(id, record, permit, body) {
++  if (process.env.MAGPIE_LITE_NATIVE_UPLOAD === "socket") {
++    return uploadSocketResponse(id, record, permit, body)
++  }
++  checkFetch(record)
++  const signal = record.controller.signal
++  const iterator = process.env.MAGPIE_LITE_NATIVE_UPLOAD === "iterator" ? body[Symbol.asyncIterator]() : null
++  const next = iterator?.next.bind(iterator)
++  let first = next?.().then((item) => ({ item }), (error) => ({ error, failed: true }))
++  let sourceEnded = false
++  let carrierEnded = false
++  let sourceError
++  let returnPromise
++  let failure
++  const finish = () => {
++    carrierEnded = true
++    if (!iterator || sourceEnded) return Promise.resolve()
++    returnPromise ??= Promise.resolve().then(() => iterator.return())
++    return returnPromise
++  }
++  const stream = iterator ? new ReadableStream({
++    async pull(controller) {
++      let item
++      try {
++        if (first) {
++          const result = await first
++          first = null
++          if (result.failed) throw result.error
++          item = result.item
++        } else {
++          item = await next()
++        }
++      } catch (e) {
++        sourceEnded = true
++        sourceError = e
++        if (!carrierEnded) controller.error(e)
++        return
++      }
++      if (item.done) {
++        sourceEnded = true
++        if (!carrierEnded) controller.close()
++      } else if (!carrierEnded) {
++        controller.enqueue(item.value)
++      }
++    },
++    cancel(reason) {
++      if (!sourceEnded && !signal.aborted) record.controller.abort(reason)
++      return finish()
++    },
++  }, { highWaterMark: 0 }) : body
++  try {
++    const [, result] = await Promise.all([
++      sendForFetch(record, { id, event: "native-upload" }),
++      bunFetch(permit.URL, {
++        method: "POST",
++        body: stream,
++        duplex: "half",
++        redirect: "error",
++        headers: { authorization: "Bearer " + permit.Token },
++        signal,
++      }),
++    ])
++    if (result.status !== 204) throw new Error(`native upload ended with ${result.status}`)
++  } catch (e) {
++    failure = sourceError ?? e
++    if (iterator && !sourceEnded && !signal.aborted) record.controller.abort(failure)
++    throw failure
++  } finally {
++    try {
++      await finish()
++    } catch (e) {
++      if (failure === undefined) throw e
++    }
++  }
++}
++
+ async function hop(input, init) {
+-  if (init && "proxy" in init) return bunFetch(input, init).catch((e) => throwTLS(e, input))
++  if (init && "proxy" in init) return uploadFetch(input, init).catch((e) => throwTLS(e, input))
+   const p = await proxyFor(input)
+-  if (!p) return bunFetch(input, init).catch((e) => throwTLS(e, input))
+-  return bunFetch(input, { ...init, proxy: p }).catch(async (e) => {
++  if (!p) return uploadFetch(input, init).catch((e) => throwTLS(e, input))
++  return uploadFetch(input, { ...init, proxy: p }).catch(async (e) => {
+     if (e?.name === "AbortError" || init?.signal?.aborted) throw e
+     const why = await proxyRefuses(p, input)
+     if (why) throw Object.assign(new Error(`proxyconnect tcp: ${why}`), { code: e?.code, cause: e })
+@@ -3946,12 +4200,15 @@ async function fetchAs(id, record, key, params) {
+     // the fetch is owned since its message was read: an abort that came while
+     // this setup was awaiting must not let the upstream start
+     checkFetch(record)
+-    const res = await f(url, {
++    const fetchInit = {
+       method: method ?? "POST",
+       headers: h,
+       body: bodyOf(body),
+       signal: ctl.signal,
+-    })
++    }
++    const res = params.nativeUpload
++      ? await uploadScope.run(params.nativeUpload, () => f(url, fetchInit))
++      : await f(url, fetchInit)
+     record.unconsumedBody = res.body
+     checkFetch(record)
+     transitionFetch(record, "streaming")
+@@ -3969,7 +4226,11 @@ async function fetchAs(id, record, key, params) {
+     }
+     await sendForFetch(record, { id, event: "head", status: res.status, headers: rh })
+     checkFetch(record)
+-    if (res.body) {
++    const upload = params.nativeUpload && uploadBodyOf(res)
++    if (upload) {
++      record.unconsumedBody = undefined
++      await uploadResponse(id, record, params.nativeUpload, upload)
++    } else if (res.body) {
+       record.unconsumedBody = undefined
+       // an abort gives up this fetch's own pending write, so its wait ends and
+       // the loop leaves rather than parking on a stream that never drains

@@ -1,0 +1,71 @@
+{
+  "lite_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream_commit": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "method": "Static exact-literal occurrence and region SHA-256 inspection. No browser or packer execution.",
+  "packer_source_sha256": {
+    "build/assetpack/lite.go": "2f3cf49b8b79d995e49e88cd319d7b0e218810e3926cad24a8d13f2c272622a0",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "build/assetpack/main.go": "b80b092eca3440f80327148841144d0a73eb9ce6c1af0ccf19230b42ecd029ed"
+  },
+  "anchors": [
+    {
+      "asset": "app.js",
+      "edit": 1,
+      "anchor_sha256": "7705411ee8b760cdddb77cb2cd070caa1f86da7bd4725aca9c2c6906e7aa1047",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "app.css",
+      "edit": 1,
+      "anchor_sha256": "43c934cde55c8cd7d594a529bebee1e87ec884c936e6fcd7d5d4e2905d7801a6",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "plugins/usage/page.js",
+      "edit": 1,
+      "anchor_sha256": "de83d4e651da980d53f1e65009b9da646e6b58d1da5cd70646a197b884358001",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "plugins/usage/page.js",
+      "edit": 2,
+      "anchor_sha256": "fd4bede9a2df33a93cbb45184b7453fd9a3a35cd74e8af18bfb63b0e5e4b6961",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "index.html",
+      "anchor_sha256": "e6db0107613be213eca70a7012c2fc1aeefed861f83a10a68c8a124c2c20ed9f",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "plugins/redact/client.js",
+      "anchor_sha256": "3d677e7ed705130149e8c96dfd2585688511c5ed56ecc3f1be177a3cb7175e7a",
+      "candidate_occurrences": 1
+    },
+    {
+      "asset": "plugins/redact/demo.js",
+      "anchor_sha256": "72c3625f1df79ffd5b4e68635611c39456448be98a8933d17cc5d1577412808e",
+      "candidate_occurrences": 1
+    }
+  ],
+  "all_anchors_once": true,
+  "session_illustration_source_sha256": {
+    "pin": "d97ccc9772acd20fecae9a959d3549ff972b6ea0074fc9555305a1903562f069",
+    "fae": "d97ccc9772acd20fecae9a959d3549ff972b6ea0074fc9555305a1903562f069",
+    "latest": "d97ccc9772acd20fecae9a959d3549ff972b6ea0074fc9555305a1903562f069",
+    "candidate": "d97ccc9772acd20fecae9a959d3549ff972b6ea0074fc9555305a1903562f069"
+  },
+  "session_css_source_sha256": {
+    "pin": "e4764413256d2777e44c7178529c07b9642a3d49ebfbea8b69f547ad2fd0e298",
+    "fae": "e4764413256d2777e44c7178529c07b9642a3d49ebfbea8b69f547ad2fd0e298",
+    "latest": "e4764413256d2777e44c7178529c07b9642a3d49ebfbea8b69f547ad2fd0e298",
+    "candidate": "e4764413256d2777e44c7178529c07b9642a3d49ebfbea8b69f547ad2fd0e298"
+  },
+  "new_gui_scripts_since_fae": [
+    "internal/gui/assets/hermesrows.js",
+    "internal/gui/assets/keyline.js",
+    "internal/gui/assets/ownline.js",
+    "internal/gui/assets/picknotes.js"
+  ]
+}

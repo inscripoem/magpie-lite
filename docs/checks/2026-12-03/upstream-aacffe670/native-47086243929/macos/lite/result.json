@@ -1,0 +1,53 @@
+{
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "arch": "arm64",
+  "command": [
+    "/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go",
+    "test",
+    "-json",
+    "-tags",
+    "production,grpcnotrace",
+    "-p",
+    "3",
+    "-parallel",
+    "1",
+    "-count",
+    "1",
+    "-timeout",
+    "12m",
+    "-run",
+    "^(TestPanelMadeAhead|TestPanelCloseHidesIt|TestClosingWindowMarksPageOutOfSight|TestPanelHiddenByWailsMarksPageOutOfSight|TestPluginPageLoadsItsFilesInTheWindow)$",
+    "./internal/gui"
+  ],
+  "commit": "9035a99175d6e3ab3c8003ea2a35159f827af9f9",
+  "go_version": "go1.26.8",
+  "status": "passed",
+  "package_status": "pass",
+  "go_exit_code": 0,
+  "tests": {
+    "TestPanelMadeAhead": {
+      "status": "pass",
+      "seconds": 5.98
+    },
+    "TestPanelCloseHidesIt": {
+      "status": "pass",
+      "seconds": 0.92
+    },
+    "TestPluginPageLoadsItsFilesInTheWindow": {
+      "status": "pass",
+      "seconds": 2.01
+    },
+    "TestClosingWindowMarksPageOutOfSight": {
+      "status": "pass",
+      "seconds": 2.26
+    },
+    "TestPanelHiddenByWailsMarksPageOutOfSight": {
+      "status": "pass",
+      "seconds": 2.45
+    }
+  },
+  "package_output": [
+    "PASS",
+    "ok  \tgithub.com/yetone/magpie/internal/gui\t14.224s"
+  ]
+}

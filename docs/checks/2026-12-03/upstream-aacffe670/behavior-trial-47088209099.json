@@ -1,0 +1,106 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run": {
+    "id": 47088209099,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47088209099",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "1ca6e3dfb12b969e4c06f5242d01462f9e9ac970",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-03T10:39:21Z",
+    "updated_at": "2026-12-03T10:42:41Z"
+  },
+  "job": {
+    "id": 144189869277,
+    "name": "behavior",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15709922148,
+    "name": "lite-upstream-behavior",
+    "size_in_bytes": 3732,
+    "digest": "sha256:f1dd96b5362e1d49a8a8bd9740ef47fb1d4ff1bc38d06caf00e3afd6a852ac1f",
+    "head_sha": "1ca6e3dfb12b969e4c06f5242d01462f9e9ac970",
+    "zip_size_sha256_crc_verified": true,
+    "archived_payload": "behavior-47088209099/artifact"
+  },
+  "interpretation": "Selected candidate behavior tests only; not the full plugin ecosystem, UI or transport compatibility.",
+  "sources": {
+    "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+    "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+    "commit": "c5a329efa155c036bc4a4f70ee011fd2d8e17798"
+  },
+  "orchestrator_head_distinct_from_candidate_lite_base": true,
+  "verified_source_sha256": {
+    "build/lite/upstream_behavior.py": "1aa758dc23109f358fce00c46a23dc5f3578a87a4cbca91a09b79e4b0883516e",
+    "candidate/build/lite/verify.py": "910b7cf56fac0a2ed269916fee1504a90d8eedbefd3f3a2cadb09e6b117f65bf"
+  },
+  "go_version": "go1.26.8 linux/amd64",
+  "bun_version": "1.4.2",
+  "go_tests": {
+    "required_top_level_run_and_pass": 11,
+    "required_packages_passed": 5,
+    "subtest_pass_events": 4,
+    "total_test_pass_events": 15,
+    "fail_events": 0,
+    "skip_events_including_children": 0,
+    "bun_enabled": true,
+    "top_level_tests": [
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "test": "TestAgentAccountsDoNotHoldGatewayKey"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "test": "TestAskedOnlyPluginSearchesOnlyWhenNamed"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "test": "TestAskedOnlyListedWhenAsked"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "test": "TestFailedAuthSetIsLogged"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "test": "TestReloadDropsRemovedPlugin"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "test": "TestReloadKeepsPluginModels"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "test": "TestReloadTakesAnotherMagpiesList"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "test": "TestAskedOnlyFetchedWhenAsked"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "test": "TestFetchNewLeavesAskedOnly"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/settings",
+        "test": "TestCardHideKept"
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/settingsapi",
+        "test": "TestCardHideKeptUnlessSent"
+      }
+    ]
+  },
+  "limitations": [
+    "These 11 selected tests do not cover all new upstream behavior.",
+    "CLI re-login/list cache, Codex/Claude client authentication, usage asked/told billing, candidate GUI, strict transport source lock, full flow/cancel and 30-concurrency resources remain separate verification work."
+  ],
+  "declared_candidate_runtime_versions": {
+    "go": "1.26.8",
+    "bun": "1.4.2"
+  }
+}

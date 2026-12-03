@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "required_top_level_tests": 11,
+  "required_packages": 5,
+  "tests": [
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestAgentAccountsDoNotHoldGatewayKey"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestAskedOnlyPluginSearchesOnlyWhenNamed"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestAskedOnlyListedWhenAsked"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestFailedAuthSetIsLogged"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestReloadDropsRemovedPlugin"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestReloadKeepsPluginModels"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestReloadTakesAnotherMagpiesList"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestAskedOnlyFetchedWhenAsked"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestFetchNewLeavesAskedOnly"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/settings",
+      "name": "TestCardHideKept"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/settingsapi",
+      "name": "TestCardHideKeptUnlessSent"
+    }
+  ],
+  "skipped_selected_tests": 0
+}

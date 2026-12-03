@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestBackupLeavesLibraryParts|TestAutoBackupLeavesLibraryParts|TestBackupRestoreLibraryPartsCLI|TestSyncLeavesMCPOut|TestSyncFirstWriterLeftMCPOut|TestSyncSkillsOffAndBackOn|TestAgentOnAnotherComputerThroughSync|TestSyncBringsSavedProxies|TestSyncPutsInProxiesOlderSyncsLeftOut|TestRestoreBringsSavedProxies|TestServersLinuxIntoWindows|TestServersWindowsIntoLinux|TestServerPathInOtherHome|TestSkillFolderBetweenSystems|TestSkillFolderInOtherHome|TestBundleWithout|TestBundleJoined)$",
+    "./internal/backup",
+    "./internal/cli",
+    "./internal/davsync",
+    "./internal/library"
+  ],
+  "exit_code": 0,
+  "bun": false,
+  "passed_tests": 25,
+  "skipped_tests": 0,
+  "passed_packages": 4,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

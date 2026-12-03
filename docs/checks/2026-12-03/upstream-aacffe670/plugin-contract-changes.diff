@@ -1,0 +1,968 @@
+diff --git a/internal/cli/plugins_cli.go b/internal/cli/plugins_cli.go
+index 9d3d3a65a..25d2bd0b3 100644
+--- a/internal/cli/plugins_cli.go
++++ b/internal/cli/plugins_cli.go
+@@ -30,7 +30,7 @@ const pluginUsage = `usage: magpie plugin [list] [--json]
+        magpie plugin autoupdate <name> [on|off|default] show or set whether magpie updates it by itself (default: the magpie community's do, anyone else's wait for you)
+        magpie plugin options <name> [<json> | off] show or set what a plugin is handed: the switches it declares for its provider (as its editor's Plugin options), else a middleware's ctx.options
+        magpie plugin use <name> <provider>         have this plugin serve a provider another plugin signs in to as well
+-       magpie plugin login <provider> [<method>]   sign in to a provider a plugin adds
++       magpie plugin login <provider> [<method>] [--account <user>] [--no-open] sign in to a provider a plugin adds; --account signs in to that account again, --no-open prints the link to open in the browser you sign in with (BROWSER names the browser it opens in)
+        magpie plugin logout <provider>             forget the sign-in
+        magpie plugin move|migrate <subscription>   run a built-in subscription's accounts on its community plugin
+        magpie plugin builtin [on|off <id>]         list magpie's built-in plugins (Sessions, Library, routing groups…), or turn one on or off
+@@ -135,6 +135,24 @@ func pluginCmd(args []string) error {
+ 		fmt.Println(green.Render("✓"), rest[0], "serves", rest[1])
+ 		return listPlugins(ctx, false)
+ 	case "login", "signin":
++		var o loginOpts
++		var pos []string
++		for i := 0; i < len(rest); i++ {
++			switch a := rest[i]; {
++			case a == "--no-open":
++				o.noOpen = true
++			case a == "--account" && i+1 < len(rest):
++				i++
++				o.account = rest[i]
++			case strings.HasPrefix(a, "--account="):
++				o.account = strings.TrimPrefix(a, "--account=")
++			case strings.HasPrefix(a, "--"):
++				return errors.New(pluginUsage)
++			default:
++				pos = append(pos, a)
++			}
++		}
++		rest = pos
+ 		if len(rest) < 1 || len(rest) > 2 {
+ 			return errors.New(pluginUsage)
+ 		}
+@@ -148,7 +166,7 @@ func pluginCmd(args []string) error {
+ 				return err
+ 			}
+ 		}
+-		return pluginLogin(ctx, rest[0], method)
++		return pluginLoginAs(ctx, rest[0], method, o)
+ 	case "logout", "signout":
+ 		if len(rest) != 1 {
+ 			return errors.New(pluginUsage)
+@@ -228,15 +246,26 @@ func listPlugins(ctx context.Context, asJSON bool) error {
+ 		fmt.Println("No plugins. Add one: magpie plugin add <npm package | git repo | path>")
+ 		return nil
+ 	}
++	// what a host last loaded and the plugins last listed, read as they
++	// are noted: asking a host of this command's own renewed every due
++	// sign-in beside the running app's, and marked one the vendor turned
++	// away lapsed, from a command that only prints (#8770). A plugin no
++	// host has loaded yet has its own loaded, which asks it for no sign-in.
+ 	var loaded []plugin.Loaded
+-	var ps []plugin.Provider
+-	var lerr, perr error
++	var lerr error
+ 	if slices.ContainsFunc(l.Plugins, func(e plugin.Entry) bool {
+ 		return !e.Off && !plugin.InMagpieOnly(plugin.Target(e.Spec))
+ 	}) {
+-		loaded, lerr = plugin.Plugins(ctx)
+-		ps, perr = plugin.Providers(ctx)
++		var noted bool
++		loaded, noted = plugin.LastLoaded()
++		if !noted || slices.ContainsFunc(l.Plugins, func(e plugin.Entry) bool {
++			return !e.Off && !plugin.InMagpieOnly(plugin.Target(e.Spec)) &&
++				!slices.ContainsFunc(loaded, func(x plugin.Loaded) bool { return x.Spec == e.Spec })
++		}) {
++			loaded, lerr = plugin.Plugins(ctx)
++		}
+ 	}
++	ps := plugin.Cached()
+ 	errs := map[string]string{}
+ 	for _, p := range loaded {
+ 		errs[p.Spec] = p.Error
+@@ -332,10 +361,7 @@ func listPlugins(ctx context.Context, asJSON bool) error {
+ 			fmt.Printf("  %s  %s\n", provider.PluginID(c.ID), amber.Render("served by "+c.By+", which signs in to it too · magpie plugin use "+e.Spec+" "+c.ID))
+ 		}
+ 	}
+-	if lerr != nil {
+-		return lerr
+-	}
+-	return perr
++	return lerr
+ }
+ 
+ // pluginOptions prints a plugin's options, or sets them from a JSON
+@@ -599,6 +625,42 @@ var pluginSignInCLI = struct {
+ // does: the method, its questions, then a browser (and a code pasted
+ // back) or a key.
+ func pluginLogin(ctx context.Context, name, method string) error {
++	return pluginLoginAs(ctx, name, method, loginOpts{})
++}
++
++// loginOpts are magpie plugin login's flags.
++type loginOpts struct {
++	// noOpen prints the sign-in's link and opens no browser: the user
++	// opens it in the browser, or the private window, signed in to the
++	// account they mean (#8763)
++	noOpen bool
++	// account is the account signed in to again, as the accounts list
++	// names it (or its key): the sign-in goes through its proxy, as the
++	// window's Sign in again does, and one that lands on another account
++	// says so rather than reading as done (#8763)
++	account string
++}
++
++// pluginAccount is the account of pp that name names: its user, as the
++// accounts list names it, or its key. An error lists them when none is.
++func pluginAccount(pp plugin.Provider, name string) (string, error) {
++	var users []string
++	for _, a := range pp.Accounts {
++		user := provider.PluginUser(plugin.Saved{Provider: pp.ID, Account: a.Key})
++		if strings.EqualFold(user, name) || a.Key == name {
++			return user, nil
++		}
++		if user != "" {
++			users = append(users, user)
++		}
++	}
++	if len(users) == 0 {
++		return "", fmt.Errorf("%s has no account %q: none is signed in", pp.Name, name)
++	}
++	return "", fmt.Errorf("%s has no account %q: its accounts are %s", pp.Name, name, strings.Join(users, ", "))
++}
++
++func pluginLoginAs(ctx context.Context, name, method string, o loginOpts) error {
+ 	pp, err := pluginProvider(ctx, name)
+ 	if err != nil {
+ 		return err
+@@ -606,6 +668,12 @@ func pluginLogin(ctx context.Context, name, method string) error {
+ 	if len(pp.Methods) == 0 {
+ 		return fmt.Errorf("%s's plugin has no way to sign in", pp.Name)
+ 	}
++	target := ""
++	if o.account != "" {
++		if target, err = pluginAccount(pp, o.account); err != nil {
++			return err
++		}
++	}
+ 	m := 0
+ 	switch {
+ 	case method != "":
+@@ -667,8 +735,13 @@ func pluginLogin(ctx context.Context, name, method string) error {
+ 			fmt.Println(msg)
+ 		}
+ 	}
+-	// signed in through the proxy its requests will go through (#1663)
+-	ctx = provider.Via(ctx, provider.PluginID(pp.ID))
++	// signed in through the proxy its requests will go through (#1663),
++	// the account's own when it is one signed in to again
++	if target != "" {
++		ctx = provider.ViaLogin(ctx, provider.PluginID(pp.ID), target)
++	} else {
++		ctx = provider.Via(ctx, provider.PluginID(pp.ID))
++	}
+ 	var saved plugin.Saved
+ 	if pp.Methods[m].Type == "api" {
+ 		key := ""
+@@ -690,7 +763,7 @@ func pluginLogin(ctx context.Context, name, method string) error {
+ 		if a.URL != "" {
+ 			// the user may keep sign-in pages to a browser of their own; a
+ 			// page the plugin's CLI opened itself is open either way
+-			linkOnly := settings.Shared().SignInLinkOnly && !a.Opened
++			linkOnly := (o.noOpen || settings.Shared().SignInLinkOnly) && !a.Opened
+ 			if linkOnly {
+ 				fmt.Println("Open this link in the browser you sign in with:")
+ 			} else {
+@@ -743,6 +816,14 @@ func pluginLogin(ctx context.Context, name, method string) error {
+ 	// as the window's sign-in does: its lapsed mark goes and, removed from
+ 	// magpie, it comes back
+ 	id := provider.PluginSignedIn(saved)
++	if got := provider.PluginUser(saved); target != "" && !strings.EqualFold(got, target) {
++		// the browser was signed in to another account, whose sign-in
++		// this renewed; the one asked for is as it was
++		if got == "" {
++			got = "another account"
++		}
++		return fmt.Errorf("the sign-in went to %s, not %s, so %s's sign-in is as it was. Sign in to %s in a private window: magpie plugin login %s --account %q --no-open, and open the link there", got, target, target, target, pp.ID, target)
++	}
+ 	fmt.Println(green.Render("✓"), "signed in to", pp.Name, muted.Render("· its models are "+id+"/<model>"))
+ 	sayStillOff(id)
+ 	return nil
+diff --git a/internal/plugin/authset_fail_test.go b/internal/plugin/authset_fail_test.go
+new file mode 100644
+index 000000000..4d525a171
+--- /dev/null
++++ b/internal/plugin/authset_fail_test.go
+@@ -0,0 +1,62 @@
++package plugin
++
++import (
++	"context"
++	"io"
++	"log"
++	"net/http"
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
++	"github.com/yetone/magpie/internal/testenv"
++)
++
++// A plugin's own client.auth.set that can't be saved (plugin-auth.json
++// held by another program on Windows) is said in magpie's log: the
++// rejection went to the plugin alone, and a plugin that let it go lost
++// the vendor's renewed token without a word (#8763).
++func TestFailedAuthSetIsLogged(t *testing.T) {
++	sandbox(t)
++	srv := testenv.FakeVendor(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		io.WriteString(w, "{}")
++	}))
++	defer srv.Close()
++	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
++	defer cancel()
++	abs, _ := filepath.Abs("testdata/fake/index.js")
++	if _, err := Add(ctx, abs); err != nil {
++		t.Fatal(err)
++	}
++	// ended: the plugin's fetch renews it and saves what it got
++	k, err := Import(ctx, "fakeco", map[string]any{"type": "oauth", "refresh": "r-held", "access": "stale", "expires": 0, "accountId": "held@fake"})
++	if err != nil {
++		t.Fatal(err)
++	}
++	logs := &syncBuf{}
++	old := log.Writer()
++	log.SetOutput(logs)
++	t.Cleanup(func() { log.SetOutput(old) })
++	// plugin-auth.json can't be replaced: the copy kept before each write
++	// (plugin-auth.json.bak) is a folder, so every write fails
++	bak := AuthPath() + ".bak"
++	if err := os.RemoveAll(bak); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.MkdirAll(filepath.Join(bak, "held"), 0o700); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { os.RemoveAll(bak) })
++	if res, err := Fetch(ctx, FetchRequest{Provider: "fakeco", Account: k, Model: "fake-1", URL: srv.URL + "/v1/chat/completions", Method: "POST", Body: []byte(`{}`)}); err == nil {
++		io.ReadAll(res.Body)
++		res.Body.Close()
++	}
++	const said = "auth.set: saving the sign-in: "
++	for end := time.Now().Add(10 * time.Second); logs.count(said) == 0 && time.Now().Before(end); {
++		time.Sleep(10 * time.Millisecond)
++	}
++	if logs.count(said) == 0 {
++		t.Fatalf("a failed auth.set wasn't logged:\n%s", logs.b.String())
++	}
++}
+diff --git a/internal/plugin/host.go b/internal/plugin/host.go
+index 2903c59b9..6885eff9e 100644
+--- a/internal/plugin/host.go
++++ b/internal/plugin/host.go
+@@ -1351,6 +1351,7 @@ func startOn(ctx context.Context, bun string) (*host, bool, error) {
+ 	}
+ 	res.Plugins = append(res.Plugins, held...)
+ 	h.loaded = res.Plugins
++	noteLoaded(res.Plugins)
+ 	noteHanded(opts)
+ 	noteTools(res.Plugins)
+ 	noteSearches(res.Plugins)
+diff --git a/internal/plugin/host.js b/internal/plugin/host.js
+index b9a0f288d..50816d417 100644
+--- a/internal/plugin/host.js
++++ b/internal/plugin/host.js
+@@ -1436,13 +1436,23 @@ function makeClient() {
+           const s = scope.getStore()
+           const had = s?.provider === id && s.had
+           let again = false
+-          const kept = await changeAuth((all) => {
+-            // signed out while the hook ran: it stays signed out
+-            if (had && !(key in all)) return false
+-            if (JSON.stringify(all[key]) === JSON.stringify(body)) return false
+-            again = key in all
+-            all[key] = body
+-          })
++          let kept
++          try {
++            kept = await changeAuth((all) => {
++              // signed out while the hook ran: it stays signed out
++              if (had && !(key in all)) return false
++              if (JSON.stringify(all[key]) === JSON.stringify(body)) return false
++              again = key in all
++              all[key] = body
++            })
++          } catch (e) {
++            // told to the plugin, which may keep it and save it again or
++            // let it go; magpie's log says it either way, so a renewed
++            // token that never reached plugin-auth.json (a file another
++            // program held on Windows) isn't lost without a word (#8763)
++            send({ event: "log", level: "error", message: `${auths().get(id)?.spec ?? id}: auth.set: saving the sign-in: ${e?.message ?? e}` })
++            throw e
++          }
+           if (kept !== false) {
+             forgetAccount(key)
+             // again: an account signed in already, saved again (a token
+@@ -1571,8 +1581,12 @@ async function loadPlugins(list) {
+     // set them in magpie, read when wanted, so a change reaches the
+     // plugin without a restart (#2038). cardActions says this magpie
+     // shows a card's actions and runs auth.action, for a plugin to
+-    // feature-detect before naming them
+-    magpie: { option: optionValue, options: optionValues, load: reportLoad, tag: reportTag, usage: reportUsage, account: keyFor, cardActions: true },
++    // feature-detect before naming them. askedOnlySearches says this
++    // magpie searches with a plugin that acts only when asked
++    // (provider.AskedOnly) for another model only when Settings names it,
++    // and tells no other magpie it searches, whatever the plugin says of
++    // its search: agy-cli says its searches only then (tmr11235 on X)
++    magpie: { option: optionValue, options: optionValues, load: reportLoad, tag: reportTag, usage: reportUsage, account: keyFor, cardActions: true, askedOnlySearches: true },
+   }
+   // pi's packages and extensions are loaded as pi loads them (pi.js)
+   let pi
+@@ -3573,26 +3587,33 @@ async function load({ provider, account, proxy }) {
+ // options, so a vendor read that supports stopping stops (#4678). printOnly
+ // goes to the hook in the same options: magpie asks so for the one reading
+ // of agy's usage the user asked for, which agy-cli then makes with
+-// `agy -p /usage` alone (plugins#1824).
+-async function usage({ provider, account, proxy, printOnly }, signal) {
+-  return via.run(proxy ?? "", () => usageOf(provider, account, signal, printOnly === true))
++// `agy -p /usage` alone (plugins#1824). asked says the user started the
++// read (a refresh they pressed or ran), not magpie by itself (Switch
++// automatically): agy-cli lets agy renew an ended sign-in then
++// (plugins#1923), with the user there if Google asks them to sign in.
++async function usage({ provider, account, proxy, printOnly, asked }, signal) {
++  return via.run(proxy ?? "", () => usageOf(provider, account, signal, printOnly === true, asked === true))
+ }
+ 
+ // usageOptions are the options a usage hook is handed: none when there
+-// is nothing to say, as before either was
+-function usageOptions(signal, printOnly) {
+-  if (signal === undefined && !printOnly) return undefined
+-  return printOnly ? { ...(signal === undefined ? {} : { signal }), printOnly: true } : { signal }
++// is nothing to say, as before any was
++function usageOptions(signal, printOnly, asked = false) {
++  if (signal === undefined && !printOnly && !asked) return undefined
++  return {
++    ...(signal === undefined ? {} : { signal }),
++    ...(printOnly ? { printOnly: true } : {}),
++    ...(asked ? { asked: true } : {}),
++  }
+ }
+ 
+-async function usageOf(provider, account, signal, printOnly = false) {
++async function usageOf(provider, account, signal, printOnly = false, asked = false) {
+   const a = auths().get(provider)?.auth
+   if (typeof a?.usage !== "function") throw new Error(`${provider}'s plugin doesn't tell its usage`)
+   const key = accountKey(provider, account)
+   if (!readAuth()[key]) throw new Error("not signed in")
+   await fresh(provider, key)
+   const p = await infoOf(provider, key)
+-  const u = (await inScope(provider, key, () => a.usage(async () => authCopy(key), JSON.parse(JSON.stringify(p)), usageOptions(signal, printOnly)))) ?? {}
++  const u = (await inScope(provider, key, () => a.usage(async () => authCopy(key), JSON.parse(JSON.stringify(p)), usageOptions(signal, printOnly, asked)))) ?? {}
+   const when = (v) => {
+     if (v === undefined || v === null || v === "") return ""
+     const d = new Date(typeof v === "number" && v < 1e11 ? v * 1000 : v)
+diff --git a/internal/plugin/lastloaded.go b/internal/plugin/lastloaded.go
+new file mode 100644
+index 000000000..e12e6a5fd
+--- /dev/null
++++ b/internal/plugin/lastloaded.go
+@@ -0,0 +1,80 @@
++package plugin
++
++import (
++	"crypto/sha256"
++	"encoding/hex"
++	"encoding/json"
++	"log"
++	"path/filepath"
++	"strings"
++	"sync"
++
++	"github.com/yetone/magpie/internal/settings"
++	"github.com/yetone/magpie/internal/steady"
++)
++
++// loadedPath is where how each plugin fared the last time a host loaded
++// it is noted, so a command that only prints it (magpie plugin list)
++// reads it without starting a host of its own (#8770).
++func loadedPath() string { return filepath.Join(settings.Dir(), "plugin-loaded.json") }
++
++var loadedMu sync.Mutex
++
++// loadedNote is plugin-loaded.json: what a host loaded, and the plugin
++// list it loaded it for.
++type loadedNote struct {
++	// List is plugins.json's hash when the host had loaded them: a list
++	// changed since (a plugin added, turned off, or another picked to
++	// serve a provider) makes the note stale
++	List    string   `json:"list"`
++	Plugins []Loaded `json:"plugins"`
++}
++
++// listHash is plugins.json's hash, empty when it can't be read.
++func listHash() string {
++	b, err := steady.ReadFile(listPath())
++	if err != nil {
++		return ""
++	}
++	h := sha256.Sum256(b)
++	return hex.EncodeToString(h[:])
++}
++
++// noteLoaded notes what a host loaded, written whole, and only when it
++// differs from what is noted.
++func noteLoaded(loaded []Loaded) {
++	if loaded == nil {
++		loaded = []Loaded{}
++	}
++	b, err := json.MarshalIndent(loadedNote{List: listHash(), Plugins: loaded}, "", "  ")
++	if err != nil {
++		return
++	}
++	loadedMu.Lock()
++	defer loadedMu.Unlock()
++	if old, err := steady.ReadFile(loadedPath()); err == nil && strings.TrimSpace(string(old)) == strings.TrimSpace(string(b)) {
++		return
++	}
++	if err := writeWhole(loadedPath(), append(b, '\n')); err != nil {
++		log.Printf("plugin loads: noting them: %v", err)
++	}
++}
++
++// LastLoaded is how each plugin fared the last time a host, this
++// magpie's or another's, loaded it, read without starting one. False when
++// nothing is noted, the note doesn't read, or the plugin list has changed
++// since: never "no plugins".
++func LastLoaded() ([]Loaded, bool) {
++	b, err := steady.ReadFile(loadedPath())
++	if err != nil {
++		return nil, false
++	}
++	var n loadedNote
++	if err := json.Unmarshal(b, &n); err != nil || n.Plugins == nil {
++		return nil, false
++	}
++	if h := listHash(); h == "" || h != n.List {
++		return nil, false
++	}
++	return n.Plugins, true
++}
+diff --git a/internal/plugin/lastloaded_test.go b/internal/plugin/lastloaded_test.go
+new file mode 100644
+index 000000000..410cba1f0
+--- /dev/null
++++ b/internal/plugin/lastloaded_test.go
+@@ -0,0 +1,46 @@
++package plugin
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/yetone/magpie/internal/settings"
++)
++
++// What a host loaded is noted for the plugin list it loaded it for: a
++// list changed since (another plugin picked to serve a provider, one
++// turned off) is read as nothing noted, so magpie plugin list doesn't
++// print the old list's rows (#8770).
++func TestLastLoadedIsTheListsOwn(t *testing.T) {
++	dir := t.TempDir()
++	t.Setenv("HOME", dir)
++	t.Setenv("USERPROFILE", dir)
++	t.Setenv("XDG_CONFIG_HOME", filepath.Join(dir, "config"))
++	t.Setenv("XDG_CACHE_HOME", filepath.Join(dir, "cache"))
++	if err := os.MkdirAll(settings.Dir(), 0o700); err != nil {
++		t.Fatal(err)
++	}
++	if _, ok := LastLoaded(); ok {
++		t.Fatal("nothing noted read as noted")
++	}
++	if err := os.WriteFile(listPath(), []byte(`{"plugins":[{"spec":"/p/a"}]}`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	noteLoaded([]Loaded{{Spec: "/p/a", Provides: []string{"aco"}}})
++	ls, ok := LastLoaded()
++	if !ok || len(ls) != 1 || ls[0].Spec != "/p/a" || len(ls[0].Provides) != 1 {
++		t.Fatalf("noted: %+v %v", ls, ok)
++	}
++	if err := os.WriteFile(listPath(), []byte(`{"plugins":[{"spec":"/p/a","off":true}]}`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	if ls, ok := LastLoaded(); ok {
++		t.Fatalf("a changed list read the old one's note: %+v", ls)
++	}
++	// a host loading no plugins notes none, which is noted
++	noteLoaded(nil)
++	if ls, ok := LastLoaded(); !ok || len(ls) != 0 {
++		t.Fatalf("no plugins loaded: %+v %v", ls, ok)
++	}
++}
+diff --git a/internal/plugin/providers.go b/internal/plugin/providers.go
+index f55cbed26..81a9106b0 100644
+--- a/internal/plugin/providers.go
++++ b/internal/plugin/providers.go
+@@ -414,6 +414,12 @@ var (
+ 	// provScope is what the next listing asks, gathered from the
+ 	// invalidations since the last one (listScope)
+ 	provScope listScope
++	// provKeptAt is when provCache was kept: plugin-providers.json's
++	// time once this magpie wrote it, else when the list was kept. A
++	// file another magpie wrote later is its newer listing
++	// (listedElsewhere); one from before is no news, its own write
++	// having failed (a rename Windows refused) or not.
++	provKeptAt time.Time
+ )
+ 
+ // listScope is what a listing asks of the plugins. Its zero value asks
+@@ -652,6 +658,7 @@ func keepProviders(ps []Provider, epoch *uint64) (kept, before []Provider) {
+ 	ps = keepUnloaded(ps, provCache)
+ 	was := provCache
+ 	provCache, provGood, provTried = ps, true, true
++	provKeptAt = time.Now()
+ 	if epoch != nil {
+ 		provScope.listed()
+ 	}
+@@ -665,7 +672,13 @@ func keepProviders(ps []Provider, epoch *uint64) (kept, before []Provider) {
+ 				_ = json.Unmarshal(kept, &was)
+ 			}
+ 		}
+-		_ = writeWhole(providersPath(), b)
++		if writeWhole(providersPath(), b) == nil {
++			if st, err := os.Stat(providersPath()); err == nil {
++				provMu.Lock()
++				provKeptAt = st.ModTime()
++				provMu.Unlock()
++			}
++		}
+ 	}
+ 	if err != nil || !sameList(was, b) {
+ 		listed()
+@@ -997,11 +1010,63 @@ func keepUnloaded(ps, last []Provider) []Provider {
+ 	return ps
+ }
+ 
++// keepListedMeanwhile is what checkList keeps for Cached while the host,
++// started again with the plugins as they are now, lists them: the list
++// kept here, with what another magpie listed since it (listedElsewhere)
++// over it. checkList forgot the list kept here and left Cached the file
++// alone, so whenever the file was missing, unreadable or older than the
++// list (a write Windows refused), a plugin's models left /v1/models, the
++// agents' lists and the pickers until the listing was in, though a
++// request to one was still answered (#7863: two of a plugin's models
++// gone for minutes on Windows as plugins updated in the background). A
++// plugin removed or switched off leaves at once all the same: Cached
++// gives nothing of a plugin plugins.json doesn't have on, and the next
++// listing keeps nothing of one not installed (keepUnloaded).
++func keepListedMeanwhile() {
++	// no listing is kept meanwhile, as it would be lost under this one
++	provWriteMu.Lock()
++	defer provWriteMu.Unlock()
++	provMu.Lock()
++	last, at := provCache, provKeptAt
++	provMu.Unlock()
++	if last == nil {
++		return // nothing kept here: Cached reads the file
++	}
++	saved, mod, ok := listedElsewhere(at)
++	if !ok {
++		return
++	}
++	// a list the other magpie's plugin fell back to is the one told
++	// here, and a plugin it had none of keeps what it listed here
++	ps := keepUnloaded(keepListed(saved, last), last)
++	provMu.Lock()
++	provCache, provKeptAt = ps, mod
++	provMu.Unlock()
++}
++
++// listedElsewhere is plugin-providers.json, and when it was written, when
++// another magpie wrote it after at: false when it was written before (this
++// magpie's own list, or an older one its write didn't replace), is missing
++// or can't be read. What it gives is its own to change.
++func listedElsewhere(at time.Time) ([]Provider, time.Time, bool) {
++	st, err := os.Stat(providersPath())
++	if err != nil || !st.ModTime().After(at) {
++		return nil, time.Time{}, false
++	}
++	b, err := steady.ReadFile(providersPath())
++	var ps []Provider
++	if err != nil || json.Unmarshal(b, &ps) != nil || ps == nil {
++		return nil, time.Time{}, false
++	}
++	return ps, st.ModTime(), true
++}
++
+ // UseCached is for tests: Cached answers with ps, as though the plugins
+ // had just been asked, without Bun; nil forgets them.
+ func UseCached(ps []Provider) {
+ 	provMu.Lock()
+ 	provCache, provGood, provTried = ps, ps != nil, ps != nil
++	provKeptAt = time.Now()
+ 	// a refresh in flight began under what this replaces: what it read
+ 	// must not go over it
+ 	provEpoch++
+@@ -1903,7 +1968,7 @@ func AccountCalls(ctx context.Context, provider, account string, since time.Time
+ 
+ // AccountUsage asks the plugin for account's usage of provider.
+ func AccountUsage(ctx context.Context, provider, account string) (Usage, error) {
+-	return accountUsage(ctx, provider, account, false)
++	return accountUsage(ctx, provider, account, false, false)
+ }
+ 
+ // AccountUsagePrintOnly is AccountUsage with printOnly in the hook's
+@@ -1911,15 +1976,28 @@ func AccountUsage(ctx context.Context, provider, account string) (Usage, error)
+ // or agy's TUI (plugins#1824). magpie asks so for the one reading of agy's
+ // usage the user asks for; a plugin that doesn't know it reads as usual.
+ func AccountUsagePrintOnly(ctx context.Context, provider, account string) (Usage, error) {
+-	return accountUsage(ctx, provider, account, true)
++	return accountUsage(ctx, provider, account, true, false)
+ }
+ 
+-func accountUsage(ctx context.Context, provider, account string, printOnly bool) (Usage, error) {
++// AccountUsageAsked is AccountUsagePrintOnly with asked in the hook's
++// options too: the user started this read (a refresh they pressed or
++// ran), not magpie by itself. agy-cli lets agy renew an ended sign-in
++// then, which can open Google's sign-in page, and never on a read magpie
++// makes by itself (plugins#1923). A plugin that doesn't know it reads as
++// usual.
++func AccountUsageAsked(ctx context.Context, provider, account string) (Usage, error) {
++	return accountUsage(ctx, provider, account, true, true)
++}
++
++func accountUsage(ctx context.Context, provider, account string, printOnly, asked bool) (Usage, error) {
+ 	var u Usage
+ 	params := map[string]any{"provider": provider, "account": account, "proxy": proxyOf(ctx)}
+ 	if printOnly {
+ 		params["printOnly"] = true
+ 	}
++	if asked {
++		params["asked"] = true
++	}
+ 	err := Call(ctx, "usage", params, &u)
+ 	return u, err
+ }
+diff --git a/internal/plugin/registry.go b/internal/plugin/registry.go
+index dd2eab1b2..1e6dfb595 100644
+--- a/internal/plugin/registry.go
++++ b/internal/plugin/registry.go
+@@ -12,8 +12,7 @@ import (
+ 	"path/filepath"
+ 	"strings"
+ 
+-	toml "github.com/pelletier/go-toml/v2"
+-
++	"github.com/yetone/magpie/internal/edit"
+ 	"github.com/yetone/magpie/internal/lazyre"
+ 	"github.com/yetone/magpie/internal/netproxy"
+ 	"github.com/yetone/magpie/internal/proc"
+@@ -284,7 +283,7 @@ func bunfigRegistry(path string) string {
+ 			Registry any `toml:"registry"`
+ 		} `toml:"install"`
+ 	}
+-	if toml.Unmarshal(b, &c) != nil {
++	if edit.UnmarshalTOML(b, &c) != nil {
+ 		return ""
+ 	}
+ 	switch r := c.Install.Registry.(type) {
+diff --git a/internal/plugin/reload_models_test.go b/internal/plugin/reload_models_test.go
+new file mode 100644
+index 000000000..bcbaa06ca
+--- /dev/null
++++ b/internal/plugin/reload_models_test.go
+@@ -0,0 +1,227 @@
++package plugin
++
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"os"
++	"path/filepath"
++	"slices"
++	"testing"
++	"time"
++)
++
++// reloadHost stands in for the plugin host while it is started again: each
++// listing Cached starts is told on asked, then waits for what answer says,
++// a list the host gives (kept as a real listing is) or an error.
++type reloadHost struct {
++	asked  chan struct{}
++	answer chan func(epoch uint64) error
++}
++
++func reloadSandbox(t *testing.T) *reloadHost {
++	t.Helper()
++	storeSandbox(t)
++	// a Bun is at hand, as Cached's check needs to start a listing: the
++	// replaced ask never runs it
++	t.Setenv("MAGPIE_BUN", "bun-not-really")
++	writeList(t, `{"plugins":[{"spec":"dumate-auth"}]}`)
++	h := &reloadHost{asked: make(chan struct{}, 8), answer: make(chan func(uint64) error)}
++	quit := make(chan struct{})
++	orig, origTries, origBackoff := refreshProviders, refreshTries, refreshBackoff
++	refreshProviders = func(ctx context.Context, epoch uint64) error {
++		h.asked <- struct{}{}
++		select {
++		case f := <-h.answer:
++			return f(epoch)
++		case <-ctx.Done():
++			return ctx.Err()
++		case <-quit:
++			return context.Canceled
++		}
++	}
++	refreshTries, refreshBackoff = 1, time.Millisecond
++	t.Cleanup(func() {
++		close(quit) // a listing still waiting for the host ends with the test
++		Settle()
++		Told()
++		refreshProviders, refreshTries, refreshBackoff = orig, origTries, origBackoff
++	})
++	UseCached(nil) // nothing another test kept
++	checkList()    // the plugins as they are now are the ones seen
++	// the host's first listing, kept and written as every listing is
++	keepProviders([]Provider{dumate("glm-53", "qwen4-max", "kimi-k3")}, nil)
++	provMu.Lock()
++	provGood, provTried = true, true
++	provMu.Unlock()
++	return h
++}
++
++func dumate(models ...string) Provider {
++	p := Provider{ID: "dumate", Spec: "dumate-auth", Name: "Dumate"}
++	for _, m := range models {
++		p.Models = append(p.Models, Model{ID: m, Name: m})
++	}
++	return p
++}
++
++// reloadModels is the ids Cached gives the dumate provider, nil when it
++// gives no such provider.
++func reloadModels() []string {
++	for _, p := range Cached() {
++		if p.ID == "dumate" {
++			ids := []string{}
++			for _, m := range p.Models {
++				ids = append(ids, m.ID)
++			}
++			return ids
++		}
++	}
++	return nil
++}
++
++// reloadPlugins is the host started again as an auto-update does it: bun's
++// package.json in Dir() is written anew.
++func reloadPlugins(t *testing.T, version string) {
++	t.Helper()
++	if err := os.MkdirAll(Dir(), 0o700); err != nil {
++		t.Fatal(err)
++	}
++	p := filepath.Join(Dir(), "package.json")
++	if err := os.WriteFile(p, []byte(`{"dependencies":{"dumate-auth":"`+version+`"}}`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	// a stamp of its own, however coarse the file system's clock
++	at := time.Now().Add(time.Duration(len(version)) * time.Minute)
++	if err := os.Chtimes(p, at, at); err != nil {
++		t.Fatal(err)
++	}
++}
++
++// staleProviders leaves plugin-providers.json as an older listing that is
++// short glm-53, with a time before this magpie's own list: what a write
++// Windows refused leaves behind.
++func staleProviders(t *testing.T) {
++	t.Helper()
++	b, err := json.Marshal([]Provider{dumate("qwen4-max", "kimi-k3")})
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(providersPath(), b, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	at := time.Now().Add(-time.Hour)
++	if err := os.Chtimes(providersPath(), at, at); err != nil {
++		t.Fatal(err)
++	}
++}
++
++func (h *reloadHost) waitAsked(t *testing.T) {
++	t.Helper()
++	select {
++	case <-h.asked:
++	case <-time.After(10 * time.Second):
++		t.Fatal("the plugins changed, and no listing was started")
++	}
++}
++
++func wantModels(t *testing.T, when string, want ...string) {
++	t.Helper()
++	got := reloadModels()
++	if !slices.Equal(got, want) {
++		t.Fatalf("%s: the plugin's models are %v, want %v", when, got, want)
++	}
++}
++
++// TestReloadKeepsPluginModels (#7863): while the plugin host is started
++// again (a plugin updated in the background, or magpie plugin update in a
++// terminal), /v1/models, the agents' lists and the pickers kept only what
++// plugin-providers.json said. Missing, or older than the list this magpie
++// kept (a write Windows refused), two of a plugin's models left every list
++// for minutes, though a request to one was still answered. The list kept
++// stays until the host started again lists its own, and stays through a
++// listing that fails.
++func TestReloadKeepsPluginModels(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		disk func(t *testing.T)
++	}{
++		{"file missing", func(t *testing.T) { _ = os.Remove(providersPath()) }},
++		{"file older", staleProviders},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			h := reloadSandbox(t)
++			wantModels(t, "listed", "glm-53", "qwen4-max", "kimi-k3")
++
++			tc.disk(t)
++			reloadPlugins(t, "0.2.0")
++			wantModels(t, "as the host starts again", "glm-53", "qwen4-max", "kimi-k3")
++			h.waitAsked(t)
++			wantModels(t, "while the host lists them", "glm-53", "qwen4-max", "kimi-k3")
++
++			// the host started again answers: its own list is the one
++			h.answer <- func(epoch uint64) error {
++				keepProviders([]Provider{dumate("glm-53", "qwen4-max", "kimi-k3", "glm-6")}, &epoch)
++				return nil
++			}
++			Refreshed()
++			wantModels(t, "once the host listed them", "glm-53", "qwen4-max", "kimi-k3", "glm-6")
++
++			// a listing that fails keeps the last good list
++			tc.disk(t)
++			reloadPlugins(t, "0.2.1")
++			wantModels(t, "as the host starts again", "glm-53", "qwen4-max", "kimi-k3", "glm-6")
++			h.waitAsked(t)
++			h.answer <- func(uint64) error { return errors.New("host exited") }
++			Refreshed()
++			wantModels(t, "after a listing failed", "glm-53", "qwen4-max", "kimi-k3", "glm-6")
++		})
++	}
++}
++
++// TestReloadDropsRemovedPlugin: what a reload keeps is a plugin still on.
++// One removed or switched off leaves the lists at once, before any host
++// has listed anything.
++func TestReloadDropsRemovedPlugin(t *testing.T) {
++	for _, tc := range []struct{ name, list string }{
++		{"removed", `{"plugins":[]}`},
++		{"switched off", `{"plugins":[{"spec":"dumate-auth","off":true}]}`},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			reloadSandbox(t)
++			wantModels(t, "listed", "glm-53", "qwen4-max", "kimi-k3")
++			writeList(t, tc.list)
++			at := time.Now().Add(time.Minute)
++			if err := os.Chtimes(listPath(), at, at); err != nil {
++				t.Fatal(err)
++			}
++			if got := reloadModels(); got != nil {
++				t.Fatalf("the plugin was %s, and its models %v are still listed", tc.name, got)
++			}
++		})
++	}
++}
++
++// TestReloadTakesAnotherMagpiesList: the providers another magpie listed
++// and wrote after this one's list (magpie plugin update in a terminal) are
++// the ones known while this magpie's host lists them, as before.
++func TestReloadTakesAnotherMagpiesList(t *testing.T) {
++	h := reloadSandbox(t)
++	b, err := json.Marshal([]Provider{dumate("glm-53", "qwen4-max", "kimi-k3", "glm-6")})
++	if err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(providersPath(), b, 0o600); err != nil {
++		t.Fatal(err)
++	}
++	at := time.Now().Add(time.Hour)
++	if err := os.Chtimes(providersPath(), at, at); err != nil {
++		t.Fatal(err)
++	}
++	reloadPlugins(t, "0.2.0")
++	wantModels(t, "after another magpie listed them", "glm-53", "qwen4-max", "kimi-k3", "glm-6")
++	h.waitAsked(t)
++	h.answer <- func(uint64) error { return errors.New("host exited") }
++	Refreshed()
++	wantModels(t, "after this host's listing failed", "glm-53", "qwen4-max", "kimi-k3", "glm-6")
++}
+diff --git a/internal/plugin/store.go b/internal/plugin/store.go
+index af394fa9e..a44e823bc 100644
+--- a/internal/plugin/store.go
++++ b/internal/plugin/store.go
+@@ -425,8 +425,9 @@ var hostStale atomic.Bool
+ 
+ // checkList notices plugins.json changed by another magpie, or a plugin
+ // added by its path edited (pathstamp.go): the host is started again with
+-// the plugins as they are, and the providers the other magpie last saw
+-// asked for are the ones known meanwhile. It says whether they changed.
++// the plugins as they are, and the providers known meanwhile are the ones
++// listed last, here or by the other magpie (keepListedMeanwhile). It says
++// whether they changed.
+ func checkList() bool {
+ 	st := seenStamp()
+ 	listSeen.Lock()
+@@ -453,9 +454,7 @@ func checkList() bool {
+ 	if installedPart(st) == installedPart(prev) && was != "" && hp == was {
+ 		return false
+ 	}
+-	provMu.Lock()
+-	provCache = nil
+-	provMu.Unlock()
++	keepListedMeanwhile()
+ 	hostStale.Store(true)
+ 	changed()
+ 	return true
+diff --git a/internal/plugin/testdata/fake/index.js b/internal/plugin/testdata/fake/index.js
+index f72ca2fdf..781171569 100644
+--- a/internal/plugin/testdata/fake/index.js
++++ b/internal/plugin/testdata/fake/index.js
+@@ -209,6 +209,10 @@ export const FakePlugin = async ({ client, magpie }) => ({
+     // $FAKE_SEARCHES: the provider's upstream searches by itself (#2027),
+     // as a plugin in front of Claude's API says
+     if (process.env.FAKE_SEARCHES) cfg.provider[ID].searches = true
++    // $FAKE_SEARCHES_ASKED: the same, only when this magpie never picks a
++    // provider that acts only when asked to search by itself
++    // (magpie.askedOnlySearches), as agy-cli says it (tmr11235 on X)
++    if (process.env.FAKE_SEARCHES_ASKED && magpie?.askedOnlySearches === true) cfg.provider[ID].searches = true
+     // $FAKE_SEARCH_TOOL: the models (by id, comma-separated) whose upstream
+     // runs the web search tool, the rest not, as Command Code's plan marks
+     // its searching models (#1836)
+@@ -349,10 +353,12 @@ export const FakePlugin = async ({ client, magpie }) => ({
+     usage: async (getAuth, _info, options) => {
+       const a = await getAuth()
+       // $FAKE_USAGE: the plan is what the vendor's page there says; a read
+-      // asked as printOnly (agy-cli's agy -p /usage alone) says so there
++      // asked as printOnly (agy-cli's agy -p /usage alone) says so there,
++      // and one the user started (asked) too
+       if (process.env.FAKE_USAGE) {
+         const u = new URL(process.env.FAKE_USAGE)
+         if (options?.printOnly === true) u.searchParams.set("printOnly", a.accountId ?? "")
++        if (options?.asked === true) u.searchParams.set("asked", a.accountId ?? "")
+         const r = await fetch(u)
+         // a 401 there: the vendor refused the sign-in
+         if (r.status === 401) return { error: "the FakeCo sign-in has expired — sign in again" }
+diff --git a/internal/provider/pluginsignin.go b/internal/provider/pluginsignin.go
+index 7e4fa037b..972fe804d 100644
+--- a/internal/provider/pluginsignin.go
++++ b/internal/provider/pluginsignin.go
+@@ -340,6 +340,10 @@ func pluginUsing(saved plugin.Saved, user string) bool {
+ 	return false
+ }
+ 
++// PluginUser is the account a plugin saved a sign-in under, as the
++// accounts list names it: empty when it isn't listed.
++func PluginUser(saved plugin.Saved) string { return pluginUser(saved) }
++
+ // pluginUser is the account signed in to, as the accounts list names it.
+ func pluginUser(saved plugin.Saved) string {
+ 	for _, pp := range plugin.Cached() {

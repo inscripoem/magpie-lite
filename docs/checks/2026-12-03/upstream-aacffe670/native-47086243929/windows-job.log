@@ -1,0 +1,534 @@
+﻿2026-12-03T10:27:39.4212358Z Current runner version: '2.338.2'
+2026-12-03T10:27:39.4244916Z ##[group]Runner Image Provisioner
+2026-12-03T10:27:39.4245684Z Hosted Compute Agent
+2026-12-03T10:27:39.4246307Z Version: 20261111.635
+2026-12-03T10:27:39.4246954Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T10:27:39.4247642Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T10:27:39.4248315Z Worker ID: {4ecd842e-bec6-4165-a616-67f1e7749cde}
+2026-12-03T10:27:39.4248977Z Region: northcentralus
+2026-12-03T10:27:39.4249488Z Cloud: Azure
+2026-12-03T10:27:39.4249975Z ##[endgroup]
+2026-12-03T10:27:39.4251563Z ##[group]Operating System
+2026-12-03T10:27:39.4252240Z Microsoft Windows Server 2025
+2026-12-03T10:27:39.4252846Z 10.0.26100
+2026-12-03T10:27:39.4253304Z Datacenter
+2026-12-03T10:27:39.4253853Z ##[endgroup]
+2026-12-03T10:27:39.4254380Z ##[group]Runner Image
+2026-12-03T10:27:39.4254928Z Image: windows-2025-vs2026
+2026-12-03T10:27:39.4255475Z Version: 20261123.321.1
+2026-12-03T10:27:39.4256905Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T10:27:39.4258477Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T10:27:39.4259426Z ##[endgroup]
+2026-12-03T10:27:39.4260763Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T10:27:39.4262630Z Contents: read
+2026-12-03T10:27:39.4263187Z Metadata: read
+2026-12-03T10:27:39.4263664Z ##[endgroup]
+2026-12-03T10:27:39.4265701Z Secret source: Actions
+2026-12-03T10:27:39.4266994Z Cache mode: write
+2026-12-03T10:27:39.4268108Z Prepare workflow directory
+2026-12-03T10:27:39.4702515Z Prepare all required actions
+2026-12-03T10:27:39.4749585Z Getting action download info
+2026-12-03T10:27:39.7718467Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T10:27:39.8993429Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-03T10:27:40.2577070Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T10:27:40.4116571Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T10:27:40.7698293Z Complete job name: gui (windows-latest)
+2026-12-03T10:27:40.9164197Z ##[group]Run actions/checkout@v4
+2026-12-03T10:27:40.9165869Z with:
+2026-12-03T10:27:40.9166372Z   fetch-depth: 0
+2026-12-03T10:27:40.9166896Z   persist-credentials: false
+2026-12-03T10:27:40.9167517Z   repository: inscripoem/magpie-lite
+2026-12-03T10:27:40.9172408Z   token: ***
+2026-12-03T10:27:40.9172888Z   ssh-strict: true
+2026-12-03T10:27:40.9173378Z   ssh-user: git
+2026-12-03T10:27:40.9173846Z   clean: true
+2026-12-03T10:27:40.9174332Z   sparse-checkout-cone-mode: true
+2026-12-03T10:27:40.9174928Z   fetch-tags: false
+2026-12-03T10:27:40.9175397Z   show-progress: true
+2026-12-03T10:27:40.9175806Z   lfs: false
+2026-12-03T10:27:40.9176185Z   submodules: false
+2026-12-03T10:27:40.9176628Z   set-safe-directory: true
+2026-12-03T10:27:40.9177083Z   allow-unsafe-pr-checkout: false
+2026-12-03T10:27:40.9177905Z ##[endgroup]
+2026-12-03T10:27:41.0582636Z Syncing repository: inscripoem/magpie-lite
+2026-12-03T10:27:41.0584405Z ##[group]Getting Git version info
+2026-12-03T10:27:41.0585126Z Working directory is 'D:\a\magpie-lite\magpie-lite'
+2026-12-03T10:27:41.1492071Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T10:27:41.4555448Z git version 2.56.1.windows.1
+2026-12-03T10:27:41.4609553Z ##[endgroup]
+2026-12-03T10:27:41.4631781Z Temporarily overriding HOME='D:\a\_temp\c4059eaa-692b-4816-a996-15acfcc3c4e6' before making global git config changes
+2026-12-03T10:27:41.4634651Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:27:41.4643922Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\magpie-lite\magpie-lite
+2026-12-03T10:27:41.5456727Z Deleting the contents of 'D:\a\magpie-lite\magpie-lite'
+2026-12-03T10:27:41.5463834Z ##[group]Initializing the repository
+2026-12-03T10:27:41.5472636Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\magpie-lite\magpie-lite
+2026-12-03T10:27:41.6284051Z Initialized empty Git repository in D:/a/magpie-lite/magpie-lite/.git/
+2026-12-03T10:27:41.6330257Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/inscripoem/magpie-lite
+2026-12-03T10:27:41.7007635Z ##[endgroup]
+2026-12-03T10:27:41.7008465Z ##[group]Disabling automatic garbage collection
+2026-12-03T10:27:41.7016576Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T10:27:41.7395864Z ##[endgroup]
+2026-12-03T10:27:41.7396602Z ##[group]Setting up auth
+2026-12-03T10:27:41.7408112Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:27:41.7791917Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T10:27:43.2366618Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:27:43.2739928Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T10:27:43.8174816Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:27:43.8539346Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T10:27:44.4256524Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T10:27:44.4657468Z ##[endgroup]
+2026-12-03T10:27:44.4658298Z ##[group]Fetching the repository
+2026-12-03T10:27:44.4670916Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T10:28:07.4969670Z From https://github.com/inscripoem/magpie-lite
+2026-12-03T10:28:07.4970295Z  * [new branch]          work       -> origin/work
+2026-12-03T10:28:07.5021826Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/work
+2026-12-03T10:28:07.5468051Z   origin/work
+2026-12-03T10:28:07.5523850Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/work
+2026-12-03T10:28:07.5926012Z f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T10:28:07.6045450Z ##[endgroup]
+2026-12-03T10:28:07.6046100Z ##[group]Determining the checkout info
+2026-12-03T10:28:07.6046833Z ##[endgroup]
+2026-12-03T10:28:07.6047407Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T10:28:07.6508297Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T10:28:07.6911791Z ##[group]Checking out the ref
+2026-12-03T10:28:07.6923686Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B work refs/remotes/origin/work
+2026-12-03T10:28:08.7570770Z Updating files:  25% (3461/13378)
+2026-12-03T10:28:08.7994142Z Updating files:  26% (3479/13378)
+2026-12-03T10:28:08.8351742Z Updating files:  27% (3613/13378)
+2026-12-03T10:28:08.8723306Z Updating files:  28% (3746/13378)
+2026-12-03T10:28:08.9102136Z Updating files:  29% (3880/13378)
+2026-12-03T10:28:08.9472760Z Updating files:  30% (4014/13378)
+2026-12-03T10:28:08.9842637Z Updating files:  31% (4148/13378)
+2026-12-03T10:28:09.0224349Z Updating files:  32% (4281/13378)
+2026-12-03T10:28:09.0583103Z Updating files:  33% (4415/13378)
+2026-12-03T10:28:09.0995539Z Updating files:  34% (4549/13378)
+2026-12-03T10:28:09.1371933Z Updating files:  35% (4683/13378)
+2026-12-03T10:28:09.1751764Z Updating files:  36% (4817/13378)
+2026-12-03T10:28:09.2303788Z Updating files:  37% (4950/13378)
+2026-12-03T10:28:09.2735607Z Updating files:  38% (5084/13378)
+2026-12-03T10:28:09.5821937Z Updating files:  39% (5218/13378)
+2026-12-03T10:28:09.6207297Z Updating files:  40% (5352/13378)
+2026-12-03T10:28:09.6537073Z Updating files:  41% (5485/13378)
+2026-12-03T10:28:09.6859132Z Updating files:  42% (5619/13378)
+2026-12-03T10:28:09.7195645Z Updating files:  43% (5753/13378)
+2026-12-03T10:28:09.7525244Z Updating files:  44% (5887/13378)
+2026-12-03T10:28:09.7532229Z Updating files:  44% (6019/13378)
+2026-12-03T10:28:09.7907832Z Updating files:  45% (6021/13378)
+2026-12-03T10:28:09.8277958Z Updating files:  46% (6154/13378)
+2026-12-03T10:28:09.8663107Z Updating files:  47% (6288/13378)
+2026-12-03T10:28:09.9039587Z Updating files:  48% (6422/13378)
+2026-12-03T10:28:09.9423124Z Updating files:  49% (6556/13378)
+2026-12-03T10:28:09.9799092Z Updating files:  50% (6689/13378)
+2026-12-03T10:28:10.0167089Z Updating files:  51% (6823/13378)
+2026-12-03T10:28:10.0535784Z Updating files:  52% (6957/13378)
+2026-12-03T10:28:10.0903459Z Updating files:  53% (7091/13378)
+2026-12-03T10:28:10.1273562Z Updating files:  54% (7225/13378)
+2026-12-03T10:28:10.1653046Z Updating files:  55% (7358/13378)
+2026-12-03T10:28:10.2022208Z Updating files:  56% (7492/13378)
+2026-12-03T10:28:10.2381889Z Updating files:  57% (7626/13378)
+2026-12-03T10:28:10.2764363Z Updating files:  58% (7760/13378)
+2026-12-03T10:28:10.3110820Z Updating files:  59% (7894/13378)
+2026-12-03T10:28:10.3446223Z Updating files:  60% (8027/13378)
+2026-12-03T10:28:10.3803194Z Updating files:  61% (8161/13378)
+2026-12-03T10:28:10.4216302Z Updating files:  62% (8295/13378)
+2026-12-03T10:28:10.4580645Z Updating files:  63% (8429/13378)
+2026-12-03T10:28:10.4941689Z Updating files:  64% (8562/13378)
+2026-12-03T10:28:10.5334953Z Updating files:  65% (8696/13378)
+2026-12-03T10:28:10.5688252Z Updating files:  66% (8830/13378)
+2026-12-03T10:28:10.6067858Z Updating files:  67% (8964/13378)
+2026-12-03T10:28:10.7830999Z Updating files:  68% (9098/13378)
+2026-12-03T10:28:10.7995919Z Updating files:  68% (9206/13378)
+2026-12-03T10:28:10.8736942Z Updating files:  69% (9231/13378)
+2026-12-03T10:28:10.9110792Z Updating files:  70% (9365/13378)
+2026-12-03T10:28:10.9458457Z Updating files:  71% (9499/13378)
+2026-12-03T10:28:10.9816351Z Updating files:  72% (9633/13378)
+2026-12-03T10:28:11.0165386Z Updating files:  73% (9766/13378)
+2026-12-03T10:28:11.0524971Z Updating files:  74% (9900/13378)
+2026-12-03T10:28:11.0878505Z Updating files:  75% (10034/13378)
+2026-12-03T10:28:11.1223234Z Updating files:  76% (10168/13378)
+2026-12-03T10:28:11.1568436Z Updating files:  77% (10302/13378)
+2026-12-03T10:28:11.1933262Z Updating files:  78% (10435/13378)
+2026-12-03T10:28:11.2269126Z Updating files:  79% (10569/13378)
+2026-12-03T10:28:11.2630936Z Updating files:  80% (10703/13378)
+2026-12-03T10:28:11.2986024Z Updating files:  81% (10837/13378)
+2026-12-03T10:28:11.3335036Z Updating files:  82% (10970/13378)
+2026-12-03T10:28:11.3826987Z Updating files:  83% (11104/13378)
+2026-12-03T10:28:11.4330042Z Updating files:  84% (11238/13378)
+2026-12-03T10:28:11.4670567Z Updating files:  85% (11372/13378)
+2026-12-03T10:28:11.5017310Z Updating files:  86% (11506/13378)
+2026-12-03T10:28:11.5382493Z Updating files:  87% (11639/13378)
+2026-12-03T10:28:11.5739167Z Updating files:  88% (11773/13378)
+2026-12-03T10:28:11.6109740Z Updating files:  89% (11907/13378)
+2026-12-03T10:28:11.6597329Z Updating files:  90% (12041/13378)
+2026-12-03T10:28:11.7093956Z Updating files:  91% (12174/13378)
+2026-12-03T10:28:11.7544212Z Updating files:  92% (12308/13378)
+2026-12-03T10:28:11.7662637Z Updating files:  93% (12442/13378)
+2026-12-03T10:28:11.8431307Z Updating files:  93% (12485/13378)
+2026-12-03T10:28:11.9306992Z Updating files:  94% (12576/13378)
+2026-12-03T10:28:12.1977903Z Updating files:  95% (12710/13378)
+2026-12-03T10:28:12.2764476Z Updating files:  96% (12843/13378)
+2026-12-03T10:28:12.3567812Z Updating files:  97% (12977/13378)
+2026-12-03T10:28:12.4357832Z Updating files:  98% (13111/13378)
+2026-12-03T10:28:12.5080265Z Updating files:  99% (13245/13378)
+2026-12-03T10:28:12.5080798Z Updating files: 100% (13378/13378)
+2026-12-03T10:28:12.5081134Z Updating files: 100% (13378/13378), done.
+2026-12-03T10:28:12.5373475Z Switched to a new branch 'work'
+2026-12-03T10:28:12.5436568Z branch 'work' set up to track 'origin/work'.
+2026-12-03T10:28:12.5631490Z ##[endgroup]
+2026-12-03T10:28:12.6144550Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T10:28:12.6502685Z f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T10:28:12.6545115Z ##[group]Removing auth
+2026-12-03T10:28:12.6553959Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:28:12.6947016Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T10:28:13.2562433Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:28:13.2937051Z http.https://github.com/.extraheader
+2026-12-03T10:28:13.2984308Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T10:28:13.3376458Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T10:28:13.9396627Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:28:13.9771613Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T10:28:14.5378760Z ##[endgroup]
+2026-12-03T10:28:14.5757161Z ##[group]Run base=$(git rev-parse HEAD)
+2026-12-03T10:28:14.5757596Z [36;1mbase=$(git rev-parse HEAD)[0m
+2026-12-03T10:28:14.5757870Z [36;1msource="$GITHUB_WORKSPACE"[0m
+2026-12-03T10:28:14.5758107Z [36;1mcommit="$base"[0m
+2026-12-03T10:28:14.5758346Z [36;1mtree=$(git rev-parse "$base^{tree}")[0m
+2026-12-03T10:28:14.5758705Z [36;1mif [[ -n "$UPSTREAM_SHA" || -n "$MERGED_TREE" ]]; then[0m
+2026-12-03T10:28:14.5759145Z [36;1m  if [[ ! "$UPSTREAM_SHA" =~ ^[0-9a-f]{40}$ || ! "$MERGED_TREE" =~ ^[0-9a-f]{40}$ ]]; then[0m
+2026-12-03T10:28:14.5759700Z [36;1m    echo '::error::Provide both upstream_sha and merged_tree as full lowercase SHA-1 values.'[0m
+2026-12-03T10:28:14.5760146Z [36;1m    exit 1[0m
+2026-12-03T10:28:14.5760329Z [36;1m  fi[0m
+2026-12-03T10:28:14.5760751Z [36;1m  git fetch --no-tags --no-write-fetch-head https://github.com/yetone/magpie.git "$UPSTREAM_SHA"[0m
+2026-12-03T10:28:14.5761339Z [36;1m  test "$(git cat-file -t "$UPSTREAM_SHA")" = commit[0m
+2026-12-03T10:28:14.5761860Z [36;1m  if ! tree=$(git merge-tree --write-tree "$base" "$UPSTREAM_SHA") || [[ "$tree" != "$MERGED_TREE" ]]; then[0m
+2026-12-03T10:28:14.5762482Z [36;1m    printf '::error::Expected merge tree %s. Git returned:\n%s\n' "$MERGED_TREE" "$tree"[0m
+2026-12-03T10:28:14.5762884Z [36;1m    exit 1[0m
+2026-12-03T10:28:14.5763061Z [36;1m  fi[0m
+2026-12-03T10:28:14.5763445Z [36;1m  commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \[0m
+2026-12-03T10:28:14.5764035Z [36;1m    commit-tree "$tree" -p "$base" -p "$UPSTREAM_SHA" -m 'Isolated native trial')[0m
+2026-12-03T10:28:14.5764466Z [36;1m  source="$RUNNER_TEMP/magpie-native-trial"[0m
+2026-12-03T10:28:14.5764794Z [36;1m  git worktree add --detach "$source" "$commit"[0m
+2026-12-03T10:28:14.5765070Z [36;1mfi[0m
+2026-12-03T10:28:14.5765294Z [36;1mprintf 'path=%s\n' "$source" >> "$GITHUB_OUTPUT"[0m
+2026-12-03T10:28:14.5765853Z [36;1mmkdir -p dist/checks/native-platform[0m
+2026-12-03T10:28:14.5766214Z [36;1mprintf 'lite_base=%s\nupstream=%s\ntree=%s\ncommit=%s\n' \[0m
+2026-12-03T10:28:14.5766711Z [36;1m  "$base" "$UPSTREAM_SHA" "$tree" "$commit" | tee dist/checks/native-platform/source.txt[0m
+2026-12-03T10:28:14.5787823Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:28:14.5788229Z env:
+2026-12-03T10:28:14.5788462Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T10:28:14.5788804Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T10:28:14.5789073Z ##[endgroup]
+2026-12-03T10:28:17.5540384Z Preparing worktree (detached HEAD 10ccd6d01)
+2026-12-03T10:28:18.6269670Z Updating files:  26% (3572/13475)
+2026-12-03T10:28:18.6658524Z Updating files:  27% (3639/13475)
+2026-12-03T10:28:18.7019215Z Updating files:  28% (3773/13475)
+2026-12-03T10:28:18.7370109Z Updating files:  29% (3908/13475)
+2026-12-03T10:28:18.7735043Z Updating files:  30% (4043/13475)
+2026-12-03T10:28:18.8103037Z Updating files:  31% (4178/13475)
+2026-12-03T10:28:18.8561922Z Updating files:  32% (4312/13475)
+2026-12-03T10:28:18.9090340Z Updating files:  33% (4447/13475)
+2026-12-03T10:28:19.1735883Z Updating files:  34% (4582/13475)
+2026-12-03T10:28:19.2153130Z Updating files:  35% (4717/13475)
+2026-12-03T10:28:19.2542534Z Updating files:  36% (4851/13475)
+2026-12-03T10:28:19.3096375Z Updating files:  37% (4986/13475)
+2026-12-03T10:28:19.3424303Z Updating files:  38% (5121/13475)
+2026-12-03T10:28:19.4041366Z Updating files:  39% (5256/13475)
+2026-12-03T10:28:19.4398263Z Updating files:  40% (5390/13475)
+2026-12-03T10:28:19.4730203Z Updating files:  41% (5525/13475)
+2026-12-03T10:28:19.5063016Z Updating files:  42% (5660/13475)
+2026-12-03T10:28:19.5396760Z Updating files:  43% (5795/13475)
+2026-12-03T10:28:19.5827988Z Updating files:  44% (5929/13475)
+2026-12-03T10:28:19.6061328Z Updating files:  45% (6064/13475)
+2026-12-03T10:28:19.6238795Z Updating files:  45% (6137/13475)
+2026-12-03T10:28:19.6626566Z Updating files:  46% (6199/13475)
+2026-12-03T10:28:19.6990328Z Updating files:  47% (6334/13475)
+2026-12-03T10:28:19.7349858Z Updating files:  48% (6468/13475)
+2026-12-03T10:28:19.7759250Z Updating files:  49% (6603/13475)
+2026-12-03T10:28:19.8150017Z Updating files:  50% (6738/13475)
+2026-12-03T10:28:19.8516343Z Updating files:  51% (6873/13475)
+2026-12-03T10:28:19.8902626Z Updating files:  52% (7007/13475)
+2026-12-03T10:28:19.9283041Z Updating files:  53% (7142/13475)
+2026-12-03T10:28:19.9671188Z Updating files:  54% (7277/13475)
+2026-12-03T10:28:20.0056364Z Updating files:  55% (7412/13475)
+2026-12-03T10:28:20.0452590Z Updating files:  56% (7546/13475)
+2026-12-03T10:28:20.0825004Z Updating files:  57% (7681/13475)
+2026-12-03T10:28:20.1212081Z Updating files:  58% (7816/13475)
+2026-12-03T10:28:20.1581414Z Updating files:  59% (7951/13475)
+2026-12-03T10:28:20.1907812Z Updating files:  60% (8085/13475)
+2026-12-03T10:28:20.2278959Z Updating files:  61% (8220/13475)
+2026-12-03T10:28:20.4520516Z Updating files:  62% (8355/13475)
+2026-12-03T10:28:20.4871819Z Updating files:  63% (8490/13475)
+2026-12-03T10:28:20.5237652Z Updating files:  64% (8624/13475)
+2026-12-03T10:28:20.5641210Z Updating files:  65% (8759/13475)
+2026-12-03T10:28:20.6003905Z Updating files:  66% (8894/13475)
+2026-12-03T10:28:20.6156974Z Updating files:  67% (9029/13475)
+2026-12-03T10:28:20.6372248Z Updating files:  67% (9087/13475)
+2026-12-03T10:28:20.6781057Z Updating files:  68% (9163/13475)
+2026-12-03T10:28:20.7121320Z Updating files:  69% (9298/13475)
+2026-12-03T10:28:20.7483019Z Updating files:  70% (9433/13475)
+2026-12-03T10:28:20.7831043Z Updating files:  71% (9568/13475)
+2026-12-03T10:28:20.8197259Z Updating files:  72% (9702/13475)
+2026-12-03T10:28:20.8553502Z Updating files:  73% (9837/13475)
+2026-12-03T10:28:20.8920597Z Updating files:  74% (9972/13475)
+2026-12-03T10:28:20.9269089Z Updating files:  75% (10107/13475)
+2026-12-03T10:28:20.9623676Z Updating files:  76% (10241/13475)
+2026-12-03T10:28:20.9978135Z Updating files:  77% (10376/13475)
+2026-12-03T10:28:21.0336175Z Updating files:  78% (10511/13475)
+2026-12-03T10:28:21.0692053Z Updating files:  79% (10646/13475)
+2026-12-03T10:28:21.1063399Z Updating files:  80% (10780/13475)
+2026-12-03T10:28:21.1434346Z Updating files:  81% (10915/13475)
+2026-12-03T10:28:21.1778726Z Updating files:  82% (11050/13475)
+2026-12-03T10:28:21.2248511Z Updating files:  83% (11185/13475)
+2026-12-03T10:28:21.2990377Z Updating files:  84% (11319/13475)
+2026-12-03T10:28:21.3340265Z Updating files:  85% (11454/13475)
+2026-12-03T10:28:21.3692939Z Updating files:  86% (11589/13475)
+2026-12-03T10:28:21.4052101Z Updating files:  87% (11724/13475)
+2026-12-03T10:28:21.4438278Z Updating files:  88% (11858/13475)
+2026-12-03T10:28:21.4798053Z Updating files:  89% (11993/13475)
+2026-12-03T10:28:21.5286179Z Updating files:  90% (12128/13475)
+2026-12-03T10:28:21.5770254Z Updating files:  91% (12263/13475)
+2026-12-03T10:28:21.6171617Z Updating files:  92% (12397/13475)
+2026-12-03T10:28:21.6295922Z Updating files:  92% (12520/13475)
+2026-12-03T10:28:21.8977057Z Updating files:  93% (12532/13475)
+2026-12-03T10:28:21.9934599Z Updating files:  94% (12667/13475)
+2026-12-03T10:28:22.0727102Z Updating files:  95% (12802/13475)
+2026-12-03T10:28:22.1489308Z Updating files:  96% (12936/13475)
+2026-12-03T10:28:22.2296704Z Updating files:  97% (13071/13475)
+2026-12-03T10:28:22.3088758Z Updating files:  98% (13206/13475)
+2026-12-03T10:28:22.3891171Z Updating files:  99% (13341/13475)
+2026-12-03T10:28:22.3891661Z Updating files: 100% (13475/13475)
+2026-12-03T10:28:22.3891926Z Updating files: 100% (13475/13475), done.
+2026-12-03T10:28:22.4028187Z HEAD is now at 10ccd6d01 Isolated native trial
+2026-12-03T10:28:22.5375210Z lite_base=f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T10:28:22.5376527Z upstream=aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T10:28:22.5377307Z tree=dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T10:28:22.5379268Z commit=10ccd6d01e9ffe23d48372264984b3840ca38ee9
+2026-12-03T10:28:22.5691206Z ##[group]Run actions/setup-go@v5
+2026-12-03T10:28:22.5691514Z with:
+2026-12-03T10:28:22.5691761Z   go-version-file: D:\a\_temp/magpie-native-trial/go.mod
+2026-12-03T10:28:22.5692164Z   cache-dependency-path: D:\a\_temp/magpie-native-trial/go.sum
+2026-12-03T10:28:22.5692494Z   check-latest: false
+2026-12-03T10:28:22.5695423Z   token: ***
+2026-12-03T10:28:22.5695606Z   cache: true
+2026-12-03T10:28:22.5695789Z ##[endgroup]
+2026-12-03T10:28:22.7283187Z Setup go version spec 1.26.8
+2026-12-03T10:28:22.7297687Z Attempting to download 1.26.8...
+2026-12-03T10:28:22.7489143Z (node:6400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:28:22.7490274Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:28:23.4482643Z matching 1.26.8...
+2026-12-03T10:28:23.4534285Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-win32-x64.zip
+2026-12-03T10:28:24.0911492Z Extracting Go...
+2026-12-03T10:28:24.2453850Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\go-1.26.8-win32-x64.zip', 'D:\a\_temp\811bb68d-3964-45b6-b2f5-103b1d451cf0', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\go-1.26.8-win32-x64.zip' -DestinationPath 'D:\a\_temp\811bb68d-3964-45b6-b2f5-103b1d451cf0' -Force } else { throw $_ } } ;"
+2026-12-03T10:28:29.3413592Z Successfully extracted go to D:\a\_temp\811bb68d-3964-45b6-b2f5-103b1d451cf0
+2026-12-03T10:28:29.3414302Z Adding to the cache ...
+2026-12-03T10:28:40.3100170Z Created link C:\hostedtoolcache\windows\go\1.26.8\x64 => D:\hostedtoolcache\windows\go\1.26.8\x64
+2026-12-03T10:28:40.3104196Z Created link C:\hostedtoolcache\windows\go\1.26.8\x64.complete => D:\hostedtoolcache\windows\go\1.26.8\x64.complete
+2026-12-03T10:28:40.3105516Z Successfully cached go to C:\hostedtoolcache\windows\go\1.26.8\x64
+2026-12-03T10:28:40.3111507Z Added go to the path
+2026-12-03T10:28:40.3114379Z Successfully set up Go version 1.26.8
+2026-12-03T10:28:40.6546748Z [command]C:\hostedtoolcache\windows\go\1.26.8\x64\bin\go.exe env GOMODCACHE
+2026-12-03T10:28:40.6600194Z [command]C:\hostedtoolcache\windows\go\1.26.8\x64\bin\go.exe env GOCACHE
+2026-12-03T10:28:40.6867006Z C:\Users\runneradmin\go\pkg\mod
+2026-12-03T10:28:40.6890551Z C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T10:28:40.6982971Z ##[warning]Restore cache failed: Some specified paths were not resolved, unable to cache dependencies.
+2026-12-03T10:28:40.7007677Z go version go1.26.8 windows/amd64
+2026-12-03T10:28:40.7007999Z 
+2026-12-03T10:28:40.7008396Z ##[group]go env
+2026-12-03T10:28:43.4780630Z set AR=ar
+2026-12-03T10:28:43.4780891Z set CC=gcc
+2026-12-03T10:28:43.4781141Z set CGO_CFLAGS=-O2 -g
+2026-12-03T10:28:43.4781366Z set CGO_CPPFLAGS=
+2026-12-03T10:28:43.4781568Z set CGO_CXXFLAGS=-O2 -g
+2026-12-03T10:28:43.4781772Z set CGO_ENABLED=1
+2026-12-03T10:28:43.4781952Z set CGO_FFLAGS=-O2 -g
+2026-12-03T10:28:43.4782150Z set CGO_LDFLAGS=-O2 -g
+2026-12-03T10:28:43.4782336Z set CXX=g++
+2026-12-03T10:28:43.4782513Z set GCCGO=gccgo
+2026-12-03T10:28:43.4782688Z set GO111MODULE=
+2026-12-03T10:28:43.4782859Z set GOAMD64=v1
+2026-12-03T10:28:43.4783027Z set GOARCH=amd64
+2026-12-03T10:28:43.4783196Z set GOAUTH=netrc
+2026-12-03T10:28:43.4783368Z set GOBIN=
+2026-12-03T10:28:43.4783603Z set GOCACHE=C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T10:28:43.4783900Z set GOCACHEPROG=
+2026-12-03T10:28:43.4784184Z set GODEBUG=
+2026-12-03T10:28:43.4784538Z set GOENV=C:\Users\runneradmin\AppData\Roaming\go\env
+2026-12-03T10:28:43.4787162Z set GOEXE=.exe
+2026-12-03T10:28:43.4787439Z set GOEXPERIMENT=
+2026-12-03T10:28:43.4787655Z set GOFIPS140=off
+2026-12-03T10:28:43.4787847Z set GOFLAGS=
+2026-12-03T10:28:43.4788599Z set GOGCCFLAGS=-m64 -mthreads -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=C:\Users\RUNNER~1\AppData\Local\Temp\go-build427735177=/tmp/go-build -gno-record-gcc-switches
+2026-12-03T10:28:43.4789354Z set GOHOSTARCH=amd64
+2026-12-03T10:28:43.4789547Z set GOHOSTOS=windows
+2026-12-03T10:28:43.4789734Z set GOINSECURE=
+2026-12-03T10:28:43.4789966Z set GOMOD=D:\a\magpie-lite\magpie-lite\go.mod
+2026-12-03T10:28:43.4790277Z set GOMODCACHE=C:\Users\runneradmin\go\pkg\mod
+2026-12-03T10:28:43.4790543Z set GONOPROXY=
+2026-12-03T10:28:43.4790711Z set GONOSUMDB=
+2026-12-03T10:28:43.4790885Z set GOOS=windows
+2026-12-03T10:28:43.4791095Z set GOPATH=C:\Users\runneradmin\go
+2026-12-03T10:28:43.4791369Z set GOPRIVATE=
+2026-12-03T10:28:43.4791656Z set GOPROXY=https://proxy.golang.org,direct
+2026-12-03T10:28:43.4791988Z set GOROOT=C:\hostedtoolcache\windows\go\1.26.8\x64
+2026-12-03T10:28:43.4792282Z set GOSUMDB=sum.golang.org
+2026-12-03T10:28:43.4792489Z set GOTELEMETRY=local
+2026-12-03T10:28:43.4792791Z set GOTELEMETRYDIR=C:\Users\runneradmin\AppData\Roaming\go\telemetry
+2026-12-03T10:28:43.4793129Z set GOTMPDIR=
+2026-12-03T10:28:43.4793303Z set GOTOOLCHAIN=auto
+2026-12-03T10:28:43.4793624Z set GOTOOLDIR=C:\hostedtoolcache\windows\go\1.26.8\x64\pkg\tool\windows_amd64
+2026-12-03T10:28:43.4793982Z set GOVCS=
+2026-12-03T10:28:43.4794146Z set GOVERSION=go1.26.8
+2026-12-03T10:28:43.4794329Z set GOWORK=
+2026-12-03T10:28:43.4794504Z set PKG_CONFIG=pkg-config
+2026-12-03T10:28:43.4794641Z 
+2026-12-03T10:28:43.4794930Z ##[endgroup]
+2026-12-03T10:28:43.5159675Z ##[group]Run actions/setup-python@v5
+2026-12-03T10:28:43.5160020Z with:
+2026-12-03T10:28:43.5160208Z   python-version: 3.12
+2026-12-03T10:28:43.5160631Z   check-latest: false
+2026-12-03T10:28:43.5163408Z   token: ***
+2026-12-03T10:28:43.5163617Z   update-environment: true
+2026-12-03T10:28:43.5163847Z   allow-prereleases: false
+2026-12-03T10:28:43.5164054Z   freethreaded: false
+2026-12-03T10:28:43.5164254Z ##[endgroup]
+2026-12-03T10:28:43.6750621Z ##[group]Installed versions
+2026-12-03T10:28:43.6970493Z (node:2960) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:28:43.6971794Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:28:43.6972860Z Successfully set up CPython (3.12.10)
+2026-12-03T10:28:43.6973579Z ##[endgroup]
+2026-12-03T10:28:43.7241342Z ##[group]Run go mod download
+2026-12-03T10:28:43.7241687Z [36;1mgo mod download[0m
+2026-12-03T10:28:43.7260941Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:28:43.7261335Z env:
+2026-12-03T10:28:43.7261595Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:28:43.7262062Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T10:28:43.7262501Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:28:43.7262919Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:28:43.7263325Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:28:43.7263651Z ##[endgroup]
+2026-12-03T10:29:10.2922200Z ##[group]Run python build/lite/native_platform.py --source "$NATIVE_SOURCE" --report dist/checks/native-platform/lite
+2026-12-03T10:29:10.2923699Z [36;1mpython build/lite/native_platform.py --source "$NATIVE_SOURCE" --report dist/checks/native-platform/lite[0m
+2026-12-03T10:29:10.2957356Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:29:10.2958020Z env:
+2026-12-03T10:29:10.2958463Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:29:10.2959302Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T10:29:10.2960105Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:29:10.2960819Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:29:10.2961544Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:29:10.2962740Z   NATIVE_SOURCE: D:\a\_temp/magpie-native-trial
+2026-12-03T10:29:10.2963369Z ##[endgroup]
+2026-12-03T10:32:23.7866496Z {
+2026-12-03T10:32:23.7867318Z   "platform": "Windows-2025Server-10.0.26100-SP0",
+2026-12-03T10:32:23.7869023Z   "arch": "AMD64",
+2026-12-03T10:32:23.7869468Z   "command": [
+2026-12-03T10:32:23.7869925Z     "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+2026-12-03T10:32:23.7870336Z     "test",
+2026-12-03T10:32:23.7870586Z     "-json",
+2026-12-03T10:32:23.7870842Z     "-tags",
+2026-12-03T10:32:23.7871160Z     "production,grpcnotrace",
+2026-12-03T10:32:23.7871547Z     "-p",
+2026-12-03T10:32:23.7871793Z     "3",
+2026-12-03T10:32:23.7872046Z     "-parallel",
+2026-12-03T10:32:23.7872295Z     "1",
+2026-12-03T10:32:23.7872531Z     "-count",
+2026-12-03T10:32:23.7872768Z     "1",
+2026-12-03T10:32:23.7873007Z     "-timeout",
+2026-12-03T10:32:23.7873252Z     "12m",
+2026-12-03T10:32:23.7873486Z     "-run",
+2026-12-03T10:32:23.7873967Z     "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+2026-12-03T10:32:23.7874520Z     "./internal/gui"
+2026-12-03T10:32:23.7874763Z   ],
+2026-12-03T10:32:23.7875065Z   "commit": "10ccd6d01e9ffe23d48372264984b3840ca38ee9",
+2026-12-03T10:32:23.7875439Z   "go_version": "go1.26.8",
+2026-12-03T10:32:23.7875729Z   "status": "passed",
+2026-12-03T10:32:23.7876006Z   "package_status": "pass",
+2026-12-03T10:32:23.7876289Z   "go_exit_code": 0,
+2026-12-03T10:32:23.7876539Z   "tests": {
+2026-12-03T10:32:23.7876903Z     "TestRestartMinimisedComesBackMinimised/minimised": {
+2026-12-03T10:32:23.7877317Z       "status": "pass",
+2026-12-03T10:32:23.7877895Z       "seconds": 8.01
+2026-12-03T10:32:23.7878142Z     },
+2026-12-03T10:32:23.7878536Z     "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+2026-12-03T10:32:23.7879370Z       "status": "pass",
+2026-12-03T10:32:23.7879658Z       "seconds": 4.82
+2026-12-03T10:32:23.7879929Z     },
+2026-12-03T10:32:23.7880258Z     "TestRestartMinimisedComesBackMinimised/shown": {
+2026-12-03T10:32:23.7880661Z       "status": "pass",
+2026-12-03T10:32:23.7880939Z       "seconds": 0.73
+2026-12-03T10:32:23.7881206Z     },
+2026-12-03T10:32:23.7881513Z     "TestRestartMinimisedComesBackMinimised": {
+2026-12-03T10:32:23.7881883Z       "status": "pass",
+2026-12-03T10:32:23.7882159Z       "seconds": 13.56
+2026-12-03T10:32:23.7882407Z     },
+2026-12-03T10:32:23.7882708Z     "TestRestartWaitsForTheOldWebView/quick": {
+2026-12-03T10:32:23.7883067Z       "status": "pass",
+2026-12-03T10:32:23.7883343Z       "seconds": 3.81
+2026-12-03T10:32:23.7883596Z     },
+2026-12-03T10:32:23.7883904Z     "TestRestartWaitsForTheOldWebView/slow": {
+2026-12-03T10:32:23.7884277Z       "status": "pass",
+2026-12-03T10:32:23.7884579Z       "seconds": 29
+2026-12-03T10:32:23.7884825Z     },
+2026-12-03T10:32:23.7885112Z     "TestRestartWaitsForTheOldWebView": {
+2026-12-03T10:32:23.7885461Z       "status": "pass",
+2026-12-03T10:32:23.7885743Z       "seconds": 32.81
+2026-12-03T10:32:23.7885986Z     }
+2026-12-03T10:32:23.7886197Z   },
+2026-12-03T10:32:23.7888163Z   "package_output": [
+2026-12-03T10:32:23.7888577Z     "PASS",
+2026-12-03T10:32:23.7888945Z     "ok  \tgithub.com/yetone/magpie/internal/gui\t46.585s"
+2026-12-03T10:32:23.7889332Z   ]
+2026-12-03T10:32:23.7889548Z }
+2026-12-03T10:32:23.8293142Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T10:32:23.8293968Z with:
+2026-12-03T10:32:23.8294237Z   name: lite-native-Windows
+2026-12-03T10:32:23.8294549Z   path: dist/checks/native-platform
+2026-12-03T10:32:23.8295045Z   if-no-files-found: ignore
+2026-12-03T10:32:23.8295390Z   compression-level: 6
+2026-12-03T10:32:23.8295654Z   overwrite: false
+2026-12-03T10:32:23.8295894Z   include-hidden-files: false
+2026-12-03T10:32:23.8296163Z env:
+2026-12-03T10:32:23.8296448Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:32:23.8296971Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T10:32:23.8297472Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:32:23.8297939Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:32:23.8298380Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T10:32:23.8298786Z ##[endgroup]
+2026-12-03T10:32:24.0180980Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:32:24.0182402Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:32:24.0261292Z With the provided path, there will be 4 files uploaded
+2026-12-03T10:32:24.0266391Z Artifact name is valid!
+2026-12-03T10:32:24.0268550Z Root directory input is valid!
+2026-12-03T10:32:24.3137876Z Beginning upload of artifact content to blob storage
+2026-12-03T10:32:24.3428119Z (node:2476) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T10:32:24.4408686Z Uploaded bytes 2055
+2026-12-03T10:32:24.4750983Z Finished uploading artifact content to blob storage!
+2026-12-03T10:32:24.4752777Z SHA256 digest of uploaded artifact zip is 5a5249017680f260f70e28ba3b470f6bdc604a4a6ee8bdc45cf3ffa91c21b026
+2026-12-03T10:32:24.4755240Z Finalizing artifact upload
+2026-12-03T10:32:24.8708069Z Artifact lite-native-Windows.zip successfully finalized. Artifact ID 15708789011
+2026-12-03T10:32:24.8709399Z Artifact lite-native-Windows has been successfully uploaded! Final size is 2055 bytes. Artifact ID is 15708789011
+2026-12-03T10:32:24.8719758Z Artifact download URL: https://github.com/inscripoem/magpie-lite/actions/runs/47086243929/artifacts/15708789011
+2026-12-03T10:32:24.9064987Z Post job cleanup.
+2026-12-03T10:32:25.0524158Z (node:3936) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:32:25.0524964Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:32:25.0801962Z Post job cleanup.
+2026-12-03T10:32:25.2414087Z (node:6240) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:32:25.2415046Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:32:25.3632337Z [command]C:\hostedtoolcache\windows\go\1.26.8\x64\bin\go.exe env GOCACHE
+2026-12-03T10:32:25.3713258Z [command]C:\hostedtoolcache\windows\go\1.26.8\x64\bin\go.exe env GOMODCACHE
+2026-12-03T10:32:25.3982796Z C:\Users\runneradmin\AppData\Local\go-build
+2026-12-03T10:32:25.4031190Z C:\Users\runneradmin\go\pkg\mod
+2026-12-03T10:32:25.4052262Z Primary key was not generated. Please check the log messages above for more errors or information
+2026-12-03T10:32:25.4355230Z Post job cleanup.
+2026-12-03T10:32:25.6284101Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T10:32:25.6687663Z git version 2.56.1.windows.1
+2026-12-03T10:32:25.6754415Z Temporarily overriding HOME='D:\a\_temp\fe7a5812-1748-4790-bde4-81bafb663b34' before making global git config changes
+2026-12-03T10:32:25.6756165Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T10:32:25.6766729Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\magpie-lite\magpie-lite
+2026-12-03T10:32:25.7160797Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T10:32:25.7572007Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T10:32:26.3195386Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T10:32:26.3570655Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T10:32:26.9122350Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T10:32:26.9488462Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T10:32:27.5285143Z Cleaning up orphan processes
+2026-12-03T10:32:27.5778169Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,38 @@
+{
+  "lite_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "lite_tree": "f4324bc50f6f03b0dce55b9299e3155ba792f06f",
+  "pin": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "previous_reviewed_upstream": "fae42d47866a76838da0d00612fd50c4b6bd77d3",
+  "upstream_ref_before_fetch": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "fetched_upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "fetched_tree": "22b8242c559fcc5eeefd86fcfc42e21ae21ed9dc",
+  "fetch_command": [
+    "git",
+    "fetch",
+    "--no-tags",
+    "upstream",
+    "main"
+  ],
+  "fetch_exit_code": 0,
+  "http_preflight": {
+    "url": "https://github.com/yetone/magpie",
+    "status": 200
+  },
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "current_main_worktree_head": "387780655691d89fcb1d44b26fde480172fc3e03",
+  "main_head_changes_from_lite": [
+    "build/lite/experiments/rust-macos-native30/README.md"
+  ],
+  "read_only_protocol": "No default runtime, lock, main index or branch changes. Main HEAD advanced by parent README-only commit while audit used the frozen Lite commit. Temporary partial worktree removed. No suite, compiler, packer or browser execution by this audit.",
+  "tool_source_sha256": {
+    "build/lite/compat.py": "fd93bb5511db967778db584b0cd3a9d3524de2071d9c045b3e061b4047273cc5",
+    "build/lite/upstream_trial.py": "365ecb74483542d2ddb62714d3bd1d6669564518b3e9fd75980c96869279a7d2",
+    "build/assetpack/lite.go": "2f3cf49b8b79d995e49e88cd319d7b0e218810e3926cad24a8d13f2c272622a0",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9"
+  },
+  "ancestry_checks": {
+    "pin_to_lite": 0,
+    "pin_to_upstream": 0,
+    "fae_to_upstream": 0
+  }
+}

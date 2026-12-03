@@ -1,0 +1,128 @@
+diff --git a/internal/gateway/gateway.go b/internal/gateway/gateway.go
+index 84bb21581..8091c6448 100644
+--- a/internal/gateway/gateway.go
++++ b/internal/gateway/gateway.go
+@@ -829,9 +829,11 @@ func (s *Server) RecentCall(id uint64) (Call, bool) {
+ }
+ 
+ func (s *Server) record(c Call) {
+-	// Whole bodies belong only to the export, never to the Recent-calls ring.
+-	// This is a copy: the serving call still needs them for withBodies.
++	// Keep the whole bodies and the deferred mask with the serving call for
++	// withBodies. The Recent-calls ring and archive only need this copy's
++	// previews and archive metadata.
+ 	c.wholeIn, c.wholeOut = nil, nil
++	c.maskIn = nil
+ 	c.Canceled = usage.CanceledBy(c.Status, c.Error)
+ 	if c.wire != nil {
+ 		c.Archive = c.wire.name
+diff --git a/internal/gui/app.go b/internal/gui/app.go
+index fc92894a2..6958d259e 100644
+--- a/internal/gui/app.go
++++ b/internal/gui/app.go
+@@ -126,6 +126,7 @@ type host struct {
+ 	// nested message pump re-entering openMain / panelWin / OpenRemote; on
+ 	// the main thread
+ 	mainMake    pendingMain
++	trayStartup *trayStartup // before the first Windows tray panel loads
+ 	makingPanel bool
+ 	remoteMake  pendingRemote
+ 	// panelUsedOnce writes panelUsed once a run (usedPanel)
+@@ -138,7 +139,7 @@ type host struct {
+ 	panelKey string
+ }
+ 
+-// whenReady runs fn once the main window can be shown safely.
++// whenReady runs fn once the startup windows can take requests.
+ func (h *host) whenReady(fn func()) {
+ 	go func() {
+ 		<-h.ready
+@@ -535,21 +536,17 @@ func Run(version string, showMain bool, link string) error {
+ 		e.Cancel()
+ 	})
+ 
+-	// The Mac's panel is made the first time it is opened (panelWin): made
+-	// here, its page and WebContent process (~67 MB) sat hidden for as long
+-	// as magpie ran, for a user who never opens it too. Elsewhere it is made
+-	// now, as the made-again path hasn't been run in a real window there.
+-	if !panelOnFirstOpen(runtime.GOOS) {
++	// Start without a hidden panel when the desktop policy permits it.
++	// The first open uses panelWin, which also rebuilds a released panel.
++	if !panelOnFirstOpen(runtime.GOOS, showMain) {
+ 		h.panel = h.makePanel()
+ 	} else {
+ 		// unless it is opened here: then it is made a moment after start,
+ 		// so the first click finds its page drawn, not loading (panelAhead)
+ 		h.makePanelAhead(panelAheadAfter)
+ 	}
+-	// So is its main window, when magpie starts without it (at login,
+-	// `magpie tray`, or for the panel): it is made by openMain when first
+-	// shown, the way lightweight mode makes one again, and its page's
+-	// WebContent process (~69 MB) isn't kept until then.
++	// A tray launch without the main window creates it in openMain,
++	// along the same path as a window released by lightweight mode.
+ 	if !mainOnFirstOpen(runtime.GOOS, showMain) {
+ 		h.main = h.makeMain("/?" + theme)
+ 	}
+@@ -781,12 +778,12 @@ func Run(version string, showMain bool, link string) error {
+ 	// the nil controller; there, wait for the first page.
+ 	markReady := func() { h.readyOnce.Do(func() { close(h.ready) }) }
+ 	if runtime.GOOS == "windows" {
+-		h.main.OnWindowEvent(events.Windows.WebViewNavigationCompleted, func(*application.WindowEvent) { markReady() })
++		h.windowsReady(markReady)
+ 		h.mendOnWake()
+ 		h.startEfficiencyMode()
+ 	} else {
+ 		h.app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
+-			if runtime.GOOS != "darwin" {
++			if runtime.GOOS != "darwin" && h.main != nil {
+ 				plainTitlebar(h.main) // Linux: the page's header is the title bar
+ 			}
+ 			// The Mac's is done as the window is first shown (reveal): it
+@@ -1059,6 +1056,10 @@ func (h *host) setTrayInBar(inBar bool) {
+ func (h *host) togglePanel() { application.InvokeSync(h.togglePanelNow) }
+ 
+ func (h *host) togglePanelNow() {
++	if start := h.trayStartup; start != nil {
++		start.panel = !start.panel
++		return
++	}
+ 	if h.makingPanel || h.loading[h.panel] {
+ 		return // being made or loaded, it is shown once its page has come
+ 	}
+@@ -1107,6 +1108,9 @@ func (h *host) togglePanelNow() {
+ 	}
+ 	h.tray.ToggleWindow()
+ 	if h.panel.IsVisible() {
++		if runtime.GOOS == "linux" {
++			h.usedPanel()
++		}
+ 		h.tellPanelSide()
+ 	}
+ }
+diff --git a/internal/plugin/host.go b/internal/plugin/host.go
+index 6885eff9e..aa7e1d8f4 100644
+--- a/internal/plugin/host.go
++++ b/internal/plugin/host.go
+@@ -173,8 +173,8 @@ type call struct {
+ // call's windows together, so the host admits at most streamBudget/streamWindow
+ // streaming calls at once (see begin). Both count charged bytes: a frame's
+ // payload plus frameOverhead, so the window bounds a backlog's frame metadata
+-// as well as its bytes (the base64 on the wire, about 4/3 of the payload, is
+-// held besides). The child splits its frames to maxFrame and spends its window
++// as well as its bytes. The base64 on the wire is decoded transiently; a
++// queued chunk retains only its decoded payload. The child splits its frames to maxFrame and spends its window
+ // frame by frame, so a compliant child never sends past the window. callLimit
+ // bounds every live or retiring call together, so the control backlog (at most
+ // one entry a call) is bounded too. Tests lower them.
+@@ -266,6 +266,10 @@ func (c *call) push(m message) bool {
+ 			return c.rejectFrameLocked()
+ 		}
+ 		m.raw = raw
++		// The body's reader uses raw alone. Keeping the base64 string as
++		// well retained a second copy (4/3 of the payload) for every chunk
++		// waiting on a slow client, across every concurrent plugin call.
++		m.Data = ""
+ 		cost = len(raw) + frameOverhead
+ 	default:
+ 		// an event the host does not know: refuse it rather than queue it for

@@ -1,0 +1,122 @@
+{"Time":"2026-12-03T10:32:06.051438125Z","Action":"start","Package":"github.com/yetone/magpie/internal/backup"}
+{"Time":"2026-12-03T10:32:06.090755788Z","Action":"run","Package":"github.com/yetone/magpie/internal/backup","Test":"TestBackupLeavesLibraryParts"}
+{"Time":"2026-12-03T10:32:06.090787735Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Test":"TestBackupLeavesLibraryParts","Output":"=== RUN   TestBackupLeavesLibraryParts\n"}
+{"Time":"2026-12-03T10:32:06.896368183Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Test":"TestBackupLeavesLibraryParts","Output":"--- PASS: TestBackupLeavesLibraryParts (0.80s)\n"}
+{"Time":"2026-12-03T10:32:06.896403204Z","Action":"pass","Package":"github.com/yetone/magpie/internal/backup","Test":"TestBackupLeavesLibraryParts","Elapsed":0.8}
+{"Time":"2026-12-03T10:32:06.896410315Z","Action":"run","Package":"github.com/yetone/magpie/internal/backup","Test":"TestAutoBackupLeavesLibraryParts"}
+{"Time":"2026-12-03T10:32:06.89641405Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Test":"TestAutoBackupLeavesLibraryParts","Output":"=== RUN   TestAutoBackupLeavesLibraryParts\n"}
+{"Time":"2026-12-03T10:32:07.420804789Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Test":"TestAutoBackupLeavesLibraryParts","Output":"--- PASS: TestAutoBackupLeavesLibraryParts (0.52s)\n"}
+{"Time":"2026-12-03T10:32:07.420840392Z","Action":"pass","Package":"github.com/yetone/magpie/internal/backup","Test":"TestAutoBackupLeavesLibraryParts","Elapsed":0.52}
+{"Time":"2026-12-03T10:32:07.420847212Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Output":"PASS\n"}
+{"Time":"2026-12-03T10:32:07.488974732Z","Action":"output","Package":"github.com/yetone/magpie/internal/backup","Output":"ok  \tgithub.com/yetone/magpie/internal/backup\t1.435s\n"}
+{"Time":"2026-12-03T10:32:07.489024385Z","Action":"pass","Package":"github.com/yetone/magpie/internal/backup","Elapsed":1.438}
+{"Time":"2026-12-03T10:32:22.482529228Z","Action":"start","Package":"github.com/yetone/magpie/internal/cli"}
+{"Time":"2026-12-03T10:32:22.482667372Z","Action":"start","Package":"github.com/yetone/magpie/internal/davsync"}
+{"Time":"2026-12-03T10:32:22.505049671Z","Action":"run","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI"}
+{"Time":"2026-12-03T10:32:22.505081638Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"=== RUN   TestBackupRestoreLibraryPartsCLI\n"}
+{"Time":"2026-12-03T10:32:22.511921864Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestAgentOnAnotherComputerThroughSync"}
+{"Time":"2026-12-03T10:32:22.511951698Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestAgentOnAnotherComputerThroughSync","Output":"=== RUN   TestAgentOnAnotherComputerThroughSync\n"}
+{"Time":"2026-12-03T10:32:23.177902126Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"saved /tmp/TestBackupRestoreLibraryPartsCLI3430347969/004/no-mcp.magpie: 2 providers with their keys, 0 profiles, 31 agent settings; library: 1 skills\n"}
+{"Time":"2026-12-03T10:32:23.177935085Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"Subscriptions are not in it: sign in to them on the other machine (or back up with --sign-ins). Keep the passphrase: without it the file can't be opened.\n"}
+{"Time":"2026-12-03T10:32:23.20459045Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"saved /tmp/TestBackupRestoreLibraryPartsCLI3430347969/004/whole.magpie: 2 providers with their keys, 0 profiles, 31 agent settings; library: 1 MCP servers, 1 skills\n"}
+{"Time":"2026-12-03T10:32:23.204622276Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"Subscriptions are not in it: sign in to them on the other machine (or back up with --sign-ins). Keep the passphrase: without it the file can't be opened.\n"}
+{"Time":"2026-12-03T10:32:23.769607106Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestAgentOnAnotherComputerThroughSync","Output":"--- PASS: TestAgentOnAnotherComputerThroughSync (1.26s)\n"}
+{"Time":"2026-12-03T10:32:23.769654245Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestAgentOnAnotherComputerThroughSync","Elapsed":1.26}
+{"Time":"2026-12-03T10:32:23.769666163Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncLeavesMCPOut"}
+{"Time":"2026-12-03T10:32:23.769670229Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncLeavesMCPOut","Output":"=== RUN   TestSyncLeavesMCPOut\n"}
+{"Time":"2026-12-03T10:32:23.847051381Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"restored providers: 0 added, 2 replaced; 0 profiles; 0 agent settings changed; library\n"}
+{"Time":"2026-12-03T10:32:24.141716325Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncLeavesMCPOut","Output":"--- PASS: TestSyncLeavesMCPOut (0.37s)\n"}
+{"Time":"2026-12-03T10:32:24.142784941Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncLeavesMCPOut","Elapsed":0.37}
+{"Time":"2026-12-03T10:32:24.142806262Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncFirstWriterLeftMCPOut"}
+{"Time":"2026-12-03T10:32:24.142810479Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncFirstWriterLeftMCPOut","Output":"=== RUN   TestSyncFirstWriterLeftMCPOut\n"}
+{"Time":"2026-12-03T10:32:24.339023545Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncFirstWriterLeftMCPOut","Output":"--- PASS: TestSyncFirstWriterLeftMCPOut (0.20s)\n"}
+{"Time":"2026-12-03T10:32:24.339087199Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncFirstWriterLeftMCPOut","Elapsed":0.2}
+{"Time":"2026-12-03T10:32:24.339136862Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncSkillsOffAndBackOn"}
+{"Time":"2026-12-03T10:32:24.339140998Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncSkillsOffAndBackOn","Output":"=== RUN   TestSyncSkillsOffAndBackOn\n"}
+{"Time":"2026-12-03T10:32:24.343078574Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"restored providers: 0 added, 2 replaced; 0 profiles; 0 agent settings changed; library\n"}
+{"Time":"2026-12-03T10:32:24.345828369Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Output":"--- PASS: TestBackupRestoreLibraryPartsCLI (1.84s)\n"}
+{"Time":"2026-12-03T10:32:24.345843031Z","Action":"pass","Package":"github.com/yetone/magpie/internal/cli","Test":"TestBackupRestoreLibraryPartsCLI","Elapsed":1.84}
+{"Time":"2026-12-03T10:32:24.34599177Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Output":"PASS\n"}
+{"Time":"2026-12-03T10:32:24.39010706Z","Action":"output","Package":"github.com/yetone/magpie/internal/cli","Output":"ok  \tgithub.com/yetone/magpie/internal/cli\t1.907s\n"}
+{"Time":"2026-12-03T10:32:24.390159197Z","Action":"pass","Package":"github.com/yetone/magpie/internal/cli","Elapsed":1.908}
+{"Time":"2026-12-03T10:32:24.494141444Z","Action":"start","Package":"github.com/yetone/magpie/internal/library"}
+{"Time":"2026-12-03T10:32:24.506445697Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersLinuxIntoWindows"}
+{"Time":"2026-12-03T10:32:24.506476022Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersLinuxIntoWindows","Output":"=== RUN   TestServersLinuxIntoWindows\n"}
+{"Time":"2026-12-03T10:32:24.623214529Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncSkillsOffAndBackOn","Output":"--- PASS: TestSyncSkillsOffAndBackOn (0.28s)\n"}
+{"Time":"2026-12-03T10:32:24.623244884Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncSkillsOffAndBackOn","Elapsed":0.28}
+{"Time":"2026-12-03T10:32:24.624147114Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies"}
+{"Time":"2026-12-03T10:32:24.624166242Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies","Output":"=== RUN   TestSyncBringsSavedProxies\n"}
+{"Time":"2026-12-03T10:32:24.624172251Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keys"}
+{"Time":"2026-12-03T10:32:24.624176007Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keys","Output":"=== RUN   TestSyncBringsSavedProxies/keys\n"}
+{"Time":"2026-12-03T10:32:24.722041134Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersLinuxIntoWindows","Output":"--- PASS: TestServersLinuxIntoWindows (0.22s)\n"}
+{"Time":"2026-12-03T10:32:24.722073752Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersLinuxIntoWindows","Elapsed":0.22}
+{"Time":"2026-12-03T10:32:24.722085549Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersWindowsIntoLinux"}
+{"Time":"2026-12-03T10:32:24.722089916Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersWindowsIntoLinux","Output":"=== RUN   TestServersWindowsIntoLinux\n"}
+{"Time":"2026-12-03T10:32:24.768336198Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keys","Output":"--- PASS: TestSyncBringsSavedProxies/keys (0.14s)\n"}
+{"Time":"2026-12-03T10:32:24.76837161Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keys","Elapsed":0.14}
+{"Time":"2026-12-03T10:32:24.768384069Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keyless"}
+{"Time":"2026-12-03T10:32:24.768387994Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keyless","Output":"=== RUN   TestSyncBringsSavedProxies/keyless\n"}
+{"Time":"2026-12-03T10:32:24.920343531Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keyless","Output":"--- PASS: TestSyncBringsSavedProxies/keyless (0.15s)\n"}
+{"Time":"2026-12-03T10:32:24.920377331Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies/keyless","Elapsed":0.15}
+{"Time":"2026-12-03T10:32:24.920385943Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies","Output":"--- PASS: TestSyncBringsSavedProxies (0.30s)\n"}
+{"Time":"2026-12-03T10:32:24.92039064Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncBringsSavedProxies","Elapsed":0.3}
+{"Time":"2026-12-03T10:32:24.92041108Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut"}
+{"Time":"2026-12-03T10:32:24.920414636Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut","Output":"=== RUN   TestSyncPutsInProxiesOlderSyncsLeftOut\n"}
+{"Time":"2026-12-03T10:32:24.920418601Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/read"}
+{"Time":"2026-12-03T10:32:24.920422026Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/read","Output":"=== RUN   TestSyncPutsInProxiesOlderSyncsLeftOut/read\n"}
+{"Time":"2026-12-03T10:32:24.938110259Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersWindowsIntoLinux","Output":"--- PASS: TestServersWindowsIntoLinux (0.22s)\n"}
+{"Time":"2026-12-03T10:32:24.938146843Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestServersWindowsIntoLinux","Elapsed":0.22}
+{"Time":"2026-12-03T10:32:24.938156787Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestServerPathInOtherHome"}
+{"Time":"2026-12-03T10:32:24.938161565Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServerPathInOtherHome","Output":"=== RUN   TestServerPathInOtherHome\n"}
+{"Time":"2026-12-03T10:32:25.033144031Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestServerPathInOtherHome","Output":"--- PASS: TestServerPathInOtherHome (0.09s)\n"}
+{"Time":"2026-12-03T10:32:25.033180114Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestServerPathInOtherHome","Elapsed":0.09}
+{"Time":"2026-12-03T10:32:25.033200213Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems"}
+{"Time":"2026-12-03T10:32:25.03320461Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems","Output":"=== RUN   TestSkillFolderBetweenSystems\n"}
+{"Time":"2026-12-03T10:32:25.033208956Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/copy"}
+{"Time":"2026-12-03T10:32:25.033212892Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/copy","Output":"=== RUN   TestSkillFolderBetweenSystems/linux/copy\n"}
+{"Time":"2026-12-03T10:32:25.06513964Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/read","Output":"--- PASS: TestSyncPutsInProxiesOlderSyncsLeftOut/read (0.14s)\n"}
+{"Time":"2026-12-03T10:32:25.065190135Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/read","Elapsed":0.14}
+{"Time":"2026-12-03T10:32:25.065207711Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified"}
+{"Time":"2026-12-03T10:32:25.065211346Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified","Output":"=== RUN   TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified\n"}
+{"Time":"2026-12-03T10:32:25.108750937Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/copy","Output":"--- PASS: TestSkillFolderBetweenSystems/linux/copy (0.08s)\n"}
+{"Time":"2026-12-03T10:32:25.108782284Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/copy","Elapsed":0.08}
+{"Time":"2026-12-03T10:32:25.108805878Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/link"}
+{"Time":"2026-12-03T10:32:25.108809804Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/link","Output":"=== RUN   TestSkillFolderBetweenSystems/linux/link\n"}
+{"Time":"2026-12-03T10:32:25.179046462Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/link","Output":"--- PASS: TestSkillFolderBetweenSystems/linux/link (0.07s)\n"}
+{"Time":"2026-12-03T10:32:25.179082735Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/linux/link","Elapsed":0.07}
+{"Time":"2026-12-03T10:32:25.179093581Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/copy"}
+{"Time":"2026-12-03T10:32:25.179097427Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/copy","Output":"=== RUN   TestSkillFolderBetweenSystems/windows/copy\n"}
+{"Time":"2026-12-03T10:32:25.214114831Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified","Output":"--- PASS: TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified (0.15s)\n"}
+{"Time":"2026-12-03T10:32:25.214165937Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut/not-modified","Elapsed":0.15}
+{"Time":"2026-12-03T10:32:25.214175281Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut","Output":"--- PASS: TestSyncPutsInProxiesOlderSyncsLeftOut (0.29s)\n"}
+{"Time":"2026-12-03T10:32:25.214182041Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestSyncPutsInProxiesOlderSyncsLeftOut","Elapsed":0.29}
+{"Time":"2026-12-03T10:32:25.21418865Z","Action":"run","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestRestoreBringsSavedProxies"}
+{"Time":"2026-12-03T10:32:25.214192306Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestRestoreBringsSavedProxies","Output":"=== RUN   TestRestoreBringsSavedProxies\n"}
+{"Time":"2026-12-03T10:32:25.251293243Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/copy","Output":"--- PASS: TestSkillFolderBetweenSystems/windows/copy (0.07s)\n"}
+{"Time":"2026-12-03T10:32:25.251334844Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/copy","Elapsed":0.07}
+{"Time":"2026-12-03T10:32:25.251343908Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/link"}
+{"Time":"2026-12-03T10:32:25.251346962Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/link","Output":"=== RUN   TestSkillFolderBetweenSystems/windows/link\n"}
+{"Time":"2026-12-03T10:32:25.322782898Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/link","Output":"--- PASS: TestSkillFolderBetweenSystems/windows/link (0.07s)\n"}
+{"Time":"2026-12-03T10:32:25.322817419Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems/windows/link","Elapsed":0.07}
+{"Time":"2026-12-03T10:32:25.322825982Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems","Output":"--- PASS: TestSkillFolderBetweenSystems (0.29s)\n"}
+{"Time":"2026-12-03T10:32:25.322830729Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderBetweenSystems","Elapsed":0.29}
+{"Time":"2026-12-03T10:32:25.322839952Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderInOtherHome"}
+{"Time":"2026-12-03T10:32:25.322844028Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderInOtherHome","Output":"=== RUN   TestSkillFolderInOtherHome\n"}
+{"Time":"2026-12-03T10:32:25.330404637Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestRestoreBringsSavedProxies","Output":"--- PASS: TestRestoreBringsSavedProxies (0.12s)\n"}
+{"Time":"2026-12-03T10:32:25.330432919Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Test":"TestRestoreBringsSavedProxies","Elapsed":0.12}
+{"Time":"2026-12-03T10:32:25.330441331Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Output":"PASS\n"}
+{"Time":"2026-12-03T10:32:25.34950379Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderInOtherHome","Output":"--- PASS: TestSkillFolderInOtherHome (0.03s)\n"}
+{"Time":"2026-12-03T10:32:25.349555135Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestSkillFolderInOtherHome","Elapsed":0.03}
+{"Time":"2026-12-03T10:32:25.349570458Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleWithout"}
+{"Time":"2026-12-03T10:32:25.349576607Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleWithout","Output":"=== RUN   TestBundleWithout\n"}
+{"Time":"2026-12-03T10:32:25.355054164Z","Action":"output","Package":"github.com/yetone/magpie/internal/davsync","Output":"ok  \tgithub.com/yetone/magpie/internal/davsync\t2.872s\n"}
+{"Time":"2026-12-03T10:32:25.355079171Z","Action":"pass","Package":"github.com/yetone/magpie/internal/davsync","Elapsed":2.872}
+{"Time":"2026-12-03T10:32:25.455148743Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleWithout","Output":"--- PASS: TestBundleWithout (0.11s)\n"}
+{"Time":"2026-12-03T10:32:25.455176124Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleWithout","Elapsed":0.11}
+{"Time":"2026-12-03T10:32:25.45518697Z","Action":"run","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleJoined"}
+{"Time":"2026-12-03T10:32:25.455190164Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleJoined","Output":"=== RUN   TestBundleJoined\n"}
+{"Time":"2026-12-03T10:32:25.45519363Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleJoined","Output":"--- PASS: TestBundleJoined (0.00s)\n"}
+{"Time":"2026-12-03T10:32:25.455196764Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Test":"TestBundleJoined","Elapsed":0}
+{"Time":"2026-12-03T10:32:25.455435656Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Output":"PASS\n"}
+{"Time":"2026-12-03T10:32:25.515801084Z","Action":"output","Package":"github.com/yetone/magpie/internal/library","Output":"ok  \tgithub.com/yetone/magpie/internal/library\t1.022s\n"}
+{"Time":"2026-12-03T10:32:25.515842355Z","Action":"pass","Package":"github.com/yetone/magpie/internal/library","Elapsed":1.022}

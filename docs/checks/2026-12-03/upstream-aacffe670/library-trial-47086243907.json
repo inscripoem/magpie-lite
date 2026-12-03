@@ -1,0 +1,216 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run": {
+    "id": 47086243907,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47086243907",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-03T10:27:34Z",
+    "updated_at": "2026-12-03T10:32:33Z"
+  },
+  "job": {
+    "id": 144182971781,
+    "name": "migration",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Resolve three exact sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Build equivalent packed headless binaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Check real Library migration through local sync backends",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Check scheduled backups and platform-specific Library behavior",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15708444647,
+    "name": "lite-library-migration",
+    "size_in_bytes": 21552,
+    "digest": "sha256:a9cc13e42bc744141b6975b9bb8d53a1f4671fffa8eae24a5c2f2e44f997ed51",
+    "head_sha": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "zip_size_sha256_crc_verified": true,
+    "archived_payload": "library-47086243907/artifact",
+    "per_file_hashes": "library-47086243907/files-sha256.json",
+    "job_log": "library-47086243907/job.log"
+  },
+  "interpretation": "Completed candidate Library/saved-proxy migration evidence only; not whole-product compatibility.",
+  "sources": {
+    "legacy": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+    "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+    "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "lite_merge": "c90e78359820a63d88fd8900941b26555ba6fadc",
+    "lite_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74"
+  },
+  "helper": {
+    "path": "build/lite/library_version_roundtrip.py",
+    "sha256": "43afb61e3d3b2a5dff7631ae43fbbc8fc4c694d689727517aba7c3a95a770aa0"
+  },
+  "binary_sha256": {
+    "legacy": "f30abf552ce436c8b9216cd93896ae3d02bb8e7bc93c3f62c960ce424af74ebc",
+    "upstream": "69968efc1aa6b5ac08e6ee36c9dd70ca1553541c9aada7aa7426f8828eb3b113",
+    "lite": "261c96161a9702d4afa8305b5a075acc3d9aff7913862a9dda45b7368d6698fc"
+  },
+  "roundtrip_scenarios": {
+    "passed_scenarios": 10,
+    "pass_lines": [
+      "PASS backup upstream: legacy v1 full import",
+      "PASS backup lite: legacy v1 full import",
+      "PASS backup upstream-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "PASS webdav upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "PASS s3 upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "PASS github upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "PASS backup lite-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "PASS webdav lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "PASS s3 lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "PASS github lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1"
+    ],
+    "backends": [
+      "webdav",
+      "s3",
+      "github"
+    ],
+    "credentials_and_configs": "Synthetic isolated fixture data, actual encrypted backup/sync formats"
+  },
+  "go_tests": {
+    "pass_events": 25,
+    "top_level_passes": 17,
+    "subtest_passes": 8,
+    "failed_events": 0,
+    "skipped_events": 0,
+    "passed_packages": 4,
+    "bun": false,
+    "command": [
+      "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+      "test",
+      "-json",
+      "-p",
+      "4",
+      "-tags",
+      "nogui",
+      "-count",
+      "1",
+      "-timeout",
+      "45m",
+      "-run",
+      "^(TestBackupLeavesLibraryParts|TestAutoBackupLeavesLibraryParts|TestBackupRestoreLibraryPartsCLI|TestSyncLeavesMCPOut|TestSyncFirstWriterLeftMCPOut|TestSyncSkillsOffAndBackOn|TestAgentOnAnotherComputerThroughSync|TestSyncBringsSavedProxies|TestSyncPutsInProxiesOlderSyncsLeftOut|TestRestoreBringsSavedProxies|TestServersLinuxIntoWindows|TestServersWindowsIntoLinux|TestServerPathInOtherHome|TestSkillFolderBetweenSystems|TestSkillFolderInOtherHome|TestBundleWithout|TestBundleJoined)$",
+      "./internal/backup",
+      "./internal/cli",
+      "./internal/davsync",
+      "./internal/library"
+    ],
+    "top_level_tests": [
+      "TestBackupLeavesLibraryParts",
+      "TestAutoBackupLeavesLibraryParts",
+      "TestAgentOnAnotherComputerThroughSync",
+      "TestSyncLeavesMCPOut",
+      "TestSyncFirstWriterLeftMCPOut",
+      "TestBackupRestoreLibraryPartsCLI",
+      "TestSyncSkillsOffAndBackOn",
+      "TestServersLinuxIntoWindows",
+      "TestSyncBringsSavedProxies",
+      "TestServersWindowsIntoLinux",
+      "TestServerPathInOtherHome",
+      "TestSyncPutsInProxiesOlderSyncsLeftOut",
+      "TestSkillFolderBetweenSystems",
+      "TestRestoreBringsSavedProxies",
+      "TestSkillFolderInOtherHome",
+      "TestBundleWithout",
+      "TestBundleJoined"
+    ]
+  },
+  "build_info": {
+    "legacy": {
+      "path": "library-47086243907/artifact/legacy.go.txt",
+      "embedded_vcs_revision_present": false
+    },
+    "upstream": {
+      "path": "library-47086243907/artifact/upstream.go.txt",
+      "embedded_vcs_revision_present": false
+    },
+    "lite": {
+      "path": "library-47086243907/artifact/lite.go.txt",
+      "embedded_vcs_revision_present": false
+    }
+  },
+  "limitations": [
+    "No plugin host/Bun tests in this migration step.",
+    "Linux headless binaries and local sync service fixtures; Windows/Linux path tests are fixtures run on Linux.",
+    "No candidate browser UI, native memory, 30-concurrency budget, full provider/auth API or cardHide migration conclusion.",
+    "Binary/source linkage uses the checked workflow source-resolution record and build commands; these go-version reports contain no embedded VCS revision."
+  ]
+}

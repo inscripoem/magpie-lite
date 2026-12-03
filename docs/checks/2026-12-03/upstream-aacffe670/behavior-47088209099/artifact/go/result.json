@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestAskedOnlyListedWhenAsked|TestFailedAuthSetIsLogged|TestReloadKeepsPluginModels|TestReloadDropsRemovedPlugin|TestReloadTakesAnotherMagpiesList|TestFetchNewLeavesAskedOnly|TestAskedOnlyFetchedWhenAsked|TestAskedOnlyPluginSearchesOnlyWhenNamed|TestAgentAccountsDoNotHoldGatewayKey|TestCardHideKept|TestCardHideKeptUnlessSent)$",
+    "./internal/plugin",
+    "./internal/provider",
+    "./internal/gateway",
+    "./internal/settings",
+    "./internal/settingsapi"
+  ],
+  "exit_code": 0,
+  "bun": true,
+  "passed_tests": 15,
+  "skipped_tests": 0,
+  "passed_packages": 5,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

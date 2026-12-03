@@ -1,0 +1,46 @@
+{
+  "lite_commit": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "upstream_commit": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "candidate_tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "previous_invalid_export": {
+    "size_in_bytes": 1793129,
+    "sha256": "f6139c683ccffe967f5e971b879441800cb20c1f23016988d5cf0d5f28f43712"
+  },
+  "cause": "The prior directory-wide diff included deletions for tracked files not materialized in the partial worktree. That export was invalid.",
+  "corrected_export": {
+    "command": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--binary",
+      "--src-prefix=a/",
+      "--dst-prefix=b/",
+      "--",
+      "internal/plugin/host.go",
+      "internal/plugin/host.js"
+    ],
+    "paths": [
+      "internal/plugin/host.go",
+      "internal/plugin/host.js"
+    ],
+    "size_in_bytes": 17263,
+    "sha256": "c43cd020e779e72a906f2f7c1980e89ad92d16c9dfdeb5c5c9cf37bd1b73e2d0",
+    "new_helper_excluded_from_diff": "internal/plugin/native_upload_probe.go"
+  },
+  "revalidation": {
+    "same_candidate_index_before_and_after": true,
+    "base_guard_values_unchanged": true,
+    "all_three_stage_statuses_and_output_hashes_unchanged": true,
+    "original_strict_guard_matches": false,
+    "all_context_checks_passed": true,
+    "independent_repeat_export_byte_identical": true,
+    "both_owned_worktrees_removed": true
+  },
+  "reproducer": {
+    "path": "recheck-transport-export.py",
+    "sha256": "97eaf2ecb3bbf6ff60efd780f23ccb39f22200ff3cf334fa502f175fe4f05f06"
+  },
+  "current_transport_report_sha256": "78edc5756ec5b6943712d3c268058f3cad82614a66dd1cf8c1a6be229ca95ce6",
+  "scope": "Export correction and frozen-input replay only. No compiler, runtime, browser or behavior test executed."
+}

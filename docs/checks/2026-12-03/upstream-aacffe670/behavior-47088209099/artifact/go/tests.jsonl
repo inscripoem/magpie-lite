@@ -1,0 +1,87 @@
+{"Time":"2026-12-03T10:40:39.361544388Z","Action":"start","Package":"github.com/yetone/magpie/internal/plugin"}
+{"Time":"2026-12-03T10:40:39.380770166Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked"}
+{"Time":"2026-12-03T10:40:39.380799972Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked","Output":"=== RUN   TestAskedOnlyListedWhenAsked\n"}
+{"Time":"2026-12-03T10:40:39.430105936Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked","Output":"testenv: a test asked models.dev:443, refused: tests stay off the network\n"}
+{"Time":"2026-12-03T10:40:39.436611566Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked","Output":"2026/12/03 10:40:39 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1\n"}
+{"Time":"2026-12-03T10:40:39.582414355Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked","Output":"--- PASS: TestAskedOnlyListedWhenAsked (0.20s)\n"}
+{"Time":"2026-12-03T10:40:39.582503578Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestAskedOnlyListedWhenAsked","Elapsed":0.2}
+{"Time":"2026-12-03T10:40:39.582598551Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestFailedAuthSetIsLogged"}
+{"Time":"2026-12-03T10:40:39.582603107Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestFailedAuthSetIsLogged","Output":"=== RUN   TestFailedAuthSetIsLogged\n"}
+{"Time":"2026-12-03T10:40:39.586948545Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestFailedAuthSetIsLogged","Output":"2026/12/03 10:40:39 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1\n"}
+{"Time":"2026-12-03T10:40:39.720380167Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestFailedAuthSetIsLogged","Output":"--- PASS: TestFailedAuthSetIsLogged (0.14s)\n"}
+{"Time":"2026-12-03T10:40:39.720415142Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestFailedAuthSetIsLogged","Elapsed":0.14}
+{"Time":"2026-12-03T10:40:39.720430749Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels"}
+{"Time":"2026-12-03T10:40:39.720434481Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels","Output":"=== RUN   TestReloadKeepsPluginModels\n"}
+{"Time":"2026-12-03T10:40:39.72043934Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_missing"}
+{"Time":"2026-12-03T10:40:39.720442419Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_missing","Output":"=== RUN   TestReloadKeepsPluginModels/file_missing\n"}
+{"Time":"2026-12-03T10:40:39.72566418Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_missing","Output":"--- PASS: TestReloadKeepsPluginModels/file_missing (0.01s)\n"}
+{"Time":"2026-12-03T10:40:39.725722051Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_missing","Elapsed":0.01}
+{"Time":"2026-12-03T10:40:39.725750499Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_older"}
+{"Time":"2026-12-03T10:40:39.725757019Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_older","Output":"=== RUN   TestReloadKeepsPluginModels/file_older\n"}
+{"Time":"2026-12-03T10:40:39.729700956Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_older","Output":"--- PASS: TestReloadKeepsPluginModels/file_older (0.00s)\n"}
+{"Time":"2026-12-03T10:40:39.730277558Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels/file_older","Elapsed":0}
+{"Time":"2026-12-03T10:40:39.730291874Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels","Output":"--- PASS: TestReloadKeepsPluginModels (0.01s)\n"}
+{"Time":"2026-12-03T10:40:39.730297793Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadKeepsPluginModels","Elapsed":0.01}
+{"Time":"2026-12-03T10:40:39.730301865Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin"}
+{"Time":"2026-12-03T10:40:39.730305091Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin","Output":"=== RUN   TestReloadDropsRemovedPlugin\n"}
+{"Time":"2026-12-03T10:40:39.7303085Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/removed"}
+{"Time":"2026-12-03T10:40:39.730311298Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/removed","Output":"=== RUN   TestReloadDropsRemovedPlugin/removed\n"}
+{"Time":"2026-12-03T10:40:39.731704253Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/removed","Output":"--- PASS: TestReloadDropsRemovedPlugin/removed (0.00s)\n"}
+{"Time":"2026-12-03T10:40:39.731756872Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/removed","Elapsed":0}
+{"Time":"2026-12-03T10:40:39.731784767Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/switched_off"}
+{"Time":"2026-12-03T10:40:39.731788798Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/switched_off","Output":"=== RUN   TestReloadDropsRemovedPlugin/switched_off\n"}
+{"Time":"2026-12-03T10:40:39.733875194Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/switched_off","Output":"--- PASS: TestReloadDropsRemovedPlugin/switched_off (0.00s)\n"}
+{"Time":"2026-12-03T10:40:39.733929339Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin/switched_off","Elapsed":0}
+{"Time":"2026-12-03T10:40:39.733949141Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin","Output":"--- PASS: TestReloadDropsRemovedPlugin (0.00s)\n"}
+{"Time":"2026-12-03T10:40:39.733964043Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadDropsRemovedPlugin","Elapsed":0}
+{"Time":"2026-12-03T10:40:39.734012052Z","Action":"run","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadTakesAnotherMagpiesList"}
+{"Time":"2026-12-03T10:40:39.73401555Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadTakesAnotherMagpiesList","Output":"=== RUN   TestReloadTakesAnotherMagpiesList\n"}
+{"Time":"2026-12-03T10:40:39.736319249Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadTakesAnotherMagpiesList","Output":"--- PASS: TestReloadTakesAnotherMagpiesList (0.00s)\n"}
+{"Time":"2026-12-03T10:40:39.736387293Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Test":"TestReloadTakesAnotherMagpiesList","Elapsed":0}
+{"Time":"2026-12-03T10:40:39.736467051Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Output":"PASS\n"}
+{"Time":"2026-12-03T10:40:39.793528067Z","Action":"output","Package":"github.com/yetone/magpie/internal/plugin","Output":"ok  \tgithub.com/yetone/magpie/internal/plugin\t0.432s\n"}
+{"Time":"2026-12-03T10:40:39.793568859Z","Action":"pass","Package":"github.com/yetone/magpie/internal/plugin","Elapsed":0.432}
+{"Time":"2026-12-03T10:41:50.588141794Z","Action":"start","Package":"github.com/yetone/magpie/internal/provider"}
+{"Time":"2026-12-03T10:41:50.598821047Z","Action":"run","Package":"github.com/yetone/magpie/internal/provider","Test":"TestFetchNewLeavesAskedOnly"}
+{"Time":"2026-12-03T10:41:50.598853337Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestFetchNewLeavesAskedOnly","Output":"=== RUN   TestFetchNewLeavesAskedOnly\n"}
+{"Time":"2026-12-03T10:41:50.599584124Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestFetchNewLeavesAskedOnly","Output":"--- PASS: TestFetchNewLeavesAskedOnly (0.00s)\n"}
+{"Time":"2026-12-03T10:41:50.599606576Z","Action":"pass","Package":"github.com/yetone/magpie/internal/provider","Test":"TestFetchNewLeavesAskedOnly","Elapsed":0}
+{"Time":"2026-12-03T10:41:50.599617502Z","Action":"run","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked"}
+{"Time":"2026-12-03T10:41:50.599621579Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked","Output":"=== RUN   TestAskedOnlyFetchedWhenAsked\n"}
+{"Time":"2026-12-03T10:41:50.608481681Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked","Output":"testenv: a test asked models.dev:443, refused: tests stay off the network\n"}
+{"Time":"2026-12-03T10:41:50.610711139Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked","Output":"2026/12/03 10:41:50 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1\n"}
+{"Time":"2026-12-03T10:41:50.702212303Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked","Output":"--- PASS: TestAskedOnlyFetchedWhenAsked (0.10s)\n"}
+{"Time":"2026-12-03T10:41:50.702260252Z","Action":"pass","Package":"github.com/yetone/magpie/internal/provider","Test":"TestAskedOnlyFetchedWhenAsked","Elapsed":0.1}
+{"Time":"2026-12-03T10:41:50.703296953Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Output":"PASS\n"}
+{"Time":"2026-12-03T10:41:50.955424271Z","Action":"output","Package":"github.com/yetone/magpie/internal/provider","Output":"ok  \tgithub.com/yetone/magpie/internal/provider\t0.367s\n"}
+{"Time":"2026-12-03T10:41:50.955460916Z","Action":"pass","Package":"github.com/yetone/magpie/internal/provider","Elapsed":0.367}
+{"Time":"2026-12-03T10:42:35.862497661Z","Action":"start","Package":"github.com/yetone/magpie/internal/gateway"}
+{"Time":"2026-12-03T10:42:35.862604698Z","Action":"start","Package":"github.com/yetone/magpie/internal/settings"}
+{"Time":"2026-12-03T10:42:35.862721767Z","Action":"start","Package":"github.com/yetone/magpie/internal/settingsapi"}
+{"Time":"2026-12-03T10:42:35.866868083Z","Action":"run","Package":"github.com/yetone/magpie/internal/settings","Test":"TestCardHideKept"}
+{"Time":"2026-12-03T10:42:35.86690033Z","Action":"output","Package":"github.com/yetone/magpie/internal/settings","Test":"TestCardHideKept","Output":"=== RUN   TestCardHideKept\n"}
+{"Time":"2026-12-03T10:42:35.87269713Z","Action":"output","Package":"github.com/yetone/magpie/internal/settings","Test":"TestCardHideKept","Output":"--- PASS: TestCardHideKept (0.01s)\n"}
+{"Time":"2026-12-03T10:42:35.872726009Z","Action":"pass","Package":"github.com/yetone/magpie/internal/settings","Test":"TestCardHideKept","Elapsed":0.01}
+{"Time":"2026-12-03T10:42:35.87279805Z","Action":"output","Package":"github.com/yetone/magpie/internal/settings","Output":"PASS\n"}
+{"Time":"2026-12-03T10:42:35.876617105Z","Action":"run","Package":"github.com/yetone/magpie/internal/settingsapi","Test":"TestCardHideKeptUnlessSent"}
+{"Time":"2026-12-03T10:42:35.876645692Z","Action":"output","Package":"github.com/yetone/magpie/internal/settingsapi","Test":"TestCardHideKeptUnlessSent","Output":"=== RUN   TestCardHideKeptUnlessSent\n"}
+{"Time":"2026-12-03T10:42:35.880858886Z","Action":"run","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAgentAccountsDoNotHoldGatewayKey"}
+{"Time":"2026-12-03T10:42:35.880915035Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAgentAccountsDoNotHoldGatewayKey","Output":"=== RUN   TestAgentAccountsDoNotHoldGatewayKey\n"}
+{"Time":"2026-12-03T10:42:35.880866624Z","Action":"output","Package":"github.com/yetone/magpie/internal/settingsapi","Test":"TestCardHideKeptUnlessSent","Output":"--- PASS: TestCardHideKeptUnlessSent (0.00s)\n"}
+{"Time":"2026-12-03T10:42:35.880994488Z","Action":"pass","Package":"github.com/yetone/magpie/internal/settingsapi","Test":"TestCardHideKeptUnlessSent","Elapsed":0}
+{"Time":"2026-12-03T10:42:35.881000847Z","Action":"output","Package":"github.com/yetone/magpie/internal/settingsapi","Output":"PASS\n"}
+{"Time":"2026-12-03T10:42:35.897597683Z","Action":"output","Package":"github.com/yetone/magpie/internal/settings","Output":"ok  \tgithub.com/yetone/magpie/internal/settings\t0.035s\n"}
+{"Time":"2026-12-03T10:42:35.897626277Z","Action":"pass","Package":"github.com/yetone/magpie/internal/settings","Elapsed":0.035}
+{"Time":"2026-12-03T10:42:35.903100915Z","Action":"output","Package":"github.com/yetone/magpie/internal/settingsapi","Output":"ok  \tgithub.com/yetone/magpie/internal/settingsapi\t0.040s\n"}
+{"Time":"2026-12-03T10:42:35.903127263Z","Action":"pass","Package":"github.com/yetone/magpie/internal/settingsapi","Elapsed":0.04}
+{"Time":"2026-12-03T10:42:35.917078844Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAgentAccountsDoNotHoldGatewayKey","Output":"--- PASS: TestAgentAccountsDoNotHoldGatewayKey (0.04s)\n"}
+{"Time":"2026-12-03T10:42:35.91711808Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAgentAccountsDoNotHoldGatewayKey","Elapsed":0.04}
+{"Time":"2026-12-03T10:42:35.918048149Z","Action":"run","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed"}
+{"Time":"2026-12-03T10:42:35.918059832Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed","Output":"=== RUN   TestAskedOnlyPluginSearchesOnlyWhenNamed\n"}
+{"Time":"2026-12-03T10:42:35.923428522Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed","Output":"testenv: a test asked models.dev:443, refused: tests stay off the network\n"}
+{"Time":"2026-12-03T10:42:35.925703717Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed","Output":"2026/12/03 10:42:35 plugin: host starts with no proxy NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1\n"}
+{"Time":"2026-12-03T10:42:36.015640757Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed","Output":"--- PASS: TestAskedOnlyPluginSearchesOnlyWhenNamed (0.10s)\n"}
+{"Time":"2026-12-03T10:42:36.015675371Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gateway","Test":"TestAskedOnlyPluginSearchesOnlyWhenNamed","Elapsed":0.1}
+{"Time":"2026-12-03T10:42:36.01593952Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Output":"PASS\n"}
+{"Time":"2026-12-03T10:42:36.017853236Z","Action":"output","Package":"github.com/yetone/magpie/internal/gateway","Output":"ok  \tgithub.com/yetone/magpie/internal/gateway\t0.155s\n"}
+{"Time":"2026-12-03T10:42:36.017892736Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gateway","Elapsed":0.155}

@@ -1,0 +1,13 @@
+binary legacy sha256=f30abf552ce436c8b9216cd93896ae3d02bb8e7bc93c3f62c960ce424af74ebc
+binary upstream sha256=69968efc1aa6b5ac08e6ee36c9dd70ca1553541c9aada7aa7426f8828eb3b113
+binary lite sha256=261c96161a9702d4afa8305b5a075acc3d9aff7913862a9dda45b7368d6698fc
+PASS backup upstream: legacy v1 full import
+PASS backup lite: legacy v1 full import
+PASS backup upstream-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback
+PASS webdav upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1
+PASS s3 upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1
+PASS github upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1
+PASS backup lite-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback
+PASS webdav lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1
+PASS s3 lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1
+PASS github lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1

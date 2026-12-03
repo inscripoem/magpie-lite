@@ -1,0 +1,9 @@
+# Preserve the original Windows artifact bytes used by the recorded SHA-256.
+native-47086243929/windows/lite/result.json -text !eol whitespace=cr-at-eol
+
+# Unified-diff context deliberately begins with a space, including blank lines.
+*.diff whitespace=-blank-at-eol,-space-before-tab
+
+# Keep whitespace emitted by Go metadata and remote CI logs verbatim.
+library-47086243907/artifact/*.go.txt whitespace=-blank-at-eol,-blank-at-eof
+*.log whitespace=-blank-at-eol,-blank-at-eof

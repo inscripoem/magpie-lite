@@ -1,0 +1,181 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run": {
+    "id": 47086243929,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47086243929",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-03T10:27:34Z",
+    "updated_at": "2026-12-03T10:43:48Z"
+  },
+  "sources": {
+    "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+    "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74"
+  },
+  "jobs": [
+    {
+      "platform": "windows",
+      "job_id": 144182972375,
+      "name": "gui (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15708789011,
+        "name": "lite-native-Windows",
+        "size_in_bytes": 2055,
+        "digest": "sha256:5a5249017680f260f70e28ba3b470f6bdc604a4a6ee8bdc45cf3ffa91c21b026",
+        "head_sha": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+        "zip_size_sha256_crc_verified": true
+      },
+      "archived_payload": "native-47086243929/windows",
+      "job_log": "native-47086243929/windows-job.log",
+      "resolved_source": {
+        "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+        "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+        "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+        "commit": "10ccd6d01e9ffe23d48372264984b3840ca38ee9"
+      },
+      "runtime_platform": "Windows-2025Server-10.0.26100-SP0",
+      "architecture": "AMD64",
+      "go_version": "go1.26.8",
+      "command": [
+        "D:\\hostedtoolcache\\windows\\go\\1.26.8\\x64\\bin\\go.exe",
+        "test",
+        "-json",
+        "-tags",
+        "production,grpcnotrace",
+        "-p",
+        "3",
+        "-parallel",
+        "1",
+        "-count",
+        "1",
+        "-timeout",
+        "12m",
+        "-run",
+        "^(TestRestartWaitsForTheOldWebView|TestRestartMinimisedComesBackMinimised)$",
+        "./internal/gui"
+      ],
+      "go_tests": {
+        "passed_events": 7,
+        "top_level_passes": 2,
+        "subtest_passes": 5,
+        "fail_events": 0,
+        "skip_events": 0,
+        "tests": {
+          "TestRestartMinimisedComesBackMinimised/minimised": {
+            "status": "pass",
+            "seconds": 8.01
+          },
+          "TestRestartMinimisedComesBackMinimised/minimised-maximised": {
+            "status": "pass",
+            "seconds": 4.82
+          },
+          "TestRestartMinimisedComesBackMinimised/shown": {
+            "status": "pass",
+            "seconds": 0.73
+          },
+          "TestRestartMinimisedComesBackMinimised": {
+            "status": "pass",
+            "seconds": 13.56
+          },
+          "TestRestartWaitsForTheOldWebView/quick": {
+            "status": "pass",
+            "seconds": 3.81
+          },
+          "TestRestartWaitsForTheOldWebView/slow": {
+            "status": "pass",
+            "seconds": 29
+          },
+          "TestRestartWaitsForTheOldWebView": {
+            "status": "pass",
+            "seconds": 32.81
+          }
+        }
+      }
+    },
+    {
+      "platform": "macos",
+      "job_id": 144182972907,
+      "name": "gui (macos-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "artifact": {
+        "id": 15708618466,
+        "name": "lite-native-macOS",
+        "size_in_bytes": 2115,
+        "digest": "sha256:a79473ec37fee7c4f47cc96b2f735beb39ab98bdeda0d575a76111859fcb1e6a",
+        "head_sha": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+        "zip_size_sha256_crc_verified": true
+      },
+      "archived_payload": "native-47086243929/macos",
+      "job_log": "native-47086243929/macos-job.log",
+      "resolved_source": {
+        "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+        "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+        "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+        "commit": "9035a99175d6e3ab3c8003ea2a35159f827af9f9"
+      },
+      "runtime_platform": "macOS-26.7.2-arm64-arm-64bit",
+      "architecture": "arm64",
+      "go_version": "go1.26.8",
+      "command": [
+        "/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go",
+        "test",
+        "-json",
+        "-tags",
+        "production,grpcnotrace",
+        "-p",
+        "3",
+        "-parallel",
+        "1",
+        "-count",
+        "1",
+        "-timeout",
+        "12m",
+        "-run",
+        "^(TestPanelMadeAhead|TestPanelCloseHidesIt|TestClosingWindowMarksPageOutOfSight|TestPanelHiddenByWailsMarksPageOutOfSight|TestPluginPageLoadsItsFilesInTheWindow)$",
+        "./internal/gui"
+      ],
+      "go_tests": {
+        "passed_events": 5,
+        "top_level_passes": 5,
+        "subtest_passes": 0,
+        "fail_events": 0,
+        "skip_events": 0,
+        "tests": {
+          "TestPanelMadeAhead": {
+            "status": "pass",
+            "seconds": 5.98
+          },
+          "TestPanelCloseHidesIt": {
+            "status": "pass",
+            "seconds": 0.92
+          },
+          "TestPluginPageLoadsItsFilesInTheWindow": {
+            "status": "pass",
+            "seconds": 2.01
+          },
+          "TestClosingWindowMarksPageOutOfSight": {
+            "status": "pass",
+            "seconds": 2.26
+          },
+          "TestPanelHiddenByWailsMarksPageOutOfSight": {
+            "status": "pass",
+            "seconds": 2.45
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Actual AppKit/WKWebView and WebView2 lifecycle/plugin-file fixture evidence only; not whole-product or browser visual compatibility.",
+  "limitations": [
+    "No candidate Linux native-window execution in this workflow.",
+    "These fixture tests do not constitute the full OpenCode/Pi/community plugin ecosystem, real provider logins or the complete management API.",
+    "No candidate packaged two-engine/five-language GUI suite or 30-concurrency memory/CPU measurement in this workflow."
+  ]
+}

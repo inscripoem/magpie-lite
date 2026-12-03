@@ -1,0 +1,519 @@
+diff --git a/internal/access/access.go b/internal/access/access.go
+index 147700ddd..b4ac8df86 100644
+--- a/internal/access/access.go
++++ b/internal/access/access.go
+@@ -381,6 +381,12 @@ type Identity struct {
+ 	// account serves, never what a key held to some is kept from
+ 	// (KeyHeld).
+ 	agentOnly bool
++	// keyAccounts are the accounts the request was held to before its
++	// agent's (HeldToAgent), a group's since included, when agentSet: what
++	// the key and a group hold it to, without the agent's choice
++	// (BeforeAgent).
++	keyAccounts []string
++	agentSet    bool
+ 	// Spent are the key's limits of some models (Limit.Models) with
+ 	// nothing left, as the gateway found them for this request: their
+ 	// models are left out of its candidates, a routing group's members
+diff --git a/internal/access/accounts.go b/internal/access/accounts.go
+index 8f6b7a1d9..81301e0e9 100644
+--- a/internal/access/accounts.go
++++ b/internal/access/accounts.go
+@@ -211,6 +211,11 @@ const heldToNone = "\x00"
+ func (who Identity) HeldToGroup(group string, accounts []string) Identity {
+ 	if out, ok := who.heldTo(accounts); ok {
+ 		out.Group, out.agentOnly = group, false
++		if who.agentSet {
++			// the group holds the request without its agent's choice too
++			kept, _ := Identity{Accounts: who.keyAccounts}.heldTo(accounts)
++			out.keyAccounts = kept.Accounts
++		}
+ 		return out
+ 	}
+ 	return who
+@@ -224,6 +229,9 @@ func (who Identity) HeldToGroup(group string, accounts []string) Identity {
+ func (who Identity) HeldToAgent(agent string, accounts []string) Identity {
+ 	if out, ok := who.heldTo(accounts); ok {
+ 		out.Agent, out.agentOnly = agent, len(who.Accounts) == 0 || who.agentOnly
++		if !who.agentSet {
++			out.keyAccounts, out.agentSet = who.Accounts, true
++		}
+ 		return out
+ 	}
+ 	return who
+@@ -303,12 +311,28 @@ func (who Identity) RemoteHeld(pid string) ([]string, bool) {
+ // set to use (HeldToAgent), none a gateway key's or a routing group's.
+ func (who Identity) AgentOnly() bool { return who.agentOnly }
+ 
++// BeforeAgent is who without the accounts its agent was set to use
++// (HeldToAgent): what its gateway key, and a routing group, hold it to.
++// The agent's choice says which account serves its requests, never what
++// the key is: what it is told of this magpie's quotas, usage and limit,
++// and the models listed to it (#8635: an unrestricted key read 403
++// gateway_key_held on /v1/magpie/quotas from Claude Code set to one key
++// of a relay). who itself when no agent's choice holds it.
++func (who Identity) BeforeAgent() Identity {
++	if !who.agentSet {
++		return who
++	}
++	who.Accounts, who.Agent, who.agentOnly = who.keyAccounts, "", false
++	who.keyAccounts, who.agentSet = nil, false
++	return who
++}
++
+ // KeyHeld is Restricted less the accounts an agent was set to use: a key
+ // or a group holds who to some models or accounts. A request held by its
+ // agent's accounts alone is routed as one held to none, those accounts
+ // aside (the gateway's keyHolds).
+ func (who Identity) KeyHeld() bool {
+-	return len(who.Models) > 0 || len(who.Accounts) > 0 && !who.agentOnly
++	return who.BeforeAgent().Restricted()
+ }
+ 
+ // NamesProvider says who's accounts name some account of provider pid.
+diff --git a/internal/access/group_accounts_test.go b/internal/access/group_accounts_test.go
+index bdf3f0b43..a37b852ed 100644
+--- a/internal/access/group_accounts_test.go
++++ b/internal/access/group_accounts_test.go
+@@ -77,3 +77,37 @@ func TestHeldToAgent(t *testing.T) {
+ 		t.Fatalf("the key's identity changed: %+v", key)
+ 	}
+ }
++
++// BeforeAgent is what the key and a group hold a request to, without the
++// accounts its agent was set to use (#8635): what the key is told of its
++// quotas and limit and the models listed to it read it, so an agent's
++// choice of account never reads as the key's hold. A group over it, in
++// either order, stays.
++func TestBeforeAgent(t *testing.T) {
++	free := Identity{KeyID: "k"}.HeldToAgent("claude", []string{"relay/kB"})
++	if b := free.BeforeAgent(); b.Restricted() || b.KeyHeld() || b.Agent != "" || b.AgentOnly() || b.KeyID != "k" {
++		t.Fatalf("a free key: %+v", b)
++	}
++	key := Identity{Accounts: []string{"relay/kA", "relay/kB", "codex/me@x.com"}}
++	b := key.HeldToAgent("claude", []string{"relay/kB"}).BeforeAgent()
++	if !slices.Equal(b.Accounts, key.Accounts) || !b.AllowsAccount("relay", "kA") {
++		t.Fatalf("a held key: %v", b.Accounts)
++	}
++	// a group after the agent, and before it
++	after := free.HeldToGroup("Work", []string{"codex/work@x.com"}).BeforeAgent()
++	before := Identity{}.HeldToGroup("Work", []string{"codex/work@x.com"}).HeldToAgent("claude", []string{"relay/kB"}).BeforeAgent()
++	for name, g := range map[string]Identity{"after": after, "before": before} {
++		if !g.KeyHeld() || g.AllowsAccount("codex", "me@x.com") || !g.AllowsAccount("codex", "work@x.com") || !g.AllowsAccount("relay", "kA") {
++			t.Fatalf("a group %s the agent: %v", name, g.Accounts)
++		}
++	}
++	// held by the agent twice (magpie's own asks), the key's are the first's
++	twice := free.HeldToAgent("magpie", []string{"relay/kA"}).BeforeAgent()
++	if twice.Restricted() {
++		t.Fatalf("held twice: %v", twice.Accounts)
++	}
++	// no agent: who itself
++	if b := key.BeforeAgent(); !slices.Equal(b.Accounts, key.Accounts) {
++		t.Fatalf("no agent: %v", b.Accounts)
++	}
++}
+diff --git a/internal/gateway/anthropic.go b/internal/gateway/anthropic.go
+index 6f56882bf..ac9e566ca 100644
+--- a/internal/gateway/anthropic.go
++++ b/internal/gateway/anthropic.go
+@@ -1601,6 +1601,43 @@ type aUsage struct {
+ 	// Quota: as cUsage's. It is read, never told: anthropic() leaves it
+ 	// out.
+ 	Quota json.RawMessage `json:"quota,omitempty"`
++	// Estimated: how much of the counts above a plugin told the client
++	// without its vendor counting them for this reply, as cUsage's
++	// MagpieEstimated, the cache too: the agy-cli plugin's tool drained
++	// from a generation that already ran is told that generation's
++	// window as read, which Claude Code reads as how full its context
++	// is, while no model call ran for it (plugins#1917, #8773). Told,
++	// never booked (Usage.real). It is read, never told: anthropic()
++	// leaves it out.
++	Estimated *aCounts `json:"magpie_estimated,omitempty"`
++	// Deferred: what a plugin counted of its vendor's calls the counts
++	// above leave out, as cUsage's MagpieDeferred: agy-cli's reply that
++	// spans two native calls tells the latest call's prompt, the
++	// context's size, and the earlier call's comes here. Booked, never
++	// told (Usage.billed); anthropic() leaves it out.
++	Deferred *aCounts `json:"magpie_deferred,omitempty"`
++}
++
++// aCounts is a plugin's private count of a reply's tokens, in Anthropic's
++// names (aUsage's Estimated and Deferred).
++type aCounts struct {
++	InputTokens              int `json:"input_tokens"`
++	OutputTokens             int `json:"output_tokens"`
++	CacheReadInputTokens     int `json:"cache_read_input_tokens"`
++	CacheCreationInputTokens int `json:"cache_creation_input_tokens"`
++}
++
++// usage is c as magpie counts, nil when it counts nothing.
++func (c *aCounts) usage() *Usage {
++	if c == nil {
++		return nil
++	}
++	u := Usage{Input: max(c.InputTokens, 0), Output: max(c.OutputTokens, 0),
++		CacheRead: max(c.CacheReadInputTokens, 0), CacheWrite: max(c.CacheCreationInputTokens, 0)}
++	if u == (Usage{}) {
++		return nil
++	}
++	return &u
+ }
+ 
+ // aIteration is one entry of usage.iterations: "message" for the
+@@ -1637,6 +1674,7 @@ func (u aUsage) usage() Usage {
+ 	if d := u.OutputTokensDetails; d != nil {
+ 		out.Reasoning = d.ThinkingTokens
+ 	}
++	out.Estimated, out.Deferred = u.Estimated.usage(), u.Deferred.usage()
+ 	// the list is cumulative, so one with no advisor call in it says
+ 	// nothing that replaces an earlier one's
+ 	if len(u.Iterations) > 0 {
+diff --git a/internal/gateway/ir.go b/internal/gateway/ir.go
+index 60220b075..79057f8df 100644
+--- a/internal/gateway/ir.go
++++ b/internal/gateway/ir.go
+@@ -623,9 +623,10 @@ type Usage struct {
+ 	// conversation, which their own replies couldn't (cUsage's
+ 	// MagpieDeferred): billed with this one, never told as its prompt
+ 	Deferred *Usage `json:"deferred,omitempty"`
+-	// Estimated is how much of Input and Output above is a plugin's
+-	// estimate rather than its vendor's count (cUsage's MagpieEstimated,
+-	// plugins#1615): told to the client, never booked (real, billed)
++	// Estimated is how much of the counts above is a plugin's estimate
++	// rather than its vendor's count (cUsage's MagpieEstimated,
++	// plugins#1615; aUsage's Estimated, its cache too, plugins#1917):
++	// told to the client, never booked (real, billed)
+ 	Estimated *Usage `json:"estimated,omitempty"`
+ 	// Credits is what the reply said the request cost in its plan's own
+ 	// credits, nil when it said none: WorkBuddy's usage.credit, the
+@@ -696,6 +697,10 @@ func (u Usage) real() Usage {
+ 	if e := u.Estimated; e != nil {
+ 		u.Input = max(u.Input-e.Input, 0)
+ 		u.Output = max(u.Output-e.Output, 0)
++		// a window told as read or written (aUsage's Estimated)
++		u.CacheRead = max(u.CacheRead-e.CacheRead, 0)
++		u.CacheWrite = max(u.CacheWrite-e.CacheWrite, 0)
++		u.CacheWrite1h = min(u.CacheWrite1h, u.CacheWrite)
+ 		u.Estimated = nil
+ 	}
+ 	return u
+diff --git a/internal/gateway/quotas_scope.go b/internal/gateway/quotas_scope.go
+index 9a6de2598..c876de33e 100644
+--- a/internal/gateway/quotas_scope.go
++++ b/internal/gateway/quotas_scope.go
+@@ -39,7 +39,9 @@ type quotaScope struct {
+ // scopeQuotas is the request's quota scope. It answers a held key that
+ // may not be told quotas 403 (refuseHeld) and says so with ok false.
+ func scopeQuotas(w http.ResponseWriter, r *http.Request) (*quotaScope, bool) {
+-	who := access.Caller(r.Context())
++	// the accounts the key may use, not those its agent was set to use
++	// (#8635): the agent's choice says which serves it, not what it is told
++	who := access.Caller(r.Context()).BeforeAgent()
+ 	if !heldKey(who) {
+ 		return nil, true
+ 	}
+diff --git a/internal/gateway/search.go b/internal/gateway/search.go
+index d15a8a41e..dd9fda4ed 100644
+--- a/internal/gateway/search.go
++++ b/internal/gateway/search.go
+@@ -369,8 +369,15 @@ func searcher() (provider.Provider, string, bool) {
+ // model that can't, -1 when it can't. A relay said to search is left out:
+ // it would spend the relay's quota on other models' searches, and one that
+ // serves only Claude Code refuses magpie's own request, which has no
+-// metadata.user_id (#359).
++// metadata.user_id (#359). So is a plugin that acts only when asked
++// (provider.AskedOnly: agy-cli, whose models answer a web search with agy's
++// own search_web, tmr11235 on X), whatever it says of its search: Google
++// turns away an account it sees used outside its own apps, so it searches
++// for another model only when Settings names it (namedSearcherRank).
+ func searchRank(p provider.Provider) int {
++	if askedOnlySearcher(p) {
++		return -1
++	}
+ 	if !p.Searches && provider.PresetSearches(p) {
+ 		// a partner's word, as a relay's: its quota is not magpie's to
+ 		// spend on other models' searches unless Settings names it
+@@ -405,6 +412,13 @@ func searchRank(p provider.Provider) int {
+ 	return -1
+ }
+ 
++// askedOnlySearcher is a plugin provider that acts only when the user asks
++// (provider.AskedOnly): never a searcher magpie picks by itself, nor one
++// whose search another magpie may pick by itself (webSearchOf).
++func askedOnlySearcher(p provider.Provider) bool {
++	return p.IsPlugin() && provider.AskedOnly(p.PluginProvider())
++}
++
+ // manualRelayRank is after every provider magpie picks or falls back to by
+ // itself: a relay said to search is offered only to be named (#359).
+ const manualRelayRank = 6
+diff --git a/internal/proc/browser.go b/internal/proc/browser.go
+index 84fd0d3d1..1cbf0a1d7 100644
+--- a/internal/proc/browser.go
++++ b/internal/proc/browser.go
+@@ -1,21 +1,91 @@
+ package proc
+ 
+ import (
++	"fmt"
++	neturl "net/url"
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
++	"strings"
+ )
+ 
+ // OpenBrowser opens url in the user's default browser. The error is the
+ // launcher's failing to start, for the caller to show with the link to open
+ // by hand: a sign-in that waits on a page that never opened only times out
+ // (#2043).
++//
++// BROWSER, when it names a browser found here, is the one: a sign-in's
++// page opens where the user said, not in the default browser signed in
++// to another account (#8763). BROWSER=none opens nothing.
++//
++// url is opened only when it is a link, with a scheme: a browser reads an
++// argument starting "-" (or "/" on Windows) as a switch, and Chromium's
++// --gpu-launcher or --renderer-cmd-prefix runs a command of the caller's.
++// A sign-in's link comes from a vendor or a plugin, and BROWSER hands it
++// to the browser itself, not to open or xdg-open.
+ func OpenBrowser(url string) error {
+-	name, args := browserCommand(runtime.GOOS, os.Getenv("SystemRoot"), url)
++	if err := openable(url); err != nil {
++		return err
++	}
++	name, args, ok := userBrowser(os.Getenv("BROWSER"), url, exec.LookPath)
++	if ok && name == "" {
++		return nil
++	}
++	if !ok {
++		name, args = browserCommand(runtime.GOOS, os.Getenv("SystemRoot"), url)
++	}
+ 	return startBrowser(Command(name, args...))
+ }
+ 
++// openable says url is a link to open: one whose scheme is its start, so
++// it can't be read as a program's switch.
++func openable(url string) error {
++	if u, err := neturl.Parse(url); err != nil || u.Scheme == "" {
++		return fmt.Errorf("not a link to open: %.80q", url)
++	}
++	return nil
++}
++
++// userBrowser is the program and arguments that open url in the browser
++// BROWSER names, read as xdg-open and Python's webbrowser read it: a list
++// split as PATH is, each a command whose %s is the url (else the url goes
++// last), the first one found tried. "none" is no browser, an empty name.
++// False when BROWSER is unset or names nothing found here.
++func userBrowser(env, url string, look func(string) (string, error)) (string, []string, bool) {
++	for _, c := range filepath.SplitList(env) {
++		c = strings.TrimSpace(c)
++		if strings.EqualFold(c, "none") {
++			return "", nil, true
++		}
++		if c == "" {
++			continue
++		}
++		// a program's path with spaces in it, as Windows' are
++		if p := strings.Trim(c, `"`); !strings.Contains(p, "%s") {
++			if _, err := look(p); err == nil {
++				return p, []string{url}, true
++			}
++		}
++		f := strings.Fields(c)
++		if _, err := look(strings.Trim(f[0], `"`)); err != nil {
++			continue
++		}
++		args, put := []string{}, false
++		for _, a := range f[1:] {
++			if strings.Contains(a, "%s") {
++				a, put = strings.ReplaceAll(a, "%s", url), true
++			}
++			args = append(args, a)
++		}
++		if !put {
++			args = append(args, url)
++		}
++		return strings.Trim(f[0], `"`), args, true
++	}
++	return "", nil, false
++}
++
+ // startBrowser starts cmd and reaps it once it ends; tests stand in for it.
+ var startBrowser = func(cmd *exec.Cmd) error {
+ 	if err := cmd.Start(); err != nil {
+diff --git a/internal/provider/claude_auth.go b/internal/provider/claude_auth.go
+index 83706f8ef..90589fa86 100644
+--- a/internal/provider/claude_auth.go
++++ b/internal/provider/claude_auth.go
+@@ -27,12 +27,25 @@ const claudeAuthLapse = "Claude Code could not authenticate this account; sign i
+ // moment, as a network error or another Claude Code holding the refresh is
+ // ("Failed to refresh OAuth token: another Claude Code process is
+ // refreshing it").
++//
++// Claude Code 2.1 says most of them in words of its own, told as its
++// authentication_failed: "Not logged in · Please run /login" for a sign-in
++// it no longer has (as one whose refresh Anthropic refused, emptied),
++// "Login expired · Please run /login", and Anthropic's 401 as "Failed to
++// authenticate. API Error: 401 …" (or "Please run /login · API Error:
++// 401 …"). Its word for a moment's failure, "Authentication error · This
++// may be a temporary network issue, please try again", is not one.
+ func ClaudeSignInRequired(message string) bool {
+ 	for _, text := range []string{
+ 		"OAuth session expired and could not be refreshed", // Claude Code: its refresh refused
+ 		"OAuth token revoked",                              // Claude Code: Anthropic revoked it
+ 		"OAuth access token has been revoked",              // Anthropic's own 401
+-		claudeAuthLapse, claudeLogoutLapse, claudeGoneLapse,
++		"Not logged in · Please run /login",                // Claude Code: no sign-in, or an emptied one
++		"Login expired · Please run /login",                // Claude Code: its refresh refused
++		"Authentication required · Sign in again to continue",
++		"Failed to authenticate. API Error: 401", // Claude Code: Anthropic's 401
++		"Please run /login · API Error: 401",
++		claudeAuthLapse, claudeLogoutLapse, claudeGoneLapse, claudeSignInAgain,
+ 	} {
+ 		if strings.Contains(message, text) {
+ 			return true
+@@ -41,6 +54,39 @@ func ClaudeSignInRequired(message string) bool {
+ 	return false
+ }
+ 
++// claudeSignInAgain is what magpie adds to Claude Code's own word that a
++// run's sign-in is gone (ClaudeSignInLostWords): its "Please run /login"
++// is for Claude Code's own window, which magpie's accounts aren't signed
++// in from.
++const claudeSignInAgain = "sign in to this account again in magpie"
++
++// ClaudeCodeSignInLost says a Claude Code run failed for its account's
++// sign-in: its words say so (ClaudeSignInRequired), or Claude Code told
++// the failure as authentication_failed (the kind on its assistant line),
++// with no status or a 401, and not in its words for a moment's failure.
++// A 403 told so may be about the organization or the request, not the
++// sign-in, and stays as it was.
++func ClaudeCodeSignInLost(kind string, status int, message string) bool {
++	if ClaudeSignInRequired(message) {
++		return true
++	}
++	if kind != "authentication_failed" || status != 0 && status != 401 {
++		return false
++	}
++	m := strings.ToLower(message)
++	return !strings.Contains(m, "temporary") && !strings.Contains(m, "try again") &&
++		!strings.Contains(m, "won't change") && !strings.Contains(m, "won't help")
++}
++
++// ClaudeSignInLostWords is message, a Claude Code run's word that its
++// sign-in is gone, with where to sign in again: the account in magpie.
++func ClaudeSignInLostWords(message string) string {
++	if strings.Contains(message, "magpie") {
++		return message
++	}
++	return strings.TrimRight(message, " .") + " · " + claudeSignInAgain
++}
++
+ // version tells a credential from the one it is refreshed to: a refresh
+ // replaces both tokens.
+ func (c claudeCredentials) version() string {
+diff --git a/internal/provider/codex_request.go b/internal/provider/codex_request.go
+index b36be61e9..34885f543 100644
+--- a/internal/provider/codex_request.go
++++ b/internal/provider/codex_request.go
+@@ -30,7 +30,9 @@ import (
+ // /codex/models lists.
+ 
+ // codexSign authenticates a request to the ChatGPT backend with the
+-// tokens token hands out, and says it comes from Codex CLI.
++// tokens token hands out, and says it comes from the Codex client whose
++// turn it is (keepCodexClient), else from the one set in Settings, Codex
++// CLI by default.
+ func codexSign(token func(context.Context) (tok, accountID string, err error)) func(context.Context, *http.Request, []byte) error {
+ 	return func(ctx context.Context, req *http.Request, body []byte) error {
+ 		tok, accountID, err := token(ctx)
+@@ -46,7 +48,9 @@ func codexSign(token func(context.Context) (tok, accountID string, err error)) f
+ 		// the client whose request this is (its version header, relayed)
+ 		ver := newerVersion(codexVersion(), req.Header.Get("version"))
+ 		req.Header.Set("version", ver)
+-		codexClientHeaders(req.Header, ver)
++		if !keepCodexClient(req.Header, ver) {
++			codexClientHeaders(req.Header, ver)
++		}
+ 		if body == nil {
+ 			return nil
+ 		}
+@@ -121,6 +125,52 @@ func codexClientHeaders(h http.Header, ver string) {
+ 	h.Set("User-Agent", codexUserAgent(ver))
+ }
+ 
++// CodexOwnClient says originator and ua, a request's, name one of OpenAI's
++// own Codex clients as each sends itself: an originator beginning "codex"
++// (codex_cli_rs, codex_exec, codex_vscode, Codex Desktop…) and a
++// User-Agent beginning with it and its version, as codex-rs builds both
++// (login/src/auth/default_client.rs). An app that runs Codex under its
++// own name (an ACP adapter, VS Code's agent host) is not one.
++func CodexOwnClient(originator, ua string) bool {
++	o := strings.TrimSpace(originator)
++	return strings.HasPrefix(strings.ToLower(o), "codex") && strings.HasPrefix(ua, o+"/")
++}
++
++// keepCodexClient keeps the originator and User-Agent of the Codex client
++// whose turn h carries (CodexOwnClient), its version in the User-Agent
++// made ver, the version header's; false, and nothing changed, when the
++// user chose a client in Settings or the turn names none of Codex's.
++//
++// AdamLin on Discord: the Codex app's turns on gpt-6.2-sol at max, through
++// magpie's four ChatGPT accounts, ended on 529 server_is_overloaded, and
++// never with the app talking to ChatGPT itself. Through the accounts they
++// went out as codex_cli_rs, magpie's default, where the app says "Codex
++// Desktop", and the backend routes some models by the originator
++// (35aaaa4b9, ouhthuo on X). A turn relayed as it came to the app's own
++// sign-in kept the app's name; one magpie's accounts served did not.
++func keepCodexClient(h http.Header, ver string) bool {
++	if CodexClient() != "" {
++		return false
++	}
++	o := strings.TrimSpace(h.Get("originator"))
++	ua := h.Get("User-Agent")
++	if !CodexOwnClient(o, ua) {
++		return false
++	}
++	rest := ua[len(o)+1:]
++	m := claudeSemverRE.FindStringIndex(rest)
++	if m == nil || m[0] != 0 {
++		return false
++	}
++	end := m[1] // past a pre-release's tag too (0.174.0-alpha.2)
++	for end < len(rest) && rest[end] != ' ' {
++		end++
++	}
++	h.Set("originator", o)
++	h.Set("User-Agent", o+"/"+ver+rest[end:])
++	return true
++}
++
+ // codexDesktopOriginator is the originator the Codex app gives
+ // (set_default_originator, which codex-rs login/src/auth/default_client.rs
+ // turns into the first word of the User-Agent as well); its threads record
+diff --git a/internal/provider/codex_store.go b/internal/provider/codex_store.go
+index 1002b4ccf..64efc92d2 100644
+--- a/internal/provider/codex_store.go
++++ b/internal/provider/codex_store.go
+@@ -34,8 +34,6 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	toml "github.com/pelletier/go-toml/v2"
+-
+ 	"github.com/yetone/magpie/internal/edit"
+ 	"github.com/yetone/magpie/internal/filememo"
+ 	"github.com/yetone/magpie/internal/proc"
+@@ -201,7 +199,7 @@ func readCodexStoreSetting(home string) (codexStoreSetting, error) {
+ 			Store    string         `toml:"cli_auth_credentials_store"`
+ 			Features map[string]any `toml:"features"`
+ 		}
+-		if err := toml.Unmarshal(edit.TOMLWithout(b, "projects"), &c); err != nil {
++		if err := edit.UnmarshalTOML(edit.TOMLWithout(b, "projects"), &c); err != nil {
+ 			return codexStoreSetting{}, fmt.Errorf("%s doesn't read as TOML", path)
+ 		}
+ 		s := codexStoreSetting{Mode: c.Store, Secrets: secretAuthStorageDefault}

@@ -1,0 +1,60 @@
+bc2e030dfdfbb8afcb09efd82a51d072c8fb6907	2026-12-03T13:45:30+08:00	gateway: an agent's account choice no longer holds an unrestricted gateway key (#8635)
+7ca2d187c8445510ced8cd7315af1540dbdc1cf7	2026-12-03T13:53:26+08:00	agents: a context window set in Claude Desktop's or Claude Code's sheet runs the model to it, not to 272K (Discord)
+83631db2cf88b913f0dabfb2e35a8fa56ad93523	2026-12-03T13:55:59+08:00	library: agents not chosen on the Agents page wait behind +n (Norethcy on X)
+c369c70d006662d2c9bee254383f2170c3529b47	2026-12-03T14:02:27+08:00	plugin: a plugin's models stay listed while its host is started again (#7863)
+c52da95fa5777d24ed913b0c13c1294c0b783093	2026-12-03T14:22:44+08:00	gui: a gateway key card's cycle line moves out of app.js into keyline.js
+789f85c23cce9f98a0a2fbfdd2009881298f7a20	2026-12-03T14:37:01+08:00	quotas: a remote's 404 is "too old" only when that magpie says it runs an older release
+fd47b45cd1ed5a404c950ac84e6608194a7e1083	2026-12-03T14:43:43+08:00	library: a set's agents show as icons, as an MCP server's do (CyberCaius on Discord)
+544a1dbc208841bb8c7bdf2fb77b70781ab9e602	2026-12-03T15:00:11+08:00	routing: a flight to a row with no wire yet doesn't throw (#8767)
+386383bfd12c8348bc4c7d81d7e9e1ff16cf6d9f	2026-12-03T15:00:11+08:00	routing: rows sliding to a new order are not read again each frame
+0835404cbac277341d05fef664f39c99a3537181	2026-12-03T15:20:42+08:00	cli: magpie plugin list starts no plugin host and renews no sign-in (#8770)
+fe40b803d93c9c8db67f5d7b63204c00eb2c2cf3	2026-12-03T15:20:42+08:00	proc: a page opens in the browser BROWSER names (#8763)
+5401e163bf5246d9a94c9dbcb35b88354d1fea67	2026-12-03T15:20:42+08:00	cli: magpie plugin login signs in to one account again, and can print the link only (#8763)
+2572172022e114fef972318ec77712b2d0534fb3	2026-12-03T15:20:42+08:00	plugin: a plugin sign-in save that fails is said in the log (#8763)
+c48ad5f335d731985e36deeec665d683965c622f	2026-12-03T15:27:27+08:00	deck: a dealt card spins fast off the hand and the air brakes it to rest
+327231fdca3c14a93242bed0817ea9aa0452729c	2026-12-03T15:36:57+08:00	provider: the Qoder mover's min is 0.2.88, which tells a free account why it gets no daily credits (plugins #1926)
+e46be4adb8d9be1b08e548492ce3590404aff6d9	2026-12-03T15:39:52+08:00	library: Memory in the Library with no agent here (gateway mode, Docker)
+69c34620da7e98efd3f8b39569974d67540455e1	2026-12-03T15:59:39+08:00	provider: the Qoder mover's min is 0.2.89, where a free account shows its plan as Free (plugins #1913)
+5a1a6d7b6cf5cc8545a2095f06a45c2d3e2ea036	2026-12-03T16:02:45+08:00	gateway: a Claude account Claude Code isn't signed in to is asked once, not six times a minute
+c64f8efc3e4d399bfeb9c60047b5b674e63196f8	2026-12-03T16:05:37+08:00	whatsnew: with an update waiting, Since the last update lists only what is not installed
+b8f823157d396cc4a4fdda584cf9d67c298eb3bb	2026-12-03T16:14:03+08:00	gateway: an account whose request got no reply rests not, nor hands it to its mates
+1a3bc182fa9b2a5912d33b01ed5cbf512c690a14	2026-12-03T16:14:40+08:00	autostart: any build names the app at login, and the app repairs a terminal build's record (#5308)
+5bbd0407a0523cf21f353369d120868437cb1df7	2026-12-03T16:15:22+08:00	codex: a taken-over model is named in the Codex app's lists, not "Custom" (#3843)
+58ad5a1f92ebbe09110c48054c4173791c98f30b	2026-12-03T16:16:14+08:00	site: the hero's second line ends with "true Token Max"
+7ced5776b74d672c8915bd38da74aba25717dbf3	2026-12-03T16:18:23+08:00	proc: a link that is a browser switch is never opened
+138c416ba29fa5d84409764daf195979620a548e	2026-12-03T16:21:42+08:00	agent: a config.toml saved with a UTF-8 BOM is read through it everywhere (#8795)
+2f344556e5d78f1fb8a12005a4840ede8927d2ba	2026-12-03T16:21:42+08:00	sessions: `sessions read off|on all` turns agents saved before too, folder gone or not (#8794)
+324354d623935947c9ef9c3bf8ae4a613ad13202	2026-12-03T16:22:41+08:00	codex: the Codex app's turn on magpie's ChatGPT accounts says it is the app, not codex_cli_rs (AdamLin on Discord)
+4543a805aa1b5a10eeef6ba2e9a66e89c04cadf7	2026-12-03T16:28:57+08:00	lessons: a value handed to a program as an argument can be its switch
+a7abdae75d6a2b904bdcb9603befc8bd32bca093	2026-12-03T16:34:07+08:00	gateway: a plugin's Anthropic usage can mark what it only told the client (plugins#1917, #8773)
+1860b7c8a33be31e7d2dcf8982956bf9eb39cebf	2026-12-03T16:39:46+08:00	gui: an account card's own-requests line moves out of app.js into ownline.js
+da8ccee2d9db58fd28c292dfaaa57c8446c7eaa1	2026-12-03T16:39:54+08:00	usage: a refresh the user starts tells agy-cli so, to renew a sign-in due to be renewed (plugins#1923)
+494be201c62ee8bd9f3ab9efae12530474a0ecac	2026-12-03T16:46:42+08:00	sessions: Devin CLI's sessions are listed, read and searched (cryingLiu on X)
+3bbdd517a6092977fbfd8c3556afc46b3b8857cd	2026-12-03T16:47:02+08:00	deck: a dealt card spins fast longer, flies twice as far, and stays black close up
+808ba47b9193abbfbbb9fb4388b088179969b4bd	2026-12-03T16:54:28+08:00	agents: Hermes's auxiliary models are picked on the Agents page
+b6131cc443cd3328bbd5c718b1e21266f3361af5	2026-12-03T16:55:09+08:00	provider: an OpenCode Go key at 90% of its month is spent by its pace, not kept for last (#8594, YippeeXuXu)
+5a4c4c1723f18a1cdca08764ecae4de6ba18fe05	2026-12-03T16:57:21+08:00	gateway: Zen free requests offer the client's own tools under hashed names
+4cab7bb1acc4edee78df177aa944d1f2de9dbd48	2026-12-03T17:00:02+08:00	probelog: a model list failing the same way again is written once an hour (#8752)
+c2e4cd524d47a812377abd81a79d7b721e9654ee	2026-12-03T17:00:02+08:00	usage: the feed reads what changed, not the whole ledger, after each change (#8752)
+3afda8aadd14cf5b6b5d047f0f46397c67306260	2026-12-03T17:02:31+08:00	gui: a model picker says why a switch-only provider's models are missing
+62cbcd64f38cdc3b567e4a94692c88270df1ad5f	2026-12-03T17:06:13+08:00	gateway: a refusal naming a system message by index puts system messages on top (esc4u_official on X)
+6cb0b674873c3eb035001b175a0cfa108c687092	2026-12-03T17:13:06+08:00	applog: the next start says how a run that never quit ended (Yuanshennbon32 on X)
+fe7639eb7483b797a63638a2059ed28fb57bc3c9	2026-12-03T17:13:06+08:00	sessions: the gateway projection goes when the stats go idle (Yuanshennbon32 on X)
+ae7df671bb70daf2baa49e6fd033bae59af8aabc	2026-12-03T17:14:30+08:00	gui: Update all's summary line moves out of app.js into agentsupdateall.js
+54ebb8b1670236fa7b66305683d4f98fefc4dd58	2026-12-03T17:14:30+08:00	compact: an agent's own Long conversations is named where every agent's is set (zjy040525 on X)
+6b7904a1213ebf8d30ea5eb8c0820699e6f6c6d0	2026-12-03T17:20:03+08:00	gui: the stale-latest test's updater asks in the pages' language (#6575)
+189a982a2cf4402641aafb7ee387ec57e00644ad	2026-12-03T17:29:17+08:00	gui: one tap ticks a model in a picker (lcy257 on X)
+5ceded51e7fe14b2351e07ce5de487c987fd8923	2026-12-03T17:35:40+08:00	usage: a balance a quota window already tells as its left is drawn once
+c3528a688f63791651ecd3fc92cc7a4b778c61e5	2026-12-03T17:42:11+08:00	memory: the tidy shows the model only what may say the same thing (#8815)
+f36feafdbf3804d32bdb19f09fbb5d169de47748	2026-12-03T17:43:24+08:00	t3code: a thread's side calls stay on the model picked for it
+8755309d6415fef1d58cf432ab5de21453d568cc	2026-12-03T17:45:07+08:00	ci: the race steps run once, on Linux, in a part of their own
+1d5e1af5e76e671376775d6f60bacc52b487eef3	2026-12-03T17:47:04+08:00	gateway: a run-on loop with a round over 64 bytes is ended too
+93c365b828eb5e866c633c6f5703dd54d2093e64	2026-12-03T18:04:26+08:00	search: agy-cli's models search with agy's own search_web, named by Settings only (tmr11235 on X)
+101a067780a6f80b60d29cb1c4ce3f49f3ade281	2026-12-03T18:08:17+08:00	usage: a ChatGPT card has no image row until a drawing or a refusal tells it
+7c02a3c5c900bd52c75a7537c2f49edf1940ed2f	2026-12-03T18:08:17+08:00	gui: Settings' In without cache and Day starts at rows move out of app.js into currencyprefs.js
+ccaea9bef51561fcd33b8f68ed62ce479bd2b629	2026-12-03T18:08:17+08:00	usage: Settings picks what the allowance cards show beside the reset time
+15621efac2a889fe1dc04c6c155cf81cd03b0d3a	2026-12-03T18:12:25+08:00	gateway: Codex that Orca, LobeHub or Kettu runs is counted as Codex (HeavenZhi on X)
+257e9488b1af19c2e7310fc9a4e22700ed652667	2026-12-03T18:15:42+08:00	site: a quiet glint crosses "Token Max" in the hero
+e144d6feef6afca4f8440c6bf6c4cb2117db0ccc	2026-12-03T18:16:57+08:00	gateway: Copilot's bare "invalid request body" near a Gemini window is too long
+1aea9f674a7207d63398b1d4d7501305e04fa203	2026-12-03T18:17:27+08:00	gui tests: a quota group's model scope is a kept menu (#8546)
+aacffe670990772e0373f37ab3cb0e19df685fc8	2026-12-03T18:17:27+08:00	gui: a key's limit's Models menu has a search, as the key's own list does

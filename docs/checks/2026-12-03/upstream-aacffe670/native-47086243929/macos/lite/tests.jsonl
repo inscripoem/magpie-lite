@@ -1,0 +1,26 @@
+{"ImportPath":"github.com/yetone/magpie/internal/pii/guard/coreml","Action":"build-output","Output":"# github.com/yetone/magpie/internal/pii/guard/coreml\ninternal/pii/guard/coreml/coreml_darwin.go:131:7: warning: 'getBytesWithHandler:' is only available on macOS 12.3 or newer [-Wunguarded-availability-new]\n/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreML.framework/Headers/MLMultiArray.h:201:1: note: 'getBytesWithHandler:' has been marked as being introduced in macOS 12.3 here, but the deployment target is macOS 12.0.0\ninternal/pii/guard/coreml/coreml_darwin.go:131:7: note: enclose 'getBytesWithHandler:' in an @available check to silence this warning\n"}
+{"ImportPath":"github.com/yetone/magpie/internal/gui.test","Action":"build-output","Output":"# github.com/yetone/magpie/internal/gui.test\nld: warning: ignoring duplicate libraries: '-lobjc'\n"}
+{"Time":"2026-12-03T10:43:19.202273Z","Action":"start","Package":"github.com/yetone/magpie/internal/gui"}
+{"Time":"2026-12-03T10:43:19.306879Z","Action":"run","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelMadeAhead"}
+{"Time":"2026-12-03T10:43:19.307059Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelMadeAhead","Output":"=== RUN   TestPanelMadeAhead\n"}
+{"Time":"2026-12-03T10:43:25.292515Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelMadeAhead","Output":"--- PASS: TestPanelMadeAhead (5.98s)\n"}
+{"Time":"2026-12-03T10:43:25.29302Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelMadeAhead","Elapsed":5.98}
+{"Time":"2026-12-03T10:43:25.29315Z","Action":"run","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelCloseHidesIt"}
+{"Time":"2026-12-03T10:43:25.293177Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelCloseHidesIt","Output":"=== RUN   TestPanelCloseHidesIt\n"}
+{"Time":"2026-12-03T10:43:26.211712Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelCloseHidesIt","Output":"--- PASS: TestPanelCloseHidesIt (0.92s)\n"}
+{"Time":"2026-12-03T10:43:26.211818Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelCloseHidesIt","Elapsed":0.92}
+{"Time":"2026-12-03T10:43:26.211899Z","Action":"run","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPluginPageLoadsItsFilesInTheWindow"}
+{"Time":"2026-12-03T10:43:26.21192Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPluginPageLoadsItsFilesInTheWindow","Output":"=== RUN   TestPluginPageLoadsItsFilesInTheWindow\n"}
+{"Time":"2026-12-03T10:43:28.225092Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPluginPageLoadsItsFilesInTheWindow","Output":"--- PASS: TestPluginPageLoadsItsFilesInTheWindow (2.01s)\n"}
+{"Time":"2026-12-03T10:43:28.225318Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPluginPageLoadsItsFilesInTheWindow","Elapsed":2.01}
+{"Time":"2026-12-03T10:43:28.225918Z","Action":"run","Package":"github.com/yetone/magpie/internal/gui","Test":"TestClosingWindowMarksPageOutOfSight"}
+{"Time":"2026-12-03T10:43:28.225944Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestClosingWindowMarksPageOutOfSight","Output":"=== RUN   TestClosingWindowMarksPageOutOfSight\n"}
+{"Time":"2026-12-03T10:43:30.487682Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestClosingWindowMarksPageOutOfSight","Output":"--- PASS: TestClosingWindowMarksPageOutOfSight (2.26s)\n"}
+{"Time":"2026-12-03T10:43:30.504371Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Test":"TestClosingWindowMarksPageOutOfSight","Elapsed":2.26}
+{"Time":"2026-12-03T10:43:30.504686Z","Action":"run","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelHiddenByWailsMarksPageOutOfSight"}
+{"Time":"2026-12-03T10:43:30.504747Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelHiddenByWailsMarksPageOutOfSight","Output":"=== RUN   TestPanelHiddenByWailsMarksPageOutOfSight\n"}
+{"Time":"2026-12-03T10:43:32.937249Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelHiddenByWailsMarksPageOutOfSight","Output":"--- PASS: TestPanelHiddenByWailsMarksPageOutOfSight (2.45s)\n"}
+{"Time":"2026-12-03T10:43:32.938031Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Test":"TestPanelHiddenByWailsMarksPageOutOfSight","Elapsed":2.45}
+{"Time":"2026-12-03T10:43:32.938108Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Output":"PASS\n"}
+{"Time":"2026-12-03T10:43:33.42893Z","Action":"output","Package":"github.com/yetone/magpie/internal/gui","Output":"ok  \tgithub.com/yetone/magpie/internal/gui\t14.224s\n"}
+{"Time":"2026-12-03T10:43:33.429107Z","Action":"pass","Package":"github.com/yetone/magpie/internal/gui","Elapsed":14.227}
