@@ -1,0 +1,395 @@
+{
+  "complete": true,
+  "hashes": {
+    "gateway": "2d38dee24d81d445e1c3ac3cc1c62ff7e068fc2ac11358fab56bf9c960934abf",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "bun_launcher": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "Bun_host": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "candidate_launcher": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "control_catalog_host": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+    "candidate_catalog_host": "198937ec917eee8f27cefb94dc4f41c5380b3ec049e3aea271f29590d5ce8dc6",
+    "native_launcher": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f",
+    "native_extension": "a6893b31c0e5be9be0eea4a4c0b54e875a5fc49b1ff9ad433cb7fe933809791c",
+    "native_layout": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "fakeco": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "alternate_provider": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+    "go_account_seeder": "74eff5a7984c89b8858e84a998a5d3a202cba3478c54c10b8fd2d4e90d4faa44"
+  },
+  "sample_schema": "one shared process scan, app read span without Xvfb",
+  "concurrency": 30,
+  "runs": [
+    {
+      "trial": 1,
+      "result": "01-persisted/result.json",
+      "mode": "persisted",
+      "samples": 15,
+      "median_pss_bytes": 87811072,
+      "peak_pss_bytes": 96244736,
+      "peak_rss_bytes": 99184640,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 4110.556475,
+        "read_span_ms": 2.699361,
+        "proc_discovery_span_ms": 1055.042394,
+        "backend_read_span_ms": 2.098903,
+        "roster_read_span_ms": 0.600458,
+        "display_read_span_ms": 0.936494,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 334819,
+              "born": 3535965,
+              "cpu_s": 0.42,
+              "name": "magpie-rust",
+              "pss_bytes": 3828736,
+              "rss_bytes": 4608000
+            },
+            {
+              "pid": 334820,
+              "born": 3535965,
+              "cpu_s": 1.32,
+              "name": "bun",
+              "pss_bytes": 75823104,
+              "rss_bytes": 76730368
+            }
+          ],
+          "roster": [
+            {
+              "pid": 334840,
+              "born": 3535984,
+              "cpu_s": 0.35,
+              "name": "tclsh",
+              "pss_bytes": 16592896,
+              "rss_bytes": 17846272
+            }
+          ],
+          "display": [
+            {
+              "pid": 334837,
+              "born": 3535977,
+              "cpu_s": 0.05,
+              "name": "Xvfb",
+              "pss_bytes": 39988224,
+              "rss_bytes": 41283584
+            }
+          ]
+        },
+        "pss_bytes": 96244736,
+        "rss_bytes": 99184640
+      },
+      "maximum_read_span_ms": 5.325685,
+      "sampled_cpu_s": 1.27
+    },
+    {
+      "trial": 1,
+      "result": "01-views/result.json",
+      "mode": "views",
+      "samples": 16,
+      "median_pss_bytes": 92351488.0,
+      "peak_pss_bytes": 119757824,
+      "peak_rss_bytes": 122826752,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 3967.670832,
+        "read_span_ms": 5.229621,
+        "proc_discovery_span_ms": 694.13868,
+        "backend_read_span_ms": 3.806928,
+        "roster_read_span_ms": 1.422693,
+        "display_read_span_ms": 0.762507,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 334958,
+              "born": 3536588,
+              "cpu_s": 0.4,
+              "name": "magpie-rust",
+              "pss_bytes": 3787776,
+              "rss_bytes": 4567040
+            },
+            {
+              "pid": 334959,
+              "born": 3536588,
+              "cpu_s": 1.21,
+              "name": "bun",
+              "pss_bytes": 99624960,
+              "rss_bytes": 100532224
+            }
+          ],
+          "roster": [
+            {
+              "pid": 334979,
+              "born": 3536605,
+              "cpu_s": 0.34,
+              "name": "tclsh",
+              "pss_bytes": 16345088,
+              "rss_bytes": 17727488
+            }
+          ],
+          "display": [
+            {
+              "pid": 334976,
+              "born": 3536601,
+              "cpu_s": 0.03,
+              "name": "Xvfb",
+              "pss_bytes": 39952384,
+              "rss_bytes": 41279488
+            }
+          ]
+        },
+        "pss_bytes": 119757824,
+        "rss_bytes": 122826752
+      },
+      "maximum_read_span_ms": 34.200258,
+      "sampled_cpu_s": 1.3900000000000001
+    },
+    {
+      "trial": 2,
+      "result": "02-views/result.json",
+      "mode": "views",
+      "samples": 19,
+      "median_pss_bytes": 111971328,
+      "peak_pss_bytes": 131353600,
+      "peak_rss_bytes": 134418432,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 4196.695289,
+        "read_span_ms": 7.154237,
+        "proc_discovery_span_ms": 779.652053,
+        "backend_read_span_ms": 5.6885,
+        "roster_read_span_ms": 1.465737,
+        "display_read_span_ms": 2.72604,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 335095,
+              "born": 3537195,
+              "cpu_s": 0.46,
+              "name": "magpie-rust",
+              "pss_bytes": 3800064,
+              "rss_bytes": 4575232
+            },
+            {
+              "pid": 335096,
+              "born": 3537197,
+              "cpu_s": 1.5,
+              "name": "bun",
+              "pss_bytes": 111060992,
+              "rss_bytes": 111968256
+            }
+          ],
+          "roster": [
+            {
+              "pid": 335117,
+              "born": 3537239,
+              "cpu_s": 0.38,
+              "name": "tclsh",
+              "pss_bytes": 16492544,
+              "rss_bytes": 17874944
+            }
+          ],
+          "display": [
+            {
+              "pid": 335114,
+              "born": 3537232,
+              "cpu_s": 0.06,
+              "name": "Xvfb",
+              "pss_bytes": 39968768,
+              "rss_bytes": 41295872
+            }
+          ]
+        },
+        "pss_bytes": 131353600,
+        "rss_bytes": 134418432
+      },
+      "maximum_read_span_ms": 7.154237,
+      "sampled_cpu_s": 1.5
+    },
+    {
+      "trial": 2,
+      "result": "02-persisted/result.json",
+      "mode": "persisted",
+      "samples": 15,
+      "median_pss_bytes": 88701952,
+      "peak_pss_bytes": 121506816,
+      "peak_rss_bytes": 124575744,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 2184.531309,
+        "read_span_ms": 2.956001,
+        "proc_discovery_span_ms": 102.272734,
+        "backend_read_span_ms": 2.554407,
+        "roster_read_span_ms": 0.401594,
+        "display_read_span_ms": 1.04172,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 335228,
+              "born": 3537883,
+              "cpu_s": 0.16,
+              "name": "magpie-rust",
+              "pss_bytes": 3501056,
+              "rss_bytes": 4280320
+            },
+            {
+              "pid": 335229,
+              "born": 3537884,
+              "cpu_s": 0.45,
+              "name": "bun",
+              "pss_bytes": 101554176,
+              "rss_bytes": 102461440
+            }
+          ],
+          "roster": [
+            {
+              "pid": 335250,
+              "born": 3537910,
+              "cpu_s": 0.41,
+              "name": "tclsh",
+              "pss_bytes": 16451584,
+              "rss_bytes": 17833984
+            }
+          ],
+          "display": [
+            {
+              "pid": 335247,
+              "born": 3537905,
+              "cpu_s": 0.05,
+              "name": "Xvfb",
+              "pss_bytes": 39923712,
+              "rss_bytes": 41250816
+            }
+          ]
+        },
+        "pss_bytes": 121506816,
+        "rss_bytes": 124575744
+      },
+      "maximum_read_span_ms": 3.715844,
+      "sampled_cpu_s": 1.1300000000000001
+    },
+    {
+      "trial": 3,
+      "result": "03-persisted/result.json",
+      "mode": "persisted",
+      "samples": 20,
+      "median_pss_bytes": 86617088.0,
+      "peak_pss_bytes": 100072448,
+      "peak_rss_bytes": 103137280,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 3578.024888,
+        "read_span_ms": 28.475629,
+        "proc_discovery_span_ms": 390.849095,
+        "backend_read_span_ms": 19.232944,
+        "roster_read_span_ms": 9.242685,
+        "display_read_span_ms": 8.208347,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 335366,
+              "born": 3538511,
+              "cpu_s": 0.23,
+              "name": "magpie-rust",
+              "pss_bytes": 3730432,
+              "rss_bytes": 4505600
+            },
+            {
+              "pid": 335367,
+              "born": 3538512,
+              "cpu_s": 0.79,
+              "name": "bun",
+              "pss_bytes": 79828992,
+              "rss_bytes": 80736256
+            }
+          ],
+          "roster": [
+            {
+              "pid": 335388,
+              "born": 3538531,
+              "cpu_s": 0.33,
+              "name": "tclsh",
+              "pss_bytes": 16513024,
+              "rss_bytes": 17895424
+            }
+          ],
+          "display": [
+            {
+              "pid": 335385,
+              "born": 3538525,
+              "cpu_s": 0.03,
+              "name": "Xvfb",
+              "pss_bytes": 39952384,
+              "rss_bytes": 41279488
+            }
+          ]
+        },
+        "pss_bytes": 100072448,
+        "rss_bytes": 103137280
+      },
+      "maximum_read_span_ms": 28.475629,
+      "sampled_cpu_s": 1.4400000000000002
+    },
+    {
+      "trial": 3,
+      "result": "03-views/result.json",
+      "mode": "views",
+      "samples": 17,
+      "median_pss_bytes": 111504384,
+      "peak_pss_bytes": 137325568,
+      "peak_rss_bytes": 140390400,
+      "peak_sample": {
+        "phase": "load",
+        "time_ms": 3811.03244,
+        "read_span_ms": 3.3276,
+        "proc_discovery_span_ms": 655.309274,
+        "backend_read_span_ms": 2.722745,
+        "roster_read_span_ms": 0.604855,
+        "display_read_span_ms": 0.932178,
+        "processes": {
+          "gateway": [
+            {
+              "pid": 335499,
+              "born": 3539169,
+              "cpu_s": 0.35,
+              "name": "magpie-rust",
+              "pss_bytes": 3795968,
+              "rss_bytes": 4571136
+            },
+            {
+              "pid": 335500,
+              "born": 3539170,
+              "cpu_s": 1.07,
+              "name": "bun",
+              "pss_bytes": 116914176,
+              "rss_bytes": 117821440
+            }
+          ],
+          "roster": [
+            {
+              "pid": 335520,
+              "born": 3539186,
+              "cpu_s": 0.33,
+              "name": "tclsh",
+              "pss_bytes": 16615424,
+              "rss_bytes": 17997824
+            }
+          ],
+          "display": [
+            {
+              "pid": 335517,
+              "born": 3539182,
+              "cpu_s": 0.03,
+              "name": "Xvfb",
+              "pss_bytes": 39923712,
+              "rss_bytes": 41250816
+            }
+          ]
+        },
+        "pss_bytes": 137325568,
+        "rss_bytes": 140390400
+      },
+      "maximum_read_span_ms": 3.619558,
+      "sampled_cpu_s": 1.02
+    }
+  ]
+}
