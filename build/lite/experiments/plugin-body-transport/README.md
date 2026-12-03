@@ -41,3 +41,11 @@ python3 "$exp/verify_gateway.py" "$work/magpie-reuse" --bun /absolute/bun \
 ```
 
 定向 Go 回归使用同一候选 overlay，覆盖 `TestLiteSSEOwnership*`、`TestLiteSSEReadOnlyDecodingMatchesPinned`、`TestLiteBareBuffer*`、`TestLiteScan*`、`TestLiteLoop*`、`TestPluginStream*`、截断和流使用量。[测量与回归记录](../../../../docs/benchmarks/2026-12-03-linux/plugin-body-transport/README.md#sse-缓冲复用)
+
+用两个实际插件分别比较响应字节、用量和晚发错误。等客户端读到首字节后，上游才发送末段。`--transfer` 须与两侧编译和启动时使用的同一传输模式一致。
+
+```sh
+python3 "$exp/compare_accounting.py" --baseline "$work/magpie" \
+  --candidate "$work/magpie-reuse" --bun /absolute/bun --transfer iterator \
+  --out "$work/reuse-accounting"
+```

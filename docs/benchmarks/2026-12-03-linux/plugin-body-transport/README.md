@@ -51,6 +51,8 @@ Linux 上保留可见的 Tk Providers 列表，账号和模型来自同一实际
 
 候选通过 48 个定向顶层测试和 920 个子项，包括 JSON/SSE 慢读、40 MiB 长流和阻塞客户端隔离。真实 CLI 另通过 104,860,408 字节长流、取消、回压、截断和恢复的行为对照。整树数字仍限 Linux 无窗夹具。正式候选还需通过竞态、完整兼容和原生场景测量。[定向测试](sse-buffers/ordinary-tests.json) · [长流行为](sse-buffers/gateway-parity.json)
 
+迭代器模式下实际运行两个插件的四组响应，两侧的展示模型、SSE 文字与换行、用量及晚发错误都一致。成功响应从 91 输入扣除 17 个缓存读取，记为 74 个普通输入、13 个输出和 5 个推理 token。晚发错误在客户端已读到首字节后发送，两个网关都记录同样的错误文本和 `server_error`。[逐项结果](sse-buffers/accounting-iterator.json) · [核验脚本](../../../../build/lite/experiments/plugin-body-transport/compare_accounting.py)
+
 ## 直接写入内部套接字
 
 同一 Go 二进制使用原响应的异步迭代器，候选直接将分片写入环回连接。三组 30 并发配对中，整树峰值从 316.54 降到 277.10 MiB，CPU 中位数从 13.48 变为 14.02 秒。首字节 P95 从 1,671 变为 1,911 ms，完成 P95 从 4,819 降至 4,410 ms。180 条负载流及 12 条预热流校验通过。插件持有的原始 `Response.body` 对象保持同一，完成后已消费、已解锁并可重新取得 reader。[逐轮数据](socket/paired-30.json) · [保留引用检查](socket/retained.json) · [构建复现](../../../../build/lite/experiments/plugin-socket-transport/README.md)

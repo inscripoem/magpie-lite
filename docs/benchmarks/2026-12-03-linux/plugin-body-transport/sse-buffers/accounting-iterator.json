@@ -1,0 +1,290 @@
+{
+  "baseline": [
+    {
+      "case": "fakeco-usage",
+      "response_sha256": "05a128c0c0420edcd0521af403e4aa1325c84b6a01463913d011ef021ab0d189",
+      "usage": {
+        "provider": "fakeco",
+        "model": "fake-1",
+        "req": "fakeco/fake-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-fakeco-usage",
+        "status": 200,
+        "err": null,
+        "err_type": null,
+        "stop": "stop",
+        "in": 74,
+        "out": 13,
+        "cache_read": 17,
+        "cache_write": 0,
+        "reasoning": 5
+      },
+      "route": {
+        "provider": "fakeco",
+        "model": "fakeco/fake-1",
+        "status": 200,
+        "error": null,
+        "done": true,
+        "tokens": 104,
+        "out": 13,
+        "reasoning": 5,
+        "usage": [
+          {
+            "provider": "fakeco",
+            "model": "fake-1",
+            "in": 74,
+            "out": 13,
+            "cache_read": 17,
+            "reasoning": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "fakeco-late-error",
+      "response_sha256": "be20db0aace06c6c494342d17337ae7a9d1fc8bc69057cd1ad0c594db8db1099",
+      "usage": {
+        "provider": "fakeco",
+        "model": "fake-1",
+        "req": "fakeco/fake-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-fakeco-late-error",
+        "status": 200,
+        "err": "synthetic late accounting error",
+        "err_type": "server_error",
+        "stop": null,
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "reasoning": null
+      },
+      "route": {
+        "provider": "fakeco",
+        "model": "fakeco/fake-1",
+        "status": 200,
+        "error": "synthetic late accounting error",
+        "done": true,
+        "tokens": null,
+        "out": null,
+        "reasoning": null,
+        "usage": null
+      }
+    },
+    {
+      "case": "lite-fixture-alt-usage",
+      "response_sha256": "a79809932987a36107caedc1dc1a294a808ff1f0048e2fad8af8cb06ab8a4ecf",
+      "usage": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt-1",
+        "req": "lite-fixture-alt/lite-fixture-alt-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-lite-fixture-alt-usage",
+        "status": 200,
+        "err": null,
+        "err_type": null,
+        "stop": "stop",
+        "in": 74,
+        "out": 13,
+        "cache_read": 17,
+        "cache_write": 0,
+        "reasoning": 5
+      },
+      "route": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "error": null,
+        "done": true,
+        "tokens": 104,
+        "out": 13,
+        "reasoning": 5,
+        "usage": [
+          {
+            "provider": "lite-fixture-alt",
+            "model": "lite-fixture-alt-1",
+            "in": 74,
+            "out": 13,
+            "cache_read": 17,
+            "reasoning": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "lite-fixture-alt-late-error",
+      "response_sha256": "9f0060c1a72d2953444a8b074b855fddf7ba9176e2b0a6ab9f380b1c8661a383",
+      "usage": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt-1",
+        "req": "lite-fixture-alt/lite-fixture-alt-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-lite-fixture-alt-late-error",
+        "status": 200,
+        "err": "synthetic late accounting error",
+        "err_type": "server_error",
+        "stop": null,
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "reasoning": null
+      },
+      "route": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "error": "synthetic late accounting error",
+        "done": true,
+        "tokens": null,
+        "out": null,
+        "reasoning": null,
+        "usage": null
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "case": "fakeco-usage",
+      "response_sha256": "05a128c0c0420edcd0521af403e4aa1325c84b6a01463913d011ef021ab0d189",
+      "usage": {
+        "provider": "fakeco",
+        "model": "fake-1",
+        "req": "fakeco/fake-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-fakeco-usage",
+        "status": 200,
+        "err": null,
+        "err_type": null,
+        "stop": "stop",
+        "in": 74,
+        "out": 13,
+        "cache_read": 17,
+        "cache_write": 0,
+        "reasoning": 5
+      },
+      "route": {
+        "provider": "fakeco",
+        "model": "fakeco/fake-1",
+        "status": 200,
+        "error": null,
+        "done": true,
+        "tokens": 104,
+        "out": 13,
+        "reasoning": 5,
+        "usage": [
+          {
+            "provider": "fakeco",
+            "model": "fake-1",
+            "in": 74,
+            "out": 13,
+            "cache_read": 17,
+            "reasoning": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "fakeco-late-error",
+      "response_sha256": "be20db0aace06c6c494342d17337ae7a9d1fc8bc69057cd1ad0c594db8db1099",
+      "usage": {
+        "provider": "fakeco",
+        "model": "fake-1",
+        "req": "fakeco/fake-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-fakeco-late-error",
+        "status": 200,
+        "err": "synthetic late accounting error",
+        "err_type": "server_error",
+        "stop": null,
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "reasoning": null
+      },
+      "route": {
+        "provider": "fakeco",
+        "model": "fakeco/fake-1",
+        "status": 200,
+        "error": "synthetic late accounting error",
+        "done": true,
+        "tokens": null,
+        "out": null,
+        "reasoning": null,
+        "usage": null
+      }
+    },
+    {
+      "case": "lite-fixture-alt-usage",
+      "response_sha256": "a79809932987a36107caedc1dc1a294a808ff1f0048e2fad8af8cb06ab8a4ecf",
+      "usage": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt-1",
+        "req": "lite-fixture-alt/lite-fixture-alt-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-lite-fixture-alt-usage",
+        "status": 200,
+        "err": null,
+        "err_type": null,
+        "stop": "stop",
+        "in": 74,
+        "out": 13,
+        "cache_read": 17,
+        "cache_write": 0,
+        "reasoning": 5
+      },
+      "route": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "error": null,
+        "done": true,
+        "tokens": 104,
+        "out": 13,
+        "reasoning": 5,
+        "usage": [
+          {
+            "provider": "lite-fixture-alt",
+            "model": "lite-fixture-alt-1",
+            "in": 74,
+            "out": 13,
+            "cache_read": 17,
+            "reasoning": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "lite-fixture-alt-late-error",
+      "response_sha256": "9f0060c1a72d2953444a8b074b855fddf7ba9176e2b0a6ab9f380b1c8661a383",
+      "usage": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt-1",
+        "req": "lite-fixture-alt/lite-fixture-alt-1",
+        "served": "fixture-upstream-accounting",
+        "response_id": "fixture-lite-fixture-alt-late-error",
+        "status": 200,
+        "err": "synthetic late accounting error",
+        "err_type": "server_error",
+        "stop": null,
+        "in": 0,
+        "out": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "reasoning": null
+      },
+      "route": {
+        "provider": "lite-fixture-alt",
+        "model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "error": "synthetic late accounting error",
+        "done": true,
+        "tokens": null,
+        "out": null,
+        "reasoning": null,
+        "usage": null
+      }
+    }
+  ]
+}

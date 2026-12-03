@@ -1,13 +1,13 @@
 # Providers UI budget evidence
 
-The two Linux runs used original Magpie binary SHA-256 `cc62fb1c0b181a79829983bd2a15471bb29d0c83fcc78ea34360fc707543dfd2`, Bun 1.4.2, an isolated home and the checkout's FakeCo and alternate provider fixtures. Each visible 1000×630 window loaded the real Providers API. XTEST selected a second synthetic FakeCo account and pressed Switch account. A separate authenticated API session confirmed the new active account, and the original editor URI returned Providers HTML.
+The two Linux runs used original Magpie binary SHA-256 `cc62fb1c0b181a79829983bd2a15471bb29d0c83fcc78ea34360fc707543dfd2` from upstream `f2bc054267f7e2ea024f1b327b09e99059d20f5c`, Bun 1.4.2, an isolated home and the checkout's FakeCo and alternate provider fixtures. Each visible 1000×630 window loaded the real Providers API. XTEST selected a second synthetic FakeCo account and pressed Switch account. A separate authenticated API session confirmed the new active account, and the original editor URI returned Providers HTML.
 
 | UI process tree | Idle PSS | Idle RSS | After-switch PSS | After-switch RSS |
 | --- | ---: | ---: | ---: | ---: |
 | Python/Tk | 27.329 MiB | 31.695 MiB | 27.554 MiB | 31.926 MiB |
 | Tclsh/Tk with in-process C curl and json-c | 15.974 MiB | 17.137 MiB | 15.927 MiB | 17.211 MiB |
 
-Each phase contains six raw samples. Xvfb is recorded separately. The table covers the visible roster with the original Go API. A 30-concurrency run of this C/Tk roster and Rust API integration remain to be measured and built, respectively. [C/Tk raw data](evidence/c-tk/result.json) · [Python/Tk raw data](evidence/python-tk/result.json)
+Each phase contains six raw samples. Xvfb is recorded separately. The table covers the visible roster with the original Go API. The later 30-concurrency Linux prototype combines this roster with a Rust gateway and the original Bun plugin host. [C/Tk raw data](evidence/c-tk/result.json) · [Python/Tk raw data](evidence/python-tk/result.json) · [Rust prototype](../../../../docs/benchmarks/2026-12-03-linux/rust-native-roster/README.md)
 
 ## Replay
 

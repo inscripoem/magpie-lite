@@ -1,0 +1,246 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "profile": "headless gateway + real upstream Bun plugin host",
+  "collected_at_utc": "2026-12-03T05:03:15.102516+00:00",
+  "no_stats_setting": false,
+  "telemetry_enabled": false,
+  "local_usage_settings": "upstream defaults, unchanged on both variants",
+  "post_load_idle_seconds": 0,
+  "limits": "RSS sums shared pages; PSS apportions them. CPU is sampled. Window-open latency is measured separately.",
+  "python": "3.12.14",
+  "comparison": "same Go gateway and adapted Bun host, stock catalog read versus indexed read",
+  "runtimes": {
+    "upstream": {
+      "version": "1.4.2",
+      "launcher_sha256": "bd9a79b6f7c01bbe8ae130ced0a5d461ff296d267334e118c1e9d189b8e0c3ef"
+    },
+    "lite": {
+      "version": "1.4.2",
+      "launcher_sha256": "bd9a79b6f7c01bbe8ae130ced0a5d461ff296d267334e118c1e9d189b8e0c3ef"
+    }
+  },
+  "gomaxprocs": 4,
+  "cpu_affinity_count": 5,
+  "fixture_plugin_sha256": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+  "content_bytes_per_request": 4194304,
+  "pause_per_16k_ms": 5,
+  "binaries": {
+    "upstream": {
+      "sha256": "74eff5a7984c89b8858e84a998a5d3a202cba3478c54c10b8fd2d4e90d4faa44",
+      "bytes": 94040226
+    },
+    "lite": {
+      "sha256": "74eff5a7984c89b8858e84a998a5d3a202cba3478c54c10b8fd2d4e90d4faa44",
+      "bytes": 94040226
+    }
+  },
+  "runs": [
+    {
+      "variant": "upstream",
+      "trial": 1,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 585.1096660044277,
+      "idle": {
+        "samples": 16,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 183906304,
+        "median_rss_bytes": 178151424.0,
+        "peak_pss_bytes": 183023616,
+        "median_pss_bytes": 177268736.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 70985728.0,
+            "peak_pss_bytes": 76380160
+          },
+          "gateway": {
+            "median_pss_bytes": 106250240.0,
+            "peak_pss_bytes": 106643456
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 242020352,
+        "median_rss_bytes": 196919296.0,
+        "peak_pss_bytes": 241135616,
+        "median_pss_bytes": 196034560.0,
+        "sampled_cpu_s": 2.9899999999999998,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 83099648.0,
+            "peak_pss_bytes": 110006272
+          },
+          "gateway": {
+            "median_pss_bytes": 112934912.0,
+            "peak_pss_bytes": 131129344
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 10.791084001539275,
+          "total_ms": 1515.4512310036807
+        },
+        {
+          "first_byte_ms": 20.47285899607232,
+          "total_ms": 1502.5917649982148
+        },
+        {
+          "first_byte_ms": 13.04696000443073,
+          "total_ms": 1536.38272399985
+        },
+        {
+          "first_byte_ms": 65.37921800190816,
+          "total_ms": 1542.0947809980134
+        },
+        {
+          "first_byte_ms": 16.311184997903183,
+          "total_ms": 1506.1198209950817
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-key": 3,
+        "synthetic-alternate-key": 2
+      }
+    },
+    {
+      "variant": "lite",
+      "trial": 1,
+      "concurrency": 5,
+      "startup_to_plugin_ready_ms": 362.4189270049101,
+      "idle": {
+        "samples": 16,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 163790848,
+        "median_rss_bytes": 163790848.0,
+        "peak_pss_bytes": 162884608,
+        "median_pss_bytes": 162884608.0,
+        "sampled_cpu_s": 0.0,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 58657792.0,
+            "peak_pss_bytes": 58657792
+          },
+          "gateway": {
+            "median_pss_bytes": 104226816.0,
+            "peak_pss_bytes": 104226816
+          }
+        }
+      },
+      "load": {
+        "samples": 12,
+        "max_processes": 2,
+        "webkit_web_process_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_rss_bytes": 222183424,
+        "median_rss_bytes": 216713216.0,
+        "peak_pss_bytes": 221281280,
+        "median_pss_bytes": 202795008.0,
+        "sampled_cpu_s": 2.85,
+        "by_process_role": {
+          "bun": {
+            "median_pss_bytes": 72092160.0,
+            "peak_pss_bytes": 91281408
+          },
+          "gateway": {
+            "median_pss_bytes": 132554752.0,
+            "peak_pss_bytes": 140050432
+          }
+        }
+      },
+      "requests": [
+        {
+          "first_byte_ms": 44.30472599779023,
+          "total_ms": 1598.2057369983522
+        },
+        {
+          "first_byte_ms": 16.066509000665974,
+          "total_ms": 1567.9318990005413
+        },
+        {
+          "first_byte_ms": 29.289932994288392,
+          "total_ms": 1585.1864849973936
+        },
+        {
+          "first_byte_ms": 35.03908499988029,
+          "total_ms": 1595.8532080039731
+        },
+        {
+          "first_byte_ms": 40.648428999702446,
+          "total_ms": 1583.6455559983733
+        }
+      ],
+      "all_streams_verified": true,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 2,
+        "synthetic-key": 3
+      }
+    }
+  ],
+  "second_plugin_sha256": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+}
