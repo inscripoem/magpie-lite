@@ -292,7 +292,7 @@ func (h *host) usedPanel() {
 	})
 }
 
-// makePanelAhead makes the Mac's panel, hidden, after magpie is ready and
+// makePanelAhead creates a deferred panel, hidden, after magpie is ready and
 // waits after, so the click that opens it finds its page drawn
 // (panelAhead). Nothing is made when a click made it first, or once this
 // magpie has handed the gateway over: it is about to end.
@@ -308,9 +308,18 @@ func (h *host) makePanelAhead(after time.Duration) {
 			return
 		}
 		application.InvokeSync(func() {
-			if h.panel == nil && !h.makingPanel {
-				h.panelWin()
+			if h.panel != nil || h.makingPanel || handedOver.Load() {
+				return
 			}
+			if runtime.GOOS == "linux" {
+				// The main window may have changed these preferences while
+				// the hidden panel was waiting to be prewarmed.
+				s, err := settings.SharedChecked()
+				if err != nil || !panelAhead(runtime.GOOS, true, s.Tray, s.LightweightOn()) {
+					return
+				}
+			}
+			h.panelWin()
 		})
 	})
 }

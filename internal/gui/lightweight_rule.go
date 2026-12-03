@@ -29,12 +29,12 @@ func lightStep(on, shown bool, ticks int) (int, bool) {
 	return ticks, ticks >= lightTicks
 }
 
-// panelOnFirstOpen says whether the tray panel is made the first time it is
-// opened rather than as magpie starts: on the Mac, where a hidden panel's
-// page kept a WebContent process of its own (~67 MB) for nothing.
-func panelOnFirstOpen(goos string) bool { return goos == "darwin" }
+// panelOnFirstOpen says whether this launch can delay creating the panel.
+func panelOnFirstOpen(goos string, showMain bool) bool {
+	return goos == "darwin" || goos == "linux" && showMain
+}
 
-// panelAhead says whether the Mac's panel is made a moment after magpie
+// panelAhead says whether a deferred panel is made a moment after magpie
 // starts all the same, before the click that opens it: once it has been
 // opened on this computer (used), while the icon opens the panel, not the
 // window (tray), and lightweight mode is off (light). Made by the click,
@@ -42,7 +42,7 @@ func panelOnFirstOpen(goos string) bool { return goos == "darwin" }
 // first click after every start, which an update is (FakeshadowzZ on X:
 // "现在总是要卡个3-4秒"). One who never opens it still has no page kept.
 func panelAhead(goos string, used bool, tray string, light bool) bool {
-	return panelOnFirstOpen(goos) && used && tray != "window" && !light
+	return (goos == "darwin" || goos == "linux") && used && tray != "window" && !light
 }
 
 // panelAheadAfter is how long after magpie is ready its panel is made

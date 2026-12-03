@@ -521,11 +521,9 @@ func Run(version string, showMain bool, link string) error {
 		e.Cancel()
 	})
 
-	// The Mac's panel is made the first time it is opened (panelWin): made
-	// here, its page and WebContent process (~67 MB) sat hidden for as long
-	// as magpie ran, for a user who never opens it too. Elsewhere it is made
-	// now, as the made-again path hasn't been run in a real window there.
-	if !panelOnFirstOpen(runtime.GOOS) {
+	// Start without a hidden panel when the desktop policy permits it.
+	// The first open uses panelWin, which also rebuilds a released panel.
+	if !panelOnFirstOpen(runtime.GOOS, showMain) {
 		h.panel = h.makePanel()
 	} else {
 		// unless it is opened here: then it is made a moment after start,
@@ -1089,6 +1087,9 @@ func (h *host) togglePanelNow() {
 	}
 	h.tray.ToggleWindow()
 	if h.panel.IsVisible() {
+		if runtime.GOOS == "linux" {
+			h.usedPanel()
+		}
 		h.tellPanelSide()
 	}
 }

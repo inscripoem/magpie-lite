@@ -2,6 +2,11 @@ name: Lite Linux panel startup experiment
 
 on:
   workflow_dispatch:
+    inputs:
+      control_source:
+        description: Commit before Linux panel deferral, with the pinned experiment files
+        required: true
+        default: c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.control_source }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@v5

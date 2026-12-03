@@ -13,19 +13,22 @@
       ]
     },
     "internal/gui/app.go": {
-      "sha256": "df9fe19dba904d069093a05dd8c1b12c124eaa387427736f38aee180ea2b4456",
-      "reason": "Run the Linux title bar setup only for a main window created at startup. The existing madeAgain path handles a main window opened later.",
+      "sha256": "b67a7900b91d1f62abf5c84a5c9c9620e6711ae8b7c56cc2f68168f2331a327b",
+      "reason": "Choose the initial Linux WebViews from the requested launch mode and record an actual panel open for the existing panel prewarm.",
       "tests": [
         "TestMainOnFirstOpen",
-        "native_check.py --expect-main-on-first-open --exercise-lightweight"
+        "TestPanelOnFirstOpen",
+        "linux-panel-startup/run_checks.sh"
       ]
     },
     "internal/gui/lightweight_rule.go": {
-      "sha256": "869f36194c28ef37e1cccd959948fe2ed44cd421882f7c13587cab1f949d49fb",
-      "reason": "Linux tray launches create the main WebView on first use. Launches asking for the main window and the eager Linux tray panel keep their startup behavior.",
+      "sha256": "a4922eb0d09d4a4a7505b0a2a0adee4e5fb731f0010e0b07ce0a5b6e4c789419",
+      "reason": "A Linux tray launch creates the main WebView on request. A main-window launch defers the panel, with existing prewarm rules for prior panel use.",
       "tests": [
         "TestMainOnFirstOpen",
-        "native_check.py --expect-main-on-first-open --exercise-lightweight"
+        "TestPanelOnFirstOpen",
+        "TestPanelAhead",
+        "linux-panel-startup/run_checks.sh"
       ]
     },
     "internal/gui/minimised_windows.go": {
@@ -34,6 +37,14 @@
       "tests": [
         "TestRestartMinimisedComesBackMinimised",
         "TestRestartWaitsForTheOldWebView"
+      ]
+    },
+    "internal/gui/lightweight.go": {
+      "sha256": "b8f8d7ad76d4a2253ed49c91e69b6cbc6edec645957028c0ba77bd8298846dc4",
+      "reason": "Use the existing prewarm for a Linux panel previously opened on this device and recheck lightweight mode and the tray preference before creating it.",
+      "tests": [
+        "TestPanelAhead",
+        "linux-panel-startup/run_checks.sh"
       ]
     }
   }
