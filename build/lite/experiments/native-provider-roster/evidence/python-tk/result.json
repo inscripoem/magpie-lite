@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "binary_sha256": "cc62fb1c0b181a79829983bd2a15471bb29d0c83fcc78ea34360fc707543dfd2",
+  "checks": {
+    "provider_grid": {
+      "count": 2,
+      "provider_ids": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "selected": "fakeco",
+      "active_before": "API key \u2026-key",
+      "fixture_providers": [
+        "fakeco",
+        "lite-fixture-alt"
+      ]
+    },
+    "ui_budget": {
+      "idle": {
+        "ui_pss_median_bytes": 28656640,
+        "ui_rss_median_bytes": 33234944,
+        "ui_pss_peak_bytes": 28656640,
+        "ui_rss_peak_bytes": 33234944,
+        "samples": [
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33234944,
+                "pss_bytes": 28656640
+              }
+            ],
+            "pss_bytes": 28656640,
+            "rss_bytes": 33234944,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40157184,
+              "pss_bytes": 38704128
+            }
+          }
+        ]
+      },
+      "after_switch": {
+        "ui_pss_median_bytes": 28892160,
+        "ui_rss_median_bytes": 33476608,
+        "ui_pss_peak_bytes": 28892160,
+        "ui_rss_peak_bytes": 33476608,
+        "samples": [
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307528,
+                "born": 3135499,
+                "command": "python3",
+                "rss_bytes": 33476608,
+                "pss_bytes": 28892160
+              }
+            ],
+            "pss_bytes": 28892160,
+            "rss_bytes": 33476608,
+            "xvfb": {
+              "pid": 307525,
+              "born": 3135492,
+              "command": "Xvfb",
+              "rss_bytes": 40161280,
+              "pss_bytes": 38614016
+            }
+          }
+        ]
+      }
+    },
+    "switch": {
+      "provider": "fakeco",
+      "previous": "API key \u2026-key",
+      "selected": "API key \u2026cond",
+      "readback": "API key \u2026cond"
+    },
+    "original_editor": {
+      "uri": "http://127.0.0.1:58151/?view=providers&edit=fakeco",
+      "original_html_reached": true
+    }
+  }
+}

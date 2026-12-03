@@ -29,6 +29,7 @@ def main():
     parser.add_argument('repo', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--sse-buffers', action='store_true', help='Include the separate Go SSE buffer overlay')
+    parser.add_argument('--graceful-errors', action='store_true', help='Drain complete chunks before reporting a source error')
     args = parser.parse_args()
     repo, out = args.repo.resolve(), args.out.resolve()
     guards = json.loads((HERE / 'source-sha256.json').read_text())
@@ -41,6 +42,9 @@ def main():
     verify(base, guards['carrier_inputs'])
     apply(base, 'carrier.patch')
     verify(base, guards['carrier_outputs'])
+    if args.graceful_errors:
+        apply(base, 'half-close.patch')
+        verify(base, guards['graceful_error_outputs'])
     tools = out / 'tools'
     tools.mkdir()
     (tools / 'checkout-path.txt').write_text(str(repo) + '\n', encoding='utf-8')

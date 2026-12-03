@@ -1,0 +1,72 @@
+--- a/internal/plugin/host.js
++++ b/internal/plugin/host.js
+@@ -703,6 +703,7 @@
+   const signal = record.controller.signal
+   let socket, wakeWriter
+   let failed = false, sourceEnded = false, confirmed = false
++  let readingSource = false, sourceFailed = false
+   let uploadError, reply = ""
+   const ack = Promise.withResolvers()
+   // Failure may arrive while the source or a partial socket write is pending.
+@@ -754,7 +755,12 @@
+         const end = reply.indexOf("\r\n\r\n")
+         if (end < 0) return
+         const status = /^HTTP\/1\.1 (\d{3})[^\r\n]*\r\n/.exec(reply)?.[1]
+-        if (!sourceEnded || status !== "204" || end + 4 !== reply.length) {
++        // On a source error, the demux sends 502 after reading the queued
++        // complete chunks and observing end-of-socket without the final zero.
++        // Its small error body need not be read back into the host.
++        const rejectedSource = sourceFailed && status === "502"
++        const uploaded = sourceEnded && status === "204" && end + 4 === reply.length
++        if (!rejectedSource && !uploaded) {
+           fail(new Error(`socket upload failed with acknowledgement ${status ?? "invalid"}`))
+           return
+         }
+@@ -767,6 +773,7 @@
+         wake?.()
+       },
+       error(_socket, error) { fail(error) },
++      timeout() { fail(new Error("socket upload timed out waiting for the receiver")) },
+       close: disconnected,
+       end: disconnected,
+     },
+@@ -779,6 +786,7 @@
+     // This is the same async iteration as the original JSON/base64 route.
+     // Fully send this yielded view before pulling a second one. No wrapper
+     // ReadableStream, Bun.fetch upload, concatenation, or userland body queue.
++    readingSource = true
+     for await (const chunk of body) {
+       try {
+         const bytes = Buffer.isBuffer(chunk) ? chunk : ArrayBuffer.isView(chunk)
+@@ -793,11 +801,31 @@
+         throw uploadError
+       }
+     }
++    readingSource = false
+     sourceEnded = true
+     await writeAll(Buffer.from("0\r\n\r\n"))
+     await ack.promise
+     check()
+   } catch (error) {
++    if (readingSource && !failed) {
++      // The source async iterator itself threw. Writes of earlier complete
++      // HTTP chunks are already accepted locally. A reset could discard
++      // those still in the kernel queue, so finish the TCP write half and
++      // let Go read the queued bytes before its own unexpected EOF.
++      sourceFailed = true
++      try {
++        socket.timeout(30 * 60) // Match the Go reader's native upload silence limit.
++        // Bun 1.4.2 uses the no-argument form for write shutdown.
++        // Passing true shuts down reads, including the status we need.
++        socket.shutdown()
++        await ack.promise
++      } catch (transportError) {
++        // Keep the source error even if the peer or fetch canceled while
++        // the receiver was draining. Cancellation still closes immediately.
++        fail(transportError)
++      }
++      throw error
++    }
+     fail(error)
+     throw failed ? uploadError : error
+   } finally {

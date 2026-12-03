@@ -55,4 +55,6 @@ Linux 上保留可见的 Tk Providers 列表，账号和模型来自同一实际
 
 同一 Go 二进制使用原响应的异步迭代器，候选直接将分片写入环回连接。三组 30 并发配对中，整树峰值从 316.54 降到 277.10 MiB，CPU 中位数从 13.48 变为 14.02 秒。首字节 P95 从 1,671 变为 1,911 ms，完成 P95 从 4,819 降至 4,410 ms。180 条负载流及 12 条预热流校验通过。插件持有的原始 `Response.body` 对象保持同一，完成后已消费、已解锁并可重新取得 reader。[逐轮数据](socket/paired-30.json) · [保留引用检查](socket/retained.json) · [构建复现](../../../../build/lite/experiments/plugin-socket-transport/README.md)
 
-原长流夹具验证了 104,860,408 字节、背压、取消、三条完整截断事件及恢复。源抛错时，本份候选使用 Bun 的 `terminate()`。接收端慢读且发送队列仍有完整事件时，TCP reset 可丢失队列里的帧。这个边界需要补齐才满足完整兼容。[原长流对照](socket/gateway-parity.json) · [本地传输检查](socket/probe.json)
+原长流夹具验证了 104,860,408 字节、背压、取消、三条完整截断事件及恢复。首版在源抛错时调用 Bun 的 `terminate()`，TCP reset 可丢失发送队列中的完整块。加入写半关闭后，3 次固定输入的慢读探针各保留了全部 393,312 字节，等待接收确认期间也可取消。修正版的实际 Go 网关通过了同一长流和截断对照。[原长流对照](socket/gateway-parity.json) · [慢读 TCP 差分](socket/half-close-probe.json) · [修正后长流](socket/half-close-gateway-parity.json)
+
+更强的网关背压诊断中，首轮原宿主帧和修正版都交付 960 个完整事件，摘要、来源错误和结束事件一致，首版套接字交付 60 个事件。复跑时第一个和第三个数字分别为 914 和 942，Bun 读取截断源的时序影响了实际产出的事件数。固定输入的 TCP 探针和标准长流夹具作为修正的可重复验证。[首轮原始数据](socket/half-close-queued-first.json) · [复跑原始数据](socket/half-close-queued-repeat.json)

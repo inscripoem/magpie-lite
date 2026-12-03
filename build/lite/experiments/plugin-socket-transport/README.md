@@ -22,3 +22,5 @@ python3 "$work/socket/tools/measure.py" "$work/magpie" --bun "$bun_path" \
 ```
 
 `--sse-buffers` 可以叠加独立的网关缓冲实验。以上配对的数据使用相同的原网关响应处理。Rust 试验复用生成的 `$work/socket/source/internal/plugin/host.js`。
+
+`--graceful-errors` 生成源抛错时先写半关闭、等接收端消费已写分片的候选。在新的 overlay 目录生成并重编。运行 `verify_gateway.py` 时加 `--reference control`，直接对照原宿主帧。三平台的 `Lite plugin body contract` 工作流可选择 `socket` 来执行这一检查。

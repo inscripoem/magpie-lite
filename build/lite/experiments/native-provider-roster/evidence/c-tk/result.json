@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "binary_sha256": "cc62fb1c0b181a79829983bd2a15471bb29d0c83fcc78ea34360fc707543dfd2",
+  "checks": {
+    "provider_grid": {
+      "count": 2,
+      "provider_ids": [
+        "fakeco",
+        "lite-fixture-alt"
+      ],
+      "selected": "fakeco",
+      "active_before": "API key \u2026-key",
+      "fixture_providers": [
+        "fakeco",
+        "lite-fixture-alt"
+      ]
+    },
+    "ui_budget": {
+      "idle": {
+        "ui_pss_median_bytes": 16749568,
+        "ui_rss_median_bytes": 17969152,
+        "ui_pss_peak_bytes": 16749568,
+        "ui_rss_peak_bytes": 17969152,
+        "samples": [
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 17969152,
+                "pss_bytes": 16749568
+              }
+            ],
+            "pss_bytes": 16749568,
+            "rss_bytes": 17969152,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 41308160,
+              "pss_bytes": 39979008
+            }
+          }
+        ]
+      },
+      "after_switch": {
+        "ui_pss_median_bytes": 16700416,
+        "ui_rss_median_bytes": 18046976,
+        "ui_pss_peak_bytes": 16700416,
+        "ui_rss_peak_bytes": 18046976,
+        "samples": [
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          },
+          {
+            "members": [
+              {
+                "pid": 307492,
+                "born": 3135179,
+                "command": "tclsh",
+                "rss_bytes": 18046976,
+                "pss_bytes": 16700416
+              }
+            ],
+            "pss_bytes": 16700416,
+            "rss_bytes": 18046976,
+            "xvfb": {
+              "pid": 307489,
+              "born": 3135171,
+              "command": "Xvfb",
+              "rss_bytes": 42012672,
+              "pss_bytes": 40652800
+            }
+          }
+        ]
+      }
+    },
+    "switch": {
+      "provider": "fakeco",
+      "previous": "API key \u2026-key",
+      "selected": "API key \u2026cond",
+      "readback": "API key \u2026cond"
+    },
+    "original_editor": {
+      "uri": "http://127.0.0.1:46807/?view=providers&edit=fakeco",
+      "original_html_reached": true
+    }
+  }
+}

@@ -1,0 +1,179 @@
+[
+  {
+    "reset": {
+      "candidate": false,
+      "cancellation": false,
+      "endpoint": "reset",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 4102,
+      "exactPriorChunks": false,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 9.054367000000003,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfClose": {
+      "candidate": true,
+      "cancellation": false,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": false,
+        "elapsedMs": 59.324293999999995,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfCloseCanceled": {
+      "candidate": true,
+      "cancellation": true,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 255.65776200000002,
+        "originalErrorIdentity": true
+      }
+    }
+  },
+  {
+    "reset": {
+      "candidate": false,
+      "cancellation": false,
+      "endpoint": "reset",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 4102,
+      "exactPriorChunks": false,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 3.8548989999999996,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfClose": {
+      "candidate": true,
+      "cancellation": false,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": false,
+        "elapsedMs": 60.762339000000004,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfCloseCanceled": {
+      "candidate": true,
+      "cancellation": true,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 254.04963199999997,
+        "originalErrorIdentity": true
+      }
+    }
+  },
+  {
+    "reset": {
+      "candidate": false,
+      "cancellation": false,
+      "endpoint": "reset",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 4102,
+      "exactPriorChunks": false,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 4.752236999999999,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfClose": {
+      "candidate": true,
+      "cancellation": false,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": false,
+        "elapsedMs": 56.849736,
+        "originalErrorIdentity": true
+      }
+    },
+    "halfCloseCanceled": {
+      "candidate": true,
+      "cancellation": true,
+      "endpoint": "eof",
+      "expectedWireBytes": 393312,
+      "receivedWireBytes": 393312,
+      "exactPriorChunks": true,
+      "noSuccessTerminator": true,
+      "originalIsPrefix": true,
+      "source": {
+        "yielded": 12,
+        "sameBody": true,
+        "used": true,
+        "locked": false,
+        "aborted": true,
+        "elapsedMs": 255.12070799999998,
+        "originalErrorIdentity": true
+      }
+    }
+  }
+]

@@ -2,6 +2,14 @@ name: Lite plugin body contract
 
 on:
   workflow_dispatch:
+    inputs:
+      transport:
+        description: Plugin body transport to verify
+        type: choice
+        default: iterator
+        options:
+          - iterator
+          - socket
 
 permissions:
   contents: read
@@ -21,6 +29,7 @@ jobs:
       GOTOOLCHAIN: local
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
+      LITE_BODY_TRANSPORT: ${{ inputs.transport }}
     steps:
       - name: Preserve canonical source bytes on Windows
         if: runner.os == 'Windows'
@@ -47,14 +56,27 @@ jobs:
           git worktree add --detach "$source" HEAD
           cd "$source"
           exp=build/lite/experiments/plugin-body-transport
+          verifier="$exp/verify_gateway.py"
+          verify_args=()
           bun_path=$(python -c 'from pathlib import Path; from shutil import which; print(Path(which("bun")).resolve(strict=True).as_posix())')
           {
             printf 'source=%s\n' "$(git rev-parse HEAD)"
             go version
             "$bun_path" --version
+            printf 'transport=%s\n' "$LITE_BODY_TRANSPORT"
           } | tee "$evidence/source.txt"
 
-          python "$exp/prepare.py" "$source" "$overlay_dir"
+          case "$LITE_BODY_TRANSPORT" in
+            iterator)
+              python "$exp/prepare.py" "$source" "$overlay_dir"
+              ;;
+            socket)
+              socket_exp=build/lite/experiments/plugin-socket-transport
+              python "$socket_exp/prepare_socket.py" "$source" "$overlay_dir" --graceful-errors
+              verifier="$overlay_dir/tools/verify_gateway.py"
+              verify_args=(--reference control)
+              ;;
+          esac
           overlay="$overlay_dir/overlay.json"
           tags='nogui packedassets grpcnotrace'
           make -f Makefile.lite lite-assets
@@ -84,7 +106,7 @@ jobs:
           CGO_ENABLED=0 go build -buildvcs=false -trimpath -tags "$tags" \
             -ldflags '-s -w -X main.version=dev' -overlay "$overlay" -o "$binary" .
           go version -m "$binary" > "$evidence/build.txt"
-          python "$exp/verify_gateway.py" "$binary" --bun "$bun_path" --out "$evidence/gateway-parity.json"
+          python "$verifier" "$binary" --bun "$bun_path" --out "$evidence/gateway-parity.json" "${verify_args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
