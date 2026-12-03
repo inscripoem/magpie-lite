@@ -109,7 +109,13 @@ CI 新增 Linux 原生 en/zh 草稿保留与轻量模式生命周期检查，使
 
 Linux 上用 Go 1.26.8 的固定上游、Lite 两个 CLI 二进制与本机 rclone v1.60.1-DEV，分别让原版、Lite 在独立的临时 WebDAV 目录创建加密备份。两组都完成初次加入、向对侧同步语言与 Unicode 供应商名称、反向写入并取回。真实 CLI 验证多 key、模型、headers、Unicode 插件选项、OAuth 凭据以及两端不同的 Lightweight 偏好，检查远端更新的文件不含合成凭据明文。`python3 -O` 运行退出 0，同批两方向本地加密备份往返也通过。[复现命令](../../lite-development.md#验证)。
 
-测试使用回环、Basic 认证、rclone ETag 和临时 HOME，覆盖 WebDAV 设置、提供商与所选登录数据。全部历史格式、同步库和使用记录、S3 与 GitHub 跨二进制互通属于后续验证。
+测试使用回环、Basic 认证、rclone ETag 和临时 HOME，覆盖 WebDAV 设置、提供商与所选登录数据。[运行 47012560365](https://github.com/inscripoem/magpie-lite/actions/runs/47012560365)三平台矩阵结束且成功，Linux WebDAV 步骤通过。全部历史格式、同步库和使用记录仍需额外验收。
+
+## 原版与 Lite 实际 S3 和 GitHub 双向交换
+
+相同的固定上游和 Lite CLI 在 Linux 上经 `python3 -O` 分别运行 S3、GitHub 夹具，两种首次写入顺序均通过。每方通过真实 CLI 修改 Unicode 供应商名称和语言、写入加密文件，另一方同步取回。模型、请求头、多 key、插件选项、合成 OAuth 凭据与各自的 Lightweight 偏好得到保留；错误口令会拒绝读取，并保持远端字节原样。
+
+S3 夹具核验 SigV4、首次 `If-None-Match`、后续 `If-Match` 及 ETag 读取。GitHub 夹具使用临时裸 Git 仓库，逐次检查首次 Contents 写入和两个数据更新经过的非强制 ref 提交。两项工具退出码均为 0。[二进制摘要和原始输出](s3-github-roundtrip.json) · [夹具及限制](../../../build/lite/README-sync-fixtures.md)。
 
 ## SSE 缓冲复用隔离实验
 

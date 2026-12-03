@@ -1,0 +1,47 @@
+{
+  "platform": "Linux x86_64",
+  "tools": {
+    "go_build": "go1.26.8",
+    "python": "3.12.14",
+    "git": "2.56.1",
+    "openssl": "3.5.7"
+  },
+  "binaries": {
+    "upstream": {
+      "path": "/workspace/scratch/magpie-baseline",
+      "vcs_revision": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+      "vcs_modified": false,
+      "sha256": "cc62fb1c0b181a79829983bd2a15471bb29d0c83fcc78ea34360fc707543dfd2"
+    },
+    "lite": {
+      "path": "/workspace/magpie-lite/dist/magpie-lite-cli",
+      "vcs_revision": "b521c04075cd368a410186c47bfd8dc64e91251f",
+      "vcs_modified": true,
+      "sha256": "fbf5259446f3157e0b58b525b63e37f5306bdcfc8858d462d1f6a588e97ccbe8"
+    }
+  },
+  "command_prefix": "python3 -O build/lite/remote_sync_roundtrip.py /workspace/scratch/magpie-baseline dist/magpie-lite-cli",
+  "fixture_sha256": "0ba37fa8a2e831a544d347118b5b3b04c99d1e437527a6b09d50215ce2b86799",
+  "profile": "Small synthetic setup on loopback with separate temporary homes. Checked Unicode provider and settings values, API keys, models, headers, plugin options and OAuth credentials in both directions. Wrong passphrase rejected and remote bytes retained. Lightweight preference kept local.",
+  "results": [
+    {
+      "argument": "--backend s3",
+      "exit_code": 0,
+      "backend_checks": "SigV4, Unicode path prefix, initial conditional creation, two conditional updates and ETag revalidation",
+      "output": [
+        "PASS s3: 'magpie-baseline' and 'magpie-lite-cli' exchanged encrypted changes both ways",
+        "PASS s3: 'magpie-lite-cli' and 'magpie-baseline' exchanged encrypted changes both ways"
+      ]
+    },
+    {
+      "argument": "--backend github",
+      "exit_code": 0,
+      "backend_checks": "Local TLS fixture, initial Contents commit and two Git Data commits with non-forced ref updates",
+      "output": [
+        "PASS github: 'magpie-baseline' and 'magpie-lite-cli' exchanged encrypted changes both ways",
+        "PASS github: 'magpie-lite-cli' and 'magpie-baseline' exchanged encrypted changes both ways"
+      ]
+    }
+  ],
+  "scope_limits": "The runs use local protocol fixtures and Linux CLI development binaries. Live backend permissions, large-file behavior and other operating systems are outside this run."
+}

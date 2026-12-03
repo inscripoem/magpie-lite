@@ -76,6 +76,15 @@ jobs:
           candidate=dist/magpie-lite-cli
           if [ "$RUNNER_OS" = Windows ]; then candidate="$candidate.exe"; fi
           python build/lite/roundtrip.py ../magpie-lite-baseline.exe "$candidate"
+      - name: Exchange encrypted changes through a local S3 fixture
+        run: |
+          candidate=dist/magpie-lite-cli
+          if [ "$RUNNER_OS" = Windows ]; then candidate="$candidate.exe"; fi
+          python -O build/lite/remote_sync_roundtrip.py ../magpie-lite-baseline.exe "$candidate" --backend s3
+      - name: Exchange encrypted changes through a local GitHub fixture
+        if: runner.os == 'Linux'
+        run: |
+          python -O build/lite/remote_sync_roundtrip.py ../magpie-lite-baseline.exe dist/magpie-lite-cli --backend github
       - name: Install browser verification tools
         run: |
           npm ci --ignore-scripts --prefix build/lite

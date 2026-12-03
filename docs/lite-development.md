@@ -59,6 +59,8 @@ python3 build/lite/benchmark.py /path/to/original /path/to/lite \
 
 WebDAV 工具在回环地址上启动临时 rclone 服务，使用真实 CLI 加入同步、双向修改语言和 Unicode 供应商名称。每端读取对端写入的加密数据并保留自己的 Lightweight 设置。运行两遍分别让原版、Lite 创建远端文件。该流程只使用合成账号和临时数据，Linux CI 会执行它。
 
+S3 和 GitHub 也用相同的原版/Lite 二进制在本机完成加密交换。S3 检查 SigV4 与 ETag，GitHub 检查本地仓库中的实际提交。三平台 CI 执行 S3 检查，Linux CI 还执行 GitHub 检查。[运行方式和覆盖范围](../build/lite/README-sync-fixtures.md)。
+
 `--settle-seconds 60` 另外记录负载结束后每十秒内的空闲指标。`bun-memory.mjs` 是可选的诊断 preload，仅向显式 `LITE_BUN_MEMORY_LOG` 路径写计数；可用 `LITE_BUN_FORCE_GC_AFTER_MS` 做一次强制 GC 实验。它不进入发布包，也不应在未声明插桩的性能对照中启用。宿主已有 preload 必须保留，新 preload 放在 `bun run` 之后；先做小程序预检，确认日志确实产生，再采集应用数据。
 
 CI 的 `Lite compatibility` 工作流配置了三平台构建、源码差异检查、二进制往返及两种浏览器引擎；继承的 `Test` 工作流保留上游测试。`c2fcecd979d96b364fdda4ca6727f9e07ca4414f` 的[三平台实际运行](https://github.com/inscripoem/magpie-lite/actions/runs/46995013322)已全部成功，[步骤记录与边界](checks/2026-12-03/README.md)已保存。它不替代全量上游测试或原生窗口行为验证，后续提交仍需检查对应运行。
