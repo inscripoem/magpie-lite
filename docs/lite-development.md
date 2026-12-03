@@ -96,6 +96,8 @@ python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 
 `Lite upstream change report` 手动工作流也生成这两份报告。变更报告列出锁定提交到目标提交的运行时契约和其他文件变化。试合并报告使用 Git 的 `merge-tree --write-tree` 对已提交的 Lite 与上游对象进行三方合并，记录输入提交 ID、两侧都改过的路径、冲突文件和候选树 ID。合并干净时，对照候选树内实际文件的 SHA-256，区分仍匹配已审查摘要的 Lite 补丁和需重新审查的差异。两个命令都可以离线运行，使用已获取的对象。
 
+`Lite upstream behavior trial` 手动工作流接受同一份报告的 Lite 提交、上游提交和候选树，在隔离 worktree 中验证插件模型重载、asked-only 搜索、认证保存失败、账号权限和 `cardHide` 等已识别行为。检查器要求 11 个命名测试和 5 个包各自实际通过，并拒绝所选测试的跳过子项；原始 Go 事件及 Bun 版本随产物保存。测试名称或上游 Bun 版本变化时需要先审阅并更新工作流。它是升版验收的一部分，不能代替完整插件、同步、界面和资源对照。[工作流](../.github/workflows/lite-upstream-behavior.yml) · [事件检查器](../build/lite/upstream_behavior.py)
+
 试合并只读取已提交的快照，默认 `HEAD`，也可用 `--lite-ref` 指定。Git 将结果写成树对象，工作区、索引、分支及兼容基线均不变。若仓库是浅克隆，需先获取包含共同祖先的历史。`status: conflicts` 指示本次试合并有冲突，`status: clean` 表示可在隔离工作树复现候选合并。将报告的 `lite_commit` 和 `upstream_commit` 分别传给 `git worktree add --detach` 与 `git merge --no-commit --no-ff`，再用 `git write-tree` 核对候选树 ID。
 
 `Lite native windows` 接受试合并报告中的 `upstream_commit` 和 `candidate_tree`，分别填入 `upstream_sha` 和 `merged_tree`。选择报告使用的 Lite 分支，并核对运行的 `lite_base`。GitHub runner 复算候选树，匹配后在临时工作树执行 AppKit 和 WebView2 测试，报告中记录实际的双亲提交与树 ID。两项留空时验证该工作流的检出提交。[原生工作流](../.github/workflows/lite-native-platform.yml)

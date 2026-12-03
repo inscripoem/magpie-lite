@@ -1,0 +1,95 @@
+name: Lite upstream behavior trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: Exact upstream commit to evaluate
+        required: true
+        type: string
+      lite_base:
+        description: Exact Lite commit used in the merge preview
+        required: true
+        type: string
+      merged_tree:
+        description: Expected tree from git merge-tree --write-tree
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  behavior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      UPSTREAM_SHA: ${{ inputs.upstream_sha }}
+      LITE_BASE: ${{ inputs.lite_base }}
+      MERGED_TREE: ${{ inputs.merged_tree }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve the exact trial source
+        id: sources
+        run: |
+          set -euo pipefail
+          for sha in "$UPSTREAM_SHA" "$LITE_BASE" "$MERGED_TREE"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          done
+          trial="$RUNNER_TEMP/magpie-behavior-trial"
+          mkdir -p "$trial/report"
+          printf 'TRIAL=%s\n' "$trial" >> "$GITHUB_ENV"
+          git cat-file -e "$LITE_BASE^{commit}"
+          git fetch --no-tags --no-write-fetch-head https://github.com/yetone/magpie.git "$UPSTREAM_SHA"
+          git cat-file -e "$UPSTREAM_SHA^{commit}"
+          tree=$(git merge-tree --write-tree "$LITE_BASE" "$UPSTREAM_SHA")
+          test "$tree" = "$MERGED_TREE"
+          commit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \
+            commit-tree "$tree" -p "$LITE_BASE" -p "$UPSTREAM_SHA" -m 'Isolated upstream behavior trial')
+          git worktree add --detach "$trial/source" "$commit"
+          go_version=$(awk '$1 == "go" { print $2; exit }' "$trial/source/go.mod")
+          [[ "$go_version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          printf 'go_version=%s\n' "$go_version" >> "$GITHUB_OUTPUT"
+          {
+            printf 'lite_base=%s\nupstream=%s\ntree=%s\ncommit=%s\n' "$LITE_BASE" "$UPSTREAM_SHA" "$tree" "$commit"
+            sha256sum build/lite/upstream_behavior.py "$trial/source/build/lite/verify.py"
+          } | tee "$trial/report/sources.txt"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ steps.sources.outputs.go_version }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Download the locked Go modules
+        run: |
+          cd "$TRIAL/source"
+          go mod download
+      - name: Exercise the selected upstream behaviors with Bun
+        run: |
+          set -euo pipefail
+          selector=$(python build/lite/upstream_behavior.py selector)
+          go version | tee "$TRIAL/report/go-version.txt"
+          bun --version | tee "$TRIAL/report/bun-version.txt"
+          cd "$TRIAL/source"
+          python -c 'import pathlib,re; text=pathlib.Path("internal/plugin/bun.go").read_text(); match=re.search(r"^const BunVersion = \"([^\"]+)\"$",text,re.M); assert match and match.group(1)=="1.4.2", "the upstream Bun version changed; review this trial"'
+          test "$(bun --version)" = 1.4.2
+          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \
+            --report "$TRIAL/report/go" --run "$selector" \
+            ./internal/plugin ./internal/provider ./internal/gateway ./internal/settings ./internal/settingsapi
+          python "$GITHUB_WORKSPACE/build/lite/upstream_behavior.py" check "$TRIAL/report/go/tests.jsonl" \
+            | tee "$TRIAL/report/assertions.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lite-upstream-behavior
+          path: ${{ runner.temp }}/magpie-behavior-trial/report
+          if-no-files-found: ignore
