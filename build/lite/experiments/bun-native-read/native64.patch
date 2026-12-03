@@ -1,0 +1,45 @@
+--- a/internal/plugin/host.js
++++ b/internal/plugin/host.js
+@@ -35,7 +35,7 @@
+ import os from "node:os"
+ import path from "node:path"
+ import readline from "node:readline"
+-import { Duplex } from "node:stream"
++import { Duplex, Readable } from "node:stream"
+ import tls from "node:tls"
+ import { pathToFileURL } from "node:url"
+
+@@ -797,7 +797,7 @@
+   return [input, { ...init, signal: own ? AbortSignal.any([own, signal]) : signal }]
+ }
+
+-globalThis.fetch = Object.assign(function fetch(input, init) {
++const originalHostFetch = globalThis.fetch = Object.assign(function fetch(input, init) {
+   ;[input, init] = unsaid(input, init)
+   ;[input, init] = whileSigningIn(input, init)
+   const r = reach.getStore()
+@@ -3886,7 +3886,8 @@
+       checkFetch(record)
+       for (const [k, v] of Object.entries(out.headers)) h.set(k, String(v))
+     }
+-    const f = typeof o.fetch === "function" ? o.fetch : fetch
++    const ownFetch = typeof o.fetch === "function"
++    const f = ownFetch ? o.fetch : fetch
+     // the fetch is owned since its message was read: an abort that came while
+     // this setup was awaiting must not let the upstream start
+     checkFetch(record)
+@@ -3917,7 +3918,13 @@
+       record.unconsumedBody = undefined
+       // an abort gives up this fetch's own pending write, so its wait ends and
+       // the loop leaves rather than parking on a stream that never drains
+-      for await (const chunk of res.body) {
++      const webBody = res.body
++      // Only the host's own transport can use the native adapter. Leave
++      // provider fetch hooks, modified globals and locked streams to JS.
++      const nativeBody = !ownFetch && f === originalHostFetch && !webBody.locked && !res.bodyUsed
++      const bodySource = nativeBody ? Readable.fromWeb(webBody, { highWaterMark: 65536, signal: ctl.signal }) : webBody
++      if (process.env.LITE_BUN_TRACE_PATH) process.stderr.write("fixture-read-path " + id + " " + (nativeBody ? "native" : "web") + "\n")
++      for await (const chunk of bodySource) {
+         checkFetch(record)
+         // a chunk the stream handed over is this reader's: viewed, not copied
+         const bytes = Buffer.isBuffer(chunk) ? chunk : ArrayBuffer.isView(chunk) ? Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength) : Buffer.from(chunk)

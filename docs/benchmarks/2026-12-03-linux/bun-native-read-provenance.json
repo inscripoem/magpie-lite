@@ -1,0 +1,63 @@
+{
+  "runtime": {
+    "platform": "Linux x86_64 glibc 2.41",
+    "bun_revision": "1.4.2+744846f84",
+    "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "lite_cli_sha256": "fbf5259446f3157e0b58b525b63e37f5306bdcfc8858d462d1f6a588e97ccbe8",
+    "lite_cli_bytes": 93802658
+  },
+  "host_transform": {
+    "before_sha256": "1b7c2ffe2931ea0b2425ab24bcc79da4a8ba3cd84818d7c1fda6cb962e7b4c43",
+    "candidate_sha256": "2f9faa08603e57495b2a61042e877aa8ce7beadf9f0116aab4ab78cc4e0f3fef",
+    "high_water_mark_bytes": 65536
+  },
+  "measured_tool_sha256": {
+    "prepare.py": "118e5f8bca4132c54d60f7896dde421e6f6fc8ca7ff7e9b8caec55a85a6cfd2b",
+    "compare.py": "9b03c8b381fb9c3c36666963ff2b5bab5af23ecfa23a958db6ba84f3e1a4b0f1",
+    "parity.py": "4d04ea3dd926073d325174abebc1005ac0aee3996a0ac721909fabae8fec00a1",
+    "custom-provider.mjs": "fd91b6f187738d0fd76fdd48c55e2e0907aa488c9c8fd081b3b16bc9792cb1fd",
+    "direct-provider.mjs": "24747a6ac1cf37905a8186149e8c5c66505afc5db84dd393bcf25c5199023c1e",
+    "native64.patch": "c4039771f2bb5e9f7f0bf679d428b75f619c1fd0b868aa43b044e96922bfc16b",
+    "benchmark.py": "54b30071bd0692265e418d3c8b9f058280d7992d8d1414f99ad890c3e119f1da",
+    "bun-memory.mjs": "9daa4968e11fc8f44e5ce7d99137cc08187078bde901563131cbc4ab6fe7b4b7"
+  },
+  "reproduction_tool_sha256": {
+    "prepare.py": "5dc3ef8342dbfea6047ce2927070fe3037fd6328a9cecaf6dfb8ffc42751f3a0",
+    "compare.py": "c004f883193ecbc843772f1dbeea3fd0bbe20051329a120f734558f4fd22e668",
+    "parity.py": "15300b9c6b3b2af3cb2299e9e91a207df7dc4f899480b07aecc788f5a69e6383",
+    "custom-provider.mjs": "fd91b6f187738d0fd76fdd48c55e2e0907aa488c9c8fd081b3b16bc9792cb1fd",
+    "direct-provider.mjs": "24747a6ac1cf37905a8186149e8c5c66505afc5db84dd393bcf25c5199023c1e",
+    "native64.patch": "fde39a3974ece07bcc6aafb0a93fd11e354b12006ef5ba41bdaadbeb743effc9"
+  },
+  "raw_file_sha256": {
+    "bun-native-read.json": "32795eabdf109b37d8a98ff5dcbf682bfe01032e28d60863278ccd82e25824b1",
+    "bun-native-read-diagnostic.json": "aa9395ac90c945b344845133ae1411b9cd819aed4258166087caa2bcf9371829",
+    "bun-native-read-control-counters.jsonl": "870d5d07e17e997593f31a2d4de50c0ef3ae579a11c4fb17f076387046314b19",
+    "bun-native-read-candidate-counters.jsonl": "45f07a9f604cb2c274132a4d8ff99925519ac550f2e1463d728a3407b59dab3e",
+    "bun-native-read-parity.json": "b63f9d9685249c3317e37477d6b04f02f8234aaed310b3d705649bd95af3443a"
+  },
+  "completed_checks": {
+    "parity": {
+      "exit_code": 0,
+      "stdout": [
+        "Prepared control, native64 and native32 launchers for host 1b7c2ffe2931ea0b2425ab24bcc79da4a8ba3cd84818d7c1fda6cb962e7b4c43 plain",
+        "PASS control: native 100 MiB/SSE/paused/non-200/truncated/abort, custom and locked streams",
+        "PASS control: real gateway client disconnect stopped vendor and the next stream completed",
+        "PASS native64: native 100 MiB/SSE/paused/non-200/truncated/abort, custom and locked streams",
+        "PASS native64: real gateway client disconnect stopped vendor and the next stream completed"
+      ]
+    },
+    "plain": {
+      "exit_code": 0,
+      "runs": 12,
+      "verified_streams": 210
+    },
+    "diagnostic": {
+      "exit_code": 0,
+      "runs": 2,
+      "verified_streams": 60,
+      "bun_sample_interval_ms": 500
+    }
+  },
+  "note": "The source of truth for the original measurements is the five raw files. The replay tools derive paths from their checkout, LITE_BUN_REPO and a user-selected working directory. They generate the same candidate bytes."
+}

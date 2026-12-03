@@ -1,0 +1,120 @@
+{
+  "control": {
+    "binary-100MiB": {
+      "status": 200,
+      "bytes": 104857600,
+      "sha256": "4cbf988462cc3ba2e10e3aae9f5268546aa79016359fb45be7dd199c073125c0"
+    },
+    "paused-sse": {
+      "status": 200,
+      "producer_at_pause": 3935500,
+      "bytes": 104860408,
+      "sha256": "36f4a9511bc487fa34aa21fb5996594de3117864981acb1c24247a2188c0c2e8"
+    },
+    "status": {
+      "status": 429,
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "truncated": {
+      "status": 200,
+      "error": "The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()",
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "abort": {
+      "status": 200,
+      "producer_at_pause": 6141250,
+      "vendor_cancelled": true
+    },
+    "after-abort": {
+      "status": 200,
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "custom-stream": {
+      "status": 418,
+      "bytes": 18,
+      "sha256": "713e47eca26f85e215a8dfd96b60649957a849c87aa5e81f8a172dadf9cad791",
+      "terminal": {
+        "id": 40,
+        "result": null
+      }
+    },
+    "locked": {
+      "status": 418,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal": {
+        "id": 41,
+        "error": {
+          "message": "Invalid state: ReadableStream is locked"
+        }
+      }
+    },
+    "gateway-disconnect": {
+      "vendor_cancelled": true,
+      "vendor_written": 5061750,
+      "continued": true
+    }
+  },
+  "native64": {
+    "binary-100MiB": {
+      "status": 200,
+      "bytes": 104857600,
+      "sha256": "4cbf988462cc3ba2e10e3aae9f5268546aa79016359fb45be7dd199c073125c0"
+    },
+    "paused-sse": {
+      "status": 200,
+      "producer_at_pause": 4641000,
+      "bytes": 104860408,
+      "sha256": "36f4a9511bc487fa34aa21fb5996594de3117864981acb1c24247a2188c0c2e8"
+    },
+    "status": {
+      "status": 429,
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "truncated": {
+      "status": 200,
+      "error": "The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()",
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "abort": {
+      "status": 200,
+      "producer_at_pause": 9328750,
+      "vendor_cancelled": true
+    },
+    "after-abort": {
+      "status": 200,
+      "bytes": 131072,
+      "sha256": "59f410ae5e17962412e2aed4f815918f634932f2abf084f00bb638c4db017850"
+    },
+    "custom-stream": {
+      "status": 418,
+      "bytes": 18,
+      "sha256": "713e47eca26f85e215a8dfd96b60649957a849c87aa5e81f8a172dadf9cad791",
+      "terminal": {
+        "id": 40,
+        "result": null
+      }
+    },
+    "locked": {
+      "status": 418,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal": {
+        "id": 41,
+        "error": {
+          "message": "Invalid state: ReadableStream is locked"
+        }
+      }
+    },
+    "gateway-disconnect": {
+      "vendor_cancelled": true,
+      "vendor_written": 3812250,
+      "continued": true
+    }
+  }
+}

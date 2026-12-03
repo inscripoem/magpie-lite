@@ -125,6 +125,8 @@ Linux 上用 Go 1.26.8 的固定上游、Lite 两个 CLI 二进制与本机 rclo
 
 S3 夹具核验 SigV4、首次 `If-None-Match`、后续 `If-Match` 及 ETag 读取。GitHub 夹具使用临时裸 Git 仓库，逐次检查首次 Contents 写入和两个数据更新经过的非强制 ref 提交。两项工具退出码均为 0。[二进制摘要和原始输出](s3-github-roundtrip.json) · [夹具及限制](../../../build/lite/README-sync-fixtures.md)。
 
+[运行 47013895356](https://github.com/inscripoem/magpie-lite/actions/runs/47013895356)已结束且三平台通过。S3 夹具实际在 Linux、macOS、Windows 上通过；WebDAV 和 GitHub CLI 夹具在 Linux 通过。
+
 ## SSE 缓冲复用隔离实验
 
 [`bare-buffer.patch`](../../../build/lite/experiments/bare-buffer.patch) 未应用到默认源码。通过 Go overlay 加入候选及两个实验测试文件，参考读取器来自当前固定上游的 `sse_bare.go`，仅重命名符号以便同包对照。逐次检查输出、错误和底层读取时机，另检查普通 SSE 的分配次数，以及调用方保留已读完 reader 时的堆保留量。未改解析和裸错误识别，不截断大错误对象。
