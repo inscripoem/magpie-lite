@@ -1,0 +1,275 @@
+// Isolated resource probe. It does not enter the production runtime.
+package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strconv"
+	"strings"
+	"syscall"
+	"time"
+
+	sidecar "catalog-sidecar-probe"
+)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+func unpack(data []byte) []byte {
+	reader, err := gzip.NewReader(bytes.NewReader(data))
+	must(err)
+	raw, err := io.ReadAll(reader)
+	must(err)
+	must(reader.Close())
+	return raw
+}
+
+func atomicRaw(path string, raw []byte, mtime time.Time) error {
+	file, err := os.CreateTemp(filepath.Dir(path), ".models-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(file.Name())
+	if _, err := file.Write(raw); err != nil {
+		file.Close()
+		return err
+	}
+	if err := file.Close(); err != nil {
+		return err
+	}
+	if err := os.Chmod(file.Name(), 0644); err != nil {
+		return err
+	}
+	if !mtime.IsZero() {
+		if err := os.Chtimes(file.Name(), mtime, mtime); err != nil {
+			return err
+		}
+	}
+	return os.Rename(file.Name(), path)
+}
+
+// The original keepFetched reads the old raw bytes before choosing replacement.
+func keepRaw(path string, raw []byte) (bool, error) {
+	if previous, err := os.ReadFile(path); err == nil && bytes.Equal(previous, raw) {
+		now := time.Now()
+		return false, os.Chtimes(path, now, now)
+	}
+	return true, atomicRaw(path, raw, time.Time{})
+}
+
+var bundledAt = time.Date(2026, 12, 2, 7, 46, 0, 0, time.UTC)
+
+func preparedSeed(dir string, compressed, compressedPrefix []byte) error {
+	header := unpack(compressedPrefix)
+	manifest, err := sidecar.ReadManifest(bytes.NewReader(header))
+	if err != nil {
+		return err
+	}
+	for _, member := range manifest.Members {
+		if member.Start < 0 || member.End <= member.Start || member.End > manifest.Size {
+			return fmt.Errorf("invalid prebuilt member range")
+		}
+	}
+	raw, err := os.CreateTemp(dir, ".models-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(raw.Name())
+	defer raw.Close()
+	snapshot, err := os.CreateTemp(dir, ".index-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(snapshot.Name())
+	defer snapshot.Close()
+	if _, err := snapshot.Write(header); err != nil {
+		return err
+	}
+	source, err := gzip.NewReader(bytes.NewReader(compressed))
+	if err != nil {
+		return err
+	}
+	defer source.Close()
+	digest := sha256.New()
+	// The raw cache and immutable snapshot receive the same decompressed bytes.
+	written, err := io.CopyBuffer(io.MultiWriter(raw, snapshot, digest), source, make([]byte, 64<<10))
+	if err != nil {
+		return err
+	}
+	if written != int64(manifest.Size) || hex.EncodeToString(digest.Sum(nil)) != manifest.SHA256 {
+		return fmt.Errorf("prebuilt index does not match decompressed catalog")
+	}
+	if err := raw.Close(); err != nil {
+		return err
+	}
+	if err := snapshot.Close(); err != nil {
+		return err
+	}
+	if err := os.Chmod(raw.Name(), 0644); err != nil {
+		return err
+	}
+	if err := os.Chtimes(raw.Name(), bundledAt, bundledAt); err != nil {
+		return err
+	}
+	// Publish raw first. A derived-file failure leaves the original readable.
+	if err := os.Rename(raw.Name(), filepath.Join(dir, "models.json")); err != nil {
+		return err
+	}
+	return os.Rename(snapshot.Name(), filepath.Join(dir, "models.index"))
+}
+
+func peakRSS() uint64 {
+	status, err := os.ReadFile("/proc/self/status")
+	must(err)
+	for _, line := range strings.Split(string(status), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 3 && fields[0] == "VmHWM:" && fields[2] == "kB" {
+			value, err := strconv.ParseUint(fields[1], 10, 64)
+			must(err)
+			return value * 1024
+		}
+	}
+	panic("the native process has no VmHWM counter")
+}
+
+func cpuSeconds(value syscall.Timeval) float64 {
+	return float64(value.Sec) + float64(value.Usec)/1e6
+}
+
+func main() {
+	action := flag.String("case", "", "make-prefix, seed-full, seed-prebuilt, update-index or same-index")
+	catalogGzip := flag.String("gzip", "", "pinned bundled source gzip")
+	prefixGzip := flag.String("prefix-gzip", "", "prebuilt compressed index header and manifest")
+	rawSource := flag.String("raw-source", "", "already received catalog bytes for update cases")
+	directory := flag.String("dir", "", "isolated output directory")
+	flag.Parse()
+	if *directory == "" || !filepath.IsAbs(*directory) {
+		panic("supply an absolute isolated output directory")
+	}
+	must(os.MkdirAll(*directory, 0700))
+	compressed, err := os.ReadFile(*catalogGzip)
+	must(err)
+	var raw, header []byte
+	if *rawSource != "" {
+		raw, err = os.ReadFile(*rawSource)
+		must(err)
+	}
+	if *prefixGzip != "" {
+		header, err = os.ReadFile(*prefixGzip)
+		must(err)
+	}
+	indexPath := filepath.Join(*directory, "models.index")
+	var old *os.File
+	if *action == "update-index" || *action == "same-index" {
+		old, err = os.Open(indexPath)
+		must(err)
+		defer old.Close()
+	}
+	var before, after runtime.MemStats
+	var usageBefore, usageAfter syscall.Rusage
+	runtime.ReadMemStats(&before)
+	must(syscall.Getrusage(syscall.RUSAGE_SELF, &usageBefore))
+	started := time.Now()
+	published := false
+	switch *action {
+	case "make-prefix", "seed-full":
+		raw = unpack(compressed)
+		must(atomicRaw(filepath.Join(*directory, "models.json"), raw, bundledAt))
+		published, err = sidecar.Publish(indexPath, raw)
+		must(err)
+		if *action == "make-prefix" {
+			snapshot, err := os.Open(indexPath)
+			must(err)
+			_, err = sidecar.ReadManifest(snapshot)
+			must(err)
+			offset, err := snapshot.Seek(0, io.SeekCurrent)
+			must(err)
+			header := make([]byte, offset)
+			_, err = snapshot.ReadAt(header, 0)
+			must(err)
+			must(snapshot.Close())
+			must(os.WriteFile(filepath.Join(*directory, "prefix.bin"), header, 0600))
+		}
+	case "seed-prebuilt":
+		must(preparedSeed(*directory, compressed, header))
+		published = true
+	case "update-index":
+		changed, err := keepRaw(filepath.Join(*directory, "models.json"), raw)
+		must(err)
+		if !changed {
+			panic("update-index received identical raw bytes")
+		}
+		published, err = sidecar.Publish(indexPath, raw)
+		must(err)
+	case "same-index":
+		changed, err := keepRaw(filepath.Join(*directory, "models.json"), raw)
+		must(err)
+		if changed {
+			panic("same-index received different raw bytes")
+		}
+		published, err = sidecar.Publish(indexPath, raw)
+		must(err)
+	default:
+		panic("unknown probe case")
+	}
+	elapsed := time.Since(started)
+	must(syscall.Getrusage(syscall.RUSAGE_SELF, &usageAfter))
+	runtime.ReadMemStats(&after)
+	// VmHWM belongs to the new executable address space. getrusage can carry
+	// a larger fork/exec high-water mark from the Python orchestrator.
+	peak := peakRSS()
+	// Verification is outside the allocation and elapsed deltas above.
+	file, err := os.Open(indexPath)
+	must(err)
+	manifest, err := sidecar.ReadManifest(file)
+	must(err)
+	payload, err := io.ReadAll(file)
+	must(err)
+	must(file.Close())
+	current, err := os.ReadFile(filepath.Join(*directory, "models.json"))
+	must(err)
+	digest := sha256.Sum256(payload)
+	if !bytes.Equal(current, payload) || manifest.SHA256 != hex.EncodeToString(digest[:]) {
+		panic("snapshot does not contain the authoritative raw bytes")
+	}
+	oldRetained := false
+	if old != nil {
+		_, err := sidecar.ReadManifest(old)
+		must(err)
+		previous, err := io.ReadAll(old)
+		must(err)
+		expected := unpack(compressed)
+		if !bytes.Equal(previous, expected) {
+			panic("a retained descriptor lost its prior raw generation")
+		}
+		oldRetained = true
+	}
+	rawStat, err := os.Stat(filepath.Join(*directory, "models.json"))
+	must(err)
+	indexStat, err := os.Stat(indexPath)
+	must(err)
+	// ru_maxrss is KiB on the Linux-only micro-probe runner.
+	result := map[string]any{
+		"case": *action, "elapsed_ms": float64(elapsed) / float64(time.Millisecond),
+		"operation_cpu_s":           cpuSeconds(usageAfter.Utime) + cpuSeconds(usageAfter.Stime) - cpuSeconds(usageBefore.Utime) - cpuSeconds(usageBefore.Stime),
+		"operation_allocated_bytes": after.TotalAlloc - before.TotalAlloc, "operation_allocations": after.Mallocs - before.Mallocs,
+		"operation_end_heap_alloc_bytes": after.HeapAlloc, "process_peak_rss_before_verification_bytes": peak,
+		"rusage_maxrss_bytes": usageAfter.Maxrss * 1024,
+		"raw_bytes":           rawStat.Size(), "snapshot_bytes": indexStat.Size(), "published": published,
+		"payload_sha256": manifest.SHA256, "provider_members": len(manifest.Members),
+		"raw_and_snapshot_byte_equal": true, "old_descriptor_retained": oldRetained,
+	}
+	must(json.NewEncoder(os.Stdout).Encode(result))
+}

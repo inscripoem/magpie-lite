@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "method": {
+    "rss": "/proc/self/status VmHWM, Linux KiB converted to bytes, read after measured operation and before validation",
+    "rss_window": "the new executable address space from process start through measured operation, includes source/prebuilt input reads",
+    "operation_time": "gzip decode plus cache publication/index producer, excludes input asset reads and post-operation verification",
+    "allocations": "Go runtime.MemStats TotalAlloc/Mallocs delta across the same operation; no forced GC",
+    "whole_process_wall": "all Go child execution through verification and JSON result; Python generation/compression/orchestration and Go compilation are excluded and were not timed",
+    "disk": "overlay filesystem paths, source files can be in OS page cache, no cache dropping",
+    "update_input": "the received byte buffer already exists; HTTP download and catalog Sync typed JSON validation are outside this small producer probe",
+    "gomaxprocs": 4,
+    "GOGC": "default",
+    "GOMEMLIMIT": "default",
+    "build_time_native_scope": "one make-prefix process including gzip inflate, raw publication, original writer manifest construction and publication, and prefix extraction; subsequent Python gzip compression is unmeasured",
+    "counter_diagnostic": "rusage-diagnostic.json labels the inherited getrusage floor as process_peak_rss_before_verification_bytes; it is diagnostic only, not candidate RSS",
+    "index_format": "MPCAT1 integrated writer format, not the separate-manifest B6 host adapter; no B6 runtime reader integration in this probe"
+  },
+  "checks": {
+    "all_twenty_native_operations_pass": true,
+    "all_326_provider_values_byte_equal": true,
+    "all_provider_fields_equal": true,
+    "raw_original_bytes_preserved": true,
+    "all_update_old_descriptors_preserved": true,
+    "identical_input_retains_existing_index": true,
+    "corrupt_prebuilt_publishes_nothing": true,
+    "all_rss_counters_nonzero": true
+  },
+  "experiment_source_sha256": {
+    "README.md": "65ddeb3406f0a75265905371bbb4104ba47094e60350921801238290b2410d99",
+    "driver.go.txt": "9aad086cdc703983cc595cada70f1b9685113edcda6fc63554749b90e9336905",
+    "run.py": "90cc1341d7c0f78280252d05bf04930ea2b0b12b8c987ff5fbe8b8f3e56cbdf2",
+    "source-lock.json": "0f8c2e2da2851555191b3487c8df18ee2c59c7d39f64378756cf0a05b28e2ac2"
+  },
+  "generated_artifact_sha256": {
+    "bundled-index-prefix.gz": "d7c437203a50d0cb2fdf82e2ee8f77cc4c5726c2f0a555b945909e4293c25213",
+    "bundled-index-prefix.bin": "e777887c79a22750792d7ac6ffbba3d6ff3a9bafaa18627a26ddd896c18446cb",
+    "separate-manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea",
+    "provider-members.gzbin": "847aa2a6727f95d608c48f6dd284a8f014a7bedac4432aea2372ad755ff77d2e",
+    "provider-members-index.json.gz": "d96f0401203f47a16658b0d04166bc3a0cf5502e4e061d985c605d08f37992b9"
+  },
+  "generated_artifacts_remain_in_scratch": "/workspace/scratch/lite-catalog-index-costs.bqrlYx/report"
+}
