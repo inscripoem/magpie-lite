@@ -137,3 +137,7 @@ S3 夹具核验 SigV4、首次 `If-None-Match`、后续 `If-Match` 及 ETag 读�
 - 等这些检查及两侧编译结束后，单独运行三轮 5/30 并发对照，12 轮全部校验通过。[完整资源结果与未采用原因](../../benchmarks/2026-12-03-linux/README.md#sse-输入与输出缓冲复用实验未启用)。
 
 可在独立工作树应用补丁，使用 `verify.py --run '^(TestLiteBareBuffer.*|TestBareError.*|TestAntigravityBareErrorIsTheVendors|TestGeminiRelayBareError)$' ./internal/gateway` 重现候选检查，另加 `--race` 检查竞态。该补丁新增的运行时差异尚未进入 `lite-upstream.json`；保护检查应将其报告为未审查变更，不能用修改摘要来绕过兼容审查。原始测试日志位于 `/workspace/scratch/lite-bare-buffer`。
+
+## 上游 18ce2cf1 插件宿主专项
+
+合并 `eed6e9a5f` 后使用 Go 1.26.8、Bun 1.4.2 和隔离配置，普通与竞态检查各通过 31 项，零跳过。覆盖原有流控、取消、SOCKS 代理、新版按账号查询，以及真实宿主 100 MiB 普通响应、SSE 和慢读恢复。[普通模式](plugin-18ce-normal.json) · [竞态模式](plugin-18ce-race.json)

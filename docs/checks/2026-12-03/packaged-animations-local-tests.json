@@ -1,0 +1,60 @@
+{
+  "baseline_commit": "c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2",
+  "integrated_commit": "f1b49ef2bcd13695cb9f3c52237bbcf022d0d60f",
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "arch": "amd64",
+    "node": "24.22.3",
+    "go": "1.26.8",
+    "playwright": "1.62.1",
+    "chromium": "156.0.8078.79"
+  },
+  "archive": {
+    "baseline": {
+      "bytes": 3566001,
+      "sha256": "cd29e5c98afcdc8dc979eee10e775fa5de695f9755588cf240e32d3fdee365f7"
+    },
+    "candidate": {
+      "bytes": 3564112,
+      "sha256": "f6d8cb4fa56c22fa75133da753ead461a6eb79d6c4964480ee145694b04c6bdb"
+    }
+  },
+  "browser_regression": {
+    "name": "Lite's packaged sidebar and session index preserve keyboard access and readable progress",
+    "baseline": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "test_duration_ms": 2225.840121,
+      "failure": {
+        "code": "ERR_ASSERTION",
+        "message": "no indexing illustration",
+        "expected": 0,
+        "actual": 1
+      }
+    },
+    "candidate": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "test_duration_ms": 2969.874023
+    }
+  },
+  "candidate_assetpack_regressions": {
+    "exit_code": 0,
+    "passed": [
+      "TestLiteArchiveKeepsRuntime",
+      "TestLitePackRejectsChangedUpstreamMarkup",
+      "TestLitePackRejectsChangedSessionIllustration"
+    ]
+  },
+  "source_assets_sha256": {
+    "app.js": "e9ecf80fa8f85e3c0d038c7ee5bbfdddd69be5ea2e830af107847aef91c445a7",
+    "app.css": "33b05cee89f02c075c3b9bf359f8e7a46b7e3e92aca31e0cffc9b78aed941c55",
+    "plugins/usage/page.js": "162e91b597a2434f34043fc7dcfc671114ce5811d3e4d89f9809e623c6d6c907"
+  }
+}

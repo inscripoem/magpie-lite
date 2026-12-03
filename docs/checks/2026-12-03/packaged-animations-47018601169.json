@@ -1,0 +1,128 @@
+{
+  "conclusion": "cancelled",
+  "headSha": "f1b49ef2bcd13695cb9f3c52237bbcf022d0d60f",
+  "status": "completed",
+  "headBranch": "work",
+  "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47018601169",
+  "browser_commands": {
+    "chromium": "node --test build/lite/package-browser.test.cjs",
+    "webkit": "BROWSER=webkit node --test build/lite/package-browser.test.cjs"
+  },
+  "jobs": [
+    {
+      "name": "package (windows-latest)",
+      "id": 143954320272,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser verification tools",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "package (macos-latest)",
+      "id": 143954320561,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "steps": []
+    },
+    {
+      "name": "package (ubuntu-latest)",
+      "id": 143954320747,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install browser verification tools",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "linux_browser_summary": {
+    "chromium": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "animation_test_duration_ms": 1757.951342
+    },
+    "webkit": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "animation_test_duration_ms": 2995.175499
+    }
+  },
+  "linux_log_excerpt": [
+    "2026-12-03T02:21:54.9197618Z   ✔ chromium en 1100px (582.775415ms)",
+    "2026-12-03T02:21:55.4320541Z   ✔ chromium en 420px (513.595156ms)",
+    "2026-12-03T02:21:55.9659384Z   ✔ chromium zh 1100px (533.807326ms)",
+    "2026-12-03T02:21:56.4455592Z   ✔ chromium zh 420px (479.564673ms)",
+    "2026-12-03T02:21:56.9448651Z   ✔ chromium zh-TW 1100px (498.983572ms)",
+    "2026-12-03T02:21:57.4625010Z   ✔ chromium zh-TW 420px (517.461824ms)",
+    "2026-12-03T02:21:57.9646439Z   ✔ chromium ja 1100px (501.997667ms)",
+    "2026-12-03T02:21:58.4645800Z   ✔ chromium ja 420px (499.581197ms)",
+    "2026-12-03T02:21:58.9661980Z   ✔ chromium de 1100px (500.957728ms)",
+    "2026-12-03T02:21:59.4475224Z   ✔ chromium de 420px (481.437215ms)",
+    "2026-12-03T02:21:59.4648471Z ✔ Lite's packaged masking page retains request details in every language and width (8968.528432ms)",
+    "2026-12-03T02:22:01.2223497Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (1757.951342ms)",
+    "2026-12-03T02:22:01.2611238Z ℹ tests 12",
+    "2026-12-03T02:22:01.2611674Z ℹ suites 0",
+    "2026-12-03T02:22:01.2612167Z ℹ pass 12",
+    "2026-12-03T02:22:01.2612474Z ℹ fail 0",
+    "2026-12-03T02:22:01.2612862Z ℹ cancelled 0",
+    "2026-12-03T02:22:01.2613447Z ℹ skipped 0",
+    "2026-12-03T02:22:01.2613776Z ℹ todo 0",
+    "2026-12-03T02:22:11.5554410Z   ✔ webkit en 1100px (8702.49209ms)",
+    "2026-12-03T02:22:13.1732099Z   ✔ webkit en 420px (1619.360731ms)",
+    "2026-12-03T02:22:16.1584123Z   ✔ webkit zh 1100px (2984.352307ms)",
+    "2026-12-03T02:22:17.3324169Z   ✔ webkit zh 420px (1174.47518ms)",
+    "2026-12-03T02:22:18.4378731Z   ✔ webkit zh-TW 1100px (1104.471694ms)",
+    "2026-12-03T02:22:19.5965134Z   ✔ webkit zh-TW 420px (1158.142549ms)",
+    "2026-12-03T02:22:20.7868759Z   ✔ webkit ja 1100px (1191.030303ms)",
+    "2026-12-03T02:22:21.8408601Z   ✔ webkit ja 420px (1053.90794ms)",
+    "2026-12-03T02:22:23.0233000Z   ✔ webkit de 1100px (1181.227345ms)",
+    "2026-12-03T02:22:24.1228331Z   ✔ webkit de 420px (1099.761127ms)",
+    "2026-12-03T02:22:24.1544222Z ✔ Lite's packaged masking page retains request details in every language and width (22589.591559ms)",
+    "2026-12-03T02:22:27.1492592Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2995.175499ms)",
+    "2026-12-03T02:22:27.1927154Z ℹ tests 12",
+    "2026-12-03T02:22:27.1927897Z ℹ suites 0",
+    "2026-12-03T02:22:27.1928333Z ℹ pass 12",
+    "2026-12-03T02:22:27.1928797Z ℹ fail 0",
+    "2026-12-03T02:22:27.1929131Z ℹ cancelled 0",
+    "2026-12-03T02:22:27.1929667Z ℹ skipped 0",
+    "2026-12-03T02:22:27.1930068Z ℹ todo 0"
+  ]
+}

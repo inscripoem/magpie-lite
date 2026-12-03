@@ -1,0 +1,71 @@
+{
+  "chromium": "156.0.8078.79",
+  "unit": "seconds of renderer main-thread CPU per interval in *Duration fields",
+  "measurements": [
+    {
+      "variant": "baseline",
+      "dt": 2400.6198680000007,
+      "draws": 145,
+      "snapshots": 1,
+      "namedSurfaceCandidates": 16,
+      "percent": "32",
+      "side": "false",
+      "unknownAnimations": [
+        "bird-bob",
+        "tail-flick",
+        "wing-flap",
+        "skeleton-shift",
+        "si-spin",
+        "si-sweep",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift"
+      ],
+      "measured": {
+        "TaskDuration": 0.55501,
+        "ScriptDuration": 0.068566,
+        "LayoutDuration": 0.060113,
+        "RecalcStyleDuration": 0.047477,
+        "LayoutCount": 185,
+        "RecalcStyleCount": 301
+      }
+    },
+    {
+      "variant": "candidate",
+      "dt": 2400.019329999999,
+      "draws": 0,
+      "snapshots": 0,
+      "namedSurfaceCandidates": 0,
+      "percent": "33",
+      "side": "false",
+      "unknownAnimations": [
+        "bird-bob",
+        "tail-flick",
+        "wing-flap",
+        "skeleton-shift",
+        "si-spin",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift",
+        "skeleton-shift"
+      ],
+      "measured": {
+        "TaskDuration": 0.236518,
+        "ScriptDuration": 0.010893,
+        "LayoutDuration": 0.009089,
+        "RecalcStyleDuration": 0.060794,
+        "LayoutCount": 42,
+        "RecalcStyleCount": 157
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "3",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-race",
+    "-run",
+    "^(TestFlow.*|TestHostStream.*|TestReplyQueueRetainsOnePayload|TestInfoBuiltPerAccountOnce|TestPluginSOCKSProxy|Test.*Plugin.*Parity.*)$",
+    "./internal/plugin",
+    "./internal/gateway"
+  ],
+  "exit_code": 0,
+  "bun": true,
+  "passed_tests": 31,
+  "skipped_tests": 0,
+  "passed_packages": 2,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

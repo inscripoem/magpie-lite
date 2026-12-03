@@ -1,0 +1,288 @@
+{
+  "workflow_run_id": 47018645920,
+  "job_id": 143954474495,
+  "artifact_id": 15676414324,
+  "artifact_sha256": "422103b142988c56e6177b437b10abf59345b7590409b30ed131d7ae8f2691fd",
+  "comparison_json_sha256": "67cab4c29a22012af1193b338d86152769a98d2143219e4860cffb3ad6699646",
+  "runner": {
+    "uid": 501,
+    "arch": "arm64",
+    "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+    "build": "25G332",
+    "sdk": "26.5",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "go": "1.26.8",
+    "bun": "1.4.2"
+  },
+  "status": "passed",
+  "whole_application": false,
+  "scope": "verified Go, Bun and owned WebKit processes only; macOS physical footprint charges",
+  "commits": {
+    "upstream": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+    "lite": "f1b49ef2bcd13695cb9f3c52237bbcf022d0d60f"
+  },
+  "instrumented_executables": {
+    "upstream": {
+      "sha256": "faa45108dfe3981dc775c1d3150df1b6ea931e42870ebc32332b5d3d9ffb5334",
+      "bytes": 100228610
+    },
+    "lite": {
+      "sha256": "a45d9cd44c6ee527f50ae6b8c72d38c795edb8da2a265a948425fe13760b3a75",
+      "bytes": 96892786
+    }
+  },
+  "trace_sha256": "b78061dd0c1b483c0c90af971596de0996c9b4e828f71d55edca02d78c279815",
+  "launch": "app providers",
+  "scenario": {
+    "paired_repetitions": 1,
+    "provider_plugins": 2,
+    "configured_accounts": 4,
+    "stream_content_bytes_per_request": 4194304
+  },
+  "runs": [
+    {
+      "variant": "upstream",
+      "concurrency": 5,
+      "verified_streams": 5,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 2,
+        "synthetic-key": 3
+      },
+      "idle": {
+        "samples": 10,
+        "subset_peak_bytes": 216657600,
+        "subset_median_bytes": 192180096.0,
+        "by_role_peak_bytes": {
+          "bun": 35899136,
+          "go": 78532608,
+          "webkit_gpu": 7210496,
+          "webkit_network": 5670656,
+          "webkit_web": 91179712
+        },
+        "by_role_samples_present": {
+          "bun": 10,
+          "go": 10,
+          "webkit_gpu": 10,
+          "webkit_network": 10,
+          "webkit_web": 10
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 35899136,
+          "go": 78532608,
+          "webkit_gpu": 7210496,
+          "webkit_network": 5605120,
+          "webkit_web": 89410240
+        }
+      },
+      "load": {
+        "samples": 26,
+        "subset_peak_bytes": 241430464,
+        "subset_median_bytes": 230739968.0,
+        "by_role_peak_bytes": {
+          "bun": 54331200,
+          "go": 97521664,
+          "webkit_gpu": 6047424,
+          "webkit_network": 5605120,
+          "webkit_web": 82971328
+        },
+        "by_role_samples_present": {
+          "bun": 26,
+          "go": 26,
+          "webkit_gpu": 26,
+          "webkit_network": 26,
+          "webkit_web": 26
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 54331200,
+          "go": 92655616,
+          "webkit_gpu": 6047424,
+          "webkit_network": 5605120,
+          "webkit_web": 82791104
+        }
+      }
+    },
+    {
+      "variant": "lite",
+      "concurrency": 5,
+      "verified_streams": 5,
+      "synthetic_account_requests": {
+        "synthetic-key": 3,
+        "synthetic-alternate-key": 2
+      },
+      "idle": {
+        "samples": 10,
+        "subset_peak_bytes": 222457280,
+        "subset_median_bytes": 189828544.0,
+        "by_role_peak_bytes": {
+          "bun": 34572032,
+          "go": 71650816,
+          "webkit_gpu": 7521984,
+          "webkit_network": 6129344,
+          "webkit_web": 106646336
+        },
+        "by_role_samples_present": {
+          "bun": 10,
+          "go": 10,
+          "webkit_gpu": 9,
+          "webkit_network": 10,
+          "webkit_web": 10
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 31508224,
+          "go": 70815232,
+          "webkit_gpu": 7521984,
+          "webkit_network": 5965504,
+          "webkit_web": 106646336
+        }
+      },
+      "load": {
+        "samples": 27,
+        "subset_peak_bytes": 229666240,
+        "subset_median_bytes": 219377088,
+        "by_role_peak_bytes": {
+          "bun": 43648768,
+          "go": 87019008,
+          "webkit_gpu": 6063808,
+          "webkit_network": 5981888,
+          "webkit_web": 88050496
+        },
+        "by_role_samples_present": {
+          "bun": 27,
+          "go": 27,
+          "webkit_gpu": 27,
+          "webkit_network": 27,
+          "webkit_web": 27
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 42551040,
+          "go": 87019008,
+          "webkit_gpu": 6063808,
+          "webkit_network": 5981888,
+          "webkit_web": 88050496
+        }
+      }
+    },
+    {
+      "variant": "lite",
+      "concurrency": 30,
+      "verified_streams": 30,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "idle": {
+        "samples": 10,
+        "subset_peak_bytes": 204877120,
+        "subset_median_bytes": 186969408.0,
+        "by_role_peak_bytes": {
+          "bun": 30770944,
+          "go": 68849088,
+          "webkit_gpu": 7210752,
+          "webkit_network": 5719744,
+          "webkit_web": 92342976
+        },
+        "by_role_samples_present": {
+          "bun": 10,
+          "go": 10,
+          "webkit_gpu": 10,
+          "webkit_network": 10,
+          "webkit_web": 10
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 30770944,
+          "go": 68849088,
+          "webkit_gpu": 7210752,
+          "webkit_network": 5703360,
+          "webkit_web": 92342976
+        }
+      },
+      "load": {
+        "samples": 27,
+        "subset_peak_bytes": 358149888,
+        "subset_median_bytes": 294874880,
+        "by_role_peak_bytes": {
+          "bun": 147310720,
+          "go": 128503296,
+          "webkit_gpu": 6063872,
+          "webkit_network": 5637824,
+          "webkit_web": 85035712
+        },
+        "by_role_samples_present": {
+          "bun": 27,
+          "go": 27,
+          "webkit_gpu": 27,
+          "webkit_network": 27,
+          "webkit_web": 27
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 147310720,
+          "go": 114249216,
+          "webkit_gpu": 6014720,
+          "webkit_network": 5572288,
+          "webkit_web": 85002944
+        }
+      }
+    },
+    {
+      "variant": "upstream",
+      "concurrency": 30,
+      "verified_streams": 30,
+      "synthetic_account_requests": {
+        "synthetic-alternate-key": 15,
+        "synthetic-key": 15
+      },
+      "idle": {
+        "samples": 10,
+        "subset_peak_bytes": 217951552,
+        "subset_median_bytes": 195128640.0,
+        "by_role_peak_bytes": {
+          "bun": 31737664,
+          "go": 71486976,
+          "webkit_gpu": 7440064,
+          "webkit_network": 5817984,
+          "webkit_web": 108399232
+        },
+        "by_role_samples_present": {
+          "bun": 10,
+          "go": 10,
+          "webkit_gpu": 8,
+          "webkit_network": 10,
+          "webkit_web": 10
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 29214528,
+          "go": 67309056,
+          "webkit_gpu": 7440064,
+          "webkit_network": 5801600,
+          "webkit_web": 108186304
+        }
+      },
+      "load": {
+        "samples": 27,
+        "subset_peak_bytes": 343158464,
+        "subset_median_bytes": 308293184,
+        "by_role_peak_bytes": {
+          "bun": 130222208,
+          "go": 116051520,
+          "webkit_gpu": 6080192,
+          "webkit_network": 5736064,
+          "webkit_web": 88328896
+        },
+        "by_role_samples_present": {
+          "bun": 27,
+          "go": 27,
+          "webkit_gpu": 27,
+          "webkit_network": 27,
+          "webkit_web": 27
+        },
+        "coincident_peak_by_role_bytes": {
+          "bun": 130222208,
+          "go": 113987136,
+          "webkit_gpu": 6080192,
+          "webkit_network": 5719680,
+          "webkit_web": 87149248
+        }
+      }
+    }
+  ]
+}
