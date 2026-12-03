@@ -1,0 +1,106 @@
+{
+  "run_id": 47089844750,
+  "attempt": 1,
+  "job_id": 144195572136,
+  "head_sha": "dc9effeed6ad8713c62e1a62cb70406c55eccce9",
+  "event": "workflow_dispatch",
+  "workflow_path": ".github/workflows/lite-macos-sampler-probe.yml",
+  "observed_at_utc": "2026-12-03T11:12:14Z",
+  "run_conclusion": "failure",
+  "job_conclusion": "cancelled",
+  "created_at": "2026-12-03T10:49:15Z",
+  "completed_at": "2026-12-03T11:10:07Z",
+  "runner_id": 0,
+  "runner_name": "",
+  "runner_labels": [
+    "macos-latest"
+  ],
+  "steps_executed": 0,
+  "artifacts_count": 0,
+  "cause": "GitHub hosted macOS arm64 runner capacity; job was never acquired",
+  "annotations": [
+    "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  ],
+  "sdk_build": "not_executed",
+  "native_execution": "not_executed",
+  "native_cases": {
+    "idle": "not_executed",
+    "gil": "not_executed",
+    "birth": "not_executed",
+    "image": "not_executed",
+    "nonchild": "not_executed",
+    "second-bun": "not_executed",
+    "root-exit": "not_executed",
+    "control-eof": "not_executed",
+    "existing-output": "not_executed"
+  },
+  "sample_intervals": "no_native_samples",
+  "identity_rejections": "not_executed",
+  "tree_cleanup": "no_fixture_started",
+  "artifact_zip_size_sha256_crc": "not_applicable_no_artifact",
+  "job_logs": "API 404 BlobNotFound; raw response preserved in job-logs-error.json",
+  "source_pins_at_tested_commit": {
+    "build/lite/experiments/macos-process-sampler/sampler.c": {
+      "expected_sha256": "08630b3b3a1b959509962fb5ab6c76277eb8c324e67106a63f924175d7c762fd",
+      "tested_commit_blob_sha256": "08630b3b3a1b959509962fb5ab6c76277eb8c324e67106a63f924175d7c762fd"
+    },
+    "build/lite/experiments/macos-process-sampler/sampler.py": {
+      "expected_sha256": "7a9cab94329327deef168774897807ccfa88307a31c535ca7140bbb9eaf459fa",
+      "tested_commit_blob_sha256": "7a9cab94329327deef168774897807ccfa88307a31c535ca7140bbb9eaf459fa"
+    },
+    "build/lite/experiments/macos-process-sampler/fixture.c": {
+      "expected_sha256": "ebb10799accb3ab9e550150efa6fc20b4a98b851e58a2d8fe7b567ba4d2129ad",
+      "tested_commit_blob_sha256": "ebb10799accb3ab9e550150efa6fc20b4a98b851e58a2d8fe7b567ba4d2129ad"
+    },
+    "build/lite/experiments/macos-process-sampler/worker.js": {
+      "expected_sha256": "c3db002fc57a11d9394bd24e416750b17698e09f2e225e40e748be9fcc932fca",
+      "tested_commit_blob_sha256": "c3db002fc57a11d9394bd24e416750b17698e09f2e225e40e748be9fcc932fca"
+    },
+    "build/lite/experiments/macos-process-sampler/probe.py": {
+      "expected_sha256": "143d9cad28fd90f4cac99e004294a865b6072c0c961496533dcb4e0458af015c",
+      "tested_commit_blob_sha256": "143d9cad28fd90f4cac99e004294a865b6072c0c961496533dcb4e0458af015c"
+    },
+    "build/lite/experiments/macos-process-sampler/test_probe.py": {
+      "expected_sha256": "c517e1f202798443b6ad4d4bac13a2fd6cc592cb81cee739c7c6856d09e2c6c8",
+      "tested_commit_blob_sha256": "c517e1f202798443b6ad4d4bac13a2fd6cc592cb81cee739c7c6856d09e2c6c8"
+    },
+    "build/lite/experiments/macos-process-sampler/test_validate.py": {
+      "expected_sha256": "1ef399ada75637931cbacdce9e1813550689e6775a1181dd11be0d98905740dd",
+      "tested_commit_blob_sha256": "1ef399ada75637931cbacdce9e1813550689e6775a1181dd11be0d98905740dd"
+    },
+    "build/lite/experiments/rust-macos-native30/run.py": {
+      "expected_sha256": "559f25a2ba919c2dd81ca2cbe664905d5f20ed8fce8a2b71c04c699288c38050",
+      "tested_commit_blob_sha256": "559f25a2ba919c2dd81ca2cbe664905d5f20ed8fce8a2b71c04c699288c38050"
+    },
+    "build/lite/experiments/rust-macos-native30/cpu_time.py": {
+      "expected_sha256": "ecf367e41efb395a44bae6bc235bc0e99a4c4306dbffc68b9d8646ed5b50c61d",
+      "tested_commit_blob_sha256": "ecf367e41efb395a44bae6bc235bc0e99a4c4306dbffc68b9d8646ed5b50c61d"
+    },
+    "build/lite/experiments/macos-footprint/compare.py": {
+      "expected_sha256": "6b03998ca3b71f212da78e0b7b2bb563fb951a2b2ef1bbf37ced81e531a88a96",
+      "tested_commit_blob_sha256": "6b03998ca3b71f212da78e0b7b2bb563fb951a2b2ef1bbf37ced81e531a88a96"
+    },
+    "build/lite/benchmark.py": {
+      "expected_sha256": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be",
+      "tested_commit_blob_sha256": "2a53024b2bfd732b7ebcc64d08732a129ac4c85072f0b32480e83d5f2d6a07be"
+    },
+    "build/lite/native_fixture.py": {
+      "expected_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0",
+      "tested_commit_blob_sha256": "b7e0b38a769328add5db90e219d19db0db8294c8767cdbbc7a79d33e0d2211d0"
+    },
+    "build/lite/sandbox.py": {
+      "expected_sha256": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82",
+      "tested_commit_blob_sha256": "4d90802c1eb2b9e854e978cdab70716a4bef257b53fbbe501f6d4925fa68cf82"
+    }
+  },
+  "workflow_sha256_at_tested_commit": "174cf8cacbebf6ebc794e7b6df1f0d4444692fef165f1c92bc7c52d7f73bdc1c",
+  "trusted_resource_report": null,
+  "native_acceptance_passed": false,
+  "changes_to_frozen_sources": false,
+  "notes": [
+    "GitHub started_at is present despite runner_id=0 and an empty step list; it is not proof of SDK execution.",
+    "This attempt tests neither the sampler implementation nor its cadence.",
+    "A separately authorized retry must be recorded under its own attempt; it cannot replace this failure."
+  ]
+}
