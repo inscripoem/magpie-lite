@@ -1,0 +1,1155 @@
+{
+  "complete": true,
+  "hashes": {
+    "go": "a3a538859d23e9a74565b0722adf1808c5da24908e0dc24c84d182178317e1fa",
+    "rust": "a1d282e3ceef166fae474f53104e2ddab8f819591e83135f9a08b654f0291818",
+    "candidate": "1436f4092b80e4b11d56a973a6dbd43d8edb3d4af514ade238e8c036842c8a38"
+  },
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "variants": {
+    "go": {
+      "sse-tools": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 201,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no",
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "af2f41b148a4bc62294e3b6ca5449eb705b256622479f8a7286dac5a7edba658",
+        "body": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "arguments": "{\"city\":\"杭",
+                        "name": "lookup"
+                      },
+                      "id": "call_fixture",
+                      "index": 0,
+                      "type": "function"
+                    }
+                  ]
+                },
+                "finish_reason": null,
+                "index": 0
+              }
+            ],
+            "created": 1796306380,
+            "id": "fixture-chat",
+            "model": "lite-fixture-alt/lite-fixture-alt-1",
+            "object": "chat.completion.chunk"
+          },
+          {
+            "id": "fixture-chat",
+            "model": "lite-fixture-alt/lite-fixture-alt-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "lite-fixture-alt/lite-fixture-alt-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "lite-fixture-alt/lite-fixture-alt-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-tools",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      },
+      "sse-again": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no",
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "28f0ffabf70ceb581bd7a8be04077c20b42b6caabb36d7cf84f1a49760ad54b0",
+        "body": [
+          {
+            "choices": [
+              {
+                "delta": {
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "arguments": "{\"city\":\"杭",
+                        "name": "lookup"
+                      },
+                      "id": "call_fixture",
+                      "index": 0,
+                      "type": "function"
+                    }
+                  ]
+                },
+                "finish_reason": null,
+                "index": 0
+              }
+            ],
+            "created": 1796306380,
+            "id": "fixture-chat",
+            "model": "fakeco/fake-1",
+            "object": "chat.completion.chunk"
+          },
+          {
+            "id": "fixture-chat",
+            "model": "fakeco/fake-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "fakeco/fake-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "fakeco/fake-1",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-again",
+            "account": "synthetic-key",
+            "model": "fake-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      },
+      "json-default": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "c52c7ea0620cdd9cef4ba9fd3e5fc8ee396e2ba8f0d2b1f9a1974525da7c05d7",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796274205,
+          "id": "chatcmpl-fixture-chat",
+          "model": "fakeco/fake-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "json-default",
+            "account": "synthetic-key",
+            "model": "fake-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      },
+      "json-false": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "62636361201b81d5a4ce8b34c8ba6e1b3e1ad289267fcc487df1de3788464c5b",
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "你好 – مرحبًا – café 🪶",
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"杭州\",\"note\":\"قهوة\"}",
+                      "name": "lookup"
+                    },
+                    "id": "call_fixture",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796274205,
+          "id": "chatcmpl-fixture-chat",
+          "model": "lite-fixture-alt/lite-fixture-alt-1",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 12,
+            "prompt_tokens_details": {
+              "cache_write_tokens": 0,
+              "cached_tokens": 4
+            },
+            "total_tokens": 15
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "json-false",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      },
+      "vendor-reject": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": "3",
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "b784b70bfc79f345e14fb7c3b1493b785be941a99600a46c490eff155ee8a170",
+        "body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "Lite benchmark fixture: fixture rejected this input (HTTP 422, fixture_rejected, request id request-fixture)",
+            "param": "messages",
+            "code": "fixture_rejected"
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "vendor-reject",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      },
+      "vendor-wrong-mode": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 502,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "edb40eb261facc72affcc1e32f99d8068cf032642ab5ae43c14cafe108742ead",
+        "body": {
+          "error": {
+            "code": null,
+            "message": "Lite benchmark fixture did not stream: unexpected reply: {\"id\":\"fixture-chat\",\"model\":\"vendor-model-revision-2026-12\",\"created\":1796306380,\"object\":\"chat.completion\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"message\":{\"role\":\"assistant\",\"content\":\"你好 – مرحبًا – café 🪶\",\"tool_calls\":[{\"id\":\"call_fixture\",\"type\":\"function\",\"function\":{\"name\":\"look…",
+            "param": null,
+            "type": "api_error"
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "vendor-wrong-mode",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "application/json, text/event-stream"
+          }
+        ]
+      }
+    },
+    "rust": {
+      "sse-tools": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 201,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f34d6019e2d18c4fa4ae81cc5b6a01e41fb485dac0ab988d2442e4df18e5b9e7",
+        "body": [
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_fixture",
+                      "type": "function",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":\"杭"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-tools",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "sse-again": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f34d6019e2d18c4fa4ae81cc5b6a01e41fb485dac0ab988d2442e4df18e5b9e7",
+        "body": [
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_fixture",
+                      "type": "function",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":\"杭"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-again",
+            "account": "synthetic-key",
+            "model": "fake-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "json-default": {
+        "request_model": "fakeco/fake-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      },
+      "json-false": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      },
+      "vendor-reject": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "a1cc13b76507d5b431a8fb2727897e3a87550ef1e5829c0a2beab0180c8a8baf",
+        "body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "fixture rejected this input",
+            "param": "messages",
+            "code": "fixture_rejected"
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "vendor-reject",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "vendor-wrong-mode": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      }
+    },
+    "candidate": {
+      "sse-tools": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 201,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no",
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f34d6019e2d18c4fa4ae81cc5b6a01e41fb485dac0ab988d2442e4df18e5b9e7",
+        "body": [
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_fixture",
+                      "type": "function",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":\"杭"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-tools",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "sse-again": {
+        "request_model": "fakeco/fake-1",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "request-id": "request-fixture",
+          "x-request-id": "x-request-fixture",
+          "cache-control": "no-cache",
+          "x-accel-buffering": "no",
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "f34d6019e2d18c4fa4ae81cc5b6a01e41fb485dac0ab988d2442e4df18e5b9e7",
+        "body": [
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "你好 – مرحبًا – café 🪶",
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "id": "call_fixture",
+                      "type": "function",
+                      "function": {
+                        "name": "lookup",
+                        "arguments": "{\"city\":\"杭"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "tool_calls": [
+                    {
+                      "index": 0,
+                      "function": {
+                        "arguments": "州\",\"note\":\"قهوة\"}"
+                      }
+                    }
+                  ]
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "tool_calls"
+              }
+            ]
+          },
+          {
+            "id": "fixture-chat",
+            "model": "vendor-model-revision-2026-12",
+            "created": 1796306380,
+            "object": "chat.completion.chunk",
+            "choices": [],
+            "usage": {
+              "prompt_tokens": 12,
+              "completion_tokens": 3,
+              "total_tokens": 15,
+              "prompt_tokens_details": {
+                "cached_tokens": 4
+              }
+            }
+          },
+          null
+        ],
+        "vendor_calls": [
+          {
+            "case": "sse-again",
+            "account": "synthetic-key",
+            "model": "fake-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "json-default": {
+        "request_model": "fakeco/fake-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      },
+      "json-false": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      },
+      "vendor-reject": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 422,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "a1cc13b76507d5b431a8fb2727897e3a87550ef1e5829c0a2beab0180c8a8baf",
+        "body": {
+          "error": {
+            "type": "invalid_request_error",
+            "message": "fixture rejected this input",
+            "param": "messages",
+            "code": "fixture_rejected"
+          }
+        },
+        "vendor_calls": [
+          {
+            "case": "vendor-reject",
+            "account": "synthetic-alternate-key",
+            "model": "lite-fixture-alt-1",
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            },
+            "tool_name": "lookup",
+            "accept": "text/event-stream"
+          }
+        ]
+      },
+      "vendor-wrong-mode": {
+        "request_model": "lite-fixture-alt/lite-fixture-alt-1",
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": null,
+          "x-request-id": null,
+          "cache-control": null,
+          "x-accel-buffering": null,
+          "retry-after": null,
+          "x-ratelimit-remaining-requests": null,
+          "set-cookie": null,
+          "x-vendor-fixture": null
+        },
+        "body_sha256": "3428af4e4547d8c9eebdfbccbcf37c0fde5de4558ad6609fafc7e9b7af7a0a81",
+        "body": {
+          "error": "fixture only serves one chat SSE request shape"
+        },
+        "vendor_calls": []
+      }
+    }
+  },
+  "diff": {
+    "candidate": {
+      "sse-tools": [
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "sse-again": [
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "json-default": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "json-false": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "vendor-reject": [
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "vendor-wrong-mode": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ]
+    },
+    "rust": {
+      "sse-tools": [
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "sse-again": [
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "json-default": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "json-false": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "vendor-reject": [
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ],
+      "vendor-wrong-mode": [
+        "status",
+        "headers",
+        "body_sha256",
+        "body",
+        "vendor_calls"
+      ]
+    }
+  }
+}
