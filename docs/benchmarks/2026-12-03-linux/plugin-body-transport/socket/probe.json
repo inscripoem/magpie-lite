@@ -1,0 +1,34 @@
+{
+  "bun": "1.4.2",
+  "result": [
+    {
+      "outcome": "complete",
+      "receivedBytes": 6291596,
+      "canceled": 0,
+      "sourceLocked": false,
+      "sourceUsed": true,
+      "sameBody": true
+    },
+    {
+      "outcome": "truncated",
+      "receivedBytes": 151,
+      "canceled": 0,
+      "sourceLocked": false,
+      "sourceUsed": true,
+      "sameBody": true
+    },
+    {
+      "outcome": "abort",
+      "receivedBytes": 0,
+      "canceled": 1,
+      "sourceLocked": false,
+      "sourceUsed": true,
+      "sameBody": true
+    }
+  ],
+  "stats": {
+    "writes": 13,
+    "partial": 2,
+    "drains": 1
+  }
+}

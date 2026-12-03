@@ -1,0 +1,82 @@
+{
+  "binary_sha256": "5093fcd8ab0e459c27177c2d77e9f4caa2dc4f1b972bc27e4a164ae0d0548d9e",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "bun_version": "1.4.2",
+  "pause_per_16k_ms": 5,
+  "all_streams_verified": true,
+  "concurrency": 30,
+  "trials": [
+    {
+      "trial": 1,
+      "variant": "iterator",
+      "peak_pss_mib": 316.5400390625,
+      "cpu_seconds": 13.079999999999998,
+      "uploads": 32
+    },
+    {
+      "trial": 2,
+      "variant": "iterator",
+      "peak_pss_mib": 341.2705078125,
+      "cpu_seconds": 13.48,
+      "uploads": 32
+    },
+    {
+      "trial": 3,
+      "variant": "iterator",
+      "peak_pss_mib": 303.3369140625,
+      "cpu_seconds": 15.4,
+      "uploads": 32
+    },
+    {
+      "trial": 1,
+      "variant": "socket",
+      "peak_pss_mib": 270.5712890625,
+      "cpu_seconds": 14.06,
+      "uploads": 32
+    },
+    {
+      "trial": 2,
+      "variant": "socket",
+      "peak_pss_mib": 302.8017578125,
+      "cpu_seconds": 14.02,
+      "uploads": 32
+    },
+    {
+      "trial": 3,
+      "variant": "socket",
+      "peak_pss_mib": 277.1025390625,
+      "cpu_seconds": 12.94,
+      "uploads": 32
+    }
+  ],
+  "variants": {
+    "iterator": {
+      "trials": 3,
+      "idle_pss_mib": 158.1845703125,
+      "peak_pss_mib": 316.5400390625,
+      "cpu_seconds": 13.48,
+      "ttfb_p95_ms": 1670.6252909971226,
+      "duration_p95_ms": 4818.699652998475,
+      "peak_process_roles_mib": {
+        "bun": 140.0634765625,
+        "gateway": 202.296875
+      },
+      "settle_1s_median_pss_mib": 243.5908203125,
+      "streams_verified": 90
+    },
+    "socket": {
+      "trials": 3,
+      "idle_pss_mib": 163.8759765625,
+      "peak_pss_mib": 277.1025390625,
+      "cpu_seconds": 14.02,
+      "ttfb_p95_ms": 1911.2770409992663,
+      "duration_p95_ms": 4409.6326239996415,
+      "peak_process_roles_mib": {
+        "bun": 113.7978515625,
+        "gateway": 176.0390625
+      },
+      "settle_1s_median_pss_mib": 214.1455078125,
+      "streams_verified": 90
+    }
+  }
+}

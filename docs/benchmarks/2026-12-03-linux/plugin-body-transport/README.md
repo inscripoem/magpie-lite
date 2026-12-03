@@ -50,3 +50,9 @@ Linux 上保留可见的 Tk Providers 列表，账号和模型来自同一实际
 30 并发的每一对都降低了整树峰值。Go 自身峰值中位数从 185.25 降至 148.50 MiB，同组 Bun 自身峰值从 124.25 升至 130.75 MiB，两种进程可能在不同时刻达到各自峰值。30 并发的累计 Go 分配从约 4.50 GiB 降至 454.92 MiB，主要差额来自防循环、错误判定、成员命名和行复制。GC 后活堆为 18.97 → 19.22 MiB。首字节 P95 在三轮分别从 1,500、1,625、1,542 ms 变为 2,015、2,306、1,699 ms。候选保留为独立试验。[分配账目](sse-buffers/allocation-ledger.json) · [第二轮原始堆剖析](sse-buffers/heaps/paired-2-30-baseline.pb.gz) · [同轮候选剖析](sse-buffers/heaps/paired-2-30-candidate.pb.gz)
 
 候选通过 48 个定向顶层测试和 920 个子项，包括 JSON/SSE 慢读、40 MiB 长流和阻塞客户端隔离。真实 CLI 另通过 104,860,408 字节长流、取消、回压、截断和恢复的行为对照。整树数字仍限 Linux 无窗夹具。正式候选还需通过竞态、完整兼容和原生场景测量。[定向测试](sse-buffers/ordinary-tests.json) · [长流行为](sse-buffers/gateway-parity.json)
+
+## 直接写入内部套接字
+
+同一 Go 二进制使用原响应的异步迭代器，候选直接将分片写入环回连接。三组 30 并发配对中，整树峰值从 316.54 降到 277.10 MiB，CPU 中位数从 13.48 变为 14.02 秒。首字节 P95 从 1,671 变为 1,911 ms，完成 P95 从 4,819 降至 4,410 ms。180 条负载流及 12 条预热流校验通过。插件持有的原始 `Response.body` 对象保持同一，完成后已消费、已解锁并可重新取得 reader。[逐轮数据](socket/paired-30.json) · [保留引用检查](socket/retained.json) · [构建复现](../../../../build/lite/experiments/plugin-socket-transport/README.md)
+
+原长流夹具验证了 104,860,408 字节、背压、取消、三条完整截断事件及恢复。源抛错时，本份候选使用 Bun 的 `terminate()`。接收端慢读且发送队列仍有完整事件时，TCP reset 可丢失队列里的帧。这个边界需要补齐才满足完整兼容。[原长流对照](socket/gateway-parity.json) · [本地传输检查](socket/probe.json)

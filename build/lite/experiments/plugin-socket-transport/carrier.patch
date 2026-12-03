@@ -1,0 +1,140 @@
+--- a/internal/plugin/host.js
++++ b/internal/plugin/host.js
+@@ -690,7 +690,126 @@
+   return original
+ }
+ 
++// Synthetic experiment only. The same Go permit and native-upload event
++// select this carrier after the host authenticated the original Response.
++async function uploadSocketResponse(id, record, permit, body) {
++  checkFetch(record)
++  const endpoint = new URL(permit.URL)
++  if (endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" ||
++      !endpoint.port || endpoint.pathname !== "/upload" || endpoint.username ||
++      endpoint.password || endpoint.search || endpoint.hash || !/^[A-Z2-7]+$/.test(permit.Token)) {
++    throw new Error("socket upload requires its granted numeric loopback endpoint")
++  }
++  const signal = record.controller.signal
++  let socket, wakeWriter
++  let failed = false, sourceEnded = false, confirmed = false
++  let uploadError, reply = ""
++  const ack = Promise.withResolvers()
++  // Failure may arrive while the source or a partial socket write is pending.
++  ack.promise.catch(() => {})
++
++  const fail = (error) => {
++    if (failed || confirmed) return
++    failed = true
++    uploadError = error
++    ack.reject(error)
++    const wake = wakeWriter
++    wakeWriter = null
++    wake?.()
++    if (!signal.aborted) record.controller.abort(error)
++    socket?.terminate()
++  }
++  const onAbort = () => fail(signal.reason)
++  const disconnected = () => fail(new Error("socket upload closed before its acknowledgement"))
++  signal.addEventListener("abort", onAbort, { once: true })
++
++  const check = () => {
++    if (failed) throw uploadError
++    checkFetch(record)
++  }
++  const writeAll = async (data) => {
++    for (let offset = 0; offset < data.byteLength;) {
++      check()
++      const sent = socket.write(data.subarray(offset))
++      if (sent < 0) throw new Error("socket upload write failed")
++      offset += sent
++      if (offset < data.byteLength) await new Promise((resolve) => { wakeWriter = resolve })
++    }
++  }
++  const connect = () => Bun.connect({
++    hostname: endpoint.hostname,
++    port: Number(endpoint.port),
++    socket: {
++      open(connected) {
++        socket = connected
++        if (failed) connected.terminate()
++      },
++      data(_socket, data) {
++        if (failed || confirmed) return
++        if (reply.length + data.byteLength > 8192) {
++          fail(new Error("socket upload acknowledgement exceeded its header limit"))
++          return
++        }
++        reply += data.toString("latin1")
++        const end = reply.indexOf("\r\n\r\n")
++        if (end < 0) return
++        const status = /^HTTP\/1\.1 (\d{3})[^\r\n]*\r\n/.exec(reply)?.[1]
++        if (!sourceEnded || status !== "204" || end + 4 !== reply.length) {
++          fail(new Error(`socket upload failed with acknowledgement ${status ?? "invalid"}`))
++          return
++        }
++        confirmed = true
++        ack.resolve()
++      },
++      drain() {
++        const wake = wakeWriter
++        wakeWriter = null
++        wake?.()
++      },
++      error(_socket, error) { fail(error) },
++      close: disconnected,
++      end: disconnected,
++    },
++  })
++
++  try {
++    await Promise.all([sendForFetch(record, { id, event: "native-upload" }), connect()])
++    const head = `POST /upload HTTP/1.1\r\nHost: ${endpoint.host}\r\nAuthorization: Bearer ${permit.Token}\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n`
++    await writeAll(Buffer.from(head))
++    // This is the same async iteration as the original JSON/base64 route.
++    // Fully send this yielded view before pulling a second one. No wrapper
++    // ReadableStream, Bun.fetch upload, concatenation, or userland body queue.
++    for await (const chunk of body) {
++      try {
++        const bytes = Buffer.isBuffer(chunk) ? chunk : ArrayBuffer.isView(chunk)
++          ? Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength) : Buffer.from(chunk)
++        if (!bytes.length) continue
++        await writeAll(Buffer.from(bytes.length.toString(16) + "\r\n"))
++        await writeAll(bytes)
++        await writeAll(Buffer.from("\r\n"))
++      } catch (error) {
++        // Unblock the source before the async iterator's implicit return().
++        fail(error)
++        throw uploadError
++      }
++    }
++    sourceEnded = true
++    await writeAll(Buffer.from("0\r\n\r\n"))
++    await ack.promise
++    check()
++  } catch (error) {
++    fail(error)
++    throw failed ? uploadError : error
++  } finally {
++    signal.removeEventListener("abort", onAbort)
++    socket?.terminate()
++  }
++}
++
+ async function uploadResponse(id, record, permit, body) {
++  if (process.env.MAGPIE_LITE_NATIVE_UPLOAD === "socket") {
++    return uploadSocketResponse(id, record, permit, body)
++  }
+   checkFetch(record)
+   const signal = record.controller.signal
+   const iterator = process.env.MAGPIE_LITE_NATIVE_UPLOAD === "iterator" ? body[Symbol.asyncIterator]() : null
+--- a/internal/plugin/native_upload_probe.go
++++ b/internal/plugin/native_upload_probe.go
+@@ -42,7 +42,7 @@
+ 
+ func probeUploadEnabled() bool {
+ 	switch os.Getenv("MAGPIE_LITE_NATIVE_UPLOAD") {
+-	case "1", "iterator":
++	case "1", "iterator", "socket":
+ 		return true
+ 	default:
+ 		return false

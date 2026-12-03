@@ -1,0 +1,113 @@
+--- a/measure.py
++++ b/measure.py
+@@ -7,7 +7,8 @@
+ import subprocess
+ import sys
+ 
+-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++ROOT = Path((Path(__file__).with_name('checkout-path.txt')).read_text(encoding='utf-8').strip())
++sys.path.insert(0, str(ROOT / 'build/lite'))
+ import benchmark as bench
+ 
+ 
+@@ -27,14 +28,15 @@
+             raise RuntimeError('synthetic provider anchor changed')
+         checks = {
+             'clone': 'await response.clone().text()',
+-            'retain': '''const timer = setInterval(() => {
++            'retain': '''const retainedBody = response.body
++        const timer = setInterval(() => {
+           if (!fs.existsSync(process.env.FAKE_NATIVE_DRAINED)) return
+           clearInterval(timer)
+           const locked = response.body.locked
+           let canRead = false
+           try { response.body.getReader().releaseLock(); canRead = true } catch {}
+           fs.appendFileSync(process.env.FAKE_NATIVE_OBSERVATIONS, JSON.stringify({
+-            locked, used: response.bodyUsed, canRead,
++            sameBody: retainedBody === response.body, locked, used: response.bodyUsed, canRead,
+           }) + "\\n")
+         }, 20)''',
+             'repack': 'return new Response(response.body, { status: response.status, headers: response.headers })',
+@@ -50,7 +52,7 @@
+         env['FAKE_NATIVE_OBSERVATIONS'] = str(observations)
+         env['FAKE_NATIVE_DRAINED'] = str(drained)
+         if variant != 'control':
+-            env['MAGPIE_LITE_NATIVE_UPLOAD'] = 'iterator' if variant.startswith('iterator') else '1'
++            env['MAGPIE_LITE_NATIVE_UPLOAD'] = {'native': '1', 'iterator-capped': 'iterator'}.get(variant, variant)
+         if variant == 'iterator-capped':
+             env['GOMEMLIMIT'] = memory_limit
+         return env
+@@ -84,7 +86,8 @@
+         result['retained_responses'] = [json.loads(line) for line in observations.read_text().splitlines()]
+     if mode == 'retain':
+         observed = result.get('retained_responses', [])
+-        if len(observed) != 1 + concurrency // 2 or not all(x['used'] for x in observed):
++        expected = {'sameBody': True, 'locked': False, 'used': True, 'canRead': True}
++        if len(observed) != 1 + concurrency // 2 or not all(x == expected for x in observed):
+             raise RuntimeError(f'incomplete retained-Response observations: {observed}')
+     return {'variant': variant, 'native_uploads': wanted, **result}
+ 
+@@ -100,7 +103,7 @@
+     p.add_argument('--mode', choices=('clone', 'retain', 'repack'))
+     p.add_argument('--candidate-only', action='store_true')
+     p.add_argument('--compare-to', type=Path, help='Compare two binaries using the same transfer')
+-    p.add_argument('--transfer', choices=('native', 'iterator'), default='iterator')
++    p.add_argument('--transfer', choices=('native', 'iterator', 'socket'), default='socket')
+     p.add_argument('--go-limit', help='Compare two iterator transfers with and without this Go soft limit')
+     p.add_argument('--heap-dir', type=Path, help='Collect Go profiles after each measured load')
+     a = p.parse_args()
+@@ -110,9 +113,10 @@
+     bun = a.bun.resolve()
+     if a.compare_to and (a.candidate_only or a.go_limit):
+         p.error('--compare-to uses the same transfer and Go settings for both binaries')
+-    variants = {name: (binary, name) for name in ('control', a.transfer)}
++    reference = 'iterator' if a.transfer == 'socket' else 'control'
++    variants = {name: (binary, name) for name in (reference, a.transfer)}
+     if a.candidate_only:
+-        del variants['control']
++        del variants[reference]
+     if a.compare_to:
+         variants = {'baseline': (a.compare_to.resolve(), a.transfer), 'candidate': (binary, a.transfer)}
+     if a.go_limit:
+--- a/verify_gateway.py
++++ b/verify_gateway.py
+@@ -11,7 +11,7 @@
+ import sys
+ import tempfile
+ 
+-ROOT = Path(__file__).resolve().parents[4]
++ROOT = Path((Path(__file__).with_name('checkout-path.txt')).read_text(encoding='utf-8').strip())
+ sys.path.insert(0, str(ROOT / 'build/lite/experiments/bun-native-read'))
+ import parity as fixture
+ from benchmark import SECOND_PLUGIN
+@@ -88,7 +88,7 @@
+             'lite-fixture-alt': {'type': 'api', 'key': 'synthetic-alternate-key'},
+         }))
+         if variant != 'control':
+-            env['MAGPIE_LITE_NATIVE_UPLOAD'] = 'iterator'
++            env['MAGPIE_LITE_NATIVE_UPLOAD'] = variant
+         with fixture.vendor() as (server, url), (root / (variant + '.app.log')).open('w+') as log:
+             env.update(MAGPIE_ADDR=address, MAGPIE_BUN=str(bun), FAKE_BASE=url + '/v1',
+                        GOMAXPROCS='4', MAGPIE_DRAIN='0', MAGPIE_LITE_NATIVE_UPLOAD_REPORT=str(path),
+@@ -175,17 +175,18 @@
+     p.add_argument('binary', type=Path)
+     p.add_argument('--bun', type=Path, required=True)
+     p.add_argument('--out', type=Path, required=True)
++    p.add_argument('--reference', choices=('control', 'iterator'), default='iterator')
+     a = p.parse_args()
+     output = a.out.resolve()
+     output.parent.mkdir(parents=True, exist_ok=True)
+     report = {}
+-    for variant in ('control', 'iterator'):
++    for variant in (a.reference, 'socket'):
+         print('verifying', variant, flush=True)
+         report[variant] = check(a.binary.resolve(), a.bun.resolve(), output.parent, variant)
+         output.write_text(json.dumps(report, indent=2) + '\n')
+     for case in ('complete', 'truncated', 'recovered'):
+-        if report['control'][case] != report['iterator'][case]:
+-            raise RuntimeError(f'{case} differs: {report["control"][case]} vs {report["iterator"][case]}')
++        if report[a.reference][case] != report['socket'][case]:
++            raise RuntimeError(f'{case} differs: {report[a.reference][case]} vs {report["socket"][case]}')
+     print('Gateway backpressure, disconnect, >100 MiB SSE, truncation and recovery matched', flush=True)
+ 
+ 
