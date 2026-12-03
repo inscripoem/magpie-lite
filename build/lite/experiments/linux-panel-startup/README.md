@@ -58,3 +58,18 @@ while other builds and tests are idle.
 bash build/lite/experiments/linux-panel-startup/run_benchmark.sh \
   /absolute/control /absolute/candidate /absolute/bun /absolute/results
 ```
+
+## Fresh native tray comparison
+
+Run the same workflow with `profile=tray-first` and `control_source` set to the
+exact Lite commit containing this profile. The checked overlay lets Linux
+tray launches create both windows as needed. It uses the existing prewarm
+for profiles that have opened the panel and still use it as the tray action.
+
+The X11 fixture alternates three pairs of fresh tray launches and checks
+the actual SNI click, rendered panel content, window reopen and provider
+draft retention. It also exercises explicit panel launch, saved tray
+preferences and the prewarm conditions. The resource run counts one
+WebKit renderer in the control tray and zero in the candidate tray across
+all samples for the 5- and 30-request cohorts. Warm starts and first-panel
+AX timings are reported independently from the load benchmark.

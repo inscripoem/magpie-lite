@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       control_source:
-        description: Commit before Linux panel deferral, with the pinned experiment files
+        description: Commit containing the expected source and experiment files for the selected profile
         required: true
         default: c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2
+      profile:
+        description: Native launch profile to compare
+        type: choice
+        options: [main-first, tray-first]
+        default: main-first
 
 permissions:
   contents: read
@@ -25,6 +30,7 @@ jobs:
     env:
       EXPERIMENT: build/lite/experiments/linux-panel-startup
       CHECKS: dist/checks/linux-panel-experiment
+      PROFILE: ${{ inputs.profile }}
       GOTOOLCHAIN: local
       GOFLAGS: -mod=readonly
     steps:
@@ -57,8 +63,13 @@ jobs:
           } | tee "$CHECKS/build-environment.log"
           python3 build/lite/compat.py check
           go mod download
-          python3 "$EXPERIMENT/prepare.py" "$PWD" "$RUNNER_TEMP/lite-panel"
+          flags=()
+          if [ "$PROFILE" = tray-first ]; then flags=(--tray-first); fi
+          python3 "$EXPERIMENT/prepare.py" "$PWD" "$RUNNER_TEMP/lite-panel" "${flags[@]}"
           cp "$RUNNER_TEMP/lite-panel/overlay.json" "$CHECKS/overlay.json"
+          if [ "$PROFILE" = tray-first ]; then
+            cp "$RUNNER_TEMP/lite-panel/source-hashes.json" "$CHECKS/source-hashes.json"
+          fi
       - name: Verify the isolated launch policy
         run: |
           python3 build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \
@@ -85,11 +96,15 @@ jobs:
       - name: Reproduce eager panel startup and check native interactions
         run: |
           base="$RUNNER_TEMP/lite-panel"
-          bash "$EXPERIMENT/run_checks.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/native"
-      - name: Measure paired headless and main-window plugin workloads
+          flags=()
+          if [ "$PROFILE" = tray-first ]; then flags=(--tray-first); fi
+          bash "$EXPERIMENT/run_checks.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/native" "${flags[@]}"
+      - name: Measure paired plugin workloads
         run: |
           base="$RUNNER_TEMP/lite-panel"
-          bash "$EXPERIMENT/run_benchmark.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/resources" \
+          flags=()
+          if [ "$PROFILE" = tray-first ]; then flags=(--tray-first); fi
+          bash "$EXPERIMENT/run_benchmark.sh" "$base/control" "$base/candidate" "$(command -v bun)" "$CHECKS/resources" "${flags[@]}" \
             2>&1 | tee "$CHECKS/resources.log"
       - uses: actions/upload-artifact@v4
         if: always()

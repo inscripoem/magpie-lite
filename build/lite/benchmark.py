@@ -261,7 +261,7 @@ def request(base, model, barrier=None, pause=0):
 
 
 def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_seconds=0,
-        *, native_tray=False, native_main=False, mixed_plugins=False):
+        *, native_tray=False, native_main=False, mixed_plugins=False, expected_tray_renderers=None):
     if native_tray and native_main:
         raise ValueError("select a single native launch mode")
     native = native_tray or native_main
@@ -363,7 +363,13 @@ def run(binary, bun, concurrency, pause, heap_path=None, no_stats=False, settle_
                     roles = result["load"]["by_process_role"]
                     if not any(name == "bun" or name.startswith("bun-") for name in roles):
                         raise RuntimeError("Bun child was not measured")
-                    if native and not any(name.startswith("WebKitWebProces") for name in roles):
+                    if expected_tray_renderers is not None:
+                        stages = [result["idle"], result["load"], *result.get("post_load_idle", [])]
+                        for metrics in stages:
+                            counts = metrics["webkit_web_process_counts"]
+                            if set(counts) != {expected_tray_renderers}:
+                                raise RuntimeError(f"wanted {expected_tray_renderers} tray renderers, measured {counts}")
+                    elif native and not any(name.startswith("WebKitWebProces") for name in roles):
                         raise RuntimeError("native WebKit child was not measured")
                     if heap_path:
                         # Diagnostics run after measured load, so a forced
@@ -419,6 +425,8 @@ if __name__ == "__main__":
     native = parser.add_mutually_exclusive_group()
     native.add_argument("--native-tray", action="store_true", help="measure native tray with no window requested in a private display session")
     native.add_argument("--native-main", action="store_true", help="launch the native Providers window without requesting the panel in a private display session")
+    parser.add_argument("--deferred-tray-panel", action="store_true",
+                        help="verify one control renderer and zero Lite renderers in the native tray comparison")
     parser.add_argument("--mixed-plugins", action="store_true", help="alternate requests across two provider plugins with synthetic accounts")
     args = parser.parse_args()
     if sys.platform != "linux":
@@ -431,6 +439,8 @@ if __name__ == "__main__":
         parser.error("native profiles require the private Xvfb and D-Bus session described in README-native.md")
     if args.mixed_plugins and min(args.concurrency) < 2:
         parser.error("mixed plugins need at least two concurrent requests")
+    if args.deferred_tray_panel and not args.native_tray:
+        parser.error("--deferred-tray-panel needs --native-tray")
     binaries = {"upstream": args.upstream.resolve(), "lite": args.lite.resolve()}
     runtimes = {"upstream": args.bun.resolve(), "lite": (args.lite_bun or args.bun).resolve()}
     profile = "native Linux tray without opening either window" if args.native_tray else "headless gateway"
@@ -452,6 +462,9 @@ if __name__ == "__main__":
               "runs": []}
     if args.mixed_plugins:
         result["second_plugin_sha256"] = digest_file(SECOND_PLUGIN)
+    expected_renderers = {"upstream": 1, "lite": 0} if args.deferred_tray_panel else {}
+    if expected_renderers:
+        result["expected_tray_renderers"] = expected_renderers
     for trial in range(args.trials):
         for concurrency in args.concurrency:
             # Alternate the order to reduce warm-cache and order effects.
@@ -461,7 +474,8 @@ if __name__ == "__main__":
                 heap_path = args.heap_dir / f"{name}-{concurrency}-{trial + 1}.pb.gz" if args.heap_dir else None
                 row = run(binaries[name], runtimes[name], concurrency, args.pause_ms / 1000,
                           heap_path, args.no_stats, args.settle_seconds,
-                          native_tray=args.native_tray, native_main=args.native_main, mixed_plugins=args.mixed_plugins)
+                          native_tray=args.native_tray, native_main=args.native_main,
+                          mixed_plugins=args.mixed_plugins, expected_tray_renderers=expected_renderers.get(name))
                 result["runs"].append({"variant": name, "trial": trial + 1, **row})
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 args.out.write_text(json.dumps(result, indent=2) + "\n")

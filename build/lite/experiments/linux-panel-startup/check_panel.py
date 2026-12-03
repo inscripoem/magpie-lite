@@ -26,37 +26,47 @@ class PanelCheck(native_check.Check):
             raise RuntimeError("app's process tree is absent")
         return {p["pid"] for p in processes if p["name"].startswith("WebKitWebProces")}
 
-    def renderer_history(self):
+    def renderer_history(self, launched, *, hide_main):
         # Keep this beyond the product's 3-second panel prewarm. It is an
         # observation window, not a CPU or a first-paint timing assertion.
         deadline = time.monotonic() + self.args.observe_seconds
         seen = set()
         while time.monotonic() < deadline:
-            seen.add(len(self.renderers()))
-            if self.windows("magpie panel"):
-                raise RuntimeError("the panel became visible without a request")
+            count = len(self.renderers())
+            seen.add(count)
+            transitions = self.args.renderer_transitions
+            if not transitions or transitions[-1]["renderers"] != count:
+                transitions.append({"ms_from_launch": (time.monotonic() - launched) * 1000,
+                                    "renderers": count})
+            if self.windows("magpie panel") or (hide_main and self.windows("magpie")):
+                raise RuntimeError("a window became visible without a request")
             time.sleep(.1)
         return seen
 
     def run(self):
         case = self.args.case
         panel_text, custom, name, *_ = native_check.WORDS[self.args.lang]
-        lightweight = case == "history-lightweight"
+        lightweight = case in ("history-lightweight", "tray-history-lightweight")
+        window_tray = case in ("history-window-tray", "tray-history-window")
+        has_history = case.startswith(("history-", "tray-history-"))
+        tray_start = case == "default-tray" or case.startswith("tray-history-")
         settings = {"lang": self.args.lang, "theme": "light", "lightweight": lightweight}
-        if case == "history-window-tray":
+        if window_tray:
             settings["tray"] = "window"
         (self.config / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
         marker = self.config / "panel-opened"
-        if case.startswith("history-"):
+        if has_history:
             marker.touch(mode=0o600)
-        main_first = case not in ("direct-panel", "default-tray")
+        phases = self.args.renderer_phases
+        main_first = case != "direct-panel" and not tray_start
         launch = ("app", "providers") if main_first else (("panel",) if case == "direct-panel" else ("tray",))
         with (self.out / "app.log").open("w", encoding="utf-8") as log:
-            start = time.monotonic()
+            launched = start = time.monotonic()
             self.app = subprocess.Popen([str(self.args.binary), *launch], env=self.env, stdout=log, stderr=log)
             self.sampler = Sampler(self.app.pid)
             self.wait("gateway", self.gateway)
             self.wait("native tray registration", self.tray_sender)
+            phases["gateway_and_tray_ready"] = len(self.renderers())
             if main_first:
                 control = self.wait("Providers controls", lambda: self.named(custom, self.ax.ROLE_PUSH_BUTTON))
                 main = self.wait("visible main window", lambda: self.windows("magpie"))
@@ -85,16 +95,31 @@ class PanelCheck(native_check.Check):
                     self.activate()
                     if self.windows("magpie") != main:
                         raise RuntimeError("tray action lost the existing main window")
-                self.args.observed_renderer_counts = sorted(self.renderer_history())
+                self.args.observed_renderer_counts = sorted(self.renderer_history(launched, hide_main=tray_start))
                 count = len(self.renderers())
+                phases["before_first_action"] = count
+                if marker.is_file() != has_history:
+                    raise RuntimeError("panel history changed before any panel was opened")
                 self.checkpoint("before-first-panel")
                 expected = self.args.renderers_before_panel
                 if max(self.args.observed_renderer_counts) != expected or count != expected:
                     raise RendererCountMismatch(
                         f"expected {self.args.renderers_before_panel} before panel open, observed "
                         f"{self.args.observed_renderer_counts!r}, current={count}")
+                if case == "tray-history-window":
+                    self.activate()
+                    main = self.wait("main window opened from tray", lambda: self.windows("magpie"))
+                    if len(main) != 1 or self.windows("magpie panel"):
+                        raise RuntimeError("the saved window preference showed the wrong window")
+                    self.second("app", "providers")
+                    self.wait("Providers in that main window", lambda: self.named(custom, self.ax.ROLE_PUSH_BUTTON))
+                    self.wait("renderer for the tray-opened main", lambda: len(self.renderers()) == count + 1)
+                    phases["after_main"] = len(self.renderers())
+                    if self.windows("magpie") != main or self.windows("magpie panel"):
+                        raise RuntimeError("the main window changed or a panel appeared")
+                    self.checkpoint("main-by-tray-preference")
                 start = time.monotonic()
-                if case == "history-window-tray":
+                if window_tray:
                     # An explicit CLI reopen remains available regardless
                     # of the user's choice for a tray click.
                     self.second("panel")
@@ -105,8 +130,12 @@ class PanelCheck(native_check.Check):
             panel = self.wait("visible panel window", lambda: self.windows("magpie panel"))
             if len(panel) != 1:
                 raise RuntimeError("more than one panel appeared")
-            expected = 2 if main_first else 1
+            expects_main = main_first or window_tray
+            expected = 2 if expects_main else 1
             self.wait("independent renderers for the open windows", lambda: len(self.renderers()) == expected)
+            phases["after_first_panel"] = len(self.renderers())
+            if not expects_main and self.windows("magpie"):
+                raise RuntimeError("opening the panel also opened the main window")
             if self.args.expect_history_marker:
                 self.wait("panel use recorded for future launches", marker.is_file)
             self.checkpoint("first-panel")
@@ -136,6 +165,7 @@ def main():
     parser.add_argument("--lang", choices=native_check.WORDS, default="en")
     parser.add_argument("--case", required=True, choices=(
         "main-first", "direct-panel", "default-tray", "history-panel", "history-window-tray", "history-lightweight",
+        "tray-history-panel", "tray-history-window", "tray-history-lightweight",
     ))
     parser.add_argument("--renderers-before-panel", type=int, required=True)
     parser.add_argument("--expect-history-marker", action="store_true")
@@ -149,6 +179,8 @@ def main():
     args.exercise_lightweight = False
     args.expect_main_on_first_open = False
     args.observed_renderer_counts = []
+    args.renderer_phases = {}
+    args.renderer_transitions = []
     native_check.Check = PanelCheck
     try:
         native_check.inside(args)
@@ -158,6 +190,8 @@ def main():
             report = json.loads(report_path.read_text(encoding="utf-8"))
             report.update(panel_case=args.case, renderers_before_panel=args.renderers_before_panel,
                           observed_renderer_counts=args.observed_renderer_counts,
+                          renderer_phases=args.renderer_phases,
+                          renderer_transitions=args.renderer_transitions,
                           observe_seconds=args.observe_seconds,
                           expect_history_marker=args.expect_history_marker,
                           panel_test_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

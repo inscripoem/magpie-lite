@@ -1,0 +1,53 @@
+--- a/internal/gui/app.go
++++ b/internal/gui/app.go
+@@ -524,7 +524,7 @@
+
+ 	// Start without a hidden panel when the desktop policy permits it.
+ 	// The first open uses panelWin, which also rebuilds a released panel.
+-	if !panelOnFirstOpen(runtime.GOOS, showMain) {
++	if !panelOnFirstOpen(runtime.GOOS) {
+ 		h.panel = h.makePanel()
+ 	} else {
+ 		// unless it is opened here: then it is made a moment after start,
+--- a/internal/gui/lightweight_rule.go
++++ b/internal/gui/lightweight_rule.go
+@@ -30,8 +30,8 @@
+ }
+
+ // panelOnFirstOpen says whether this launch can delay creating the panel.
+-func panelOnFirstOpen(goos string, showMain bool) bool {
+-	return goos == "darwin" || goos == "linux" && showMain
++func panelOnFirstOpen(goos string) bool {
++	return goos == "darwin" || goos == "linux"
+ }
+
+ // panelAhead says whether a deferred panel is made a moment after magpie
+--- a/internal/gui/lightweight_rule_test.go
++++ b/internal/gui/lightweight_rule_test.go
+@@ -36,18 +36,14 @@
+
+ func TestPanelOnFirstOpen(t *testing.T) {
+ 	for _, c := range []struct {
+-		goos     string
+-		showMain bool
+-		want     bool
+-	}{
+-		{"darwin", false, true},
+-		{"darwin", true, true},
+-		{"linux", false, false},
+-		{"linux", true, true},
+-		{"windows", false, false},
+-		{"windows", true, false},
+-	} {
+-		if got := panelOnFirstOpen(c.goos, c.showMain); got != c.want {
++		goos string
++		want bool
++	}{
++		{"darwin", true},
++		{"linux", true},
++		{"windows", false},
++	} {
++		if got := panelOnFirstOpen(c.goos); got != c.want {
+ 			t.Errorf("panelOnFirstOpen for %+v = %v", c, got)
+ 		}
+ 	}
