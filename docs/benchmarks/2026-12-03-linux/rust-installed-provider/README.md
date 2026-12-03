@@ -1,5 +1,7 @@
 # B6 已安装插件与原版账号 ID 实测
 
+同一候选已有目录索引复测，30 并发无窗进程峰值 PSS 中位数为 84.73 MB、最高 91.53 MB，原版 pin 和完整功能差分继续通过。[索引后的实测及延迟取舍](indexed/README.md)
+
 Linux amd64 上，纯上游 Go `b6c843db` 与 Rust 候选使用同一 Bun 1.4.2、同一原版 FakeCo 源文件、相同的 exports-only 已安装包和两个合成账号。厂商服务、插件认证与配置均在隔离夹具中。Rust 的原分帧和套接字传输均通过严格差分。[源码与复现](../../../../build/lite/experiments/rust-installed-provider/README.md) · [Go 原始记录](go-result.json) · [Rust 原分帧](rust-framed.json) · [Rust 套接字](rust-socket.json)
 
 冷启动和显式刷新后的公开模型行逐字段相同，账号目录的 `models=full` 也逐字段比较。公开 `fake-after` 送给厂商时使用 `fake-1`，返回的 SSE 保留 `fakeco/fake-after`。同一原版 pin 在 Rust 中继续工作，完整 pin 和裸 ID 都命中所指定的账号。外部原子替换 Go 生成的关闭账号文件后，同一 Rust 进程能读取新状态，显式 pin 仍可调用该已关闭账号。指定不支持模型的账号返回 400，未知账号返回 404，三个错误用例均没有厂商调用。
