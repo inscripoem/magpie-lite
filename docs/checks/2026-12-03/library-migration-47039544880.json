@@ -1,0 +1,84 @@
+{
+  "run": {
+    "id": 47039544880,
+    "job_id": 144024117960,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47039544880",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15688192851,
+    "size_bytes": 21052,
+    "sha256": "54c67620df3fffd368c7f0d07b11d22e7078f9cfab9bf1bb27b59f3f0ecd3306",
+    "zip_crc_verified": true,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47039544880/artifacts/15688192851"
+  },
+  "sources": {
+    "legacy": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+    "upstream": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+    "lite_base": "a18a51d00b859ddc8712ead258d6037205fadf45",
+    "lite_merge": "873645b55b3209ce33eb5f7724c4acdacf34edd8",
+    "lite_tree": "6f0aa4bee4e2f3fda5a9cf88dff017e752f931aa",
+    "roundtrip_script": "build/lite/library_version_roundtrip.py",
+    "roundtrip_script_sha256": "43afb61e3d3b2a5dff7631ae43fbbc8fc4c694d689727517aba7c3a95a770aa0"
+  },
+  "runtime": {
+    "platform": "linux/amd64",
+    "go": "1.26.8",
+    "cgo_enabled": false,
+    "binary_tags": [
+      "nogui",
+      "packedassets",
+      "grpcnotrace"
+    ]
+  },
+  "binary_rounds": {
+    "passed": 10,
+    "skipped": 0,
+    "binary_sha256": {
+      "legacy": "f30abf552ce436c8b9216cd93896ae3d02bb8e7bc93c3f62c960ce424af74ebc",
+      "upstream": "022d510b2bc6ae764211c01d4c49644d3b701f55c923d092c0299e753d3f5351",
+      "lite": "afc77a9b4d731d98febe32889cd35d455cfcfc4738fd92e35ed208c21b685587"
+    },
+    "legacy_v1_full_imports": 2,
+    "directional_backup_rounds": 2,
+    "directional_sync_rounds": 6,
+    "cases": [
+      "backup upstream: legacy v1 full import",
+      "backup lite: legacy v1 full import",
+      "backup upstream-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "webdav upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "s3 upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "github upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "backup lite-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "webdav lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "s3 lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "github lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1"
+    ]
+  },
+  "go_packages": {
+    "passed_packages": 4,
+    "failed_packages": 0,
+    "passed_test_events": 18,
+    "passed_top_level_tests": 14,
+    "passed_subtests": 4,
+    "skipped_tests": 0,
+    "tests_per_package": {
+      "backup": 2,
+      "cli": 1,
+      "davsync": 4,
+      "library": 11
+    },
+    "bun_in_go_fixture": false,
+    "stderr_bytes": 0
+  },
+  "scope": [
+    "The Lite test binary was compiled from the disposable merge commit and verified merged tree in sources.txt.",
+    "Actual packed Linux Go CLIs used local encrypted backup files and isolated synthetic users.",
+    "Sync used local rclone WebDAV, a loopback S3 fixture, and a loopback GitHub fixture with child-only TLS trust.",
+    "Sync rounds set providers, settings, profiles, agents, memory, and usage to no. Backup restore used --no-agents and --no-usage.",
+    "The legacy reader accepts v1 and refuses v2 without modifying local or remote data; roundtrip returns to v1 after a full peer joins.",
+    "Linux/Windows path portability was simulated in the Linux library package tests.",
+    "The result covers the Go Library migration control and targeted packages. Rust compatibility and native platform behavior require separate evidence."
+  ]
+}

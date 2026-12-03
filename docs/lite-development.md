@@ -89,6 +89,8 @@ python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 
 更新到 `9b65b6ad` 的试合并树为 `a2676b0c`。锁定版到新上游涉及 62 个契约文件和 47 个其他文件，合并无冲突，有三处已审查的 Lite 差异需要重新核对。现有正文传输、套接字和写半关闭三个补丁按原顺序应用成功，候选树已通过 macOS 和 Windows 的原生窗口工作流。上游新增按插件和账号控制重列的选项，以及本地插件目录不可读时的启动处理。Rust 的正式提供商管理需接入这些行为。[变更](checks/2026-12-03/upstream-changes-9b65b6ad.json) · [候选树](checks/2026-12-03/upstream-trial-9b65b6ad.json) · [补丁套用记录](checks/2026-12-03/upstream-transport-apply-9b65b6ad.json) · [候选原生运行](https://github.com/inscripoem/magpie-lite/actions/runs/47038096684)
 
+试合并 `b6c843db` 得到树 `6f0aa4be`，覆盖 80 个契约文件和 56 个其他文件的上游变更，三项 Lite 差异待复核。上游在插件模型钩子加入显式刷新选项，并更新远程 Magpie 账号范围。同一试合并树上的 Go Linux 版本通过 10 轮加密 Library 迁移，覆盖旧版 v1 和两个方向的备份、WebDAV、S3、GitHub。三个传输补丁可依次套用。宿主源码摘要已变，需要按新契约复核。Library 迁移使用本地服务夹具。[变更](checks/2026-12-03/upstream-changes-b6c843db.json) · [试合并](checks/2026-12-03/upstream-trial-b6c843db.json) · [迁移](checks/2026-12-03/library-migration-47039544880.json) · [补丁套用记录](checks/2026-12-03/upstream-transport-apply-b6c843db.json)
+
 本机试合并 `d85a496253179dba639ebea091469b3cf5cc8987` 与 `e2e385c8fc3b7579e024654fcbbc7347b16fa113` 得到候选树 `2267ec91de76138fced97a15f9e0f867a5736cdd`。上游 9 个提交涉及 24 个运行时契约文件和 25 个其他文件。唯一两侧都改过的文件是插件文档，合并后仍保留插件宿主已审查的 `host.go` 修改。上游还改了账号与便携备份语义，升版前需用候选构建重新跑对应的插件和双向同步验证。本次记录仅覆盖 Git 合并及摘要检查。
 
 当前锁定 `18ce2cf158a380e46b0d6f941343f9bf4b4901fb`，保留五项审查过的源码差异。该版本的实际二进制通过新旧 v1 备份、同版 v2 部分备份和三个同步后端的交互。旧版只能读 v1，完整 v1 导出已通过回退检查。源码锁覆盖 2,921 个运行时、持久化与资源文件。[迁移实测](checks/2026-12-03/library-migration-47018137404.json)
