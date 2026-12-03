@@ -1,0 +1,17 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded boa_runtime v0.21.0
+boa_runtime #javascript #js #runtime
+Example runtime for the Boa JavaScript engine.
+version: 0.21.0 (latest 0.22.0)
+license: Unlicense OR MIT
+rust-version: 1.88.0
+documentation: https://docs.rs/boa_runtime/0.21.0
+repository: https://github.com/boa-dev/boa
+crates.io: https://crates.io/crates/boa_runtime/0.21.0
+features:
+ +default          = [fetch, url]
+  fetch            = [dep:either, dep:http, dep:serde_json, boa_engine/either]
+  url              = [dep:url]
+  all              = [default, reqwest-blocking]
+  reqwest-blocking = [dep:reqwest, reqwest/blocking]

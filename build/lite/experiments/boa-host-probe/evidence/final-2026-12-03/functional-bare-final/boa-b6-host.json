@@ -1,0 +1,46 @@
+{
+  "execution": {
+    "state": "not_attempted"
+  },
+  "file": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/b6-stock/host.js",
+  "globals": {
+    "AbortController": "undefined",
+    "AbortSignal": "undefined",
+    "BigInt": "function",
+    "Buffer": "undefined",
+    "Bun": "undefined",
+    "Headers": "undefined",
+    "Intl": "undefined",
+    "Promise": "function",
+    "ReadableStream": "undefined",
+    "Request": "undefined",
+    "Response": "undefined",
+    "Symbol": "function",
+    "TextDecoder": "undefined",
+    "TextEncoder": "undefined",
+    "URL": "undefined",
+    "URLSearchParams": "undefined",
+    "Uint8Array": "function",
+    "WebAssembly": "undefined",
+    "console": "undefined",
+    "fetch": "undefined",
+    "process": "undefined",
+    "queueMicrotask": "undefined",
+    "setTimeout": "undefined",
+    "structuredClone": "undefined"
+  },
+  "job_runner_error": null,
+  "link": "not_attempted",
+  "loading": {
+    "error": {
+      "cause": {
+        "cause": null,
+        "message": "No such file or directory (os error 2)"
+      },
+      "message": "TypeError: could not open file `node:async_hooks`"
+    },
+    "state": "rejected"
+  },
+  "parse": "accepted",
+  "source_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc"
+}

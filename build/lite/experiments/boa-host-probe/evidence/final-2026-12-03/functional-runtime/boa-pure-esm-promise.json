@@ -1,0 +1,41 @@
+{
+  "execution": {
+    "default": "42",
+    "result": "undefined",
+    "state": "fulfilled"
+  },
+  "file": "/workspace/magpie-lite/build/lite/experiments/boa-host-probe/fixtures/main.mjs",
+  "globals": {
+    "AbortController": "undefined",
+    "AbortSignal": "undefined",
+    "BigInt": "function",
+    "Buffer": "undefined",
+    "Bun": "undefined",
+    "Headers": "function",
+    "Intl": "undefined",
+    "Promise": "function",
+    "ReadableStream": "undefined",
+    "Request": "function",
+    "Response": "function",
+    "Symbol": "function",
+    "TextDecoder": "function",
+    "TextEncoder": "function",
+    "URL": "function",
+    "URLSearchParams": "undefined",
+    "Uint8Array": "function",
+    "WebAssembly": "undefined",
+    "console": "object",
+    "fetch": "function",
+    "process": "undefined",
+    "queueMicrotask": "function",
+    "setTimeout": "function",
+    "structuredClone": "function"
+  },
+  "job_runner_error": null,
+  "link": "accepted",
+  "loading": {
+    "state": "fulfilled"
+  },
+  "parse": "accepted",
+  "source_sha256": "b175ea03f547057e14b477626bd8ba6101a28dc6491238a3d103b137f7627c6b"
+}

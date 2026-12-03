@@ -1,0 +1,46 @@
+{
+  "execution": {
+    "state": "not_attempted"
+  },
+  "file": "/workspace/magpie-lite/internal/plugin/host.js",
+  "globals": {
+    "AbortController": "undefined",
+    "AbortSignal": "undefined",
+    "BigInt": "function",
+    "Buffer": "undefined",
+    "Bun": "undefined",
+    "Headers": "undefined",
+    "Intl": "undefined",
+    "Promise": "function",
+    "ReadableStream": "undefined",
+    "Request": "undefined",
+    "Response": "undefined",
+    "Symbol": "function",
+    "TextDecoder": "undefined",
+    "TextEncoder": "undefined",
+    "URL": "undefined",
+    "URLSearchParams": "undefined",
+    "Uint8Array": "function",
+    "WebAssembly": "undefined",
+    "console": "undefined",
+    "fetch": "undefined",
+    "process": "undefined",
+    "queueMicrotask": "undefined",
+    "setTimeout": "undefined",
+    "structuredClone": "undefined"
+  },
+  "job_runner_error": null,
+  "link": "not_attempted",
+  "loading": {
+    "error": {
+      "cause": {
+        "cause": null,
+        "message": "No such file or directory (os error 2)"
+      },
+      "message": "TypeError: could not open file `node:async_hooks`"
+    },
+    "state": "rejected"
+  },
+  "parse": "accepted",
+  "source_sha256": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+}

@@ -1,0 +1,72 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "task_base_head": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "bun": "1.4.2",
+  "openssl_pkg_config": "3.5.7",
+  "binaries": {
+    "bare": {
+      "file": "/dev/shm/lite-boa-host-probe-target-20261203/boa-bare",
+      "bytes": 8174144,
+      "sha256": "4229ea446b8a16761169d27d64f0c1e7a4f2cc6bb46ae08d1cbed52064cdbd1c"
+    },
+    "runtime": {
+      "file": "/dev/shm/lite-boa-host-probe-target-20261203/boa-official-runtime",
+      "bytes": 10683784,
+      "sha256": "32696b56f05b30217d6d9bfa05cddc636a865bc99c1634c63d5e5d8b891aa71c"
+    },
+    "bun": {
+      "file": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+      "bytes": 79500640,
+      "sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c"
+    }
+  },
+  "binary_size_scope": "regular executable file bytes only; dynamic system libraries, registry/target and a compatible host are excluded. See ldd logs.",
+  "environment": {
+    "CARGO_HOME": "/dev/shm/lite-boa-host-probe-cargo-20261203",
+    "CARGO_TARGET_DIR": "/dev/shm/lite-boa-host-probe-target-20261203",
+    "RUSTUP_HOME": "/workspace/.tools/rustup",
+    "RUSTC": "/workspace/.tools/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "final_build_commands": [
+    [
+      "/workspace/.tools/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--manifest-path",
+      "build/lite/experiments/boa-host-probe/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--release",
+      "--jobs",
+      "1",
+      "--features",
+      "official-runtime"
+    ],
+    [
+      "/workspace/.tools/rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--manifest-path",
+      "build/lite/experiments/boa-host-probe/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--release",
+      "--jobs",
+      "1",
+      "--no-default-features"
+    ]
+  ],
+  "source_sha256": {
+    "Cargo.toml": "a6e8c57451814a6f82676a3955c666f87e4e854ddf1e125c2ed1108a6d9c3c6b",
+    "Cargo.lock": "7c32508d44626b533d32f004a38760016e1b03b31bc9a2efbc62824812ddf6c0",
+    "src/main.rs": "97f10a22679f54f9d7f683050b8bcab1c19ae99f797c828e7872e92f6d20eeb2",
+    "probe.py": "4c0020f9f19dd8c563944b7190ff049409aa38881a9b3cdce8b81c99d1a4ddfc",
+    "web_probe.py": "8761f388c6d056c7f8e9f78544279189624e072392cc022033935325a546ddcf",
+    "memory_probe.py": "4f5f76e8a79cc36060603b09b8b3818820de69823c1558b1dc3b9db8446da106",
+    "fixtures/main.mjs": "b175ea03f547057e14b477626bd8ba6101a28dc6491238a3d103b137f7627c6b",
+    "fixtures/answer.mjs": "3498f473dbc95e4ee98864312c9c991defdcbebc6274387be218c6bc38e22513"
+  },
+  "formatting": "rustfmt component unavailable; no rustfmt pass claimed",
+  "engine_scope": "No Node builtin module provider, Bun API shim or process fake was supplied. The optional variant registers the official runtime extensions."
+}

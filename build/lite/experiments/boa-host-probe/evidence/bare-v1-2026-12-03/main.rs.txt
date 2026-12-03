@@ -1,0 +1,81 @@
+//! Bare Boa component probe. This supplies no Node, Bun, fetch or process shim.
+use boa_engine::builtins::promise::PromiseState;
+use boa_engine::module::SimpleModuleLoader;
+use boa_engine::{Context, JsValue, Module, Source, js_string};
+use serde_json::{Value, json};
+use std::env;
+use std::io::{self, Read};
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+
+fn text(value: &JsValue, context: &mut Context) -> String {
+    value.to_string(context).map(|s| s.to_std_string_escaped())
+        .unwrap_or_else(|e| format!("error while describing value: {e}"))
+}
+
+fn error(value: &JsValue, context: &mut Context, depth: usize) -> Value {
+    let description = text(value, context);
+    let cause = if depth < 8 {
+        value.as_object().and_then(|o| o.get(js_string!("cause"), context).ok())
+            .filter(|v| !v.is_undefined()).map(|v| error(&v, context, depth + 1))
+    } else { None };
+    json!({"message": description, "cause": cause})
+}
+
+fn capabilities(context: &mut Context) -> Value {
+    let source = r#"JSON.stringify(Object.fromEntries([
+      'Promise','Symbol','BigInt','Uint8Array','TextEncoder','TextDecoder',
+      'ReadableStream','Request','Response','Headers','AbortController',
+      'AbortSignal','fetch','process','Bun','WebAssembly','Intl','structuredClone'
+    ].map(name => [name, typeof globalThis[name]])))"#;
+    match context.eval(Source::from_bytes(source)) {
+        Ok(v) => serde_json::from_str(&text(&v, context)).unwrap(),
+        Err(e) => json!({"probe_error": e.to_string()}),
+    }
+}
+
+fn module(path: PathBuf) -> Value {
+    let path = path.canonicalize().unwrap();
+    let loader = Rc::new(SimpleModuleLoader::new(path.parent().unwrap()).unwrap());
+    let mut context = Context::builder().module_loader(loader.clone()).build().unwrap();
+    let globals = capabilities(&mut context);
+    let source = Source::from_filepath(&path).unwrap();
+    let parsed = match Module::parse(source, None, &mut context) {
+        Ok(module) => module,
+        Err(e) => return json!({"file":path,"parse":"rejected","parse_error":e.to_string(),"globals":globals}),
+    };
+    loader.insert(path.clone(), parsed.clone());
+    let promise = parsed.load_link_evaluate(&mut context);
+    let jobs = context.run_jobs();
+    let execution = match promise.state() {
+        PromiseState::Pending => json!({"state":"pending"}),
+        PromiseState::Rejected(value) => json!({"state":"rejected","error":error(&value,&mut context,0)}),
+        PromiseState::Fulfilled(value) => {
+            let default = parsed.namespace(&mut context).get(js_string!("default"), &mut context).unwrap();
+            json!({"state":"fulfilled","result":text(&value,&mut context),"default":text(&default,&mut context)})
+        }
+    };
+    json!({"file":path,"parse":"accepted","execution":execution,
+           "job_runner_error":jobs.err().map(|e|e.to_string()),"globals":globals})
+}
+
+fn main() {
+    let args = env::args().skip(1).collect::<Vec<_>>();
+    let result = match args.as_slice() {
+        [command, path] if command == "module" => module(Path::new(path).to_owned()),
+        [command] if command == "capabilities" || command == "idle" => {
+            let mut context = Context::default();
+            let value = json!({"engine":"boa_engine","version":"0.21.0","default_features":false,
+                               "globals":capabilities(&mut context),"scope":"bare ECMAScript engine; no compatible Magpie host"});
+            if command == "idle" {
+                println!("{value}");
+                let mut release = [0_u8;1];
+                let _ = io::stdin().read(&mut release);
+                return;
+            }
+            value
+        }
+        _ => { eprintln!("usage: boa-host-probe capabilities | idle | module FILE"); std::process::exit(2); }
+    };
+    println!("{result}");
+}

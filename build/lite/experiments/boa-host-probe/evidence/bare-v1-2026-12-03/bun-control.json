@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "runtime": "Bun 1.4.2 actual unmodified B6 host",
+  "plugin": {
+    "spec": "@fixture/opencode-fake@1.2.3",
+    "provides": [
+      "fakeco"
+    ]
+  },
+  "provider": "fakeco",
+  "accounts": [
+    "fakeco",
+    "fakeco#2"
+  ],
+  "models": [
+    "fake-1",
+    "fake-claude",
+    "fake-gemini",
+    "fake-before"
+  ],
+  "vendor_requests": 1,
+  "graceful_exit": true,
+  "host_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+  "fixture_sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55"
+}

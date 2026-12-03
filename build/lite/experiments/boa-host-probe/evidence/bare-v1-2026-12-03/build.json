@@ -1,0 +1,13 @@
+{
+  "binary_sha256": "2a6b9da4cf9e1349f7e5188c379df225d161bc5cb17c6f22a61d8a4baf6ea66a",
+  "binary_bytes": 8164576,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "boa_engine": "0.21.0",
+  "root_default_features": false,
+  "runtime": "none",
+  "profile": "release opt-level2 debuginfo0 strip=symbols incremental=false LTO=false codegen-units16 panic=abort",
+  "jobs": 1,
+  "component_memory_measured": false,
+  "note": "Actual initial bare build uses load_link_evaluate. The subsequent probe decomposes these stages; no Node or Bun shim was added."
+}

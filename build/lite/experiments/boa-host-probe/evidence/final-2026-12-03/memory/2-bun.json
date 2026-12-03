@@ -1,0 +1,113 @@
+{
+  "label": "bun",
+  "binary_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "binary_bytes": 79500640,
+  "ready_ms": 13.994596,
+  "configuration": {
+    "engine": "Bun",
+    "version": "1.4.2",
+    "scope": "empty JS component with Bun builtin runtime APIs; no Magpie host",
+    "globals": {
+      "Promise": "function",
+      "Symbol": "function",
+      "BigInt": "function",
+      "Uint8Array": "function",
+      "TextEncoder": "function",
+      "TextDecoder": "function",
+      "ReadableStream": "function",
+      "Request": "function",
+      "Response": "function",
+      "Headers": "function",
+      "AbortController": "function",
+      "AbortSignal": "function",
+      "fetch": "function",
+      "process": "object",
+      "Bun": "object",
+      "WebAssembly": "object",
+      "Intl": "object",
+      "structuredClone": "function",
+      "URL": "function",
+      "URLSearchParams": "function",
+      "setTimeout": "function",
+      "queueMicrotask": "function",
+      "console": "object",
+      "Buffer": "function"
+    }
+  },
+  "scope": "one ready idle process; no child processes",
+  "observations": [
+    {
+      "index": 0,
+      "identity": {
+        "pid": 376679,
+        "birth": "5392616",
+        "state": "S"
+      },
+      "image_device": 27,
+      "image_inode": 1050511,
+      "threads": 6,
+      "process_peak_rss_bytes": 20561920,
+      "rss_bytes": 20561920,
+      "pss_bytes": 19697664
+    },
+    {
+      "index": 1,
+      "identity": {
+        "pid": 376679,
+        "birth": "5392616",
+        "state": "S"
+      },
+      "image_device": 27,
+      "image_inode": 1050511,
+      "threads": 6,
+      "process_peak_rss_bytes": 20619264,
+      "rss_bytes": 20619264,
+      "pss_bytes": 19755008
+    },
+    {
+      "index": 2,
+      "identity": {
+        "pid": 376679,
+        "birth": "5392616",
+        "state": "S"
+      },
+      "image_device": 27,
+      "image_inode": 1050511,
+      "threads": 6,
+      "process_peak_rss_bytes": 20619264,
+      "rss_bytes": 20619264,
+      "pss_bytes": 19755008
+    },
+    {
+      "index": 3,
+      "identity": {
+        "pid": 376679,
+        "birth": "5392616",
+        "state": "S"
+      },
+      "image_device": 27,
+      "image_inode": 1050511,
+      "threads": 6,
+      "process_peak_rss_bytes": 20619264,
+      "rss_bytes": 20619264,
+      "pss_bytes": 19755008
+    },
+    {
+      "index": 4,
+      "identity": {
+        "pid": 376679,
+        "birth": "5392616",
+        "state": "S"
+      },
+      "image_device": 27,
+      "image_inode": 1050511,
+      "threads": 6,
+      "process_peak_rss_bytes": 20619264,
+      "rss_bytes": 20619264,
+      "pss_bytes": 19755008
+    }
+  ],
+  "exit": 0,
+  "stderr": "",
+  "trial": 2
+}

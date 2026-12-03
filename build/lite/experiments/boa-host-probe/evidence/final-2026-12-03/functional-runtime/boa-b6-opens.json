@@ -1,0 +1,46 @@
+{
+  "execution": {
+    "state": "not_attempted"
+  },
+  "file": "/workspace/scratch/lite-boa-host-probe-20261203/functional-runtime/b6-stock/opens.js",
+  "globals": {
+    "AbortController": "undefined",
+    "AbortSignal": "undefined",
+    "BigInt": "function",
+    "Buffer": "undefined",
+    "Bun": "undefined",
+    "Headers": "function",
+    "Intl": "undefined",
+    "Promise": "function",
+    "ReadableStream": "undefined",
+    "Request": "function",
+    "Response": "function",
+    "Symbol": "function",
+    "TextDecoder": "function",
+    "TextEncoder": "function",
+    "URL": "function",
+    "URLSearchParams": "undefined",
+    "Uint8Array": "function",
+    "WebAssembly": "undefined",
+    "console": "object",
+    "fetch": "function",
+    "process": "undefined",
+    "queueMicrotask": "function",
+    "setTimeout": "function",
+    "structuredClone": "function"
+  },
+  "job_runner_error": null,
+  "link": "not_attempted",
+  "loading": {
+    "error": {
+      "cause": {
+        "cause": null,
+        "message": "No such file or directory (os error 2)"
+      },
+      "message": "TypeError: could not open file `node:path`"
+    },
+    "state": "rejected"
+  },
+  "parse": "accepted",
+  "source_sha256": "7457bb2fb573fed3ee1afe203ac41f591c6f4abf6d1217c9dcc02579d2136a37"
+}

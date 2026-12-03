@@ -1,0 +1,601 @@
+{
+  "source": "crates.io released boa_runtime 0.21.0; distinct from the earlier main/0.22 source audit",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "6658ab2ca67d837e6449733d815f32ffeb000c8fdef43040719d95b3fd29f8e6",
+      "selected_lines": [
+        {
+          "line": 39,
+          "text": "[features]"
+        },
+        {
+          "line": 40,
+          "text": "all = ["
+        },
+        {
+          "line": 41,
+          "text": "    \"default\","
+        },
+        {
+          "line": 42,
+          "text": "    \"reqwest-blocking\","
+        },
+        {
+          "line": 43,
+          "text": "]"
+        },
+        {
+          "line": 44,
+          "text": "default = ["
+        },
+        {
+          "line": 45,
+          "text": "    \"fetch\","
+        },
+        {
+          "line": 46,
+          "text": "    \"url\","
+        },
+        {
+          "line": 47,
+          "text": "]"
+        },
+        {
+          "line": 48,
+          "text": "fetch = ["
+        },
+        {
+          "line": 49,
+          "text": "    \"dep:either\","
+        },
+        {
+          "line": 50,
+          "text": "    \"dep:http\","
+        },
+        {
+          "line": 51,
+          "text": "    \"dep:serde_json\","
+        },
+        {
+          "line": 52,
+          "text": "    \"boa_engine/either\","
+        },
+        {
+          "line": 53,
+          "text": "]"
+        },
+        {
+          "line": 54,
+          "text": "reqwest-blocking = ["
+        },
+        {
+          "line": 55,
+          "text": "    \"dep:reqwest\","
+        },
+        {
+          "line": 56,
+          "text": "    \"reqwest/blocking\","
+        },
+        {
+          "line": 57,
+          "text": "]"
+        },
+        {
+          "line": 58,
+          "text": "url = [\"dep:url\"]"
+        }
+      ]
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "7351be1ef87c004c34f513d16de4b27f483833817157d71925046e9d01c171a6",
+      "selected_lines": [
+        {
+          "line": 130,
+          "text": ""
+        },
+        {
+          "line": 131,
+          "text": "/// Register all the built-in objects and functions of the `WebAPI` runtime, plus"
+        },
+        {
+          "line": 132,
+          "text": "/// any extensions defined."
+        },
+        {
+          "line": 133,
+          "text": "///"
+        },
+        {
+          "line": 134,
+          "text": "/// # Errors"
+        },
+        {
+          "line": 135,
+          "text": "/// This will error if any of the built-in objects or functions cannot be registered."
+        },
+        {
+          "line": 136,
+          "text": "pub fn register("
+        },
+        {
+          "line": 137,
+          "text": "    extensions: impl RuntimeExtension,"
+        },
+        {
+          "line": 138,
+          "text": "    realm: Option<boa_engine::realm::Realm>,"
+        },
+        {
+          "line": 139,
+          "text": "    ctx: &mut boa_engine::Context,"
+        },
+        {
+          "line": 140,
+          "text": ") -> boa_engine::JsResult<()> {"
+        },
+        {
+          "line": 141,
+          "text": "    ("
+        },
+        {
+          "line": 142,
+          "text": "        TimeoutExtension,"
+        },
+        {
+          "line": 143,
+          "text": "        EncodingExtension,"
+        },
+        {
+          "line": 144,
+          "text": "        MicrotaskExtension,"
+        },
+        {
+          "line": 145,
+          "text": "        StructuredCloneExtension,"
+        },
+        {
+          "line": 146,
+          "text": "        #[cfg(feature = \"url\")]"
+        },
+        {
+          "line": 147,
+          "text": "        extensions::UrlExtension,"
+        },
+        {
+          "line": 148,
+          "text": "        extensions,"
+        },
+        {
+          "line": 149,
+          "text": "    )"
+        },
+        {
+          "line": 150,
+          "text": "        .register(realm, ctx)?;"
+        },
+        {
+          "line": 151,
+          "text": ""
+        },
+        {
+          "line": 152,
+          "text": "    Ok(())"
+        }
+      ]
+    },
+    {
+      "path": "src/extensions.rs",
+      "sha256": "6acc77c56869274852c58ae3776d841c2d4430a7b2dce902e913419541a37909",
+      "selected_lines": [
+        {
+          "line": 60,
+          "text": ""
+        },
+        {
+          "line": 61,
+          "text": "/// Register the URL classes."
+        },
+        {
+          "line": 62,
+          "text": "#[cfg(feature = \"url\")]"
+        },
+        {
+          "line": 63,
+          "text": "#[derive(Copy, Clone, Debug)]"
+        },
+        {
+          "line": 64,
+          "text": "pub struct UrlExtension;"
+        },
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "#[cfg(feature = \"url\")]"
+        },
+        {
+          "line": 67,
+          "text": "impl RuntimeExtension for UrlExtension {"
+        },
+        {
+          "line": 68,
+          "text": "    fn register(self, realm: Option<Realm>, context: &mut Context) -> JsResult<()> {"
+        },
+        {
+          "line": 69,
+          "text": "        crate::url::Url::register(realm, context)"
+        },
+        {
+          "line": 70,
+          "text": "    }"
+        },
+        {
+          "line": 71,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "path": "src/url.rs",
+      "sha256": "b717d77e424789a524f1fa05bf16fff0c3bc07cfc9d1b278a372958d1e5044e7",
+      "selected_lines": [
+        {
+          "line": 24,
+          "text": ""
+        },
+        {
+          "line": 25,
+          "text": "/// The `URL` class represents a (properly parsed) Uniform Resource Locator."
+        },
+        {
+          "line": 26,
+          "text": "#[derive(Debug, Clone, JsData, Trace, Finalize)]"
+        },
+        {
+          "line": 27,
+          "text": "#[boa_gc(unsafe_no_drop)]"
+        },
+        {
+          "line": 28,
+          "text": "pub struct Url(#[unsafe_ignore_trace] url::Url);"
+        },
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": "impl Url {"
+        },
+        {
+          "line": 31,
+          "text": "    /// Register the `URL` class into the realm. Pass `None` for the realm to"
+        },
+        {
+          "line": 32,
+          "text": "    /// register globally."
+        },
+        {
+          "line": 33,
+          "text": "    ///"
+        },
+        {
+          "line": 34,
+          "text": "    /// # Errors"
+        },
+        {
+          "line": 35,
+          "text": "    /// This will error if the context or realm cannot register the class."
+        },
+        {
+          "line": 36,
+          "text": "    pub fn register(realm: Option<Realm>, context: &mut Context) -> JsResult<()> {"
+        },
+        {
+          "line": 37,
+          "text": "        js_module::boa_register(realm, context)"
+        },
+        {
+          "line": 38,
+          "text": "    }"
+        },
+        {
+          "line": 39,
+          "text": "}"
+        },
+        {
+          "line": 40,
+          "text": ""
+        },
+        {
+          "line": 41,
+          "text": "impl Display for Url {"
+        },
+        {
+          "line": 42,
+          "text": "    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {"
+        },
+        {
+          "line": 43,
+          "text": "        write!(f, \"{}\", self.0)"
+        },
+        {
+          "line": 44,
+          "text": "    }"
+        },
+        {
+          "line": 45,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "path": "src/fetch/fetchers.rs",
+      "sha256": "bae9cc24393a725bf686d4035f9d488257282ed594600cbba4a1ad9db1f25045",
+      "selected_lines": [
+        {
+          "line": 24,
+          "text": "/// Implementation of `Fetcher` that uses the blocking `reqwest` library as the backend."
+        },
+        {
+          "line": 25,
+          "text": "#[cfg(feature = \"reqwest-blocking\")]"
+        },
+        {
+          "line": 26,
+          "text": "#[derive(Default, Debug, Clone, Trace, Finalize, JsData)]"
+        },
+        {
+          "line": 27,
+          "text": "pub struct BlockingReqwestFetcher {"
+        },
+        {
+          "line": 28,
+          "text": "    #[unsafe_ignore_trace]"
+        },
+        {
+          "line": 29,
+          "text": "    client: reqwest::blocking::Client,"
+        },
+        {
+          "line": 30,
+          "text": "}"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "#[cfg(feature = \"reqwest-blocking\")]"
+        },
+        {
+          "line": 33,
+          "text": "impl Fetcher for BlockingReqwestFetcher {"
+        },
+        {
+          "line": 34,
+          "text": "    async fn fetch("
+        },
+        {
+          "line": 35,
+          "text": "        self: Rc<Self>,"
+        },
+        {
+          "line": 36,
+          "text": "        request: JsRequest,"
+        },
+        {
+          "line": 37,
+          "text": "        _context: &RefCell<&mut Context>,"
+        },
+        {
+          "line": 38,
+          "text": "    ) -> JsResult<JsResponse> {"
+        },
+        {
+          "line": 39,
+          "text": "        use boa_engine::{JsError, JsString};"
+        },
+        {
+          "line": 40,
+          "text": ""
+        },
+        {
+          "line": 41,
+          "text": "        let request = request.into_inner();"
+        },
+        {
+          "line": 42,
+          "text": "        let url = request.uri().to_string();"
+        },
+        {
+          "line": 43,
+          "text": "        let req = self"
+        },
+        {
+          "line": 44,
+          "text": "            .client"
+        },
+        {
+          "line": 45,
+          "text": "            .request(request.method().clone(), &url)"
+        },
+        {
+          "line": 46,
+          "text": "            .headers(request.headers().clone());"
+        },
+        {
+          "line": 47,
+          "text": ""
+        },
+        {
+          "line": 48,
+          "text": "        let req = req"
+        },
+        {
+          "line": 49,
+          "text": "            .body(request.body().clone())"
+        },
+        {
+          "line": 50,
+          "text": "            .build()"
+        },
+        {
+          "line": 51,
+          "text": "            .map_err(JsError::from_rust)?;"
+        },
+        {
+          "line": 52,
+          "text": ""
+        },
+        {
+          "line": 53,
+          "text": "        let resp = self.client.execute(req).map_err(JsError::from_rust)?;"
+        },
+        {
+          "line": 54,
+          "text": ""
+        },
+        {
+          "line": 55,
+          "text": "        let status = resp.status();"
+        },
+        {
+          "line": 56,
+          "text": "        let headers = resp.headers().clone();"
+        },
+        {
+          "line": 57,
+          "text": "        let bytes = resp.bytes().map_err(JsError::from_rust)?;"
+        },
+        {
+          "line": 58,
+          "text": "        let mut builder = http::Response::builder().status(status.as_u16());"
+        },
+        {
+          "line": 59,
+          "text": ""
+        },
+        {
+          "line": 60,
+          "text": "        for k in headers.keys() {"
+        },
+        {
+          "line": 61,
+          "text": "            for v in headers.get_all(k) {"
+        },
+        {
+          "line": 62,
+          "text": "                builder = builder.header(k.as_str(), v);"
+        },
+        {
+          "line": 63,
+          "text": "            }"
+        },
+        {
+          "line": 64,
+          "text": "        }"
+        },
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "        builder"
+        },
+        {
+          "line": 67,
+          "text": "            .body(bytes.to_vec())"
+        },
+        {
+          "line": 68,
+          "text": "            .map_err(JsError::from_rust)"
+        },
+        {
+          "line": 69,
+          "text": "            .map(|request| JsResponse::basic(JsString::from(url), request))"
+        },
+        {
+          "line": 70,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "path": "src/fetch/response.rs",
+      "sha256": "f6d68b42ccf514c6889fa1ad1fd012111f41db67f868d2624255e1192d7c30d0",
+      "selected_lines": [
+        {
+          "line": 96,
+          "text": "// another API operation."
+        },
+        {
+          "line": 97,
+          "text": "#[derive(Clone, Debug, Trace, Finalize, JsData)]"
+        },
+        {
+          "line": 98,
+          "text": "pub struct JsResponse {"
+        },
+        {
+          "line": 99,
+          "text": "    url: JsString,"
+        },
+        {
+          "line": 100,
+          "text": ""
+        },
+        {
+          "line": 101,
+          "text": "    #[unsafe_ignore_trace]"
+        },
+        {
+          "line": 102,
+          "text": "    r#type: ResponseType,"
+        },
+        {
+          "line": 103,
+          "text": ""
+        },
+        {
+          "line": 104,
+          "text": "    #[unsafe_ignore_trace]"
+        },
+        {
+          "line": 105,
+          "text": "    status: Option<StatusCode>,"
+        },
+        {
+          "line": 106,
+          "text": ""
+        },
+        {
+          "line": 107,
+          "text": "    headers: JsHeaders,"
+        },
+        {
+          "line": 108,
+          "text": ""
+        },
+        {
+          "line": 109,
+          "text": "    #[unsafe_ignore_trace]"
+        },
+        {
+          "line": 110,
+          "text": "    body: Rc<Vec<u8>>,"
+        },
+        {
+          "line": 111,
+          "text": "}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "current-host": {
+    "sha256": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420",
+    "source_at_run": "/workspace/magpie-lite/internal/plugin/host.js",
+    "snapshot": "inputs/current-host.js"
+  },
+  "b6-host": {
+    "sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+    "source_at_run": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/b6-stock/host.js"
+  },
+  "b6-opens": {
+    "sha256": "7457bb2fb573fed3ee1afe203ac41f591c6f4abf6d1217c9dcc02579d2136a37",
+    "source_at_run": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/b6-stock/opens.js"
+  },
+  "b6-pi": {
+    "sha256": "f1950b4832339c86282d7267d919dd5625c38f9d31ac5facad3f495b6f2053c8",
+    "source_at_run": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/b6-stock/pi.js"
+  },
+  "b6-installed-fake": {
+    "sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55",
+    "source_at_run": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/synthetic-home/config/magpie/plugins/node_modules/@fixture/opencode-fake/lib/provider.js"
+  },
+  "pure-esm-promise": {
+    "sha256": "b175ea03f547057e14b477626bd8ba6101a28dc6491238a3d103b137f7627c6b",
+    "source_at_run": "/workspace/magpie-lite/build/lite/experiments/boa-host-probe/fixtures/main.mjs"
+  },
+  "b6": {
+    "commit": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+    "catalog_raw_sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "fixture_scope": "Magpie's actual checked-in FakeCo source installed as an exports-only package locally; not a published external plugin and no npm lifecycle runs"
+  }
+}

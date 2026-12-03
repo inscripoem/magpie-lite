@@ -1,0 +1,115 @@
+{
+  "label": "runtime",
+  "binary_sha256": "32696b56f05b30217d6d9bfa05cddc636a865bc99c1634c63d5e5d8b891aa71c",
+  "binary_bytes": 10683784,
+  "ready_ms": 21.569894,
+  "configuration": {
+    "engine": "boa_engine",
+    "globals": {
+      "AbortController": "undefined",
+      "AbortSignal": "undefined",
+      "BigInt": "function",
+      "Buffer": "undefined",
+      "Bun": "undefined",
+      "Headers": "function",
+      "Intl": "undefined",
+      "Promise": "function",
+      "ReadableStream": "undefined",
+      "Request": "function",
+      "Response": "function",
+      "Symbol": "function",
+      "TextDecoder": "function",
+      "TextEncoder": "function",
+      "URL": "function",
+      "URLSearchParams": "undefined",
+      "Uint8Array": "function",
+      "WebAssembly": "undefined",
+      "console": "object",
+      "fetch": "function",
+      "process": "undefined",
+      "queueMicrotask": "function",
+      "setTimeout": "function",
+      "structuredClone": "function"
+    },
+    "official_runtime": true,
+    "root_engine_dependency_default_features": false,
+    "scope": "component only; no compatible Magpie host",
+    "version": "0.21.0"
+  },
+  "scope": "one ready idle process; no child processes",
+  "observations": [
+    {
+      "index": 0,
+      "identity": {
+        "pid": 376676,
+        "birth": "5392547",
+        "state": "S"
+      },
+      "image_device": 26,
+      "image_inode": 176709,
+      "threads": 2,
+      "process_peak_rss_bytes": 15859712,
+      "rss_bytes": 15859712,
+      "pss_bytes": 15047680
+    },
+    {
+      "index": 1,
+      "identity": {
+        "pid": 376676,
+        "birth": "5392547",
+        "state": "S"
+      },
+      "image_device": 26,
+      "image_inode": 176709,
+      "threads": 2,
+      "process_peak_rss_bytes": 15859712,
+      "rss_bytes": 15859712,
+      "pss_bytes": 15047680
+    },
+    {
+      "index": 2,
+      "identity": {
+        "pid": 376676,
+        "birth": "5392547",
+        "state": "S"
+      },
+      "image_device": 26,
+      "image_inode": 176709,
+      "threads": 2,
+      "process_peak_rss_bytes": 15859712,
+      "rss_bytes": 15859712,
+      "pss_bytes": 15047680
+    },
+    {
+      "index": 3,
+      "identity": {
+        "pid": 376676,
+        "birth": "5392547",
+        "state": "S"
+      },
+      "image_device": 26,
+      "image_inode": 176709,
+      "threads": 2,
+      "process_peak_rss_bytes": 15859712,
+      "rss_bytes": 15859712,
+      "pss_bytes": 15047680
+    },
+    {
+      "index": 4,
+      "identity": {
+        "pid": 376676,
+        "birth": "5392547",
+        "state": "S"
+      },
+      "image_device": 26,
+      "image_inode": 176709,
+      "threads": 2,
+      "process_peak_rss_bytes": 15859712,
+      "rss_bytes": 15859712,
+      "pss_bytes": 15047680
+    }
+  ],
+  "exit": 0,
+  "stderr": "",
+  "trial": 2
+}

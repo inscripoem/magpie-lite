@@ -1,0 +1,30 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded boa_engine v0.21.0
+boa_engine #javascript #js #compiler #lexer #parser
+Boa is a Javascript lexer, parser and compiler written in Rust. Currently, it has support for some of the language.
+version: 0.21.0 (latest 0.22.0)
+license: Unlicense OR MIT
+rust-version: 1.88.0
+documentation: https://docs.rs/boa_engine/0.21.0
+repository: https://github.com/boa-dev/boa
+crates.io: https://crates.io/crates/boa_engine/0.21.0
+features:
+ +default          = [float16, xsum]
+  float16          = [dep:float16]
+  xsum             = [dep:xsum]
+  annex-b          = [boa_ast/annex-b, boa_parser/annex-b]
+  deser            = [boa_interner/serde, boa_ast/serde]
+  either           = [dep:either, boa_gc/either]
+  embedded_lz4     = [boa_macros/embedded_lz4, lz4_flex]
+  experimental     = [temporal]
+  flowgraph        = []
+  fuzz             = [boa_ast/arbitrary, boa_interner/arbitrary]
+  intl             = [boa_gc/icu, icu_normalizer/serde, dep:icu_locale, dep:icu_datetime, dep:icu_plurals, dep:icu_provider, dep:icu_calendar, dep:icu_collator, dep:icu_casemap, dep:icu_list, dep:icu_segmenter, dep:icu_decimal, dep:writeable, dep:sys-locale, dep:yoke, dep:zerofrom, dep:fixed_decimal, dep:tinystr]
+  intl_bundled     = [intl, dep:boa_icu_provider]
+  js               = [dep:web-time, dep:getrandom]
+  jsvalue-enum     = []
+  lz4_flex         = [dep:lz4_flex]
+  native-backtrace = []
+  temporal         = [dep:icu_calendar, dep:temporal_rs, dep:iana-time-zone, dep:timezone_provider, timezone_provider/tzif]
+  trace            = [js]

@@ -1,0 +1,251 @@
+[
+  {
+    "id": 1,
+    "result": {
+      "plugins": [
+        {
+          "spec": "@fixture/opencode-fake@1.2.3",
+          "provides": [
+            "fakeco"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "result": [
+      {
+        "id": "fakeco",
+        "spec": "@fixture/opencode-fake@1.2.3",
+        "name": "FakeCo",
+        "npm": "@ai-sdk/openai-compatible",
+        "api": "http://127.0.0.1:39355/v1",
+        "methods": [
+          {
+            "type": "api",
+            "label": "API key"
+          },
+          {
+            "type": "oauth",
+            "label": "Browser"
+          }
+        ],
+        "single": false,
+        "icon": "",
+        "usage": true,
+        "checkin": false,
+        "calls": false,
+        "actions": false,
+        "renews": false,
+        "renewLead": 0,
+        "rotating": false,
+        "options": [],
+        "decide": false,
+        "searches": false,
+        "deferredTools": false,
+        "maxConcurrency": 0,
+        "maxAccounts": 0,
+        "signedIn": true,
+        "authType": "api",
+        "accountId": "",
+        "fellBack": false,
+        "listError": "",
+        "accounts": [
+          {
+            "key": "fakeco",
+            "type": "api",
+            "accountId": "",
+            "hint": "",
+            "models": [
+              "fake-1"
+            ],
+            "fellBack": false,
+            "listError": ""
+          },
+          {
+            "key": "fakeco#2",
+            "type": "api",
+            "accountId": "",
+            "hint": "",
+            "models": [
+              "fake-1",
+              "fake-claude",
+              "fake-gemini",
+              "fake-before"
+            ],
+            "fellBack": false,
+            "listError": ""
+          }
+        ],
+        "models": [
+          {
+            "id": "fake-1",
+            "name": "Fake One",
+            "npm": "@ai-sdk/openai-compatible",
+            "url": "http://127.0.0.1:39355/v1",
+            "apiId": "fake-1",
+            "context": 1000,
+            "input": 0,
+            "output": 100,
+            "reasoning": false,
+            "image": false,
+            "imageSaid": false,
+            "inputs": [
+              "text"
+            ],
+            "inputsSaid": false,
+            "outputs": [
+              "text"
+            ],
+            "outputsSaid": true,
+            "released": "",
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "variants": [],
+            "free": true,
+            "rate": 0,
+            "rateWas": 0,
+            "fast": false,
+            "serviceTiers": [],
+            "decides": false,
+            "searches": false,
+            "searchTool": false,
+            "tag": "",
+            "also": []
+          },
+          {
+            "id": "fake-claude",
+            "name": "Fake Claude",
+            "npm": "@ai-sdk/anthropic",
+            "url": "http://127.0.0.1:39355/v1",
+            "apiId": "fake-claude",
+            "context": 2000,
+            "input": 0,
+            "output": 200,
+            "reasoning": false,
+            "image": true,
+            "imageSaid": true,
+            "inputs": [
+              "text",
+              "image"
+            ],
+            "inputsSaid": true,
+            "outputs": [
+              "text"
+            ],
+            "outputsSaid": true,
+            "released": "",
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "variants": [],
+            "free": false,
+            "rate": 0.5,
+            "rateWas": 1,
+            "fast": false,
+            "serviceTiers": [],
+            "decides": false,
+            "searches": false,
+            "searchTool": false,
+            "tag": "Long context win",
+            "also": []
+          },
+          {
+            "id": "fake-gemini",
+            "name": "Fake Gemini",
+            "npm": "@ai-sdk/google",
+            "url": "http://127.0.0.1:39355/v1",
+            "apiId": "fake-gemini",
+            "context": 3000,
+            "input": 0,
+            "output": 300,
+            "reasoning": true,
+            "image": false,
+            "imageSaid": true,
+            "inputs": [
+              "text"
+            ],
+            "inputsSaid": true,
+            "outputs": [
+              "text"
+            ],
+            "outputsSaid": true,
+            "released": "",
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "variants": [],
+            "free": false,
+            "rate": 0.03,
+            "rateWas": 0,
+            "fast": false,
+            "serviceTiers": [],
+            "decides": false,
+            "searches": false,
+            "searchTool": false,
+            "tag": "<b>Thinks</b>",
+            "also": []
+          },
+          {
+            "id": "fake-before",
+            "name": "before",
+            "npm": "@ai-sdk/openai-compatible",
+            "url": "http://127.0.0.1:39355/v1",
+            "apiId": "fake-1",
+            "context": 1000,
+            "input": 0,
+            "output": 100,
+            "reasoning": false,
+            "image": false,
+            "imageSaid": false,
+            "inputs": [
+              "text"
+            ],
+            "inputsSaid": false,
+            "outputs": [
+              "text"
+            ],
+            "outputsSaid": true,
+            "released": "",
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "variants": [],
+            "free": true,
+            "rate": 0,
+            "rateWas": 0,
+            "fast": false,
+            "serviceTiers": [],
+            "decides": false,
+            "searches": false,
+            "searchTool": false,
+            "tag": "",
+            "also": []
+          }
+        ]
+      }
+    ]
+  }
+]

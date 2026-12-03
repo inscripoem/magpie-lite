@@ -1,0 +1,43 @@
+{
+  "execution": {
+    "error": {
+      "cause": null,
+      "message": "ReferenceError: process is not defined"
+    },
+    "state": "rejected"
+  },
+  "file": "/workspace/scratch/lite-boa-host-probe-20261203/functional-bare-final/synthetic-home/config/magpie/plugins/node_modules/@fixture/opencode-fake/lib/provider.js",
+  "globals": {
+    "AbortController": "undefined",
+    "AbortSignal": "undefined",
+    "BigInt": "function",
+    "Buffer": "undefined",
+    "Bun": "undefined",
+    "Headers": "undefined",
+    "Intl": "undefined",
+    "Promise": "function",
+    "ReadableStream": "undefined",
+    "Request": "undefined",
+    "Response": "undefined",
+    "Symbol": "function",
+    "TextDecoder": "undefined",
+    "TextEncoder": "undefined",
+    "URL": "undefined",
+    "URLSearchParams": "undefined",
+    "Uint8Array": "function",
+    "WebAssembly": "undefined",
+    "console": "undefined",
+    "fetch": "undefined",
+    "process": "undefined",
+    "queueMicrotask": "undefined",
+    "setTimeout": "undefined",
+    "structuredClone": "undefined"
+  },
+  "job_runner_error": null,
+  "link": "accepted",
+  "loading": {
+    "state": "fulfilled"
+  },
+  "parse": "accepted",
+  "source_sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55"
+}
