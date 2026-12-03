@@ -220,6 +220,12 @@ def main():
                     and events.count("source-cut") == 1, f"unexpected socket proof {events}")
             state["socket_events"] = events
         state["complete"] = True
+    except Exception:
+        if log_path.is_file():
+            audit = log_path.read_text(encoding="utf8", errors="replace")
+            audit = audit.replace(key, "[fixture key]").replace(nonce, "[fixture nonce]")
+            print("Fixture gateway failure log:", audit, sep="\n", file=sys.stderr)
+        raise
     finally:
         vendor.shutdown()
         vendor.server_close()

@@ -19,7 +19,7 @@ pub fn fixture_path(path: &Path) -> io::Result<bool> {
         let shown = path.to_str().ok_or_else(|| invalid("fixture path encoding"))?;
         let actual = actual.strip_prefix(r"\\?\").unwrap_or(actual);
         let shown = shown.strip_prefix(r"\\?\").unwrap_or(shown);
-        Ok(actual.eq_ignore_ascii_case(shown))
+        Ok(actual.eq_ignore_ascii_case(&shown.replace('/', "\\")))
     }
     #[cfg(unix)]
     Ok(canonical == path)
