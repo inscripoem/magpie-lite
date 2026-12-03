@@ -1,0 +1,793 @@
+{
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47022684382",
+  "workflow_head": "a75d888769a18a77ef8ebe7cea205025fee5be41",
+  "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47022684382/artifacts/15680336101",
+  "artifact_sha256": "e85cf8f6561645b0ce65d889e859d52d903f806edd2aff59379cb5ecce7bc336",
+  "scope": {
+    "compositor": "Sway 1.11 headless Pixman, HEADLESS-1 1280x720, XWayland disabled",
+    "window_protocol": "xdg_shell for every visible application view at every checkpoint",
+    "activation": "StatusNotifierItem.Activate opens and closes, magpie panel reopens",
+    "draft": "Actual wtype input and exact AT-SPI Name field value on the same main view",
+    "measurement": "Window lifecycle and retained draft"
+  },
+  "cases": {
+    "control": {
+      "binary_sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+      "passed": true,
+      "compositor": {
+        "version": {
+          "human_readable": "1.11",
+          "variant": "sway",
+          "major": 1,
+          "minor": 11,
+          "patch": 0,
+          "loaded_config_file_name": "/tmp/magpie-wayland-7hkxqnnb/sway.conf"
+        },
+        "outputs": [
+          {
+            "id": 3,
+            "type": "output",
+            "orientation": "none",
+            "percent": 1.0,
+            "urgent": false,
+            "marks": [],
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "HEADLESS-1",
+            "window": null,
+            "nodes": [],
+            "floating_nodes": [],
+            "focus": [
+              4
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null,
+            "primary": false,
+            "make": "Unknown",
+            "model": "Unknown",
+            "serial": "Unknown",
+            "modes": [],
+            "non_desktop": false,
+            "active": true,
+            "dpms": true,
+            "power": true,
+            "scale": 1.0,
+            "scale_filter": "nearest",
+            "transform": "normal",
+            "adaptive_sync_status": "disabled",
+            "current_workspace": "1",
+            "current_mode": {
+              "width": 1280,
+              "height": 720,
+              "refresh": 0
+            },
+            "max_render_time": 0,
+            "allow_tearing": false,
+            "focused": true,
+            "subpixel_hinting": "unknown"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "main-only-with-draft",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "tray-opened-panel",
+          "views": [
+            {
+              "id": 6,
+              "title": "magpie panel",
+              "shell": "xdg_shell"
+            },
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "panel-hidden",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "cli-reopened-panel",
+          "views": [
+            {
+              "id": 7,
+              "title": "magpie panel",
+              "shell": "xdg_shell"
+            },
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "retained-wayland-draft",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        }
+      ],
+      "watcher_events": [
+        {
+          "event": "ready"
+        },
+        {
+          "event": "item",
+          "sender": ":1.3",
+          "item": "/StatusNotifierItem"
+        },
+        {
+          "event": "item",
+          "sender": ":1.3",
+          "item": ":1.3"
+        }
+      ],
+      "virtual_keyboard_protocol_events": 62
+    },
+    "candidate": {
+      "binary_sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+      "passed": true,
+      "compositor": {
+        "version": {
+          "human_readable": "1.11",
+          "variant": "sway",
+          "major": 1,
+          "minor": 11,
+          "patch": 0,
+          "loaded_config_file_name": "/tmp/magpie-wayland-umpl4g9v/sway.conf"
+        },
+        "outputs": [
+          {
+            "id": 3,
+            "type": "output",
+            "orientation": "none",
+            "percent": 1.0,
+            "urgent": false,
+            "marks": [],
+            "layout": "output",
+            "border": "none",
+            "current_border_width": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 720
+            },
+            "deco_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "window_rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "geometry": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "name": "HEADLESS-1",
+            "window": null,
+            "nodes": [],
+            "floating_nodes": [],
+            "focus": [
+              4
+            ],
+            "fullscreen_mode": 0,
+            "sticky": false,
+            "floating": null,
+            "scratchpad_state": null,
+            "primary": false,
+            "make": "Unknown",
+            "model": "Unknown",
+            "serial": "Unknown",
+            "modes": [],
+            "non_desktop": false,
+            "active": true,
+            "dpms": true,
+            "power": true,
+            "scale": 1.0,
+            "scale_filter": "nearest",
+            "transform": "normal",
+            "adaptive_sync_status": "disabled",
+            "current_workspace": "1",
+            "current_mode": {
+              "width": 1280,
+              "height": 720,
+              "refresh": 0
+            },
+            "max_render_time": 0,
+            "allow_tearing": false,
+            "focused": true,
+            "subpixel_hinting": "unknown"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "main-only-with-draft",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "tray-opened-panel",
+          "views": [
+            {
+              "id": 6,
+              "title": "magpie panel",
+              "shell": "xdg_shell"
+            },
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "panel-hidden",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "cli-reopened-panel",
+          "views": [
+            {
+              "id": 7,
+              "title": "magpie panel",
+              "shell": "xdg_shell"
+            },
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        },
+        {
+          "name": "retained-wayland-draft",
+          "views": [
+            {
+              "id": 5,
+              "title": "magpie",
+              "shell": "xdg_shell"
+            }
+          ]
+        }
+      ],
+      "watcher_events": [
+        {
+          "event": "ready"
+        },
+        {
+          "event": "item",
+          "sender": ":1.3",
+          "item": "/StatusNotifierItem"
+        },
+        {
+          "event": "item",
+          "sender": ":1.3",
+          "item": ":1.3"
+        }
+      ],
+      "virtual_keyboard_protocol_events": 62
+    }
+  },
+  "build_environment": [
+    "c58e84cd95c8dcdeca178ef665a0eb23f9fc0ea2",
+    "go version go1.26.8 linux/amd64",
+    "1.4.2",
+    "sway version 1.11",
+    "3.24.52",
+    "2.52.6"
+  ],
+  "artifact_id": 15680336101,
+  "upstream_pin_at_checkout": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+  "previous_runs": [
+    {
+      "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47021148344",
+      "artifact_id": 15679650876,
+      "artifact_sha256": "f64aeac9a9767b3c6ededaf842199716adefdf4745a178d4000b9564ded68b33",
+      "workflow_head": "2694e50c4b179dfbf0eacfbad3b9e269b72df749",
+      "cases": {
+        "control": {
+          "result": {
+            "binary_sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+            "passed": false,
+            "compositor": {
+              "version": {
+                "human_readable": "1.11",
+                "variant": "sway",
+                "major": 1,
+                "minor": 11,
+                "patch": 0,
+                "loaded_config_file_name": "/tmp/magpie-wayland-6119fwmo/sway.conf"
+              },
+              "outputs": [
+                {
+                  "id": 3,
+                  "type": "output",
+                  "orientation": "none",
+                  "percent": 1.0,
+                  "urgent": false,
+                  "marks": [],
+                  "layout": "output",
+                  "border": "none",
+                  "current_border_width": 0,
+                  "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "deco_rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "window_rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "name": "HEADLESS-1",
+                  "window": null,
+                  "nodes": [],
+                  "floating_nodes": [],
+                  "focus": [
+                    4
+                  ],
+                  "fullscreen_mode": 0,
+                  "sticky": false,
+                  "floating": null,
+                  "scratchpad_state": null,
+                  "primary": false,
+                  "make": "Unknown",
+                  "model": "Unknown",
+                  "serial": "Unknown",
+                  "modes": [],
+                  "non_desktop": false,
+                  "active": true,
+                  "dpms": true,
+                  "power": true,
+                  "scale": 1.0,
+                  "scale_filter": "nearest",
+                  "transform": "normal",
+                  "adaptive_sync_status": "disabled",
+                  "current_workspace": "1",
+                  "current_mode": {
+                    "width": 1280,
+                    "height": 720,
+                    "refresh": 0
+                  },
+                  "max_render_time": 0,
+                  "allow_tearing": false,
+                  "focused": true,
+                  "subpixel_hinting": "unknown"
+                }
+              ]
+            },
+            "checks": [],
+            "error": "RuntimeError: timed out: typed Wayland draft; last read: None"
+          },
+          "visible_views_at_failure": [
+            {
+              "id": 5,
+              "name": "magpie",
+              "app_id": "magpie",
+              "shell": "xdg_shell",
+              "focused": true,
+              "visible": true
+            }
+          ]
+        },
+        "candidate": {
+          "result": {
+            "binary_sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+            "passed": false,
+            "compositor": {
+              "version": {
+                "human_readable": "1.11",
+                "variant": "sway",
+                "major": 1,
+                "minor": 11,
+                "patch": 0,
+                "loaded_config_file_name": "/tmp/magpie-wayland-52gd9ln4/sway.conf"
+              },
+              "outputs": [
+                {
+                  "id": 3,
+                  "type": "output",
+                  "orientation": "none",
+                  "percent": 1.0,
+                  "urgent": false,
+                  "marks": [],
+                  "layout": "output",
+                  "border": "none",
+                  "current_border_width": 0,
+                  "rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 1280,
+                    "height": 720
+                  },
+                  "deco_rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "window_rect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  },
+                  "name": "HEADLESS-1",
+                  "window": null,
+                  "nodes": [],
+                  "floating_nodes": [],
+                  "focus": [
+                    4
+                  ],
+                  "fullscreen_mode": 0,
+                  "sticky": false,
+                  "floating": null,
+                  "scratchpad_state": null,
+                  "primary": false,
+                  "make": "Unknown",
+                  "model": "Unknown",
+                  "serial": "Unknown",
+                  "modes": [],
+                  "non_desktop": false,
+                  "active": true,
+                  "dpms": true,
+                  "power": true,
+                  "scale": 1.0,
+                  "scale_filter": "nearest",
+                  "transform": "normal",
+                  "adaptive_sync_status": "disabled",
+                  "current_workspace": "1",
+                  "current_mode": {
+                    "width": 1280,
+                    "height": 720,
+                    "refresh": 0
+                  },
+                  "max_render_time": 0,
+                  "allow_tearing": false,
+                  "focused": true,
+                  "subpixel_hinting": "unknown"
+                }
+              ]
+            },
+            "checks": [],
+            "error": "RuntimeError: timed out: typed Wayland draft; last read: None"
+          },
+          "visible_views_at_failure": [
+            {
+              "id": 5,
+              "name": "magpie",
+              "app_id": "magpie",
+              "shell": "xdg_shell",
+              "focused": true,
+              "visible": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47022005445",
+      "artifact_id": 15680670912,
+      "artifact_sha256": "9bdea06c43e6145f47c05033c799a83490326355afddac16c3aa233343de108c",
+      "workflow_head": "a20e87d1639f4def20052691369c09310fb6b238",
+      "cases": {
+        "control": {
+          "binary_sha256": "15510e6451ae972d54981db6c6b5fce0fbb589d6329d08c8c5c6d334c52f4272",
+          "passed": false,
+          "compositor": {
+            "version": {
+              "human_readable": "1.11",
+              "variant": "sway",
+              "major": 1,
+              "minor": 11,
+              "patch": 0,
+              "loaded_config_file_name": "/tmp/magpie-wayland-8oewkds6/sway.conf"
+            },
+            "outputs": [
+              {
+                "id": 3,
+                "type": "output",
+                "orientation": "none",
+                "percent": 1.0,
+                "urgent": false,
+                "marks": [],
+                "layout": "output",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "HEADLESS-1",
+                "window": null,
+                "nodes": [],
+                "floating_nodes": [],
+                "focus": [
+                  4
+                ],
+                "fullscreen_mode": 0,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null,
+                "primary": false,
+                "make": "Unknown",
+                "model": "Unknown",
+                "serial": "Unknown",
+                "modes": [],
+                "non_desktop": false,
+                "active": true,
+                "dpms": true,
+                "power": true,
+                "scale": 1.0,
+                "scale_filter": "nearest",
+                "transform": "normal",
+                "adaptive_sync_status": "disabled",
+                "current_workspace": "1",
+                "current_mode": {
+                  "width": 1280,
+                  "height": 720,
+                  "refresh": 0
+                },
+                "max_render_time": 0,
+                "allow_tearing": false,
+                "focused": true,
+                "subpixel_hinting": "unknown"
+              }
+            ]
+          },
+          "checks": [
+            {
+              "name": "main-only-with-draft",
+              "views": [
+                {
+                  "id": 5,
+                  "title": "magpie",
+                  "shell": "xdg_shell"
+                }
+              ]
+            },
+            {
+              "name": "tray-opened-panel",
+              "views": [
+                {
+                  "id": 6,
+                  "title": "magpie panel",
+                  "shell": "xdg_shell"
+                },
+                {
+                  "id": 5,
+                  "title": "magpie",
+                  "shell": "xdg_shell"
+                }
+              ]
+            }
+          ],
+          "error": "RuntimeError: timed out: Wayland panel hidden with Escape; last read: None"
+        },
+        "candidate": {
+          "binary_sha256": "90ecc773d7fa479255ef37cbe594b495181882122ceb8c991fbba5d010033f85",
+          "passed": false,
+          "compositor": {
+            "version": {
+              "human_readable": "1.11",
+              "variant": "sway",
+              "major": 1,
+              "minor": 11,
+              "patch": 0,
+              "loaded_config_file_name": "/tmp/magpie-wayland-2wf2x9il/sway.conf"
+            },
+            "outputs": [
+              {
+                "id": 3,
+                "type": "output",
+                "orientation": "none",
+                "percent": 1.0,
+                "urgent": false,
+                "marks": [],
+                "layout": "output",
+                "border": "none",
+                "current_border_width": 0,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 1280,
+                  "height": 720
+                },
+                "deco_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "window_rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0
+                },
+                "name": "HEADLESS-1",
+                "window": null,
+                "nodes": [],
+                "floating_nodes": [],
+                "focus": [
+                  4
+                ],
+                "fullscreen_mode": 0,
+                "sticky": false,
+                "floating": null,
+                "scratchpad_state": null,
+                "primary": false,
+                "make": "Unknown",
+                "model": "Unknown",
+                "serial": "Unknown",
+                "modes": [],
+                "non_desktop": false,
+                "active": true,
+                "dpms": true,
+                "power": true,
+                "scale": 1.0,
+                "scale_filter": "nearest",
+                "transform": "normal",
+                "adaptive_sync_status": "disabled",
+                "current_workspace": "1",
+                "current_mode": {
+                  "width": 1280,
+                  "height": 720,
+                  "refresh": 0
+                },
+                "max_render_time": 0,
+                "allow_tearing": false,
+                "focused": true,
+                "subpixel_hinting": "unknown"
+              }
+            ]
+          },
+          "checks": [
+            {
+              "name": "main-only-with-draft",
+              "views": [
+                {
+                  "id": 5,
+                  "title": "magpie",
+                  "shell": "xdg_shell"
+                }
+              ]
+            },
+            {
+              "name": "tray-opened-panel",
+              "views": [
+                {
+                  "id": 6,
+                  "title": "magpie panel",
+                  "shell": "xdg_shell"
+                },
+                {
+                  "id": 5,
+                  "title": "magpie",
+                  "shell": "xdg_shell"
+                }
+              ]
+            }
+          ],
+          "error": "RuntimeError: timed out: Wayland panel hidden with Escape; last read: None"
+        }
+      }
+    }
+  ]
+}

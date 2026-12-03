@@ -23,6 +23,9 @@
 
 三组新配置从托盘触发到 AX 面板内容可读的中位数为 185.91 → 688.19 ms。候选单轮的普通托盘和历史预热分别为 137.49 和 165.49 ms。历史预热在曾使用过面板、托盘点击指向面板且 Lightweight 关闭时生效。空配置配对中，点击前 PSS 中位数为 534.40 → 452.21 MiB，首次面板内容就绪时的快照中位数为 541.91 → 574.32 MiB。隐藏重开两次后，两侧各有两个渲染进程，PSS 中位数为 543.47 → 541.24 MiB。AX 测量包含无障碍查询开销，报告覆盖 X11 下的 Xvfb 会话。[完整截图及日志](https://github.com/inscripoem/magpie-lite/actions/runs/47018137409/artifacts/15676519453)
 
-## 独立 Wayland 冒烟方案
+## 原生 Wayland 冒烟
+
+同一对二进制在 Sway 1.11 的原生 Wayland 会话各通过五项检查。用真实托盘打开和关闭面板，随后通过 CLI 重开，主窗口和草稿均保留。[Wayland 验证结果](../../../checks/2026-12-03/linux-panel-wayland/README.md)
+
 
 可在有 Sway 的 Linux 运行机上复用同规格原生二进制。以普通用户在独立 D-Bus 和临时配置目录启动 headless Sway，禁用 XWayland，并用 `GDK_BACKEND=wayland` 启动应用。用 `swaymsg -t get_tree` 确认主窗口和面板是原生 Wayland 窗口。让本仓库的 StatusNotifierWatcher 夹具记录托盘项目，经 D-Bus 调用其 `Activate`，再用实际 `panel` 命令重开。可以通过 AT-SPI 和 `wtype` 核对内容和草稿，并在主窗、面板和下一次使用历史预热的启动各采样渲染进程。这组步骤用于验证原生 Wayland 创建和输入路径。实际托盘宿主的图标定位与首帧时延需要相应桌面会话。
