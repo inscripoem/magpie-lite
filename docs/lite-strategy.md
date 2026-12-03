@@ -51,6 +51,12 @@ Rust 已与可见的原生 Providers 名单合测。保持同一网关、Bun 和
 
 连接上游 B6 的已安装插件后，同一个 Rust 二进制严格保留原版 Go 公开账号 ID、pin、完整模型字段与显式刷新。Linux 单个已安装插件、两个账号的三对无窗 30 并发，目录按需读取将峰值 PSS 中位数从 108.29 降至 84.73 MB，最高 91.53 MB，首字节 P95 增加约 217 ms。索引在采样前生成，完整前端与全部兼容路径另需合测。[原版账号 ID 与插件行为](benchmarks/2026-12-03-linux/rust-installed-provider/README.md) · [目录索引的配对记录](benchmarks/2026-12-03-linux/rust-installed-provider/indexed/README.md)
 
+## Boa 插件宿主候选
+
+Boa 可以作为 Rust 内嵌 JavaScript 引擎的实验候选。已核对其 `2d8a534c683d386144d202e88e642c7e09382e01` 源码。当前示例运行时提供部分 Web API 和 `process` 能力；现成 `BlockingReqwestFetcher` 在返回前读取完整正文，`JsResponse` 使用 `Rc<Vec<u8>>` 保存正文，不能直接承接 Magpie 的 SSE、取消和回压。它也提供异步 Fetcher 扩展点，完整流式宿主可以另行实现。[源码核对及门槛](checks/2026-12-03/boa-runtime-audit.json)
+
+现有 Magpie 宿主直接依赖 Node 的文件、加密、HTTP/2、TLS、流和异步上下文 API，以及 Bun 的 shell、子进程、代理与包解析行为。真实 Pi 依赖还包含 TypeScript 加载和 Worker/WASM 路径，安装包仍由 `bun add --ignore-scripts` 执行。使用 Boa 需要补齐这些实际宿主契约，再比较完整运行时的包体、安装字节和同一 30 并发负载。当前没有 Boa 兼容宿主或资源实测，默认运行时维持现有兼容实现；保留两个同时工作的运行时也需要核算叠加开支。
+
 ## 参考项目与可借鉴范围
 
 | 项目 | 已核实的做法 | 对 Lite 的启发与边界 |
