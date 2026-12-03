@@ -13,6 +13,11 @@ on:
         type: choice
         options: [app, tray]
         default: app
+      workload:
+        description: Run one pair at five streams or three pairs each at five and thirty streams
+        type: choice
+        options: [smoke, paired]
+        default: smoke
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       PROBE_COMPARISON: ${{ inputs.comparison }}
       PROBE_MODE: ${{ inputs.mode }}
+      PROBE_WORKLOAD: ${{ inputs.workload }}
     steps:
       - name: Preserve canonical source bytes
         run: git config --global core.autocrlf false
@@ -74,7 +80,7 @@ jobs:
           bun_bin=$(python -c 'import pathlib, shutil; print(pathlib.Path(shutil.which("bun")).as_posix(), end="")')
           {
             printf 'runner=%s/%s image=%s %s\n' "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
-            printf 'run=%s attempt=%s mode=%s comparison=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PROBE_MODE" "$PROBE_COMPARISON"
+            printf 'run=%s attempt=%s mode=%s comparison=%s workload=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PROBE_MODE" "$PROBE_COMPARISON" "$PROBE_WORKLOAD"
             printf 'upstream=%s lite=%s pinned=%s\n' "$upstream_source" "$(git rev-parse HEAD)" "$pinned"
             printf 'upstream_build=%s\n' "$upstream_recipe"
             printf 'lite_build=make -f Makefile.lite LITE_VERSION=dev lite-desktop\n'
@@ -87,17 +93,23 @@ jobs:
           } | tee "$evidence/build.txt"
           python -c 'import json, pathlib, sys; pathlib.Path(sys.argv[1]).write_text(json.dumps(sys.argv[2:]), encoding="utf-8")' \
             "$evidence/paths.json" "$upstream" "$lite" "$bun_bin"
-      - name: Measure both samples at five concurrent requests
-        timeout-minutes: 9
+      - name: Measure both samples with the selected workload
+        timeout-minutes: ${{ inputs.workload == 'paired' && 18 || 9 }}
         run: |
           set -euo pipefail
           evidence=dist/checks/windows-footprint
+          case "$PROBE_WORKLOAD" in
+            smoke) workload=(--trials 1 --concurrency 5) ;;
+            paired) workload=(--trials 3 --concurrency 5 30) ;;
+            *) printf 'Unknown workload %s\n' "$PROBE_WORKLOAD"; exit 2 ;;
+          esac
+          out="$evidence/$PROBE_WORKLOAD"
           mapfile -t paths < <(python -c 'import json, sys; paths = json.load(open("dist/checks/windows-footprint/paths.json", encoding="utf-8")); sys.stdout.buffer.write(("\n".join(paths) + "\n").encode("utf-8"))')
           if ! python build/lite/experiments/windows-footprint/win_resources.py \
               --repo . --upstream "${paths[0]}" --lite "${paths[1]}" --bun "${paths[2]}" \
-              --out "$evidence/smoke" --comparison "$PROBE_COMPARISON" --mode "$PROBE_MODE" \
-              --trials 1 --concurrency 5 --post-idle 0; then
-            for log in "$evidence"/smoke/*/app.log; do
+              --out "$out" --comparison "$PROBE_COMPARISON" --mode "$PROBE_MODE" \
+              "${workload[@]}" --post-idle 0; then
+            for log in "$out"/*/app.log; do
               if [ -f "$log" ]; then
                 printf 'Fixture log %s\n' "$log"
                 tail -n 60 "$log"

@@ -1,0 +1,175 @@
+{
+  "complete": true,
+  "run": {
+    "id": 47018645472,
+    "job_id": 143954473793,
+    "attempt": 1,
+    "started_utc": "2026-12-03T02:23:36.030068+00:00",
+    "artifact_id": 15678092843,
+    "artifact_zip_sha256": "82ebbc1c299f6e5146aa8d66aab58e8f2498b8cf6b1e3de35561a8afdf97658d",
+    "original_result_json_sha256": "56fa5de4f328098c435c95f03d818da5a21b2cc4296a3889cc8eb5ee05470c80"
+  },
+  "scope": {
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "machine": "AMD64",
+    "runner_image": "win25-vs2026 20261123.321.1",
+    "comparison": "pinned-upstream",
+    "mode": "portable Windows native app",
+    "concurrency": 5,
+    "trials_per_variant": 1,
+    "post_idle_seconds": 0,
+    "configured_synthetic_accounts": 4,
+    "primary_counter": "sum of private resident working set over the attributed fixture process group"
+  },
+  "tools": {
+    "go": "go1.26.8 windows/amd64",
+    "python": "3.12.10",
+    "bun": "1.4.2",
+    "bun_sha256": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4",
+    "webview2_runtime": "157.0.4341.60"
+  },
+  "builds": {
+    "upstream": {
+      "commit": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+      "command": "make release-windows VERSION=dev",
+      "bytes": 113165824,
+      "sha256": "fa7437cede6f69a4615b814acf256072ef8957f1bbc821e1d176d006918e822a"
+    },
+    "lite": {
+      "commit": "f1b49ef2bcd13695cb9f3c52237bbcf022d0d60f",
+      "command": "make -f Makefile.lite LITE_VERSION=dev lite-desktop",
+      "bytes": 109840896,
+      "sha256": "bedfd20b52cabc478f6f7e90cffa12a4e783d5e730db5f952fcb4342dce76ca9"
+    }
+  },
+  "fixture_sha256": {
+    "index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "audit": {
+    "artifact_digest_verified": true,
+    "raw_samples_recomputed_and_match": true,
+    "required_roles_in_every_idle_and_load_sample": true
+  },
+  "runs": [
+    {
+      "variant": "upstream",
+      "streams_verified": 5,
+      "provider_requests": {
+        "fakeco": 3,
+        "lite-fixture-alt": 2
+      },
+      "startup_to_plugins_and_webview_processes_ms": 8437.0,
+      "median_request_total_ms": 1578.0,
+      "compressed_samples_sha256": "74195f8668e7fb831522b2d980ee90c42ce00930bff96d69bff0389fbe0801ea",
+      "idle": {
+        "samples": 19,
+        "max_processes": 10,
+        "max_gap_ms": 110.0,
+        "sampled_cpu_s": 4.65625,
+        "peak_private_working_set_bytes": 270815232,
+        "median_private_working_set_bytes": 250695680,
+        "peak_private_commit_bytes": 553529344,
+        "median_private_commit_bytes": 517259264,
+        "peak_working_set_bytes": 614617088,
+        "median_working_set_bytes": 581300224
+      },
+      "load": {
+        "samples": 15,
+        "max_processes": 10,
+        "max_gap_ms": 125.0,
+        "sampled_cpu_s": 4.40625,
+        "peak_private_working_set_bytes": 313098240,
+        "median_private_working_set_bytes": 302063616,
+        "peak_private_commit_bytes": 619737088,
+        "median_private_commit_bytes": 611475456,
+        "peak_working_set_bytes": 649474048,
+        "median_working_set_bytes": 638881792
+      },
+      "sampled_roles": [
+        "bun",
+        "gateway",
+        "other",
+        "webview-browser",
+        "webview-crashpad-handler",
+        "webview-gpu-process",
+        "webview-renderer",
+        "webview-utility"
+      ],
+      "sampled_affiliations": [
+        "job"
+      ],
+      "private_working_set_bytes_at_load_peak_by_group": {
+        "bun": 78229504,
+        "gateway": 72970240,
+        "other": 897024,
+        "webview2": 161001472
+      }
+    },
+    {
+      "variant": "lite",
+      "streams_verified": 5,
+      "provider_requests": {
+        "fakeco": 3,
+        "lite-fixture-alt": 2
+      },
+      "startup_to_plugins_and_webview_processes_ms": 2422.0,
+      "median_request_total_ms": 1594.0,
+      "compressed_samples_sha256": "70e963f334e34c1c435c38901c2529c3c1e72bd2ead03d06befd2c932a75b121",
+      "idle": {
+        "samples": 19,
+        "max_processes": 10,
+        "max_gap_ms": 125.0,
+        "sampled_cpu_s": 3.65625,
+        "peak_private_working_set_bytes": 278159360,
+        "median_private_working_set_bytes": 256167936,
+        "peak_private_commit_bytes": 553824256,
+        "median_private_commit_bytes": 543436800,
+        "peak_working_set_bytes": 626466816,
+        "median_working_set_bytes": 595374080
+      },
+      "load": {
+        "samples": 15,
+        "max_processes": 10,
+        "max_gap_ms": 125.0,
+        "sampled_cpu_s": 4.25,
+        "peak_private_working_set_bytes": 305819648,
+        "median_private_working_set_bytes": 295452672,
+        "peak_private_commit_bytes": 613621760,
+        "median_private_commit_bytes": 599404544,
+        "peak_working_set_bytes": 645959680,
+        "median_working_set_bytes": 636514304
+      },
+      "sampled_roles": [
+        "bun",
+        "gateway",
+        "other",
+        "webview-browser",
+        "webview-crashpad-handler",
+        "webview-gpu-process",
+        "webview-renderer",
+        "webview-utility"
+      ],
+      "sampled_affiliations": [
+        "job"
+      ],
+      "private_working_set_bytes_at_load_peak_by_group": {
+        "bun": 71974912,
+        "gateway": 71876608,
+        "other": 905216,
+        "webview2": 161062912
+      }
+    }
+  ],
+  "previous_run": {
+    "id": 47017400366,
+    "commit": "78c6d9fd0667b245d65ef2363824765993d066fc",
+    "artifact_id": 15677849266,
+    "artifact_zip_sha256": "d1450d7040a2ac3f91cd82b422e38ba45aba641f9303a310654ead6a3d36a688",
+    "complete": false,
+    "failure_step": "upstream WebView2 cleanup",
+    "win32_api": "TerminateProcess",
+    "win32_error": 5,
+    "fix_commit": "e635f5556a40748b6c6729c32b4b6d27223a310f"
+  }
+}
