@@ -147,3 +147,5 @@ S3 夹具核验 SigV4、首次 `If-None-Match`、后续 `If-Match` 及 ETag 读�
 锁定 `18ce2cf1` 后，真实 AppKit/WKWebView 专项通过 5 项，Windows/WebView2 专项通过 7 项，零跳过。Windows 的普通和最大化窗口均能从旧版交接的最小化状态恢复页面。[macOS 记录](macos-47019772488.json) · [Windows 记录](windows-47019772488.json) · [运行](https://github.com/inscripoem/magpie-lite/actions/runs/47019772488)
 
 完整 Ubuntu 套件在 `04c0875ce` 首次检出两条窗口源码检查失败。应用继续在面板可见后通知页面放置方向，并在启动时保护未创建的主窗口和 macOS 标题栏。这两条检查已适配实际调用路径，隔离复跑均通过。应用运行时代码沿用已经验证的启动候选。[首次套件运行](https://github.com/inscripoem/magpie-lite/actions/runs/47020087572)
+
+包含 Linux 面板按需创建的 `04c0875ce` 通过三平台原生构建。每个平台的 Chromium 和 WebKit 各通过 12 项。Linux 中英文的原生流程各通过 12 个检查点，包含隐藏 65 秒的草稿和 Lightweight 的释放与重建。[默认构建结果](default-runtime-47020087535.json)

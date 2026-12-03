@@ -1,0 +1,243 @@
+{
+  "conclusion": "success",
+  "headBranch": "work",
+  "headSha": "04c0875ce2db9d10924c069a2933e594d3607c6a",
+  "status": "completed",
+  "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47020087535",
+  "adoption_commit": "aa3b95276f0ebd7ad3071f2321bd5d524294a39c",
+  "run_id": 47020087535,
+  "upstream_pin": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "jobs": [
+    {
+      "id": 143963466598,
+      "name": "package (windows-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47020087535/job/143963466598",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check native Linux windows and retained drafts",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "browsers": {
+        "chromium": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:46:55.6174242Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (8170.7949ms)"
+        },
+        "webkit": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:47:10.7170697Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2351.4353ms)"
+        }
+      }
+    },
+    {
+      "id": 143963466976,
+      "name": "package (ubuntu-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47020087535/job/143963466976",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check native Linux windows and retained drafts",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "browsers": {
+        "chromium": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:43:16.9625299Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (1784.312888ms)"
+        },
+        "webkit": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:43:37.4059782Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2964.462185ms)"
+        }
+      }
+    },
+    {
+      "id": 143963467037,
+      "name": "package (macos-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47020087535/job/143963467037",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Buffer, archive and window policy regressions",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the packaged UI in both engines",
+          "number": 15,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build native Lite using upstream platform recipes",
+          "number": 18,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check native Linux windows and retained drafts",
+          "number": 19,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "browsers": {
+        "chromium": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:50:47.3480590Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (2314.69025ms)"
+        },
+        "webkit": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0,
+          "animation_regression": "2026-12-03T02:51:18.2835820Z ✔ Lite's packaged sidebar and session index preserve keyboard access and readable progress (4622.367541ms)"
+        }
+      }
+    }
+  ],
+  "native_linux": {
+    "artifact_id": 15680101330,
+    "archive_sha256": "ae55dbe6c8a67b48ef406f25e9799de207de1046cdd6f41f2f1562672a2e61df",
+    "results": [
+      {
+        "artifact_path": "native-en/result.json",
+        "result_sha256": "3e84360478eaa630a68f4189fb42e5452d4e5f8310d0b726a07367f9776306b8",
+        "binary_sha256": "5fca5622fe769e318b4794ec352c46815c8805428c3c15ade5b2f09ff27fd7bb",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "lang": "en",
+        "passed": true,
+        "session_exit_code": 0,
+        "hidden_seconds": 65,
+        "exercise_lightweight": true,
+        "expect_main_on_first_open": true,
+        "checkpoints": [
+          "tray-ready",
+          "first-panel",
+          "panel-after-Escape",
+          "panel-after-alt-F4",
+          "panel-only",
+          "providers",
+          "unsaved-draft",
+          "retained-draft",
+          "unsaved-discard-prompt",
+          "lightweight-destroyed",
+          "lightweight-panel-rebuilt",
+          "lightweight-main-rebuilt"
+        ],
+        "renderer_counts_by_checkpoint": {
+          "tray-ready": 1,
+          "first-panel": 1,
+          "panel-after-Escape": 1,
+          "panel-after-alt-F4": 1,
+          "panel-only": 1,
+          "providers": 2,
+          "unsaved-draft": 2,
+          "retained-draft": 2,
+          "unsaved-discard-prompt": 2,
+          "lightweight-destroyed": 0,
+          "lightweight-panel-rebuilt": 1,
+          "lightweight-main-rebuilt": 2
+        }
+      },
+      {
+        "artifact_path": "native-zh/result.json",
+        "result_sha256": "da345b7029fe76f41841aec84f6cfaa981455ba718591d6e25a83ace7b9e3e75",
+        "binary_sha256": "5fca5622fe769e318b4794ec352c46815c8805428c3c15ade5b2f09ff27fd7bb",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "lang": "zh",
+        "passed": true,
+        "session_exit_code": 0,
+        "hidden_seconds": 65,
+        "exercise_lightweight": true,
+        "expect_main_on_first_open": true,
+        "checkpoints": [
+          "tray-ready",
+          "first-panel",
+          "panel-after-Escape",
+          "panel-after-alt-F4",
+          "panel-only",
+          "providers",
+          "unsaved-draft",
+          "retained-draft",
+          "unsaved-discard-prompt",
+          "lightweight-destroyed",
+          "lightweight-panel-rebuilt",
+          "lightweight-main-rebuilt"
+        ],
+        "renderer_counts_by_checkpoint": {
+          "tray-ready": 1,
+          "first-panel": 1,
+          "panel-after-Escape": 1,
+          "panel-after-alt-F4": 1,
+          "panel-only": 1,
+          "providers": 2,
+          "unsaved-draft": 2,
+          "retained-draft": 2,
+          "unsaved-discard-prompt": 2,
+          "lightweight-destroyed": 0,
+          "lightweight-panel-rebuilt": 1,
+          "lightweight-main-rebuilt": 2
+        }
+      }
+    ],
+    "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47020087535/artifacts/15680101330"
+  }
+}
