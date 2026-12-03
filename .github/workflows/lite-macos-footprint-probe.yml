@@ -1,0 +1,69 @@
+name: Lite macOS footprint probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Record ordinary runner prerequisites
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/magpie-macos-footprint"
+          mkdir -p "$evidence"
+          {
+            printf 'uid=%s arch=%s\n' "$(id -u)" "$(uname -m)"
+            sw_vers
+            xcrun --sdk macosx --show-sdk-version
+            python3 --version
+          } 2>&1 | tee "$evidence/runner.txt"
+          test "$(id -u)" -ne 0
+      - uses: actions/checkout@v4
+      - name: Measure the isolated WebKit fixture
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/magpie-macos-footprint"
+          python3 build/lite/experiments/macos-footprint/run.py \
+            --out "$evidence/observation.json" > "$evidence/probe.log" 2>&1
+      - name: Report attribution status
+        if: always()
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/magpie-macos-footprint"
+          mkdir -p "$evidence"
+          python3 - "$evidence" <<'PY' | tee "$evidence/status.txt"
+          import json
+          from pathlib import Path
+          import sys
+
+          report = Path(sys.argv[1]) / "observation.json"
+          if not report.is_file():
+              print("No observation. See runner.txt and probe.log.")
+              raise SystemExit(0)
+          try:
+              result = json.loads(report.read_text(encoding="utf-8"))
+          except ValueError:
+              print("Observation could not be decoded. See the uploaded evidence.")
+              raise SystemExit(0)
+          profile = result.get("usable_for_fixture", "none")
+          print(f"Fixture passed={result.get('passed', False)} coalition={profile}")
+          if "failure" in result:
+              print(f"{result['failure']}")
+          for kind in ("jetsam", "resource"):
+              group = result.get(kind)
+              if group:
+                  print(f"{kind} supported={group.get('supported', False)} "
+                        f"missing={len(group.get('missing_known_pids', []))} "
+                        f"unattributed={group.get('unattributed_member_count', 0)}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macos-footprint-evidence
+          path: ${{ runner.temp }}/magpie-macos-footprint
+          if-no-files-found: error
