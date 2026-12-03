@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "status": "passed",
+    "compiledInputs": 21,
+    "inheritedIncludes": 4,
+    "binaryChecked": true
+  },
+  "evidence": {
+    "status": "passed",
+    "exactFields": [
+      "coldModels",
+      "coldAccounts",
+      "refreshedModels",
+      "fullAccounts",
+      "finalAccounts",
+      "refresh",
+      "calls",
+      "renewals"
+    ],
+    "normalization": "only loopback vendor origin",
+    "dynamicExpiry": "range checked in live contract; saved token/account fields compared independently",
+    "actualBunPIDs": [
+      371401,
+      371896,
+      372068,
+      376979
+    ],
+    "candidates": {
+      "framed": {
+        "positiveStreams": 13,
+        "namespaceRejections": 2,
+        "modelRows": 5,
+        "accountRows": 4
+      },
+      "socket": {
+        "positiveStreams": 13,
+        "namespaceRejections": 2,
+        "modelRows": 5,
+        "accountRows": 4
+      },
+      "socket-isolated": {
+        "positiveStreams": 13,
+        "namespaceRejections": 2,
+        "modelRows": 5,
+        "accountRows": 4
+      }
+    },
+    "expectedReds": [
+      "unmodified B77 rejects two packages",
+      "initial overlay omitted three model envelope fields"
+    ]
+  }
+}

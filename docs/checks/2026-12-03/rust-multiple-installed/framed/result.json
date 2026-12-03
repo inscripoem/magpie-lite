@@ -1,0 +1,1774 @@
+{
+  "mode": "rust",
+  "status": "passed",
+  "transport": "framed",
+  "goLoginInputSHA256": "d0c839c762b94e36235eee2ccec1a676e88dab832dc509494ce6fc53edc44cdb",
+  "fixture": {
+    "plugins": [
+      "@fixture/opencode-fake@1.2.3",
+      "@fixture/opencode-renew@1.2.3"
+    ],
+    "accounts": 4,
+    "vendorOrigin": "http://127.0.0.1:39643",
+    "syntheticCredentialsOnly": true
+  },
+  "binarySHA256": "3a09ef59312a71529033a72437b2a429bb853baf780b1a4f61d3e870910817ff",
+  "bunSHA256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "coldModels": {
+    "object": "list",
+    "data": [
+      {
+        "id": "fakeco/fake-1",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake One",
+        "magpie_label": "Fake One · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        }
+      },
+      {
+        "id": "fakeco/fake-claude",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake Claude",
+        "magpie_label": "Fake Claude · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 200,
+        "native_endpoints": [
+          "/v1/messages"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        }
+      },
+      {
+        "id": "fakeco/fake-gemini",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake Gemini",
+        "magpie_label": "Fake Gemini · FakeCo",
+        "reasoning": true,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice",
+          "reasoning"
+        ],
+        "context_window": 3000,
+        "context_length": 3000,
+        "max_input_tokens": 3000,
+        "max_output_tokens": 300,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        }
+      },
+      {
+        "id": "fakeco/fake-before",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "before",
+        "magpie_label": "before · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        }
+      },
+      {
+        "id": "renewco/renew-1",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "renewco",
+        "display_name": "Renew One",
+        "magpie_label": "Renew One · RenewCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        }
+      }
+    ],
+    "has_more": false,
+    "first_id": "fakeco/fake-1",
+    "last_id": "renewco/renew-1"
+  },
+  "coldAccounts": [
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "ba71bd75de23fa0b",
+      "pin": "fakeco/ba71bd75de23fa0b",
+      "kind": "account",
+      "label": "API key",
+      "user": "API key",
+      "on": true,
+      "models": [
+        "fake-1",
+        "fake-claude",
+        "fake-gemini",
+        "fake-before"
+      ]
+    },
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "f44cc4810d7216af",
+      "pin": "fakeco/f44cc4810d7216af",
+      "kind": "account",
+      "label": "API key (2)",
+      "user": "API key (2)",
+      "on": true,
+      "models": [
+        "fake-1",
+        "fake-claude",
+        "fake-gemini",
+        "fake-before"
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "7b6260487de5aac1",
+      "pin": "renewco/7b6260487de5aac1",
+      "kind": "account",
+      "label": "one@renew",
+      "user": "one@renew",
+      "on": true,
+      "models": [
+        "renew-1"
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "5f23f6b8d9874815",
+      "pin": "renewco/5f23f6b8d9874815",
+      "kind": "account",
+      "label": "two@renew",
+      "user": "two@renew",
+      "on": true,
+      "models": [
+        "renew-1"
+      ]
+    }
+  ],
+  "calls": {
+    "fakeco:API key:pin": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer few",
+          "body": {
+            "model": "fake-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": "fake-1",
+          "plugin_models": "fake-1"
+        }
+      ]
+    },
+    "fakeco:API key:id": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer few",
+          "body": {
+            "model": "fake-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": "fake-1",
+          "plugin_models": "fake-1"
+        }
+      ]
+    },
+    "fakeco:API key (2):pin": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer many-4567",
+          "body": {
+            "model": "fake-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": "fake-1",
+          "plugin_models": "fake-1,fake-before,fake-claude,fake-gemini"
+        }
+      ]
+    },
+    "fakeco:API key (2):id": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer many-4567",
+          "body": {
+            "model": "fake-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": "fake-1",
+          "plugin_models": "fake-1,fake-before,fake-claude,fake-gemini"
+        }
+      ]
+    },
+    "renewco:one@renew:pin": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-one",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "renewco:one@renew:id": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-one",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "renewco:two@renew:pin": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-two",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "renewco:two@renew:id": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-two",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "renew-cannot-use-fake-qualified": {
+      "response": {
+        "status": 404,
+        "media": "application/json",
+        "value": {
+          "error": {
+            "code": null,
+            "message": "X-Magpie-Account: no account \"fakeco/ba71bd75de23fa0b\" serves this model; its accounts are one@renew, two@renew",
+            "param": null,
+            "type": "not_found_error"
+          }
+        }
+      },
+      "vendor": []
+    },
+    "fake-cannot-use-renew-bare": {
+      "response": {
+        "status": 404,
+        "media": "application/json",
+        "value": {
+          "error": {
+            "code": null,
+            "message": "X-Magpie-Account: no account \"7b6260487de5aac1\" serves this model; its accounts are API key, API key (2)",
+            "param": null,
+            "type": "not_found_error"
+          }
+        }
+      },
+      "vendor": []
+    },
+    "renew-survives-other-plugin-refresh": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-two",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "fake-new-model-after-refresh": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-after",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "fakeco/fake-after",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer many-4567",
+          "body": {
+            "model": "fake-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": "fake-1",
+          "plugin_models": "fake-1,fake-before,fake-claude,fake-gemini"
+        }
+      ]
+    },
+    "expired-renew-real-refresh": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer a-1",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "renewed-token-reused": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer a-1",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    },
+    "other-renew-account-stays-separate": {
+      "response": {
+        "status": 200,
+        "media": "text/event-stream",
+        "value": [
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {
+                  "role": "assistant",
+                  "content": "two actual installed plugins"
+                },
+                "finish_reason": null
+              }
+            ]
+          },
+          {
+            "id": "multiple-fixture-1",
+            "object": "chat.completion.chunk",
+            "created": 1700000000,
+            "model": "renewco/renew-1",
+            "choices": [
+              {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "stop"
+              }
+            ]
+          },
+          "[DONE]"
+        ]
+      },
+      "vendor": [
+        {
+          "path": "/v1/chat/completions",
+          "authorization": "Bearer synthetic-renew-one",
+          "body": {
+            "model": "renew-1",
+            "stream": true,
+            "messages": [
+              {
+                "role": "user",
+                "content": "private multi-plugin contract"
+              }
+            ]
+          },
+          "plugin_model": null,
+          "plugin_models": null
+        }
+      ]
+    }
+  },
+  "refresh": {
+    "count": 4,
+    "provider": "fakeco",
+    "models": [
+      "fake-1",
+      "fake-after",
+      "fake-claude",
+      "fake-gemini"
+    ]
+  },
+  "refreshedModels": {
+    "object": "list",
+    "data": [
+      {
+        "id": "fakeco/fake-1",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake One",
+        "magpie_label": "Fake One · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        }
+      },
+      {
+        "id": "fakeco/fake-claude",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake Claude",
+        "magpie_label": "Fake Claude · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 200,
+        "native_endpoints": [
+          "/v1/messages"
+        ],
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        }
+      },
+      {
+        "id": "fakeco/fake-gemini",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "Fake Gemini",
+        "magpie_label": "Fake Gemini · FakeCo",
+        "reasoning": true,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice",
+          "reasoning"
+        ],
+        "context_window": 3000,
+        "context_length": 3000,
+        "max_input_tokens": 3000,
+        "max_output_tokens": 300,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        }
+      },
+      {
+        "id": "fakeco/fake-after",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "fakeco",
+        "display_name": "after",
+        "magpie_label": "after · FakeCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        }
+      },
+      {
+        "id": "renewco/renew-1",
+        "object": "model",
+        "type": "model",
+        "created": 0,
+        "created_at": "2025-01-01T00:00:00Z",
+        "owned_by": "renewco",
+        "display_name": "Renew One",
+        "magpie_label": "Renew One · RenewCo",
+        "reasoning": false,
+        "reasoning_levels": [],
+        "supported_reasoning_levels": [],
+        "tool_call": true,
+        "supported_parameters": [
+          "tools",
+          "tool_choice"
+        ],
+        "max_output_tokens": 100,
+        "native_endpoints": [
+          "/v1/chat/completions"
+        ],
+        "modalities": {
+          "output": [
+            "text"
+          ]
+        }
+      }
+    ],
+    "has_more": false,
+    "first_id": "fakeco/fake-1",
+    "last_id": "renewco/renew-1"
+  },
+  "fullAccounts": [
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "ba71bd75de23fa0b",
+      "pin": "fakeco/ba71bd75de23fa0b",
+      "kind": "account",
+      "label": "API key",
+      "user": "API key",
+      "on": true,
+      "models": [
+        {
+          "id": "fakeco/fake-1",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake One",
+          "magpie_label": "Fake One · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        },
+        {
+          "id": "fakeco/fake-claude",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 200,
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "fakeco/fake-gemini",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "context_window": 3000,
+          "context_length": 3000,
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "fakeco/fake-after",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "after",
+          "magpie_label": "after · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "f44cc4810d7216af",
+      "pin": "fakeco/f44cc4810d7216af",
+      "kind": "account",
+      "label": "API key (2)",
+      "user": "API key (2)",
+      "on": true,
+      "models": [
+        {
+          "id": "fakeco/fake-1",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake One",
+          "magpie_label": "Fake One · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        },
+        {
+          "id": "fakeco/fake-claude",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 200,
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "fakeco/fake-gemini",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "context_window": 3000,
+          "context_length": 3000,
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "fakeco/fake-after",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "after",
+          "magpie_label": "after · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "7b6260487de5aac1",
+      "pin": "renewco/7b6260487de5aac1",
+      "kind": "account",
+      "label": "one@renew",
+      "user": "one@renew",
+      "on": true,
+      "models": [
+        {
+          "id": "renewco/renew-1",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "renewco",
+          "display_name": "Renew One",
+          "magpie_label": "Renew One · RenewCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "5f23f6b8d9874815",
+      "pin": "renewco/5f23f6b8d9874815",
+      "kind": "account",
+      "label": "two@renew",
+      "user": "two@renew",
+      "on": true,
+      "models": [
+        {
+          "id": "renewco/renew-1",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "renewco",
+          "display_name": "Renew One",
+          "magpie_label": "Renew One · RenewCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "renewedAuth": {
+    "fakeco": {
+      "type": "api",
+      "key": "few"
+    },
+    "fakeco#2": {
+      "type": "api",
+      "key": "many-4567"
+    },
+    "renewco": {
+      "type": "oauth",
+      "refresh": "r-ok-one",
+      "access": "synthetic-renew-one",
+      "expires": 9000000000000000,
+      "accountId": "one@renew"
+    },
+    "renewco#2": {
+      "type": "oauth",
+      "refresh": "r-ok-two+",
+      "access": "a-1",
+      "expires": 1796298025997,
+      "accountId": "two@renew"
+    }
+  },
+  "renewals": [
+    "r-ok-two"
+  ],
+  "finalAccounts": [
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "ba71bd75de23fa0b",
+      "pin": "fakeco/ba71bd75de23fa0b",
+      "kind": "account",
+      "label": "API key",
+      "user": "API key",
+      "on": true,
+      "models": [
+        "fake-1",
+        "fake-claude",
+        "fake-gemini",
+        "fake-after"
+      ]
+    },
+    {
+      "provider": "fakeco",
+      "providerName": "FakeCo",
+      "id": "f44cc4810d7216af",
+      "pin": "fakeco/f44cc4810d7216af",
+      "kind": "account",
+      "label": "API key (2)",
+      "user": "API key (2)",
+      "on": true,
+      "models": [
+        "fake-1",
+        "fake-claude",
+        "fake-gemini",
+        "fake-after"
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "7b6260487de5aac1",
+      "pin": "renewco/7b6260487de5aac1",
+      "kind": "account",
+      "label": "one@renew",
+      "user": "one@renew",
+      "on": true,
+      "models": [
+        "renew-1"
+      ]
+    },
+    {
+      "provider": "renewco",
+      "providerName": "RenewCo",
+      "id": "5f23f6b8d9874815",
+      "pin": "renewco/5f23f6b8d9874815",
+      "kind": "account",
+      "label": "two@renew",
+      "user": "two@renew",
+      "on": true,
+      "models": [
+        "renew-1"
+      ]
+    }
+  ],
+  "actualBun": {
+    "pid": 371896,
+    "singleHost": true,
+    "loads": [
+      {
+        "provider": "fakeco",
+        "account": "fakeco",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "dummy",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "fakeco",
+        "account": "fakeco",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "dummy",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "fakeco",
+        "account": "fakeco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "dummy",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "fakeco",
+        "account": "fakeco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "dummy",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "fakeco",
+        "account": "fakeco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "dummy",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco#2",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      },
+      {
+        "provider": "renewco",
+        "account": "renewco",
+        "result": {
+          "baseURL": "http://127.0.0.1:39643/v1",
+          "apiKey": "",
+          "headers": {},
+          "fetch": true
+        }
+      }
+    ],
+    "events": 61,
+    "initialization": {
+      "id": 1,
+      "result": {
+        "plugins": [
+          {
+            "spec": "@fixture/opencode-fake@1.2.3",
+            "provides": [
+              "fakeco"
+            ]
+          },
+          {
+            "spec": "@fixture/opencode-renew@1.2.3",
+            "provides": [
+              "renewco"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "differential": {
+    "passed": true,
+    "exactFields": [
+      "coldModels",
+      "coldAccounts",
+      "refreshedModels",
+      "fullAccounts",
+      "finalAccounts",
+      "refresh",
+      "calls",
+      "renewals"
+    ],
+    "auth": "all token/account fields; fresh expiry independently range-checked"
+  }
+}

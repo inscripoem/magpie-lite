@@ -1,0 +1,46 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "candidateBinarySHA256": "3a09ef59312a71529033a72437b2a429bb853baf780b1a4f61d3e870910817ff",
+  "candidateSizeBytes": 1546712,
+  "sourceManifestSHA256": "395401bd46002d178db5a6bcc8253293b2fe5ae3398b95294f36189bb2972ae1",
+  "compilerCommand": [
+    "rustc",
+    "--edition=2024",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "strip=symbols",
+    "/workspace/scratch/lite-rust-multiple/candidate-v3/main.rs",
+    "-o",
+    "/workspace/scratch/lite-rust-multiple/magpie-rust-multiple-v3"
+  ],
+  "MAGPIE_LITE_RUST_REPO": "/workspace/magpie-lite",
+  "externalIncludes": {
+    "internal/plugin/opens.js": "7457bb2fb573fed3ee1afe203ac41f591c6f4abf6d1217c9dcc02579d2136a37",
+    "internal/plugin/pi.js": "f1950b4832339c86282d7267d919dd5625c38f9d31ac5facad3f495b6f2053c8",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  },
+  "inheritedIncludesNote": "B77 main non-installed branch uses four repo include_bytes inputs; installed fixture uses separately embedded B6 sources, including fake SHA0b8f0cb. No resource comparison is claimed.",
+  "testCommand": [
+    "rustc",
+    "--edition=2024",
+    "--test",
+    "/workspace/scratch/lite-rust-multiple/candidate-v3/main.rs",
+    "-o",
+    "/workspace/scratch/lite-rust-multiple/multiple-tests"
+  ],
+  "tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "sourceChangedFromB77": [
+    "main.rs: one request_url call",
+    "providers.rs: restricted two-plugin support",
+    "b6-renew.js: unchanged actual B6 module added"
+  ],
+  "runtimeResources": "not measured; no 30-concurrent run",
+  "slotNote": "Initial socket functionality overlapped parent Go race; an additional identical-binary isolated socket verification completed in an explicitly released functional slot; actual Bun PID376979 exited. No performance/timing claim."
+}

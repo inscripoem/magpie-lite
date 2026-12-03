@@ -1,0 +1,4 @@
+● magpie web on http://127.0.0.1:33481/?k=[fixture key]
+  the link carries MAGPIE_WEB_KEY · gateway http://127.0.0.1:39429 · Ctrl-C to stop
+2026/12/03 18:30:06 partners: the list couldn't be fetched from https://usemagpie.ai/api/partners, asked again in 10m0s: https://usemagpie.ai/api/partners: Get "https://usemagpie.ai/api/partners": the local fixture refuses outside services
+2026/12/03 18:30:06 plugin: host starts with HTTPS_PROXY=http://127.0.0.1:44921 HTTP_PROXY=http://127.0.0.1:44921 NO_PROXY=127.0.0.1,localhost NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt NODE_USE_SYSTEM_CA=1 SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt

@@ -1,0 +1,21 @@
+{
+  "status": "verified-real-red",
+  "actualBunPIDs": [
+    379714,
+    379880
+  ],
+  "unchangedModules": true,
+  "sameOriginalGoLoginBytes": true,
+  "sameFourOriginalPins": true,
+  "refusal": "one actual r-gone-two hook and one correctly scoped private vendor401 on each runtime",
+  "differences": [
+    "3a09 omitted original Go persisted lapsed state",
+    "3a09 omitted provider/status/code error message qualification"
+  ],
+  "warmActualLoadRPCs": {
+    "go": 4,
+    "current3a09": 8
+  },
+  "otherPersistedAccountsUnchanged": true,
+  "resources": "not measured"
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "red",
+  "status": "failed",
+  "transport": "framed",
+  "goLoginInputSHA256": "396d66db4265d46b687144ab878f46d5df9b8c68128d553d8881fd9648affecc",
+  "fixture": {
+    "plugins": [
+      "@fixture/opencode-fake@1.2.3",
+      "@fixture/opencode-renew@1.2.3"
+    ],
+    "accounts": 4,
+    "vendorOrigin": "http://127.0.0.1:36627",
+    "syntheticCredentialsOnly": true
+  },
+  "binarySHA256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5",
+  "bunSHA256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "error": "B77 failed for a reason other than the actual single-plugin guard"
+}

@@ -1,0 +1,20 @@
+{
+  "baselineBinarySHA256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5",
+  "baselineSourceManifestSHA256": "c059c8f94f4ab28a10b2da0975e6ab8a8bb520751f55f403370b81f12342dc18",
+  "compiledSourceManifestSHA256": "395401bd46002d178db5a6bcc8253293b2fe5ae3398b95294f36189bb2972ae1",
+  "candidateBinarySHA256": "3a09ef59312a71529033a72437b2a429bb853baf780b1a4f61d3e870910817ff",
+  "candidateSizeBytes": 1546712,
+  "experimentFiles": {
+    "apply.py": "d27e0dced228603f00f94db138121061b7397bc4830e1b8f9fe0138df7a9e686",
+    "bun_tap.py": "51fed72679aaf68224d2a1096ebace4b897ae9bd6011183b7a187f33e71de8cc",
+    "contract.py": "edf6b3ccb1cf5b29f20daa8f22f057ab23619d6914e550a034e0a10a1aebb049",
+    "providers.rs": "a3f7ad45e454546565d77e308287b71a2da4c902b8d46f653d42ed12f84b0b98",
+    "verify.py": "6934247947b44830f1c320787bba8055029af8712661587609f0d723f9d4107f"
+  },
+  "externalIncludes": {
+    "internal/plugin/opens.js": "7457bb2fb573fed3ee1afe203ac41f591c6f4abf6d1217c9dcc02579d2136a37",
+    "internal/plugin/pi.js": "f1950b4832339c86282d7267d919dd5625c38f9d31ac5facad3f495b6f2053c8",
+    "internal/plugin/testdata/fake/index.js": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "build/lite/benchmark_provider.mjs": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98"
+  }
+}

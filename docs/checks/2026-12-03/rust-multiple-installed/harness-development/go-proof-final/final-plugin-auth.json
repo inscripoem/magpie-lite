@@ -1,0 +1,24 @@
+{
+  "fakeco": {
+    "type": "api",
+    "key": "few"
+  },
+  "fakeco#2": {
+    "type": "api",
+    "key": "many-4567"
+  },
+  "renewco": {
+    "type": "oauth",
+    "refresh": "r-ok-one",
+    "access": "synthetic-renew-one",
+    "expires": 9000000000000000,
+    "accountId": "one@renew"
+  },
+  "renewco#2": {
+    "type": "oauth",
+    "refresh": "r-ok-two+",
+    "access": "a-1",
+    "expires": 1796297491637,
+    "accountId": "two@renew"
+  }
+}

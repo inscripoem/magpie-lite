@@ -1,0 +1,38 @@
+{
+  "method": "all actual Bun PIDs from every dual-plugin work-directory trace checked after contexts exited",
+  "pids": {
+    "371401": {
+      "source": "go-ordered",
+      "pidAbsent": true
+    },
+    "369507": {
+      "source": "go-proof",
+      "pidAbsent": true
+    },
+    "369591": {
+      "source": "go-proof-final",
+      "pidAbsent": true
+    },
+    "369374": {
+      "source": "go-second",
+      "pidAbsent": true
+    },
+    "371896": {
+      "source": "rust-framed",
+      "pidAbsent": true
+    },
+    "370342": {
+      "source": "rust-framed-first",
+      "pidAbsent": true
+    },
+    "372068": {
+      "source": "rust-socket",
+      "pidAbsent": true
+    },
+    "376979": {
+      "source": "rust-socket-isolated",
+      "pidAbsent": true
+    }
+  },
+  "runningCommandSessions": 0
+}

@@ -1,0 +1,14 @@
+{
+  "reproduction": {
+    "status": "passed",
+    "manifestByteIdentical": true,
+    "compiledSourceManifestSHA256": "395401bd46002d178db5a6bcc8253293b2fe5ae3398b95294f36189bb2972ae1"
+  },
+  "tamperedB77Source": {
+    "status": "rejected-as-required",
+    "file": "account_id.rs",
+    "exitCode": 1,
+    "reason": "account_id.rs differs from the measured B77 source",
+    "outputCreated": false
+  }
+}

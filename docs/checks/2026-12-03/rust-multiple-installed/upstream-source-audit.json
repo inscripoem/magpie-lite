@@ -1,0 +1,94 @@
+{
+  "commit": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "sourceMethod": "git show COMMIT:PATH; inclusive original line numbers; complete source hash beside small excerpts",
+  "segments": [
+    {
+      "path": "internal/plugin/testdata/renew/index.js",
+      "fullSourceSHA256": "6bff446afea6d96c26a963d4fe2c1cbbfbca6d93559e58b750f0c2970633a893",
+      "lines": [
+        1,
+        75
+      ],
+      "excerpt": "1: // A plugin that leaves renewing its sign-ins to magpie (auth.refresh),\n2: // its requests going to $FAKE_BASE. Each renewal is written to\n3: // $RENEW_LOG as a line naming the refresh token it spent. The refresh\n4: // token says how the vendor takes it: \"r-ok…\" renews (slowly, as a\n5: // vendor does, so requests arriving meanwhile find it under way),\n6: // \"r-gone…\" is turned away for good, \"r-down…\" can't be reached,\n7: // \"r-none…\" gives nothing back (as magpie-ima-auth's does when its vendor\n8: // refuses), and \"r-slow…\" renews after 4 seconds.\n9: import fs from \"node:fs\"\n10: \n11: export const RenewPlugin = async () => ({\n12:   config: async (cfg) => {\n13:     cfg.provider = cfg.provider ?? {}\n14:     cfg.provider.renewco = {\n15:       name: \"RenewCo\",\n16:       npm: \"@ai-sdk/openai-compatible\",\n17:       api: \"https://renew.invalid/v1\",\n18:       models: { \"renew-1\": { name: \"Renew One\", limit: { context: 1000, output: 100 } } },\n19:     }\n20:   },\n21:   auth: {\n22:     provider: \"renewco\",\n23:     methods: [{ type: \"api\", label: \"API key\" }],\n24:     async refresh(auth) {\n25:       fs.appendFileSync(process.env.RENEW_LOG, auth.refresh + \"\\n\")\n26:       await new Promise((ok) => setTimeout(ok, auth.refresh.startsWith(\"r-slow\") ? 4000 : 300))\n27:       if (auth.refresh.startsWith(\"r-gone\")) throw Object.assign(new Error(\"RenewCo turned the refresh token away\"), { signIn: \"expired\" })\n28:       if (auth.refresh.startsWith(\"r-down\")) throw new Error(\"RenewCo can't be reached\")\n29:       if (auth.refresh.startsWith(\"r-none\")) return undefined\n30:       const n = fs.readFileSync(process.env.RENEW_LOG, \"utf8\").trim().split(\"\\n\").length\n31:       // a vendor that spends a refresh token once gives a new one\n32:       return { access: \"a-\" + n, refresh: auth.refresh + \"+\", expires: Date.now() + 3600e3 }\n33:     },\n34:     loader: async (getAuth) => ({\n35:       baseURL: process.env.FAKE_BASE,\n36:       async fetch(url, init) {\n37:         const a = await getAuth()\n38:         const h = new Headers(init.headers)\n39:         h.set(\"authorization\", \"Bearer \" + a.access)\n40:         // the test this host runs for (testenv.FakeVendor)\n41:         if (process.env.FAKE_RUN) h.set(\"x-fake-run\", process.env.FAKE_RUN)\n42:         return fetch(url, { ...init, headers: h })\n43:       },\n44:     }),\n45:   },\n46: })"
+    },
+    {
+      "path": "internal/plugin/plugin_renew_test.go",
+      "fullSourceSHA256": "71e549c582523e8f71e449c7db75c8e552a48a0a65b9d664c5d87494d3205f32",
+      "lines": [
+        20,
+        75
+      ],
+      "excerpt": "20: // so, each of them sent with the new one; one with time left, or no\n21: // expiry, isn't renewed; one the vendor turns away is marked expired and\n22: // not tried again, and one that can't be renewed goes with the old token\n23: // and isn't tried again at once, nor is one whose refresh gives nothing\n24: // back while it is due (magpie-ima-auth's, JZGiVvkSOA75376 on X).\n25: func TestPluginRenewsSignIns(t *testing.T) {\n26: \tsandbox(t)\n27: \tvar mu sync.Mutex\n28: \tvar seen []string\n29: \tsrv := testenv.FakeVendor(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n30: \t\tmu.Lock()\n31: \t\tseen = append(seen, r.Header.Get(\"Authorization\"))\n32: \t\tmu.Unlock()\n33: \t\tio.WriteString(w, \"ok\")\n34: \t}))\n35: \tdefer srv.Close()\n36: \tlogf := filepath.Join(t.TempDir(), \"renewals\")\n37: \tt.Setenv(\"RENEW_LOG\", logf)\n38: \tsaid := make(chan string, 16)\n39: \tOnSignIn(func(provider, account, s string) { said <- provider + \" \" + account + \" \" + s })\n40: \tt.Cleanup(func() { OnSignIn(nil) })\n41: \tctx, cancel := context.WithTimeout(context.Background(), time.Minute)\n42: \tdefer cancel()\n43: \n44: \tabs, _ := filepath.Abs(\"testdata/renew/index.js\")\n45: \tif _, err := Add(ctx, abs); err != nil {\n46: \t\tt.Fatal(err)\n47: \t}\n48: \tsoon := time.Now().Add(time.Minute).UnixMilli() // inside the 5 minutes\n49: \tlater := time.Now().Add(time.Hour).UnixMilli()\n50: \taccount := func(who, refresh string, expires int64) string {\n51: \t\tt.Helper()\n52: \t\tk, err := Import(ctx, \"renewco\", map[string]any{\"type\": \"oauth\", \"refresh\": refresh, \"access\": \"old-\" + who, \"expires\": expires, \"accountId\": who})\n53: \t\tif err != nil {\n54: \t\t\tt.Fatal(err)\n55: \t\t}\n56: \t\treturn k\n57: \t}\n58: \tdue := account(\"due@renew\", \"r-ok\", soon)\n59: \tnotYet := account(\"later@renew\", \"r-ok-later\", later)\n60: \tnever := account(\"never@renew\", \"r-ok-never\", 0)\n61: \tgone := account(\"gone@renew\", \"r-gone\", soon)\n62: \tdown := account(\"down@renew\", \"r-down\", soon)\n63: \tnone := account(\"none@renew\", \"r-none\", time.Now().Add(-time.Minute).UnixMilli())\n64: \tsend := func(account string) string {\n65: \t\tt.Helper()\n66: \t\tres, err := Fetch(ctx, FetchRequest{Provider: \"renewco\", Account: account, Model: \"renew-1\", NPM: \"@ai-sdk/openai-compatible\",\n67: \t\t\tURL: srv.URL + \"/v1/chat/completions\", Method: \"POST\", Body: []byte(`{}`)})\n68: \t\tif err != nil {\n69: \t\t\tt.Fatalf(\"%s: %v\", account, err)\n70: \t\t}\n71: \t\tio.ReadAll(res.Body)\n72: \t\tres.Body.Close()\n73: \t\tmu.Lock()\n74: \t\tdefer mu.Unlock()\n75: \t\treturn seen[len(seen)-1]"
+    },
+    {
+      "path": "internal/provider/plugins.go",
+      "fullSourceSHA256": "8f79aff156521160f053cb01c7f1398919366053690a79ad60acc7674e451cb9",
+      "lines": [
+        826,
+        850
+      ],
+      "excerpt": "826: \tif !ok {\n827: \t\tm = plugin.Model{ID: model, NPM: pp.NPM}\n828: \t}\n829: \tm = routedModel(pp, m, rest)\n830: \tapi := modelAPIID(m)\n831: \tif api != model && !codeAssist {\n832: \t\tbody = withModel(body, api)\n833: \t}\n834: \to, err := plugin.LoaderOptions(ctx, pp.ID, account)\n835: \tif err != nil {\n836: \t\treturn nil, err\n837: \t}\n838: \tbase := pluginRequestBase(pp, m, o.BaseURL)\n839: \tif base == \"\" {\n840: \t\treturn nil, errors.New(pp.Name + \"'s plugin says nowhere to send its requests\")\n841: \t}\n842: \tvar url string\n843: \tswitch {\n844: \tcase codeAssist:\n845: \t\turl = base + \"/models/\" + GeminiModelPath(api) + \":streamGenerateContent?alt=sse\"\n846: \tcase strings.HasPrefix(rest, \"/v1/\"):\n847: \t\t// chat, responses and Anthropic's messages: the AI SDK's base\n848: \t\t// ends where magpie's /v1 does\n849: \t\turl = base + strings.TrimPrefix(rest, \"/v1\")\n850: \tcase strings.HasPrefix(rest, \"https://\") || strings.HasPrefix(rest, \"http://\"):"
+    },
+    {
+      "path": "internal/provider/plugins.go",
+      "fullSourceSHA256": "8f79aff156521160f053cb01c7f1398919366053690a79ad60acc7674e451cb9",
+      "lines": [
+        922,
+        943
+      ],
+      "excerpt": "922: // pluginRequestBase is the base URL a plugin provider's request for m goes\n923: // under: the loader's (else the model's, the provider's, the AI SDK\n924: // package's), with no slash at its end.\n925: //\n926: // A loader's base is the provider's, said once for all its models, and an\n927: // Anthropic model may be served under /v1 of it: Copilot's loader says\n928: // https://api.githubcopilot.com, while its Claude models are on\n929: // /v1/messages (models.dev's api.url .../v1; OpenCode's own Copilot\n930: // provider sends them to the loader's base + \"/v1\"). Sent to the bare base\n931: // they went to /messages and Copilot answered 404 (cyoking1 on X). So an\n932: // Anthropic model whose own URL ends in /v1 is sent under the loader's\n933: // base + /v1, when that base doesn't end in it already.\n934: func pluginRequestBase(pp plugin.Provider, m plugin.Model, loader string) string {\n935: \tbase := strings.TrimRight(firstOf(loader, m.URL, pp.API, npmBase[m.NPM]), \"/\")\n936: \tif base == \"\" || loader == \"\" || pluginProtocol(pp.ID, m) != Anthropic {\n937: \t\treturn base\n938: \t}\n939: \tif strings.HasSuffix(strings.TrimRight(m.URL, \"/\"), \"/v1\") && !strings.HasSuffix(base, \"/v1\") {\n940: \t\tbase += \"/v1\"\n941: \t}\n942: \treturn base\n943: }"
+    },
+    {
+      "path": "internal/gateway/gateway.go",
+      "fullSourceSHA256": "ccb75b3ddcdcde975085e9cd765310ac2178010cea3b2821bee688a02554cad3",
+      "lines": [
+        2170,
+        2187
+      ],
+      "excerpt": "2170: func (s *Server) listModels(w http.ResponseWriter, r *http.Request) {\n2171: \tdata := []map[string]any{}\n2172: \tkinds, err := listKinds(r)\n2173: \tchat, images, videos := kinds.chat, kinds.image, kinds.video\n2174: \tif err != nil {\n2175: \t\twriteError(w, provider.Chat, 400, err.Error())\n2176: \t\treturn\n2177: \t}\n2178: \t// its chat models, unless ?kind= asks for image or video models alone\n2179: \tif chat {\n2180: \t\tshown := catalogFor(r)\n2181: \t\tif agent := agentOf(r); agent == \"claude-desktop\" {\n2182: \t\t\tdata = desktopModels(shown, desktopKnowsMythos(r.Header.Get(\"User-Agent\")))\n2183: \t\t\tdata = append(data, DesktopTierRows(shown, data)...)\n2184: \t\t} else if agent == ScienceID {\n2185: \t\t\tdata = scienceModels(shown)\n2186: \t\t} else {\n2187: \t\t\tlabels := provider.LabelsFor(agent, shown)"
+    },
+    {
+      "path": "internal/gateway/gateway.go",
+      "fullSourceSHA256": "ccb75b3ddcdcde975085e9cd765310ac2178010cea3b2821bee688a02554cad3",
+      "lines": [
+        2345,
+        2371
+      ],
+      "excerpt": "2345: \t// a caller the gateway is shared with is told each in the fields\n2346: \t// clients read alone (models_told.go)\n2347: \ttoldModels(r, data...)\n2348: \t// the names the calling key gives models, where the models were\n2349: \taliasNames(r, data)\n2350: \t// ?format=text: the ids one a line, to paste into a client that takes\n2351: \t// its models typed by hand, one a line, and asks no list of its own\n2352: \t// (ZCode's custom provider), from a browser on another computer with\n2353: \t// the gateway key as ?key=\n2354: \tif r.URL.Query().Get(\"format\") == \"text\" {\n2355: \t\tvar b strings.Builder\n2356: \t\tfor _, m := range data {\n2357: \t\t\tfmt.Fprintln(&b, m[\"id\"])\n2358: \t\t}\n2359: \t\tw.Header().Set(\"Content-Type\", \"text/plain; charset=utf-8\")\n2360: \t\tio.WriteString(w, b.String())\n2361: \t\treturn\n2362: \t}\n2363: \tout := map[string]any{\"object\": \"list\", \"data\": data, \"has_more\": false}\n2364: \tif len(data) > 0 {\n2365: \t\tout[\"first_id\"], out[\"last_id\"] = data[0][\"id\"], data[len(data)-1][\"id\"]\n2366: \t}\n2367: \twriteJSON(w, 200, out)\n2368: }\n2369: \n2370: func (s *Server) model(w http.ResponseWriter, r *http.Request) {\n2371: \tid := unprefixed(r.PathValue(\"id\"))"
+    },
+    {
+      "path": "internal/provider/models.go",
+      "fullSourceSHA256": "85707f13f830d12fa4038d87b279d80258cbe1d0e69cb4a0300fc7b752e847e1",
+      "lines": [
+        4237,
+        4256
+      ],
+      "excerpt": "4237: // entriesOf is the catalog of the providers of, less the models off reports.\n4238: func entriesOf(of func(Provider) bool, off func(pid, model string) bool) []Entry {\n4239: \tvar out []Entry\n4240: \ts := settings.Load()\n4241: \tgone := retiredNow() // its vendor said it is retired (retired.go)\n4242: \tfor _, p := range All() {\n4243: \t\tif !of(p) || p.DecideOnly() { // a dedicated decision API only routes\n4244: \t\t\tcontinue\n4245: \t\t}\n4246: \t\tfor _, m := range p.Exposed() {\n4247: \t\t\tif off(p.ID, m.ID) { // the user turned it off (#1867)\n4248: \t\t\t\tcontinue\n4249: \t\t\t}\n4250: \t\t\tif (!p.isDecision(m) || p.ChatsToo(m.ID)) && !gone[p.ID+\"/\"+m.ID] {\n4251: \t\t\t\tout = append(out, sharedEntry(&p, m, s))\n4252: \t\t\t}\n4253: \t\t}\n4254: \t}\n4255: \treturn out\n4256: }"
+    },
+    {
+      "path": "internal/provider/provider_order.go",
+      "fullSourceSHA256": "841e42ffbc349033d390fcdfff4fc1eaa5e525702dbb676b41ff0660872bd2c2",
+      "lines": [
+        9,
+        24
+      ],
+      "excerpt": "9: // ordered is ps in the order the user put them in (#499): those order\n10: // names first, as it has them, then the rest as they came (the order they\n11: // were added). The order is more than the list's: the agents' pickers list\n12: // the models in it, a bare model id goes to the first provider serving it,\n13: // and a group magpie finds of a model more than one provider serves tries\n14: // them in it.\n15: func ordered(ps []Provider, order []string) []Provider {\n16: \tif len(order) == 0 {\n17: \t\treturn ps\n18: \t}\n19: \tat := map[string]int{}\n20: \tfor i, id := range order {\n21: \t\tif _, dup := at[id]; !dup {\n22: \t\t\tat[id] = i\n23: \t\t}\n24: \t}"
+    },
+    {
+      "path": "internal/provider/visible.go",
+      "fullSourceSHA256": "14a7e4e4a7335a3d7948f655410279d8c26ed72ce2948ff7534f7fc829b2befa",
+      "lines": [
+        479,
+        499
+      ],
+      "excerpt": "479: // the order was dragged) right after the last of its provider's that it\n480: // does; then the rest as they come. Codex's own, a ChatGPT account's\n481: // models, lead the rest, as Codex's list has them before magpie's.\n482: func InOrder(agent string, es []Entry) []Entry {\n483: \tidx, placed, ok := orderPlaces(agent, es)\n484: \tif !ok {\n485: \t\treturn es\n486: \t}\n487: \tout := make([]Entry, 0, len(es))\n488: \tfor _, i := range idx[:placed] {\n489: \t\tout = append(out, es[i])\n490: \t}\n491: \trest := idx[placed:]\n492: \tif strings.EqualFold(agent, \"codex\") {\n493: \t\tslices.SortStableFunc(rest, func(a, b int) int { return codexRestRank(es[a]) - codexRestRank(es[b]) })\n494: \t}\n495: \tfor _, i := range rest {\n496: \t\tout = append(out, es[i])\n497: \t}\n498: \treturn out\n499: }"
+    }
+  ],
+  "listModelsRules": {
+    "defaultOrder": "catalog order; listModels itself has no ID sort; default provider/source order, with user settings able to reorder",
+    "nonempty": "object=list,data=all rows,has_more=false,first_id=data[0].id,last_id=data[-1].id",
+    "empty": "object=list,data=[],has_more=false; first_id/last_id omitted",
+    "pagination": "listModels does not page using limit/after/before; the Rust fixture accepts only the bare path and does not implement query routing",
+    "exposureLimit": "provider.ExposedOf can truncate defaults to manyModels (24); not implemented by this two-package fixture"
+  }
+}
