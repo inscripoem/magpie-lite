@@ -1,0 +1,225 @@
+{
+  "runId": 47045635409,
+  "runUrl": "https://github.com/inscripoem/magpie-lite/actions/runs/47045635409",
+  "commit": "e7df3924e688e0acb33e8259d5e6d0e153180601",
+  "profile": "composed",
+  "rustcVersion": "1.100.1",
+  "bunVersion": "1.4.2",
+  "jsonCVersion": "0.18",
+  "probeInputSha256": {
+    "store.rs": "0aecbfcddf791f7ccc90af8957b883317933e482ed1c9b45ec6443c25a69d822",
+    "store-probe.rs": "6c0015a43a69f6be1c1d6cf791b5c5778afe9f9710223959ce5438eae3529ebb",
+    "store-probe.py": "6e1448dbfe7408fa7223a19fa53db1e488e74ba216b3e8d06ec6b02a539a283d"
+  },
+  "archivedGoChatReferenceSha256": "2a52bcb232ef3e6605bedf72648beb9b5ff08e33d09f2d1c8eae68d47c6ea1b6",
+  "archivedGoChatBinarySha256": "a3a538859d23e9a74565b0722adf1808c5da24908e0dc24c84d182178317e1fa",
+  "jobs": {
+    "Linux": {
+      "jobId": 144044597018,
+      "rustHost": "x86_64-unknown-linux-gnu",
+      "artifactId": 15689183706,
+      "artifactSha256": "f86c7c85c629b658757602d747610d9085c36e7e42e626090a41ba02d366709e",
+      "artifactBytes": 12743,
+      "archiveMembersWithVerifiedCrc32": 26,
+      "artifactFile": "/workspace/attachments/20d03817-32e8-406c-803e-2269d45e94e7/rust-platform-fixture-Linux-47045635409.zip",
+      "combinedBinarySha256FromRunner": "04a2af5a93d0a55d33d5c968eeb4ff5ecc8563b5f093ab5679415da390137ea9",
+      "bunSha256FromRunner": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+      "accountLocksReportSha256": "250cb3cc5fecef8c8e8620b88af22f1dbbe73310ef5b89ea9000b3d28a1bbacf",
+      "accountLocks": {
+        "platform": "linux",
+        "binarySha256": "d3abada036b696a885c56ba1ccb4ca72cd9484a4edb5d09e7b315f298440189c",
+        "checks": {
+          "source_lock_excludes_and_read_is_fresh": true,
+          "raw_fields_backup_and_restart": true,
+          "malformed_input_leaves_files": true
+        },
+        "passed": true
+      },
+      "runtimeModes": {
+        "framed": {
+          "sha256": "fa8bab66631042f867521829a50bdf263511481818db92f07ecfcbb5fa3e69cb",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 2,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "socket": {
+          "sha256": "72b0c8da064a80485cce5402ef4464fcc98ae6130afb068a295afc8e9fb92a77",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 2,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "compound-framed": {
+          "sha256": "1149f667c7bd650abbbbc9c0189b5b558de34f45db6a7a0f0242470f73e12e8e",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        },
+        "compound-socket": {
+          "sha256": "1c59323f20e1afe09e3ab768dc9999dc97efcc3616a802a959bc8d7ac5ad9326",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        }
+      }
+    },
+    "macOS": {
+      "jobId": 144044597446,
+      "rustHost": "aarch64-apple-darwin",
+      "artifactId": 15690492378,
+      "artifactSha256": "0e8788f6534ad68c5bd071c50530d8adc071536c0acc0547cfafce215d775ad4",
+      "artifactBytes": 12747,
+      "archiveMembersWithVerifiedCrc32": 26,
+      "artifactFile": "/workspace/attachments/24db0d08-f48f-427e-aa2a-e8c9b1f5a402/rust-platform-fixture-macOS-47045635409.zip",
+      "combinedBinarySha256FromRunner": "936c5a5050400521ce4ff586643aaf01f1ee6da9f3693c76b0add3397fa07880",
+      "bunSha256FromRunner": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+      "accountLocksReportSha256": "35ff8420ac0ea424068b1f437648c2bfd49e9d29561c2a53e9d3e3e676ef1ac5",
+      "accountLocks": {
+        "platform": "darwin",
+        "binarySha256": "4c2ce5fabb96c5e1c238c4cdf7ddec0757aabe7b8edfca5b4863859ae3cf316d",
+        "checks": {
+          "source_lock_excludes_and_read_is_fresh": true,
+          "raw_fields_backup_and_restart": true,
+          "malformed_input_leaves_files": true
+        },
+        "passed": true
+      },
+      "runtimeModes": {
+        "framed": {
+          "sha256": "97a3c59af3d90ad803bb87de92e11881c15cff1c22e4e72369d6767bed8b2fb2",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 3,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "socket": {
+          "sha256": "389fdb95ed0717ade1889e7a67115e1eddd96d2e593995ab6a5211189dc96a54",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 3,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "compound-framed": {
+          "sha256": "5f4408795475e7d8ef51cad7fc8c21b7f65c711987220570f97409915e01447d",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        },
+        "compound-socket": {
+          "sha256": "02f82a8d33be0c5de10a12656de692afb6f83268831f7c43f6a16ff2e92ed297",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        }
+      }
+    },
+    "Windows": {
+      "jobId": 144044596774,
+      "rustHost": "x86_64-pc-windows-msvc",
+      "artifactId": 15690756273,
+      "artifactSha256": "02f5054a6549feea599474733f8bea5cc0d7c8f344667dbde69b9d0687769b82",
+      "artifactBytes": 12852,
+      "archiveMembersWithVerifiedCrc32": 26,
+      "artifactFile": "/workspace/attachments/35660d36-9ec5-4201-bb3a-1a2b308ddb96/rust-platform-fixture-Windows-47045635409.zip",
+      "combinedBinarySha256FromRunner": "2c2ce19322a3997c647495edb48149fec428664acf32bf4c02495ddd83072185",
+      "bunSha256FromRunner": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4",
+      "accountLocksReportSha256": "b31d68e6232fb4dc64355f68c2c4b8d50431281b0502c7a1087d849ff70f0cae",
+      "accountLocks": {
+        "platform": "win32",
+        "binarySha256": "074756bb0a7dd87a4cb59f4413a39c8aef15bf7b9fae9e9df44a4413aeeb6cec",
+        "checks": {
+          "adjacent_byte_does_not_block": true,
+          "source_lock_excludes_and_read_is_fresh": true,
+          "raw_fields_backup_and_restart": true,
+          "replacement_retries_after_a_reader": true,
+          "malformed_input_leaves_files": true
+        },
+        "passed": true
+      },
+      "runtimeModes": {
+        "framed": {
+          "sha256": "211c7ae30c2b4317fea79483b883bb9cafefb1833a5afeb75ecfc358c5b0e503",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 2,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "socket": {
+          "sha256": "cc690872db1b90b6055331a70e8c88d3a4698d245cdccab22d2187a777cc002c",
+          "passed": true,
+          "cutDeliveredEvents": 3,
+          "cutTerminalDoneCount": 1,
+          "cancelOriginFrames": 2,
+          "postCancelComplete4MiB": 2,
+          "verifiedSlot": "fakeco#second",
+          "gracefulRustBunExit": true
+        },
+        "compound-framed": {
+          "sha256": "6221f8f1e3db808211393ccca6be103f50d18657c0996d04f4c3517289bab998",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        },
+        "compound-socket": {
+          "sha256": "017f1aba79c49b6d3178974ebbf990179390fce6054f344466674729081b3607",
+          "passed": true,
+          "goChatMatches": 2,
+          "chatErrors": 4,
+          "sessionRestartRestoredOriginalSlot": true,
+          "persistedRestartRetainedSwitch": true,
+          "existingBackupReplacement": true,
+          "gracefulRustBunLaunches": 5
+        }
+      }
+    }
+  },
+  "scope": [
+    "Native headless Linux x86_64, macOS arm64 and Windows x86_64, with synthetic provider accounts and loopback traffic.",
+    "Independent Rust I/O probe uses the same stock OS lock ranges and sharing modes in its test holders. The composed restart uses Go-schema seed files.",
+    "Non-streaming Chat positives are compared to archived real Go output, with a generated creation-time difference allowed."
+  ],
+  "outstanding": [
+    "Real Go to Rust and Rust to Go account exchange on macOS and Windows, non-fixture providers and OAuth or agent credential stores.",
+    "Lock timeouts, lockless filesystems, crash recovery and durability during power loss.",
+    "Full Magpie migration and compatibility, native desktop UI, and resources under the 30-request benchmark."
+  ],
+  "compoundSourceManifestSha256": "536b1adc35e2198ef72facfa40d9bfb931df15307a48cca0dc510921e08818c4",
+  "nativeLockReportsPassed": 3,
+  "runtimeModeReportsPassed": 12
+}

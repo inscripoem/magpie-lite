@@ -8,6 +8,8 @@
 
 - `composed` 还用相同的 Rust 和静态 json-c 编译账号存储探针。探针用临时合成文件验证跨进程互锁、持锁重读、原样备份、重启和损坏输入。Windows 另验字节 0 与相邻锁区的隔离，以及有读取者时的文件替换重试。结果写入 `account-locks.json`。[探针驱动](store-probe.rs) · [测试场景](store-probe.py)
 
+`e7df3924e` 的 Ubuntu x86_64、macOS arm64 和 Windows x64 运行均通过。产物核验覆盖三份实际账号锁报告和十二份运行模式报告。Windows 实际执行了相邻字节锁与读取者占用目标文件时的替换重试。[原始产物核验](../../../../docs/checks/2026-12-03/rust-account-locks-47045635409.json) · [三平台运行](https://github.com/inscripoem/magpie-lite/actions/runs/47045635409)
+
 ## 复现
 
 按[既有工作流](../../../../.github/workflows/lite-rust-platform-fixture.yml)的生成步骤创建 `$work/graceful-rust`、`$work/roster/gateway`、`$work/portable` 与 `$work/measured`。以下命令使用生成的目录。将 `$binary` 设置为本机编译输出，并在目标系统沿用工作流中的 json-c 链接参数。
