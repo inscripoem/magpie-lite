@@ -15,8 +15,8 @@ const record = {
   values: [{ p: placeholder, k: "EMAIL", b: "rule", h: "a", l: 21, n: 1, known: true }],
 };
 
-function fixture(lang, requests) {
-  const settings = { theme: "light", lang, tray: "panel", redact: true, redactPersonal: false };
+function fixture(lang, requests, options = {}) {
+  const settings = { theme: "light", lang, tray: "panel", redact: true, redactPersonal: false, ...options };
   return async (route) => {
     const url = new URL(route.request().url());
     requests.push(url.pathname);
@@ -78,4 +78,83 @@ test("Lite's packaged masking page retains request details in every language and
       assert.deepEqual(errors, [], "no page errors in the packaged variant");
     } finally { await context.close(); }
   });
+});
+
+test("Lite's packaged sidebar and session index preserve keyboard access and readable progress", async (t) => {
+  assert(assets, "set LITE_ASSETS to the extracted assets/ directory");
+  const engine = process.env.BROWSER || "chromium";
+  const options = engine !== "webkit" && process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {};
+  const browser = await (engine === "webkit" ? webkit : chromium).launch(options);
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 1100, height: 900 }, reducedMotion: "no-preference" });
+  let progress = { indexing: true, done: 0, files: 20, read: 0, bytes: 0 };
+  let releaseIndex;
+  const indexPending = new Promise((resolve) => { releaseIndex = resolve; });
+  try {
+    await context.addInitScript(() => {
+      localStorage.setItem("magpie.usageTab", "sessions");
+      window.snapshotCalls = 0;
+      const transition = document.startViewTransition?.bind(document);
+      if (transition) document.startViewTransition = (change) => {
+        window.snapshotCalls++;
+        return transition(change);
+      };
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(60000);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.route("**/*", fixture("en", [], { noBird: true }));
+    await page.route("http://magpie.test/api/sessions**", async (route) => {
+      switch (new URL(route.request().url()).pathname) {
+        case "/api/sessions/progress":
+          return route.fulfill({ json: progress });
+        case "/api/sessions":
+          await indexPending;
+          return route.fulfill({ json: { sessions: [] } });
+        case "/api/sessions/stats":
+          return route.fulfill({ json: { from: "", to: "", days: [], agents: {} } });
+        default:
+          return route.fulfill({ json: {} });
+      }
+    });
+    await page.goto("http://magpie.test/?view=usage");
+    const view = page.locator("#view-usage");
+    const hero = view.getByRole("status").filter({ hasText: "Indexing your sessions" });
+    await hero.waitFor({ state: "visible" });
+    assert.equal(await view.getAttribute("aria-busy"), "true");
+    assert.equal(await hero.locator(".si-pct").isVisible(), false, "unknown progress has no percentage");
+    assert.equal(await hero.locator("canvas").count(), 0, "no indexing illustration");
+    assert.equal(await hero.locator(".si-spin").evaluate((el) => getComputedStyle(el).animationName), "si-spin");
+    assert.equal(await hero.locator(".si-bar i").evaluate((el) => getComputedStyle(el).animationName), "none");
+
+    const toggle = page.locator("#sideToggle");
+    await toggle.waitFor({ state: "visible" });
+    const show = (await toggle.getAttribute("aria-pressed")) === "false";
+    await toggle.press("Enter");
+    await page.waitForFunction((on) => document.body.classList.contains("side-nav") === on &&
+      document.getElementById("sideToggle").getAttribute("aria-pressed") === String(on), show);
+    assert.equal(await page.evaluate(() => localStorage.getItem("magpie.navLayout")), show ? "side" : "top");
+    assert.equal(await page.evaluate(() => window.snapshotCalls), 0, "sidebar reflow did not capture snapshots");
+
+    progress = { indexing: true, done: 6, files: 20, read: 33, bytes: 100 };
+    await page.waitForFunction(() => document.querySelector(".sess-indexing .si-pct b")?.textContent === "33");
+    assert.equal(await hero.locator(".si-bar i").evaluate((el) => parseFloat(el.style.width)), 33);
+    assert.match(await hero.locator(".si-line").innerText(), /6 of 20 files/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await hero.locator(".si-spin").evaluate((el) => getComputedStyle(el).animationName), "none");
+    assert.equal(await hero.locator(".si-pct b").innerText(), "33");
+
+    progress = { indexing: false };
+    await page.waitForFunction(() => document.querySelector(".sess-indexing.done .si-pct b")?.textContent === "100");
+    assert.equal(await hero.locator(".si-bar i").evaluate((el) => parseFloat(el.style.width)), 100);
+    releaseIndex();
+    await hero.waitFor({ state: "detached" });
+    assert.equal(await view.getAttribute("aria-busy"), null);
+    assert.deepEqual(errors, []);
+  } finally {
+    releaseIndex();
+    await context.close();
+  }
 });

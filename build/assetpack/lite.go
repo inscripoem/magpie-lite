@@ -46,5 +46,5 @@ func liteAsset(name string, b []byte) ([]byte, error) {
 		out := append(bytes.Clone(b[:start]), []byte("  <section id=\"maskDemo\" hidden style=\"display:none\"></section>\n")...)
 		return append(out, b[start+end+len("  </section>\n"):]...), nil
 	}
-	return b, nil
+	return liteAnimationAsset(name, b)
 }

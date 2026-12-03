@@ -9,8 +9,8 @@ import (
 	"testing"
 )
 
-// Test the actual release archive, not a second list of files. Every
-// runtime asset except the two edited entry points must be byte-identical.
+// Check the actual release archive. Assets outside the selective edits
+// must be byte-identical to the source tree.
 func TestLiteArchiveKeepsRuntime(t *testing.T) {
 	dir := filepath.Join("..", "..", "internal", "gui", "assets")
 	out := filepath.Join(t.TempDir(), "assets.zip")
@@ -63,19 +63,38 @@ func TestLiteArchiveKeepsRuntime(t *testing.T) {
 			t.Errorf("runtime asset %s was omitted", name)
 			return nil
 		}
-		if name == "plugins/redact/demo.js" {
+		switch name {
+		case "plugins/redact/demo.js":
 			if !bytes.Contains(packed, []byte("let xqd = null;")) || len(packed) > 128 {
 				t.Error("masking details lost their inert state, or demonstration code was shipped")
 			}
-		} else if name == "plugins/redact/client.js" {
+		case "plugins/redact/client.js":
 			if bytes.Contains(packed, []byte("class=\"msk-demo\"")) || !bytes.Contains(packed, []byte("maskPageOpen()")) {
 				t.Error("masking page changed beyond the demonstration")
 			}
 			if !bytes.Contains(packed, []byte("id=\"maskDemo\" hidden style=\"display:none\"")) {
 				t.Error("masked-request details lost their inert demonstration anchor")
 			}
-		} else if !bytes.Equal(b, packed) {
-			t.Errorf("runtime asset %s changed", name)
+		case "app.js":
+			if !bytes.Contains(packed, []byte("function navMorph(change) { change(); }")) ||
+				bytes.Contains(packed, []byte("document.startViewTransition(change)")) {
+				t.Error("sidebar layout did not take the synchronous path")
+			}
+		case "app.css":
+			if bytes.Contains(packed, []byte("animation: si-sweep")) ||
+				!bytes.Contains(packed, []byte("animation: si-spin .9s linear infinite")) {
+				t.Error("session indexing lost its spinner or still has its decorative sweep")
+			}
+		case "plugins/usage/page.js":
+			if bytes.Contains(packed, []byte(`el("canvas", "si-canvas")`)) ||
+				!bytes.Contains(packed, []byte(`hero.setAttribute("role", "status");`)) ||
+				!bytes.Contains(packed, []byte(`num.textContent = "100";`)) {
+				t.Error("session indexing lost readable progress or still draws its illustration")
+			}
+		default:
+			if !bytes.Equal(b, packed) {
+				t.Errorf("runtime asset %s changed", name)
+			}
 		}
 		return nil
 	}); err != nil {
@@ -84,9 +103,25 @@ func TestLiteArchiveKeepsRuntime(t *testing.T) {
 }
 
 func TestLitePackRejectsChangedUpstreamMarkup(t *testing.T) {
-	for _, name := range []string{"index.html", "plugins/redact/client.js", "plugins/redact/demo.js"} {
+	for _, name := range []string{"index.html", "plugins/redact/client.js", "plugins/redact/demo.js", "app.js", "app.css", "plugins/usage/page.js"} {
 		if _, err := liteAsset(name, []byte("different upstream markup")); err == nil {
 			t.Errorf("%s changed without review", name)
 		}
+	}
+}
+
+func TestLitePackRejectsChangedSessionIllustration(t *testing.T) {
+	const name = "plugins/usage/page.js"
+	dir := filepath.Join("..", "..", "internal", "gui", "assets")
+	b, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(name)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed := bytes.Replace(b, []byte("const GAP = 14;"), []byte("const GAP = 15;"), 1)
+	if bytes.Equal(b, changed) {
+		t.Fatal("session drawing source no longer matches the fixture")
+	}
+	if _, err := liteAsset(name, changed); err == nil {
+		t.Fatal("session drawing changed without review")
 	}
 }
