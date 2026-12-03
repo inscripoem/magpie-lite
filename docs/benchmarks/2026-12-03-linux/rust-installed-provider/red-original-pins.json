@@ -1,0 +1,212 @@
+{
+  "source": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "fixture_sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55",
+  "mode": "rust",
+  "passed": false,
+  "binary_sha256": "a710a7b8f7b07559885e910b91af6a80009f8de00c3a7e03cb18897115194cd0",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "login_inputs": {
+    "boot": {
+      "file": "logins.boot.json",
+      "sha256": "66b9bee0e81817b841b8e579cee859d3d43fd94e6ebc5e57c789850dcd2f51f7",
+      "bytes": 375,
+      "on": {
+        "few": true,
+        "many-4567": true
+      },
+      "author": "go",
+      "method": "before_spawn",
+      "applied": true
+    },
+    "off": {
+      "file": "logins.off.json",
+      "sha256": "156f8a24498d5d22a7e117018bb521a328b5aa20240cb1bfaf9668e54ab77e06",
+      "bytes": 359,
+      "on": {
+        "few": true,
+        "many-4567": false
+      },
+      "author": "go",
+      "method": "live_replace",
+      "applied": false
+    }
+  },
+  "transport": "framed",
+  "expected_host_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+  "supplied_host_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+  "fixture_sizes": {
+    "plugins/node_modules/@fixture/opencode-fake/package.json": 121,
+    "plugins.json": 53,
+    "plugin-auth.json": 81
+  },
+  "vendor_origin": "http://127.0.0.1:39531",
+  "raw": {
+    "cold_models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "fakeco/fake-1",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake One",
+          "magpie_label": "Fake One · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        },
+        {
+          "id": "fakeco/fake-before",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "before",
+          "magpie_label": "before · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 100,
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          }
+        },
+        {
+          "id": "fakeco/fake-claude",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "max_output_tokens": 200,
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        {
+          "id": "fakeco/fake-gemini",
+          "object": "model",
+          "type": "model",
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "owned_by": "fakeco",
+          "display_name": "Fake Gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "context_window": 3000,
+          "context_length": 3000,
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      ]
+    },
+    "before_account_response": {
+      "object": "list",
+      "data": [
+        {
+          "provider": "fakeco",
+          "providerName": "FakeCo",
+          "id": "e58a31b92ca450fa",
+          "pin": "fakeco/e58a31b92ca450fa",
+          "kind": "account",
+          "label": "API key",
+          "user": "API key",
+          "on": true,
+          "models": [
+            "fake-1",
+            "fake-claude",
+            "fake-gemini",
+            "fake-before"
+          ]
+        },
+        {
+          "provider": "fakeco",
+          "providerName": "FakeCo",
+          "id": "b6d8a24c257ba890",
+          "pin": "fakeco/b6d8a24c257ba890",
+          "kind": "account",
+          "label": "API key (2)",
+          "user": "API key (2)",
+          "on": true,
+          "models": [
+            "fake-1",
+            "fake-claude",
+            "fake-gemini",
+            "fake-before"
+          ]
+        }
+      ]
+    }
+  },
+  "error": "RuntimeError: the original Go account IDs or pins changed: expected {'few': ('ba71bd75de23fa0b', 'fakeco/ba71bd75de23fa0b'), 'many-4567': ('f44cc4810d7216af', 'fakeco/f44cc4810d7216af')}, got {'few': ('e58a31b92ca450fa', 'fakeco/e58a31b92ca450fa'), 'many-4567': ('b6d8a24c257ba890', 'fakeco/b6d8a24c257ba890')}"
+}

@@ -1,0 +1,2111 @@
+{
+  "source": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "fixture_sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55",
+  "mode": "go",
+  "passed": true,
+  "binary_sha256": "362b4683bee4964a23abb4a5d621a93e7ba721ca611620fe702411ca380163e1",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "transport": "framed",
+  "expected_host_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+  "fixture_sizes": {
+    "plugins/node_modules/@fixture/opencode-fake/package.json": 121,
+    "plugins.json": 53,
+    "plugin-auth.json": 81
+  },
+  "vendor_origin": "http://127.0.0.1:33947",
+  "raw": {
+    "cold_models": {
+      "object": "list",
+      "data": [
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake One",
+          "id": "fakeco/fake-1",
+          "magpie_label": "Fake One · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "before",
+          "id": "fakeco/fake-before",
+          "magpie_label": "before · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Claude",
+          "id": "fakeco/fake-claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "max_output_tokens": 200,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "context_length": 3000,
+          "context_window": 3000,
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Gemini",
+          "id": "fakeco/fake-gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        }
+      ]
+    },
+    "refreshed_models": {
+      "object": "list",
+      "data": [
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake One",
+          "id": "fakeco/fake-1",
+          "magpie_label": "Fake One · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "after",
+          "id": "fakeco/fake-after",
+          "magpie_label": "after · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Claude",
+          "id": "fakeco/fake-claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "max_output_tokens": 200,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "context_length": 3000,
+          "context_window": 3000,
+          "created": 0,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Gemini",
+          "id": "fakeco/fake-gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        }
+      ]
+    },
+    "refresh": {
+      "count": 4,
+      "provider": {
+        "id": "fakeco",
+        "name": "FakeCo",
+        "icon": "generic",
+        "preset": "",
+        "host": "fakeco",
+        "chat": "plugin://fakeco/v1",
+        "responses": "",
+        "anthropic": "plugin://fakeco",
+        "catalog": "",
+        "website": "",
+        "keysUrl": "",
+        "searches": false,
+        "pinUpstream": false,
+        "unredacted": false,
+        "billingKind": "plan",
+        "insecureTLS": false,
+        "takesInsecureTLS": false,
+        "http1": false,
+        "takesHTTP1": false,
+        "socket": "",
+        "takesSocket": false,
+        "limitRestOff": false,
+        "takesLimitRestOff": true,
+        "imageFilesOff": false,
+        "nativeCompaction": false,
+        "passUserAgent": true,
+        "passErrors": false,
+        "streamOff": false,
+        "authHeader": "",
+        "proxy": "",
+        "balanceToken": {
+          "takes": false,
+          "set": false
+        },
+        "testPicks": [
+          {
+            "id": "API key",
+            "name": "API key"
+          },
+          {
+            "id": "API key (2)",
+            "name": "API key (2)"
+          }
+        ],
+        "key": {
+          "set": false,
+          "masked": "",
+          "optional": true
+        },
+        "ready": true,
+        "chosen": [],
+        "fallback": [],
+        "routing": "",
+        "affinity": "",
+        "maxConcurrency": null,
+        "maxAccounts": null,
+        "agentChoices": [
+          {
+            "id": "ba71bd75de23fa0b",
+            "name": "API key"
+          },
+          {
+            "id": "f44cc4810d7216af",
+            "name": "API key (2)"
+          }
+        ],
+        "models": [
+          {
+            "id": "fake-1",
+            "name": "Fake One",
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "given": true,
+            "images": false,
+            "on": true,
+            "best": true,
+            "output": 100,
+            "free": true,
+            "auto": [
+              "chat"
+            ],
+            "ids": true,
+            "list": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            }
+          },
+          {
+            "id": "fake-claude",
+            "name": "Fake Claude",
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "given": true,
+            "images": true,
+            "ownImages": true,
+            "on": true,
+            "best": true,
+            "output": 200,
+            "rate": 0.5,
+            "rateWas": 1,
+            "tag": "Long context win",
+            "auto": [
+              "anthropic"
+            ],
+            "ids": true
+          },
+          {
+            "id": "fake-gemini",
+            "name": "Fake Gemini",
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "given": true,
+            "images": false,
+            "on": true,
+            "best": true,
+            "context": 3000,
+            "output": 300,
+            "rate": 0.03,
+            "tag": "<b>Thinks</b>",
+            "ids": true
+          },
+          {
+            "id": "fake-after",
+            "name": "after",
+            "efforts": [
+              "none",
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "given": true,
+            "images": false,
+            "on": true,
+            "best": true,
+            "output": 100,
+            "free": true,
+            "auto": [
+              "chat"
+            ],
+            "ids": true,
+            "list": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            }
+          }
+        ],
+        "exposed": 4,
+        "unlisted": false,
+        "noModels": false,
+        "bestInFamily": false,
+        "freeOnly": false,
+        "off": false,
+        "fetched": "2026-12-03T13:52:11.084942194+08:00",
+        "agents": [
+          {
+            "id": "codex",
+            "name": "Codex",
+            "icon": "codex-color",
+            "current": false
+          }
+        ],
+        "sponsored": false,
+        "keyList": [],
+        "account": {
+          "user": "API key",
+          "agent": "fakeco",
+          "agentName": "FakeCo",
+          "agentIcon": "generic",
+          "logins": [
+            {
+              "agent": "plugin:fakeco",
+              "user": "API key",
+              "seen": "2026-12-03T05:52:10Z",
+              "active": true,
+              "on": true
+            },
+            {
+              "agent": "plugin:fakeco",
+              "user": "API key (2)",
+              "seen": "2026-12-03T05:52:10Z",
+              "active": false,
+              "on": true
+            }
+          ],
+          "builtin": "fakeco"
+        }
+      }
+    },
+    "before_accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "ba71bd75de23fa0b",
+        "pin": "fakeco/ba71bd75de23fa0b",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-claude",
+          "fake-gemini",
+          "fake-before"
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "f44cc4810d7216af",
+        "pin": "fakeco/f44cc4810d7216af",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-claude",
+          "fake-gemini",
+          "fake-before"
+        ]
+      }
+    },
+    "after_accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "ba71bd75de23fa0b",
+        "pin": "fakeco/ba71bd75de23fa0b",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-claude",
+          "fake-gemini",
+          "fake-after"
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "f44cc4810d7216af",
+        "pin": "fakeco/f44cc4810d7216af",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-claude",
+          "fake-gemini",
+          "fake-after"
+        ]
+      }
+    },
+    "calls": {
+      "few_qualified": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer few",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "few_bare": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer few",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "many_qualified": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer many-4567",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1,fake-after,fake-claude,fake-gemini",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "no_pin_model_specific": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-after",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-after",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer many-4567",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1,fake-after,fake-claude,fake-gemini",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "wrong_model": {
+        "response": {
+          "status": 400,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: API key's plan doesn't list fake-after",
+              "param": null,
+              "type": "invalid_request_error"
+            }
+          }
+        },
+        "vendor": []
+      },
+      "unknown_qualified": {
+        "response": {
+          "status": 404,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: no account \"fakeco/not-a-fixture-account\" serves this model; its accounts are API key, API key (2)",
+              "param": null,
+              "type": "not_found_error"
+            }
+          }
+        },
+        "vendor": []
+      },
+      "unknown_bare": {
+        "response": {
+          "status": 404,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: no account \"not-a-fixture-account\" serves this model; its accounts are API key, API key (2)",
+              "param": null,
+              "type": "not_found_error"
+            }
+          }
+        },
+        "vendor": []
+      }
+    },
+    "after_full_account_response": {
+      "data": [
+        {
+          "provider": "fakeco",
+          "providerName": "FakeCo",
+          "id": "ba71bd75de23fa0b",
+          "pin": "fakeco/ba71bd75de23fa0b",
+          "kind": "account",
+          "label": "API key",
+          "user": "API key",
+          "on": true,
+          "models": [
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake One",
+              "id": "fakeco/fake-1",
+              "magpie_label": "Fake One · FakeCo",
+              "max_output_tokens": 100,
+              "modalities": {
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/chat/completions"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "pricing": {
+                "completion": "0",
+                "prompt": "0"
+              },
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake Claude",
+              "id": "fakeco/fake-claude",
+              "magpie_label": "Fake Claude · FakeCo",
+              "max_output_tokens": 200,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/messages"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "context_length": 3000,
+              "context_window": 3000,
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake Gemini",
+              "id": "fakeco/fake-gemini",
+              "magpie_label": "Fake Gemini · FakeCo",
+              "max_input_tokens": 3000,
+              "max_output_tokens": 300,
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "object": "model",
+              "owned_by": "fakeco",
+              "reasoning": true,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice",
+                "reasoning"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "after",
+              "id": "fakeco/fake-after",
+              "magpie_label": "after · FakeCo",
+              "max_output_tokens": 100,
+              "modalities": {
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/chat/completions"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "pricing": {
+                "completion": "0",
+                "prompt": "0"
+              },
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            }
+          ]
+        },
+        {
+          "provider": "fakeco",
+          "providerName": "FakeCo",
+          "id": "f44cc4810d7216af",
+          "pin": "fakeco/f44cc4810d7216af",
+          "kind": "account",
+          "label": "API key (2)",
+          "user": "API key (2)",
+          "on": true,
+          "models": [
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake One",
+              "id": "fakeco/fake-1",
+              "magpie_label": "Fake One · FakeCo",
+              "max_output_tokens": 100,
+              "modalities": {
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/chat/completions"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "pricing": {
+                "completion": "0",
+                "prompt": "0"
+              },
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake Claude",
+              "id": "fakeco/fake-claude",
+              "magpie_label": "Fake Claude · FakeCo",
+              "max_output_tokens": 200,
+              "modalities": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/messages"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "context_length": 3000,
+              "context_window": 3000,
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "Fake Gemini",
+              "id": "fakeco/fake-gemini",
+              "magpie_label": "Fake Gemini · FakeCo",
+              "max_input_tokens": 3000,
+              "max_output_tokens": 300,
+              "modalities": {
+                "input": [
+                  "text"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "object": "model",
+              "owned_by": "fakeco",
+              "reasoning": true,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice",
+                "reasoning"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            },
+            {
+              "created": 0,
+              "created_at": "2025-01-01T00:00:00Z",
+              "display_name": "after",
+              "id": "fakeco/fake-after",
+              "magpie_label": "after · FakeCo",
+              "max_output_tokens": 100,
+              "modalities": {
+                "output": [
+                  "text"
+                ]
+              },
+              "native_endpoints": [
+                "/v1/chat/completions"
+              ],
+              "object": "model",
+              "owned_by": "fakeco",
+              "pricing": {
+                "completion": "0",
+                "prompt": "0"
+              },
+              "reasoning": false,
+              "reasoning_levels": [],
+              "supported_parameters": [
+                "tools",
+                "tool_choice"
+              ],
+              "supported_reasoning_levels": [],
+              "tool_call": true,
+              "type": "model"
+            }
+          ]
+        }
+      ],
+      "object": "list"
+    }
+  },
+  "login_snapshots": {
+    "boot": {
+      "file": "logins.boot.json",
+      "sha256": "66b9bee0e81817b841b8e579cee859d3d43fd94e6ebc5e57c789850dcd2f51f7",
+      "bytes": 375,
+      "on": {
+        "few": true,
+        "many-4567": true
+      },
+      "author": "go"
+    },
+    "off": {
+      "file": "logins.off.json",
+      "sha256": "156f8a24498d5d22a7e117018bb521a328b5aa20240cb1bfaf9668e54ab77e06",
+      "bytes": 359,
+      "on": {
+        "few": true,
+        "many-4567": false
+      },
+      "author": "go"
+    }
+  },
+  "verification": {
+    "regular_vendor_reads": 1,
+    "refresh_vendor_reads": [
+      {
+        "refresh": true,
+        "reply": "after"
+      }
+    ],
+    "hooks": [
+      "asked few",
+      "asked many-4567",
+      "asked few",
+      "asked many-4567"
+    ]
+  },
+  "off_oracle": {
+    "accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:few>",
+        "pin": "<pin:few>",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          "fake-1"
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:many-4567>",
+        "pin": "<pin:many-4567>",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": false,
+        "models": [
+          "fake-1"
+        ]
+      }
+    },
+    "calls": {
+      "explicit_off_pin": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer many-4567",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1,fake-after,fake-claude,fake-gemini",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "normalized": {
+    "cold_models": {
+      "object": "list",
+      "data": [
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake One",
+          "id": "fakeco/fake-1",
+          "magpie_label": "Fake One · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "before",
+          "id": "fakeco/fake-before",
+          "magpie_label": "before · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Claude",
+          "id": "fakeco/fake-claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "max_output_tokens": 200,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "context_length": 3000,
+          "context_window": 3000,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Gemini",
+          "id": "fakeco/fake-gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        }
+      ]
+    },
+    "refreshed_models": {
+      "object": "list",
+      "data": [
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake One",
+          "id": "fakeco/fake-1",
+          "magpie_label": "Fake One · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "after",
+          "id": "fakeco/fake-after",
+          "magpie_label": "after · FakeCo",
+          "max_output_tokens": 100,
+          "modalities": {
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/chat/completions"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Claude",
+          "id": "fakeco/fake-claude",
+          "magpie_label": "Fake Claude · FakeCo",
+          "max_output_tokens": 200,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "native_endpoints": [
+            "/v1/messages"
+          ],
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": false,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        },
+        {
+          "context_length": 3000,
+          "context_window": 3000,
+          "created_at": "2025-01-01T00:00:00Z",
+          "display_name": "Fake Gemini",
+          "id": "fakeco/fake-gemini",
+          "magpie_label": "Fake Gemini · FakeCo",
+          "max_input_tokens": 3000,
+          "max_output_tokens": 300,
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "object": "model",
+          "owned_by": "fakeco",
+          "reasoning": true,
+          "reasoning_levels": [],
+          "supported_parameters": [
+            "tools",
+            "tool_choice",
+            "reasoning"
+          ],
+          "supported_reasoning_levels": [],
+          "tool_call": true,
+          "type": "model"
+        }
+      ]
+    },
+    "refresh": {
+      "count": 4,
+      "dropped": [],
+      "provider": "fakeco",
+      "models": [
+        "fake-1",
+        "fake-after",
+        "fake-claude",
+        "fake-gemini"
+      ]
+    },
+    "before_accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:few>",
+        "pin": "<pin:few>",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-before",
+          "fake-claude",
+          "fake-gemini"
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:many-4567>",
+        "pin": "<pin:many-4567>",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-before",
+          "fake-claude",
+          "fake-gemini"
+        ]
+      }
+    },
+    "after_accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:few>",
+        "pin": "<pin:few>",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-after",
+          "fake-claude",
+          "fake-gemini"
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:many-4567>",
+        "pin": "<pin:many-4567>",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": true,
+        "models": [
+          "fake-1",
+          "fake-after",
+          "fake-claude",
+          "fake-gemini"
+        ]
+      }
+    },
+    "calls": {
+      "few_qualified": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer few",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "few_bare": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer few",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "many_qualified": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-1",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer many-4567",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1,fake-after,fake-claude,fake-gemini",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "no_pin_model_specific": {
+        "response": {
+          "status": 200,
+          "media": "text/event-stream",
+          "value": [
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-after",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {
+                    "role": "assistant",
+                    "content": "provider differential ok"
+                  },
+                  "finish_reason": null
+                }
+              ]
+            },
+            {
+              "id": "fixture-1",
+              "object": "chat.completion.chunk",
+              "created": 1700000000,
+              "model": "fakeco/fake-after",
+              "choices": [
+                {
+                  "index": 0,
+                  "delta": {},
+                  "finish_reason": "stop"
+                }
+              ]
+            },
+            "[DONE]"
+          ]
+        },
+        "vendor": [
+          {
+            "path": "/v1/chat/completions",
+            "authorization": "Bearer many-4567",
+            "plugin_model": "fake-1",
+            "plugin_models": "fake-1,fake-after,fake-claude,fake-gemini",
+            "body": {
+              "model": "fake-1",
+              "stream": true,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "one local provider contract response"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "wrong_model": {
+        "response": {
+          "status": 400,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: API key's plan doesn't list fake-after",
+              "param": null,
+              "type": "invalid_request_error"
+            }
+          }
+        },
+        "vendor": []
+      },
+      "unknown_qualified": {
+        "response": {
+          "status": 404,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: no account \"fakeco/not-a-fixture-account\" serves this model; its accounts are API key, API key (2)",
+              "param": null,
+              "type": "not_found_error"
+            }
+          }
+        },
+        "vendor": []
+      },
+      "unknown_bare": {
+        "response": {
+          "status": 404,
+          "media": "application/json",
+          "value": {
+            "error": {
+              "code": null,
+              "message": "X-Magpie-Account: no account \"not-a-fixture-account\" serves this model; its accounts are API key, API key (2)",
+              "param": null,
+              "type": "not_found_error"
+            }
+          }
+        },
+        "vendor": []
+      }
+    },
+    "after_full_accounts": {
+      "few": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:few>",
+        "pin": "<pin:few>",
+        "kind": "account",
+        "label": "API key",
+        "user": "API key",
+        "on": true,
+        "models": [
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake One",
+            "id": "fakeco/fake-1",
+            "magpie_label": "Fake One · FakeCo",
+            "max_output_tokens": 100,
+            "modalities": {
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/chat/completions"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "pricing": {
+              "completion": "0",
+              "prompt": "0"
+            },
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "after",
+            "id": "fakeco/fake-after",
+            "magpie_label": "after · FakeCo",
+            "max_output_tokens": 100,
+            "modalities": {
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/chat/completions"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "pricing": {
+              "completion": "0",
+              "prompt": "0"
+            },
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake Claude",
+            "id": "fakeco/fake-claude",
+            "magpie_label": "Fake Claude · FakeCo",
+            "max_output_tokens": 200,
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/messages"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "context_length": 3000,
+            "context_window": 3000,
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake Gemini",
+            "id": "fakeco/fake-gemini",
+            "magpie_label": "Fake Gemini · FakeCo",
+            "max_input_tokens": 3000,
+            "max_output_tokens": 300,
+            "modalities": {
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "object": "model",
+            "owned_by": "fakeco",
+            "reasoning": true,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice",
+              "reasoning"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          }
+        ]
+      },
+      "many-4567": {
+        "provider": "fakeco",
+        "providerName": "FakeCo",
+        "id": "<id:many-4567>",
+        "pin": "<pin:many-4567>",
+        "kind": "account",
+        "label": "API key (2)",
+        "user": "API key (2)",
+        "on": true,
+        "models": [
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake One",
+            "id": "fakeco/fake-1",
+            "magpie_label": "Fake One · FakeCo",
+            "max_output_tokens": 100,
+            "modalities": {
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/chat/completions"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "pricing": {
+              "completion": "0",
+              "prompt": "0"
+            },
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "after",
+            "id": "fakeco/fake-after",
+            "magpie_label": "after · FakeCo",
+            "max_output_tokens": 100,
+            "modalities": {
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/chat/completions"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "pricing": {
+              "completion": "0",
+              "prompt": "0"
+            },
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake Claude",
+            "id": "fakeco/fake-claude",
+            "magpie_label": "Fake Claude · FakeCo",
+            "max_output_tokens": 200,
+            "modalities": {
+              "input": [
+                "text",
+                "image"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "native_endpoints": [
+              "/v1/messages"
+            ],
+            "object": "model",
+            "owned_by": "fakeco",
+            "reasoning": false,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          },
+          {
+            "context_length": 3000,
+            "context_window": 3000,
+            "created_at": "2025-01-01T00:00:00Z",
+            "display_name": "Fake Gemini",
+            "id": "fakeco/fake-gemini",
+            "magpie_label": "Fake Gemini · FakeCo",
+            "max_input_tokens": 3000,
+            "max_output_tokens": 300,
+            "modalities": {
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            },
+            "object": "model",
+            "owned_by": "fakeco",
+            "reasoning": true,
+            "reasoning_levels": [],
+            "supported_parameters": [
+              "tools",
+              "tool_choice",
+              "reasoning"
+            ],
+            "supported_reasoning_levels": [],
+            "tool_call": true,
+            "type": "model"
+          }
+        ]
+      }
+    }
+  },
+  "upload_events": [],
+  "upload": {
+    "events": [],
+    "expected": 0,
+    "opened": 0,
+    "complete": 0
+  }
+}

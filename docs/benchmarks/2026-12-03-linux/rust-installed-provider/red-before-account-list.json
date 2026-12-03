@@ -1,0 +1,16 @@
+{
+  "source": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "fixture_sha256": "0b8f0cb85b2f512da255797f02a0fb64a06fe839920e157120c083fa4b7a9d55",
+  "expected_host_sha256": "126add51950508571124cd1b410c1bae4d4bb46f8b7a5e65b73126b70529befc",
+  "mode": "rust",
+  "passed": false,
+  "binary_sha256": "9248cb3a2c4f42a5cae93e4254a44608c7bd34d526019175bcfc402f2c6d487f",
+  "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "fixture_sizes": {
+    "plugins/node_modules/@fixture/opencode-fake/package.json": 121,
+    "plugins.json": 53,
+    "plugin-auth.json": 81
+  },
+  "vendor_origin": "http://127.0.0.1:45267",
+  "error": "RuntimeError: /v1/magpie/accounts?provider=fakeco&models=1: {'status': 404, 'media': 'application/json', 'value': {'error': 'fixture route unavailable'}}"
+}
