@@ -2682,6 +2682,18 @@ has it too: set a key under Settings › General › Quick panel shortcut, press
 it from any app, open Claude Code's (or Codex's) row and click its
 *account* line.
 
+**Switching WorkBuddy's own sign-in.** magpie keeps a copy of each
+account the WorkBuddy (or WorkBuddy AI) app has been signed in to on this
+computer, as the app wrote it, and sends no request for any of them. Sign
+in to another account in the app itself; magpie keeps that one too. The
+row of a WorkBuddy not connected on Agents then shows the account it is
+signed in to, and its *Switch accounts only* menu signs the app in to
+another of them, which the app picks up while it runs. *Forget an
+account…* drops one that isn't signed in now. From a terminal:
+`magpie accounts signin workbuddy` lists them, and `switch <name>` or
+`forget <name>` after it does the same. An account whose sign-in has
+lapsed says *Sign-in required*: sign in to it in the app again.
+
 **How often an allowance is read.** Routing uses what was read last and
 never waits for a reading, except the first one after magpie starts (3
 seconds at most). A reading over a minute old is read again in the
@@ -4548,7 +4560,17 @@ magpie restore magpie.magpie-backup         # on the other machine
 magpie restore --no-agents b.magpie-backup  # providers, settings, profiles; agents left as they are
 magpie restore --no-library b.magpie-backup # the library here left as it is
 magpie backup --no-usage ~/b.magpie-backup  # no usage history in it
+magpie backup --no-skills --no-mcp ~/b.magpie-backup # the library without its skills and MCP servers
+magpie restore --no-mcp b.magpie-backup     # the MCP servers here left as they are
 ```
+
+`--no-skills` and `--no-mcp` leave the library's skills or MCP servers out
+of a backup, or out of a restore: the computer restoring keeps its own. A
+backup made so needs a magpie that knows it (v0.1.5446 or later); an older
+one says to update instead of reading it as every skill or server removed.
+Between a Mac or Linux and Windows a server's start written for the other
+system never replaces this computer's, and a path in the other computer's
+home is read in this one's when the file is there.
 
 A backup holds your providers (with their keys, unless `--no-keys`), the
 pictures picked for them, the settings, the profiles, every agent's model and

@@ -129,7 +129,12 @@ magpie.plugin("library", (ctx) => {
   // (#3896, cybercaius on Discord).
   // In gateway mode (gatewaymode.go) none is shown: the page is the
   // MCP servers the router gives other computers' apps.
-  const shownAgents = () => gatewayPage() ? [] : lib.agents.filter((a) => !a.gone && !a.unseen && !a.remote && !isHidden(a));
+  const shownAgents = () => gatewayPage() ? [] : lib.agents.filter((a) => !a.gone && !a.unseen && !a.remote && !a.elsewhere && !isHidden(a));
+  // an agent on another computer whose library is synced with this one
+  // (elsewhere.go; 立夏 on Discord: Hermes on Linux, ticked from Windows):
+  // ticked here, given it there at that computer's next sync
+  const elsewhereAgents = () => gatewayPage() ? [] : lib.agents.filter((a) => a.elsewhere && !isHidden(a));
+  const onComputer = (a) => a.elsewhere.join(", ");
   // an agent on another computer that connected to the router at its own
   // address (remote_agents.go; bitxeno303 on X: DeepSeek Harness on their
   // computer, magpie in Docker): ticked for servers alone, in gateway mode
@@ -143,7 +148,7 @@ magpie.plugin("library", (ctx) => {
   // prompts it tells the magpies that use it as a Remote magpie
   // (fenglian980510 on X: a magpie in Docker had no Skills).
   const gatewayPage = () => typeof gatewayMode !== "undefined" && !!gatewayMode;
-  const agentless = () => !!lib && (gatewayPage() || !lib.agents.some((a) => !a.remote));
+  const agentless = () => !!lib && (gatewayPage() || !lib.agents.some((a) => !a.remote && !a.elsewhere));
   // Until the library comes, its tabs are those it had last time: a page
   // with no agent here drew all a dozen, then three, and the sidebar's list
   // of them stood a dozen rows tall, empty, a moment (chen on Discord)
@@ -157,12 +162,12 @@ magpie.plugin("library", (ctx) => {
   // skill without the other, so they are one chip (ggbr on Discord).
   const twinned = (list, key) => list.map((a) => a[key]?.length ? { ...a, twins: a[key] } : a);
   const mcpAgents = () => [...twinned(shownAgents().filter((a) => a.mcp), "sameMCP")
-    .map((a) => a.mcpVia ? { ...a, aside: t("{agent} reads MCP servers through the {ext} extension", { agent: a.name, ext: a.mcpVia }) } : a), ...remoteAgents()];
-  const skillAgents = () => twinned(shownAgents().filter((a) => a.skills), "sameSkills");
+    .map((a) => a.mcpVia ? { ...a, aside: t("{agent} reads MCP servers through the {ext} extension", { agent: a.name, ext: a.mcpVia }) } : a), ...elsewhereAgents().filter((a) => a.mcp), ...remoteAgents()];
+  const skillAgents = () => [...twinned(shownAgents().filter((a) => a.skills), "sameSkills"), ...elsewhereAgents().filter((a) => a.skills)];
   // the MCP hub's agents: not a stopped distro's, whose files say what it
   // has of the hub, and can't be read without starting it; nor one on
-  // another computer, which connects itself
-  const hubAgents = () => mcpAgents().filter((a) => !a.asleep && !a.remote);
+  // another computer, which connects itself or is given it there
+  const hubAgents = () => mcpAgents().filter((a) => !a.asleep && !a.remote && !a.elsewhere);
   // one line for each stopped WSL distro the page lists agents of: they
   // show what magpie last saw, and a change waits for the distro to run.
   // The Instructions page passes its own rows' agents ({asleep, unseen,
@@ -449,6 +454,11 @@ magpie.plugin("library", (ctx) => {
       // grey chip for a remote server and nothing said why
       if (blocked) { c.classList.add("blocked"); c.setAttribute("aria-disabled", "true"); tip = blocked; }
       if (a.gone) { c.classList.add("gone"); tip = t("{agent} isn't installed here — click to take it away", { agent: a.name }); }
+      if (a.elsewhere) {
+        c.classList.add("elsewhere");
+        const v = { agent: a.name, computer: onComputer(a) };
+        if (!problem && !blocked) tip = has ? t("{agent} on {computer} has it — click to take it away", v) : t("Give it to {agent} on {computer}", v);
+      }
       if (a.unseen) { c.classList.add("asleep", "unseen", "blocked"); c.setAttribute("aria-disabled", "true"); tip = t("WSL {distro} isn't running, and magpie hasn't seen {agent}'s files there yet: start the distro to change this", { distro: a.asleep, agent: a.name }); }
       else if (a.asleep) {
         c.classList.add("asleep");
@@ -1530,16 +1540,29 @@ magpie.plugin("library", (ctx) => {
       card.append(r);
     }
     body.append(card);
-    // what few change, folded under Advanced below the card while the
-    // summary is in the instructions: whether it gives each memory's why
-    // (#7780). Open while it doesn't, or while the user keeps it open.
-    if (mem.digest) {
-      const [more, list] = advFold({ cls: "lib-memmore", open: memMore || !!mem.digestOmitWhy, keep: (o) => { memMore = o; }, inner: "list lib-list" });
-      const r = el("div", "row lib-row lib-memwhy");
-      const w = el("div", "who");
-      w.append(el("div", "name", t("Include reasons in summary")));
-      r.append(glyph(GLYPH.rule), w, toggle(!mem.digestOmitWhy, t("Include reasons in summary"), (on) => memChange("memory/digest", { omitWhy: !on }, on ? t("Reasons are shown in the memories' summary") : t("Reasons are left out of the memories' summary"))));
-      list.append(r);
+    // what few change, folded under Advanced below the card: while the
+    // summary is in the instructions, whether it gives each memory's why
+    // (#7780); while conversations are read, whether what is learned is
+    // in use at once (#8712). Open while one isn't its default, or while
+    // the user keeps it open.
+    const keepRow = !!dist?.on;
+    if (mem.digest || keepRow) {
+      const [more, list] = advFold({ cls: "lib-memmore", open: memMore || !!mem.digestOmitWhy || !!(keepRow && dist.keep), keep: (o) => { memMore = o; }, inner: "list lib-list" });
+      if (mem.digest) {
+        const r = el("div", "row lib-row lib-memwhy");
+        const w = el("div", "who");
+        w.append(el("div", "name", t("Include reasons in summary")));
+        r.append(glyph(GLYPH.rule), w, toggle(!mem.digestOmitWhy, t("Include reasons in summary"), (on) => memChange("memory/digest", { omitWhy: !on }, on ? t("Reasons are shown in the memories' summary") : t("Reasons are left out of the memories' summary"))));
+        list.append(r);
+      }
+      if (keepRow) {
+        const d = dist;
+        const r = el("div", "row lib-row lib-memkeep");
+        const w = el("div", "who");
+        w.append(el("div", "name", t("Keep what is learned at once")));
+        r.append(glyph(GLYPH.search), w, toggle(!!d.keep, t("Keep what is learned at once"), (on) => distChange("memory/distill", { on: d.on, model: d.model || "", keep: on })));
+        list.append(r);
+      }
       body.append(more);
     }
 
@@ -1588,8 +1611,9 @@ magpie.plugin("library", (ctx) => {
 
     if (memStatus === "active" && !words.length && !memScope && !memPicking && (mem.suggestions || []).length) body.append(memSuggestions());
     // what is learned waits here unseen by agents, which read and search
-    // only what is kept (af3g453f on X took 378 of these for memories in use)
-    if (memStatus === "candidate" && shown.length) body.append(el("p", "lib-intro lib-memreview", t("Agents don't use these until you keep them.")));
+    // only what is kept, or what a second conversation proposed too (#8712;
+    // af3g453f on X took 378 of these for memories in use)
+    if (memStatus === "candidate" && shown.length) body.append(el("p", "lib-intro lib-memreview", t("Agents don't use these until you keep them or a second conversation says the same.")));
     const list = el("div", "list lib-list lib-mems" + (memPicking ? " picking" : ""));
     if (memOpen === "new") list.append(memDetail(null));
     // the one open to edit is drawn wherever it is in the list
@@ -1826,14 +1850,14 @@ magpie.plugin("library", (ctx) => {
     const r = el("div", "row lib-row lib-memdistill");
     const w = el("div", "who");
     w.append(el("div", "name", t("Learn from conversations")));
-    let line = t("Reads each finished conversation for what to remember. You review each one before agents see it.");
+    let line = t("Reads each finished conversation for what to remember. Agents use what you keep, or what a second conversation says too.");
     let err = false;
     // a run's progress, and what one left, so a long backlog is seen
     // going and Read now reads the rest (RealZeroP27 on X)
     const left = d.left ? " · " + t("{n} not read yet", { n: d.left }) : "";
     if (d.on && d.running) line = d.of ? t("Reading conversations… {n} of {m}", { n: d.doing || 0, m: d.of }) : t("Reading conversations…");
     else if (d.on && d.error) { line = t("Stopped {when}: {error}", { when: ago(d.last), error: d.error }) + left; err = true; }
-    else if (d.on && d.last) line = t("Read {when} · {k} new to review", { when: ago(d.last), k: d.added || 0 }) + left;
+    else if (d.on && d.last) line = (d.kept ? t("Read {when} · {k} new in use", { when: ago(d.last), k: d.added || 0 }) : t("Read {when} · {k} new to review", { when: ago(d.last), k: d.added || 0 })) + left;
     else if (d.on) line = t("Reads conversations quiet for 30 minutes, every hour");
     w.append(el("div", "sub" + (err ? " err" : ""), line));
     const acts = el("div", "lib-acts");
@@ -2998,7 +3022,7 @@ magpie.plugin("library", (ctx) => {
 
   function iv() { return lib.instructions; }
   // the agents switched on to read the shared instructions, as chips take them
-  const readers = () => lib.instructions.agents.filter((a) => a.on && !a.unseen).map((a) => ({ id: a.agent, name: a.name, icon: a.icon, asleep: a.asleep }));
+  const readers = () => lib.instructions.agents.filter((a) => a.on && !a.unseen).map((a) => ({ id: a.agent, name: a.name, icon: a.icon, asleep: a.asleep, elsewhere: a.elsewhere }));
   const setOf = (id) => lib.instructions.sets.find((x) => x.id === id);
   const setName = (x) => x.name || t("Default");
   function unsavedTexts() {
@@ -3243,7 +3267,7 @@ magpie.plugin("library", (ctx) => {
   // while it is on, its switch kept as it is (#4182).
   function instructionsRow(a) {
     const isOpen = open.has(a.agent);
-    const row = el("div", "row lib-row click" + (isOpen ? " open" : "") + (a.asleep ? " asleep" : ""));
+    const row = el("div", "row lib-row click" + (isOpen ? " open" : "") + (a.asleep ? " asleep" : "") + (a.elsewhere ? " elsewhere" : ""));
     const who = el("div", "who");
     const name = el("div", "name", a.name);
     const problem = fileProblem(a.agent, "instructions");
@@ -3251,6 +3275,8 @@ magpie.plugin("library", (ctx) => {
     who.append(name);
     const sub = el("div", "sub");
     if (a.asleep) { if (a.path) sub.append(pathMenu(el("span", "lib-path", tilde(a.path)), a.path, false)); }
+    // another computer's file: where it is, not a link to a file here
+    else if (a.elsewhere) sub.append(onComputer(a) + " · " + a.path);
     else sub.append(pathLink(a.path));
     who.append(sub);
     const tags = el("div", "lib-tags");
@@ -3276,6 +3302,7 @@ magpie.plugin("library", (ctx) => {
       }
       else if (on) done = t("{agent} reads the shared instructions now", { agent: a.name });
       if (a.asleep) done = asleepSaid;
+      if (a.elsewhere) done = t("{computer} writes the change into {agent}'s file at its next sync", { agent: a.name, computer: onComputer(a) });
       change("instructions/save", { agents }, done);
     });
     const asleepSaid = a.asleep && t("WSL {distro} isn't running: its agents show what magpie last saw there, and what you change is written there the next time it runs.", { distro: a.asleep });
@@ -3389,6 +3416,7 @@ magpie.plugin("library", (ctx) => {
   function sseBlocked(s) {
     return (a) => {
       if (a.remote && !inHub(s)) return t("{agent} is on another computer: it reaches only the servers that go through the router", { agent: a.name });
+      if (a.elsewhere && s.local) return t("{agent} is on {computer}: a server kept to this computer doesn't reach it", { agent: a.name, computer: onComputer(a) });
       if (remote(s) && a.commandsOnly) return t("{agent} runs only a server it starts as a command: it keeps remote ones in its own database, which magpie doesn't write", { agent: a.name });
       if (remote(s) && a.noRemote) return t("{agent} takes a remote server only while it is on magpie's gateway", { agent: a.name });
       // through the router the agent's own file holds nothing of the
@@ -3409,7 +3437,7 @@ magpie.plugin("library", (ctx) => {
   const remote = (s) => s.transport === "http" || s.transport === "sse";
   // The router dials the server and expands references itself, so only
   // the router's HTTP entry has to fit the agent's own file
-  const directReach = (s, a) => !(a.remote && !inHub(s)) && !(remote(s) && a.noRemote) && !(s.transport === "sse" && a.noSSE) && !(envRefs(s) && a.noEnvRefs);
+  const directReach = (s, a) => !(a.remote && !inHub(s)) && !(a.elsewhere && s.local) && !(remote(s) && a.noRemote) && !(s.transport === "sse" && a.noSSE) && !(envRefs(s) && a.noEnvRefs);
   const hubBlocked = (s, a) => {
     if (!a || directReach(s, a) || !lib.mcpHub || !inHub(s, a) || a.noRemote || !a.hub || a.hub === "on") return "";
     return { own: t("It has a server called magpie of its own, which magpie leaves as it is"), taken: t("A server in the library is called magpie: give it another name to connect"), unreadable: t("The MCP config could not be read") }[a.hub] || t("It keeps each server's own entry");
@@ -4481,8 +4509,9 @@ magpie.plugin("library", (ctx) => {
     // the row's width (KwenSiu on X: in the name's column they took about
     // half of it, beside nothing)
     row.append(mark(s.icon, s.transport === "stdio" ? GLYPH.cmd : GLYPH.web), who, toolsEl(s.name), ...(picking ? [] : [callsEl(s)]), ...removeAct(() => confirmRemoveServer(s)),
-      // no agent to give it to: other apps reach it through the router
-      ...(agentless() && !all.length ? [] : [agentChips(withGone(all, s.agents), s.agents, chipsChange("servers/agents", s.name, "servers", (x) => serverRow(x, all)), { problems: s.problems, blocked: sseBlocked(s), all: true })]),
+      // no agent to give it to: other apps reach it through the router.
+      // One kept to this computer isn't offered to another's agents.
+      ...(agentless() && !all.length ? [] : [agentChips(withGone(s.local ? all.filter((a) => !a.elsewhere) : all, s.agents), s.agents, chipsChange("servers/agents", s.name, "servers", (x) => serverRow(x, all)), { problems: s.problems, blocked: sseBlocked(s), all: true })]),
       ...serverSwitch(s));
     if (picking) return pickRow(row, s.name);
     // a line of its own under the row, not in the name's column (tao0194)
@@ -6242,7 +6271,7 @@ magpie.plugin("library", (ctx) => {
   // (xuanbo1889245 on X: one left to the agent ran at its default, and
   // spent more tokens than it needed).
   const subagentAgentOf = (id) => (lib.subagentAgents || []).find((x) => x.id === id);
-  const subagentAgents = () => shownAgents().filter((a) => subagentAgentOf(a.id));
+  const subagentAgents = () => [...shownAgents(), ...elsewhereAgents()].filter((a) => subagentAgentOf(a.id));
   // why a can't be given a subagent, or ""
   const subagentBlocked = (a) => {
     const sa = subagentAgentOf(a.id);
@@ -9472,7 +9501,7 @@ magpie.plugin("library", (ctx) => {
       : t("An agent can have its own way; the others get links, as the library gives them.")));
     const list = el("div", "list lib-list lib-byagent-list");
     let busy = false;
-    const draw = () => list.replaceChildren(...lib.agents.filter((a) => a.skills && !a.gone && (!isHidden(a) || a.howOwn)).map((a) => {
+    const draw = () => list.replaceChildren(...lib.agents.filter((a) => a.skills && !a.gone && !a.elsewhere && (!isHidden(a) || a.howOwn)).map((a) => {
       const row = el("div", "row lib-row lib-byagent-row lib-how-row");
       row.dataset.agent = a.id;
       const who = el("div", "who");
