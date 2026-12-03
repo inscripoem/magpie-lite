@@ -1,0 +1,27 @@
+{
+  "baseHostSha256": "be1178a2cff738dcf55f1b70b7d1f86e61a6b209381b9c0d599d25965818a88f",
+  "bunSha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+  "catalogSha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+  "sourceSha256": {
+    "prepare-host.mjs": "8a3080f0c9070595b19ce40b7609ab3f560625465aa147f5e1a5635a046c63f3",
+    "host-sidecar.inc.js": "3cb784b5dfa9e6eb8035399b1db609df0d44d09e3cda97208aaa7fa462f38dde",
+    "scan.mjs": "8ac0dc93b29559c3337b5cb1ff3cc65f4defb4f5f4142854e14a9ab5de4e2f4c",
+    "fixture-bun.py": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c"
+  },
+  "modes": {
+    "raw": {
+      "fixture-bun": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+      "config.json": "48435f96eda9749910d4df5f5e064ddc0a0b755f3511bed08d419422c2a26e5d",
+      "host.js": "8657f4ec591da63841a376e5c8a43aec4aef379c26565b35df02cb242040fd8c",
+      "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91.catalog.json": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea"
+    },
+    "indexed": {
+      "fixture-bun": "fb371f3b2147580cd999c68beaa03b3a420bf4f722e1475332072d8f2e844cfe",
+      "config.json": "abbd3c611b8947488c32e104666068d57cbfce97a4c6b00919f600ee75c3f89b",
+      "host.js": "8657f4ec591da63841a376e5c8a43aec4aef379c26565b35df02cb242040fd8c",
+      "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91.catalog.json": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "manifest.json": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "b6": "b6c843dbad7029f16d0d74a994b7c490b2299e10",
+  "go": "go version go1.26.8 linux/amd64",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "pinsSha256": "f57cd8f16d722211fc377ef6a9b3abbe52f3c204db75020c6d8783eb6c9604b9",
+  "scope": "exact ID functions with synthetic in-memory rows and mock file decoding",
+  "cases": {
+    "new_letter_fallback": {
+      "go": "5f3e546c3d65af22",
+      "measuredRust": "78bb450e81b9188b",
+      "correctedRust": "5f3e546c3d65af22"
+    },
+    "new_letter_legacy_collision": {
+      "go": "5f3e546c3d65af22",
+      "measuredRust": "legacy-small",
+      "correctedRust": "5f3e546c3d65af22"
+    },
+    "real_legacy_match": {
+      "go": "legacy-small",
+      "measuredRust": "legacy-small",
+      "correctedRust": "legacy-small"
+    },
+    "unicode_trim_and_simple_case": {
+      "go": "Legacy-ID With Spaces ",
+      "measuredRust": "Legacy-ID With Spaces ",
+      "correctedRust": "Legacy-ID With Spaces "
+    },
+    "interior_space_preserved": {
+      "go": "eb2589c197fe03fc",
+      "measuredRust": "eb2589c197fe03fc",
+      "correctedRust": "eb2589c197fe03fc"
+    },
+    "first_legacy_match_has_empty_id": {
+      "go": "ba71bd75de23fa0b",
+      "measuredRust": "ba71bd75de23fa0b",
+      "correctedRust": "ba71bd75de23fa0b"
+    },
+    "plugin_namespace_uses_public_fallback": {
+      "go": "f44cc4810d7216af",
+      "measuredRust": "f44cc4810d7216af",
+      "correctedRust": "f44cc4810d7216af"
+    },
+    "provider_agent_is_case_sensitive": {
+      "go": "ba71bd75de23fa0b",
+      "measuredRust": "ba71bd75de23fa0b",
+      "correctedRust": "ba71bd75de23fa0b"
+    }
+  },
+  "passed": true
+}

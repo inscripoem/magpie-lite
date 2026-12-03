@@ -1,0 +1,534 @@
+{
+  "goToolchain": "go version go1.26.8 linux/amd64",
+  "goUnicode": "15.0.0",
+  "rustToolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rustUnicode": "18.0.0",
+  "accountIdSourceSha256": "c4133be10cbdcba0974e44d4eb62791efa872cc14eb7984e4e340366af7dc63e",
+  "scalarsCompared": 1112064,
+  "mixedLabelWithScalarAtBothEdges": true,
+  "whitespace": {
+    "go": 25,
+    "rust": 25,
+    "goOnly": [],
+    "rustOnly": []
+  },
+  "lowercase": {
+    "go": 1433,
+    "rust": 1508,
+    "mismatchCount": 75,
+    "goIdentityOverrideCount": 75,
+    "goIdentityRanges": [
+      [
+        "U+1C89",
+        "U+1C89"
+      ],
+      [
+        "U+A7CB",
+        "U+A7CC"
+      ],
+      [
+        "U+A7CE",
+        "U+A7CE"
+      ],
+      [
+        "U+A7D2",
+        "U+A7D2"
+      ],
+      [
+        "U+A7D4",
+        "U+A7D4"
+      ],
+      [
+        "U+A7DA",
+        "U+A7DA"
+      ],
+      [
+        "U+A7DC",
+        "U+A7DD"
+      ],
+      [
+        "U+A7E2",
+        "U+A7E2"
+      ],
+      [
+        "U+AB6C",
+        "U+AB6D"
+      ],
+      [
+        "U+10D50",
+        "U+10D65"
+      ],
+      [
+        "U+16EA0",
+        "U+16EB8"
+      ],
+      [
+        "U+1DF40",
+        "U+1DF40"
+      ],
+      [
+        "U+1DF48",
+        "U+1DF48"
+      ],
+      [
+        "U+1DF4A",
+        "U+1DF4A"
+      ],
+      [
+        "U+1DF4D",
+        "U+1DF4D"
+      ],
+      [
+        "U+1DF51",
+        "U+1DF51"
+      ],
+      [
+        "U+1DF68",
+        "U+1DF68"
+      ],
+      [
+        "U+1DF6A",
+        "U+1DF6A"
+      ],
+      [
+        "U+1DF6C",
+        "U+1DF6C"
+      ],
+      [
+        "U+1DF6E",
+        "U+1DF6E"
+      ],
+      [
+        "U+1DF72",
+        "U+1DF72"
+      ],
+      [
+        "U+1DF74",
+        "U+1DF74"
+      ],
+      [
+        "U+1DF76",
+        "U+1DF76"
+      ],
+      [
+        "U+1DF78",
+        "U+1DF78"
+      ],
+      [
+        "U+1DF7A",
+        "U+1DF7A"
+      ],
+      [
+        "U+1DF7C",
+        "U+1DF7C"
+      ],
+      [
+        "U+1DF7E",
+        "U+1DF7E"
+      ]
+    ],
+    "differences": [
+      {
+        "input": "U+1C89",
+        "go": "U+1C89",
+        "rust": "U+1C8A"
+      },
+      {
+        "input": "U+A7CB",
+        "go": "U+A7CB",
+        "rust": "U+0264"
+      },
+      {
+        "input": "U+A7CC",
+        "go": "U+A7CC",
+        "rust": "U+A7CD"
+      },
+      {
+        "input": "U+A7CE",
+        "go": "U+A7CE",
+        "rust": "U+A7CF"
+      },
+      {
+        "input": "U+A7D2",
+        "go": "U+A7D2",
+        "rust": "U+A7D3"
+      },
+      {
+        "input": "U+A7D4",
+        "go": "U+A7D4",
+        "rust": "U+A7D5"
+      },
+      {
+        "input": "U+A7DA",
+        "go": "U+A7DA",
+        "rust": "U+A7DB"
+      },
+      {
+        "input": "U+A7DC",
+        "go": "U+A7DC",
+        "rust": "U+019B"
+      },
+      {
+        "input": "U+A7DD",
+        "go": "U+A7DD",
+        "rust": "U+0277"
+      },
+      {
+        "input": "U+A7E2",
+        "go": "U+A7E2",
+        "rust": "U+027C"
+      },
+      {
+        "input": "U+AB6C",
+        "go": "U+AB6C",
+        "rust": "U+AB4B"
+      },
+      {
+        "input": "U+AB6D",
+        "go": "U+AB6D",
+        "rust": "U+AB4C"
+      },
+      {
+        "input": "U+10D50",
+        "go": "U+10D50",
+        "rust": "U+10D70"
+      },
+      {
+        "input": "U+10D51",
+        "go": "U+10D51",
+        "rust": "U+10D71"
+      },
+      {
+        "input": "U+10D52",
+        "go": "U+10D52",
+        "rust": "U+10D72"
+      },
+      {
+        "input": "U+10D53",
+        "go": "U+10D53",
+        "rust": "U+10D73"
+      },
+      {
+        "input": "U+10D54",
+        "go": "U+10D54",
+        "rust": "U+10D74"
+      },
+      {
+        "input": "U+10D55",
+        "go": "U+10D55",
+        "rust": "U+10D75"
+      },
+      {
+        "input": "U+10D56",
+        "go": "U+10D56",
+        "rust": "U+10D76"
+      },
+      {
+        "input": "U+10D57",
+        "go": "U+10D57",
+        "rust": "U+10D77"
+      },
+      {
+        "input": "U+10D58",
+        "go": "U+10D58",
+        "rust": "U+10D78"
+      },
+      {
+        "input": "U+10D59",
+        "go": "U+10D59",
+        "rust": "U+10D79"
+      },
+      {
+        "input": "U+10D5A",
+        "go": "U+10D5A",
+        "rust": "U+10D7A"
+      },
+      {
+        "input": "U+10D5B",
+        "go": "U+10D5B",
+        "rust": "U+10D7B"
+      },
+      {
+        "input": "U+10D5C",
+        "go": "U+10D5C",
+        "rust": "U+10D7C"
+      },
+      {
+        "input": "U+10D5D",
+        "go": "U+10D5D",
+        "rust": "U+10D7D"
+      },
+      {
+        "input": "U+10D5E",
+        "go": "U+10D5E",
+        "rust": "U+10D7E"
+      },
+      {
+        "input": "U+10D5F",
+        "go": "U+10D5F",
+        "rust": "U+10D7F"
+      },
+      {
+        "input": "U+10D60",
+        "go": "U+10D60",
+        "rust": "U+10D80"
+      },
+      {
+        "input": "U+10D61",
+        "go": "U+10D61",
+        "rust": "U+10D81"
+      },
+      {
+        "input": "U+10D62",
+        "go": "U+10D62",
+        "rust": "U+10D82"
+      },
+      {
+        "input": "U+10D63",
+        "go": "U+10D63",
+        "rust": "U+10D83"
+      },
+      {
+        "input": "U+10D64",
+        "go": "U+10D64",
+        "rust": "U+10D84"
+      },
+      {
+        "input": "U+10D65",
+        "go": "U+10D65",
+        "rust": "U+10D85"
+      },
+      {
+        "input": "U+16EA0",
+        "go": "U+16EA0",
+        "rust": "U+16EBB"
+      },
+      {
+        "input": "U+16EA1",
+        "go": "U+16EA1",
+        "rust": "U+16EBC"
+      },
+      {
+        "input": "U+16EA2",
+        "go": "U+16EA2",
+        "rust": "U+16EBD"
+      },
+      {
+        "input": "U+16EA3",
+        "go": "U+16EA3",
+        "rust": "U+16EBE"
+      },
+      {
+        "input": "U+16EA4",
+        "go": "U+16EA4",
+        "rust": "U+16EBF"
+      },
+      {
+        "input": "U+16EA5",
+        "go": "U+16EA5",
+        "rust": "U+16EC0"
+      },
+      {
+        "input": "U+16EA6",
+        "go": "U+16EA6",
+        "rust": "U+16EC1"
+      },
+      {
+        "input": "U+16EA7",
+        "go": "U+16EA7",
+        "rust": "U+16EC2"
+      },
+      {
+        "input": "U+16EA8",
+        "go": "U+16EA8",
+        "rust": "U+16EC3"
+      },
+      {
+        "input": "U+16EA9",
+        "go": "U+16EA9",
+        "rust": "U+16EC4"
+      },
+      {
+        "input": "U+16EAA",
+        "go": "U+16EAA",
+        "rust": "U+16EC5"
+      },
+      {
+        "input": "U+16EAB",
+        "go": "U+16EAB",
+        "rust": "U+16EC6"
+      },
+      {
+        "input": "U+16EAC",
+        "go": "U+16EAC",
+        "rust": "U+16EC7"
+      },
+      {
+        "input": "U+16EAD",
+        "go": "U+16EAD",
+        "rust": "U+16EC8"
+      },
+      {
+        "input": "U+16EAE",
+        "go": "U+16EAE",
+        "rust": "U+16EC9"
+      },
+      {
+        "input": "U+16EAF",
+        "go": "U+16EAF",
+        "rust": "U+16ECA"
+      },
+      {
+        "input": "U+16EB0",
+        "go": "U+16EB0",
+        "rust": "U+16ECB"
+      },
+      {
+        "input": "U+16EB1",
+        "go": "U+16EB1",
+        "rust": "U+16ECC"
+      },
+      {
+        "input": "U+16EB2",
+        "go": "U+16EB2",
+        "rust": "U+16ECD"
+      },
+      {
+        "input": "U+16EB3",
+        "go": "U+16EB3",
+        "rust": "U+16ECE"
+      },
+      {
+        "input": "U+16EB4",
+        "go": "U+16EB4",
+        "rust": "U+16ECF"
+      },
+      {
+        "input": "U+16EB5",
+        "go": "U+16EB5",
+        "rust": "U+16ED0"
+      },
+      {
+        "input": "U+16EB6",
+        "go": "U+16EB6",
+        "rust": "U+16ED1"
+      },
+      {
+        "input": "U+16EB7",
+        "go": "U+16EB7",
+        "rust": "U+16ED2"
+      },
+      {
+        "input": "U+16EB8",
+        "go": "U+16EB8",
+        "rust": "U+16ED3"
+      },
+      {
+        "input": "U+1DF40",
+        "go": "U+1DF40",
+        "rust": "U+1DF41"
+      },
+      {
+        "input": "U+1DF48",
+        "go": "U+1DF48",
+        "rust": "U+1DF49"
+      },
+      {
+        "input": "U+1DF4A",
+        "go": "U+1DF4A",
+        "rust": "U+1DF4B"
+      },
+      {
+        "input": "U+1DF4D",
+        "go": "U+1DF4D",
+        "rust": "U+1DF4E"
+      },
+      {
+        "input": "U+1DF51",
+        "go": "U+1DF51",
+        "rust": "U+1DF52"
+      },
+      {
+        "input": "U+1DF68",
+        "go": "U+1DF68",
+        "rust": "U+1DF69"
+      },
+      {
+        "input": "U+1DF6A",
+        "go": "U+1DF6A",
+        "rust": "U+1DF6B"
+      },
+      {
+        "input": "U+1DF6C",
+        "go": "U+1DF6C",
+        "rust": "U+1DF6D"
+      },
+      {
+        "input": "U+1DF6E",
+        "go": "U+1DF6E",
+        "rust": "U+1DF6F"
+      },
+      {
+        "input": "U+1DF72",
+        "go": "U+1DF72",
+        "rust": "U+1DF73"
+      },
+      {
+        "input": "U+1DF74",
+        "go": "U+1DF74",
+        "rust": "U+1DF75"
+      },
+      {
+        "input": "U+1DF76",
+        "go": "U+1DF76",
+        "rust": "U+1DF77"
+      },
+      {
+        "input": "U+1DF78",
+        "go": "U+1DF78",
+        "rust": "U+1DF79"
+      },
+      {
+        "input": "U+1DF7A",
+        "go": "U+1DF7A",
+        "rust": "U+1DF7B"
+      },
+      {
+        "input": "U+1DF7C",
+        "go": "U+1DF7C",
+        "rust": "U+1DF7D"
+      },
+      {
+        "input": "U+1DF7E",
+        "go": "U+1DF7E",
+        "rust": "U+1DF7F"
+      }
+    ]
+  },
+  "fallbackLoginIdExamples": [
+    {
+      "input": "U+1C89",
+      "go": {
+        "accountKey": "U+1C89",
+        "fallbackLoginId": "5f3e546c3d65af22"
+      },
+      "rust": {
+        "accountKey": "U+1C8A",
+        "fallbackLoginId": "78bb450e81b9188b"
+      }
+    },
+    {
+      "input": "U+1C8A",
+      "go": {
+        "accountKey": "U+1C8A",
+        "fallbackLoginId": "78bb450e81b9188b"
+      },
+      "rust": {
+        "accountKey": "U+1C8A",
+        "fallbackLoginId": "78bb450e81b9188b"
+      }
+    }
+  ],
+  "generatedOverrideMatchesGo": true,
+  "generatedOverrideSha256": "b54c0d1a934bc4d5d1a87c2805abb85cdb631db371a8ba26c862679e0a4ce921"
+}

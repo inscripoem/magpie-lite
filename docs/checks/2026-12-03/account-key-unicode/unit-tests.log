@@ -1,0 +1,10 @@
+
+running 5 tests
+test account_id::tests::sha256_prefix_matches_standard_padding_boundaries ... ok
+test account_id::tests::public_plugin_ids_follow_the_original_bare_namespace ... ok
+test chat_model::tests::changes_only_the_sse_data_objects_top_level_model ... ok
+test pins::tests::the_public_namespace_preserves_the_first_matching_legacy_id ... ok
+test pins::tests::an_empty_first_legacy_id_uses_the_original_hash_fallback ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

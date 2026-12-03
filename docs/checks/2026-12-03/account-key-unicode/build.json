@@ -1,0 +1,18 @@
+{
+  "candidateBinary": "/workspace/scratch/lite-account-key-unicode/magpie-rust-unicode",
+  "candidateSha256": "b77e99093aac7ffae62e79ea55945406c0f5c353a2f29ba54e219e7b341a22c5",
+  "candidateSizeBytes": 1535096,
+  "compiledSourceManifest": "/workspace/scratch/lite-account-key-unicode/candidate/account-key-unicode-sources.json",
+  "compiledSourceManifestSha256": "c059c8f94f4ab28a10b2da0975e6ab8a8bb520751f55f403370b81f12342dc18",
+  "baselineSha256": "9332f2902562391e637b63c0619f01aa5814f7066396d622471fb0b6b0c9a267",
+  "linkLibrarySha256": "e89c0b57f2cb3b2b6aea9231fe8cec777ba4a553a790fc2cb68673c34fde5149",
+  "rustVersion": "1.100.1",
+  "flags": [
+    "--edition=2024",
+    "-C opt-level=2",
+    "-C codegen-units=1",
+    "-C strip=symbols"
+  ],
+  "existingUnitTestsPassed": 5,
+  "existingUnitTestsFailed": 0
+}
