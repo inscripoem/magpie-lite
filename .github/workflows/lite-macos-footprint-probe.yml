@@ -20,6 +20,7 @@ jobs:
             printf 'uid=%s arch=%s\n' "$(id -u)" "$(uname -m)"
             sw_vers
             xcrun --sdk macosx --show-sdk-version
+            xcrun --sdk macosx clang --version | sed -n '1p'
             python3 --version
           } 2>&1 | tee "$evidence/runner.txt"
           test "$(id -u)" -ne 0
@@ -54,12 +55,23 @@ jobs:
           print(f"Fixture passed={result.get('passed', False)} coalition={profile}")
           if "failure" in result:
               print(f"{result['failure']}")
+          rows = result.get("webkit_pid_truth", [])
+          readable = sum(row.get("physical_footprint_bytes", 0) > 0 for row in rows)
+          if rows:
+              registry = result.get("webkit_pool_registry_pids", {})
+              extra = set(pid for values in registry.values() for pid in values)
+              view_pids = set(pid for roles in result.get("webkit_pid_roles", []) for pid in roles.values())
+              print(f"Known fixture processes {readable}/{len(rows)} footprint reads. "
+                    f"WebKit registry adds {len(extra - view_pids)} PIDs. "
+                    f"Truth verified={result.get('verified_truth', False)}")
+              print(f"Unavailable selectors={result.get('missing_spis', [])}")
           for kind in ("jetsam", "resource"):
               group = result.get(kind)
               if group:
                   print(f"{kind} supported={group.get('supported', False)} "
                         f"missing={len(group.get('missing_known_pids', []))} "
-                        f"unattributed={group.get('unattributed_member_count', 0)}")
+                        f"unattributed={group.get('unattributed_member_count', 0)} "
+                        f"denied={group.get('unreadable_membership_queries', 0)}")
           PY
       - uses: actions/upload-artifact@v4
         if: always()

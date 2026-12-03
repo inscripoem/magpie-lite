@@ -137,15 +137,51 @@ static NSArray<NSDictionary *> *viewPIDs(NSArray<WKWebView *> *views, NSMutableS
     return samples;
 }
 
+// A view reports only its active processes. The UI process's WebKit
+// registries independently account for cached and prewarmed activity.
+// No process name or coalition member is used to enlarge the allowlist.
+static NSArray<NSNumber *> *registryPIDs(NSString *name, BOOL singular, NSMutableSet<NSString *> *unavailable) {
+    Class pool = [WKProcessPool class];
+    SEL selector = NSSelectorFromString(name);
+    if (![pool respondsToSelector:selector]) {
+        [unavailable addObject:name];
+        return @[];
+    }
+    id (*invoke)(id, SEL) = (id (*)(id, SEL))[pool methodForSelector:selector];
+    id value = invoke(pool, selector);
+    if (!singular && ![value isKindOfClass:[NSArray class]]) {
+        [unavailable addObject:name];
+        return @[];
+    }
+    NSArray *entries = singular ? (value ? @[value] : @[]) : value;
+    NSMutableSet<NSNumber *> *pids = [NSMutableSet set];
+    for (id entry in entries) {
+        pid_t pid = selectorPID(entry, @"pid", unavailable);
+        if (pid > 0) [pids addObject:@(pid)];
+        else [unavailable addObject:name];
+    }
+    return [pids.allObjects sortedArrayUsingSelector:@selector(compare:)];
+}
+
+static NSDictionary<NSString *, NSArray<NSNumber *> *> *poolPIDs(NSMutableSet<NSString *> *unavailable) {
+    return @{
+        @"web": registryPIDs(@"_webContentProcessInfo", NO, unavailable),
+        @"network": registryPIDs(@"_networkingProcessInfo", NO, unavailable),
+        @"gpu": registryPIDs(@"_gpuProcessInfo", YES, unavailable),
+    };
+}
+
 static NSDictionary *observe(NSArray<WKWebView *> *views, pid_t control) {
     NSMutableSet<NSString *> *unavailable = [NSMutableSet set];
     NSArray<NSDictionary *> *webKit = viewPIDs(views, unavailable);
+    NSDictionary<NSString *, NSArray<NSNumber *> *> *registry = poolPIDs(unavailable);
     NSMutableSet<NSNumber *> *known = [NSMutableSet setWithObject:@(getpid())];
     BOOL requiredPIDs = YES;
     for (NSDictionary *sample in webKit) {
         if ([sample[@"web"] intValue] <= 0 || [sample[@"network"] intValue] <= 0) requiredPIDs = NO;
         for (NSNumber *pid in sample.allValues) if (pid.intValue > 0) [known addObject:pid];
     }
+    for (NSArray<NSNumber *> *pids in registry.allValues) [known addObjectsFromArray:pids];
     NSMutableArray *truth = [NSMutableArray array];
     BOOL truthReads = YES;
     for (NSNumber *pid in [known.allObjects sortedArrayUsingSelector:@selector(compare:)]) {
@@ -162,13 +198,14 @@ static NSDictionary *observe(NSArray<WKWebView *> *views, pid_t control) {
     NSMutableDictionary *jetsam = [groupReport(1, selfIDs[1], controlIDs[1], known) mutableCopy];
     NSMutableDictionary *resource = [groupReport(0, selfIDs[0], controlIDs[0], known) mutableCopy];
     BOOL sameViews = [webKit isEqualToArray:viewPIDs(views, unavailable)];
+    BOOL sameRegistry = [registry isEqualToDictionary:poolPIDs(unavailable)];
     BOOL sameControl = NO;
     uint64_t controlAfter[2] = {0};
     if (coalitionIDs(control, controlAfter) == 0) {
         sameControl = controlAfter[0] == controlIDs[0] && controlAfter[1] == controlIDs[1];
     }
     BOOL verified = requiredPIDs && truthReads && unavailable.count == 0
-        && sameViews && sameControl && selfError == 0 && controlError == 0;
+        && sameViews && sameRegistry && sameControl && selfError == 0 && controlError == 0;
     if (!verified) {
         for (NSMutableDictionary *group in @[jetsam, resource]) {
             [group removeObjectForKey:@"same_uid_footprint_sum_bytes"];
@@ -180,7 +217,8 @@ static NSDictionary *observe(NSArray<WKWebView *> *views, pid_t control) {
     else if (verified && [resource[@"supported"] boolValue]) usable = @"resource";
     return @{@"app_pid": @(getpid()), @"runner_control_pid": @(control),
          @"self_coalition_errno": @(selfError), @"control_coalition_errno": @(controlError),
-         @"webkit_pid_roles": webKit, @"webkit_pid_truth": truth,
+         @"webkit_pid_roles": webKit, @"webkit_pool_registry_pids": registry,
+         @"webkit_pid_truth": truth, @"stable_webkit_registry": @(sameRegistry),
          @"missing_spis": [unavailable.allObjects sortedArrayUsingSelector:@selector(compare:)],
          @"verified_truth": @(verified), @"usable_for_fixture": usable,
          @"jetsam": jetsam, @"resource": resource};
