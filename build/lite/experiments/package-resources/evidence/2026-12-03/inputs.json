@@ -1,0 +1,3032 @@
+{
+  "repo_head_at_snapshot": "438f283bceb4f714fafa55901163eb5255bf780c",
+  "input": {
+    "path": "/dev/shm/lite-static-frontend.BVRzNT/after.zip",
+    "sha256": "a8f2728b1d3fbf7aba0e639d493cdaa25425e13c17ed357116b3f9f8cd9b8e62",
+    "bytes": 3574131,
+    "files": 409,
+    "unpacked_bytes": 10750761,
+    "build_revision": "pre-existing generated archive, not rebuilt by this inventory"
+  },
+  "source_hashes_at_snapshot": {
+    "build/assetpack/main.go": "f16567b785bef6435500df30a776a1e49f10f07c9f8332bab44d388b7b76a154",
+    "build/assetpack/lite.go": "2f3cf49b8b79d995e49e88cd319d7b0e218810e3926cad24a8d13f2c272622a0",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "internal/gui/assets_packed.go": "d1d988b3a1cb0abe2b759af66e86c6f47f266de10b85f0e6cca2fede7c4291f8",
+    "Makefile.lite": "2aee2b7a370aea1e046ede020f6033920c6f794fe26769c09f4133d5cb6622d1"
+  },
+  "source_status_at_snapshot": [],
+  "source_asset_manifest_sha256": "f232ca0ef8074348a6dccfd0537e3b583d0d80fdba3b51a47cac56a4efd0d16f",
+  "by_extension": {
+    ".js": {
+      "files": 168,
+      "bytes": 8985968,
+      "packed_bytes": 2755736
+    },
+    ".png": {
+      "files": 29,
+      "bytes": 314449,
+      "packed_bytes": 314449
+    },
+    ".svg": {
+      "files": 202,
+      "bytes": 486046,
+      "packed_bytes": 224836
+    },
+    ".css": {
+      "files": 8,
+      "bytes": 906099,
+      "packed_bytes": 208068
+    },
+    ".html": {
+      "files": 1,
+      "bytes": 57843,
+      "packed_bytes": 13140
+    },
+    ".json": {
+      "files": 1,
+      "bytes": 356,
+      "packed_bytes": 194
+    }
+  },
+  "members": [
+    {
+      "name": "assets/accountsbox.js",
+      "bytes": 10872,
+      "packed_bytes": 3843,
+      "method": 8,
+      "sha256": "59204216315cd29409aaab59a1467a4ae8874c60542117b17a80a908628ce3fa"
+    },
+    {
+      "name": "assets/acctexport.js",
+      "bytes": 2981,
+      "packed_bytes": 1251,
+      "method": 8,
+      "sha256": "e5b8996e9f38f1d07a7333f5f243195412e1c3d0692c0bcad22f78c38429869c"
+    },
+    {
+      "name": "assets/acctimport.js",
+      "bytes": 8475,
+      "packed_bytes": 2945,
+      "method": 8,
+      "sha256": "325493eba8040dc168a360a2730a942cef245acdf4571fd9b31afb2678dfe099"
+    },
+    {
+      "name": "assets/addfloat.js",
+      "bytes": 3088,
+      "packed_bytes": 1545,
+      "method": 8,
+      "sha256": "d2182ab39df25671f01c5c738b5de33493cec0fc7275847099469152fff93927"
+    },
+    {
+      "name": "assets/advgroups.js",
+      "bytes": 2852,
+      "packed_bytes": 1368,
+      "method": 8,
+      "sha256": "1ffb942467527ecdbcbfb965a80f6d70691fd93876a37c9d6749ece1a592ba91"
+    },
+    {
+      "name": "assets/agentaccounts.js",
+      "bytes": 4421,
+      "packed_bytes": 1726,
+      "method": 8,
+      "sha256": "14b3624f0b91990b5f2adbfd25c6b1443f1bb5e8b0253631af649c6a3ae20a4e"
+    },
+    {
+      "name": "assets/agentcompact.js",
+      "bytes": 17274,
+      "packed_bytes": 5312,
+      "method": 8,
+      "sha256": "68371f3839db94ec5207219ff76660c8415c65c94661c5a0326e7ca674e48db9"
+    },
+    {
+      "name": "assets/agentdisconnect.js",
+      "bytes": 8139,
+      "packed_bytes": 2670,
+      "method": 8,
+      "sha256": "12314bcab68c73dc8b389ca73fddd47189e910b2af4a51c4353dfe72ca3818d3"
+    },
+    {
+      "name": "assets/agentjoin.js",
+      "bytes": 1260,
+      "packed_bytes": 667,
+      "method": 8,
+      "sha256": "3dcec6e63c8113813f649efb589e2e3af8bb4515692a4ac578966f05840b20c0"
+    },
+    {
+      "name": "assets/agentleft.js",
+      "bytes": 3156,
+      "packed_bytes": 1370,
+      "method": 8,
+      "sha256": "99fedd347aae020699496f777f99f7d998025d356e7d9ab6cf45af78a0e5a063"
+    },
+    {
+      "name": "assets/agentsmanager.js",
+      "bytes": 5209,
+      "packed_bytes": 1829,
+      "method": 8,
+      "sha256": "87a9316fa0a3e30cd850f73920c42fa8d3fdb10080f0743ffa94b04f3d7e7b08"
+    },
+    {
+      "name": "assets/agentspeed.js",
+      "bytes": 5087,
+      "packed_bytes": 1965,
+      "method": 8,
+      "sha256": "6a330c2a418a1651eb16d6d6c430e88639ad3eb26d764b0df43bc621c1a21566"
+    },
+    {
+      "name": "assets/agentsuffix.js",
+      "bytes": 1697,
+      "packed_bytes": 871,
+      "method": 8,
+      "sha256": "634a55c40e4aa93838da4007afb3f4e91e105ec3b2e7bb037da09f75626cb9f1"
+    },
+    {
+      "name": "assets/agentsupdateall.js",
+      "bytes": 846,
+      "packed_bytes": 459,
+      "method": 8,
+      "sha256": "6e9227a5f00292408dd843292c1333259b4f3db6644b524d46fa16b262dc4728"
+    },
+    {
+      "name": "assets/agentwindow.js",
+      "bytes": 6610,
+      "packed_bytes": 2628,
+      "method": 8,
+      "sha256": "6fd835ab86acbe6ac3ffbfe10698ba3f1f7c91386c4c12d029077a9231690fb8"
+    },
+    {
+      "name": "assets/agymove.js",
+      "bytes": 3995,
+      "packed_bytes": 1608,
+      "method": 8,
+      "sha256": "f46e037c15a59206dbf0be086dccd7b184e03542326bca5c25417fcc6897c554"
+    },
+    {
+      "name": "assets/app.css",
+      "bytes": 522692,
+      "packed_bytes": 120367,
+      "method": 8,
+      "sha256": "87bb2708c58ea284209de2199fe162df09d834ab7acb68c56bed37f712cdf637"
+    },
+    {
+      "name": "assets/app.js",
+      "bytes": 1359539,
+      "packed_bytes": 433008,
+      "method": 8,
+      "sha256": "13cb2ef1ae0e59d9ec6471531b98b89e5f49467483fe0cf726856fbdea2409a2"
+    },
+    {
+      "name": "assets/appearance.js",
+      "bytes": 11941,
+      "packed_bytes": 4526,
+      "method": 8,
+      "sha256": "dbc71a3046a7fd108d44a931064c98c9344c20b625c6430586bf2fd9e43c954d"
+    },
+    {
+      "name": "assets/appsignin.js",
+      "bytes": 2174,
+      "packed_bytes": 962,
+      "method": 8,
+      "sha256": "610c58dd22ecbb60edc368f3f5865de79b7242c3c91a4ff66e798499c0f1d946"
+    },
+    {
+      "name": "assets/autobackup.js",
+      "bytes": 15859,
+      "packed_bytes": 5335,
+      "method": 8,
+      "sha256": "77757fbd36289166e4be30decbc628cb37ad24172702008158fb9b9b67e7df3c"
+    },
+    {
+      "name": "assets/autoresetown.js",
+      "bytes": 14095,
+      "packed_bytes": 4711,
+      "method": 8,
+      "sha256": "3c1629937b0f9fc6a26830291d00dc14df271283b0926f6148aaf7dae666502e"
+    },
+    {
+      "name": "assets/autoswitchtip.js",
+      "bytes": 2000,
+      "packed_bytes": 952,
+      "method": 8,
+      "sha256": "975198e1825bf193a16d2613898e5160e60a8c9160a51656926317eec4387d2f"
+    },
+    {
+      "name": "assets/awstoken.js",
+      "bytes": 1316,
+      "packed_bytes": 669,
+      "method": 8,
+      "sha256": "841549b1c94055133709bd72683c64969e826164c55435895517a4d44025da87"
+    },
+    {
+      "name": "assets/backforward.js",
+      "bytes": 5514,
+      "packed_bytes": 2300,
+      "method": 8,
+      "sha256": "94e601e74ba6e3dd2da766842bcccef8cbc1fc405dca8d86f16425b25f80f383"
+    },
+    {
+      "name": "assets/balfound.js",
+      "bytes": 2867,
+      "packed_bytes": 1155,
+      "method": 8,
+      "sha256": "872a2fd5103bcf8fe8849b5d173794b1b29b9a99ee9958eb00f064a3e3ebba6d"
+    },
+    {
+      "name": "assets/bark.js",
+      "bytes": 7520,
+      "packed_bytes": 2490,
+      "method": 8,
+      "sha256": "6207b31769c6d6e7b4795f95c895941e76afd5dbf1492b0629f3e852c1c8d5b8"
+    },
+    {
+      "name": "assets/cardactions.js",
+      "bytes": 2305,
+      "packed_bytes": 1018,
+      "method": 8,
+      "sha256": "6ca13d3259555645384470898e81a919ea1a10fb09f28d08f2f4957bd10628c6"
+    },
+    {
+      "name": "assets/cfgblocked.js",
+      "bytes": 2026,
+      "packed_bytes": 973,
+      "method": 8,
+      "sha256": "b9d758e56a2f81e4fa1e7b8cad8cc8306569d9c270c2b6ceb21ec36e3f9d5930"
+    },
+    {
+      "name": "assets/checkinnow.js",
+      "bytes": 6493,
+      "packed_bytes": 2538,
+      "method": 8,
+      "sha256": "d89529655b974fc82e0c908257f44ba767a05248b4434b998ed9b83411fffd06"
+    },
+    {
+      "name": "assets/claudemagpie.js",
+      "bytes": 1960,
+      "packed_bytes": 929,
+      "method": 8,
+      "sha256": "7128c4aa393dcc2326da368b888d670a1ab6d65c811e64bba3a7e2fb6a3e40b4"
+    },
+    {
+      "name": "assets/claudemode.js",
+      "bytes": 5074,
+      "packed_bytes": 2138,
+      "method": 8,
+      "sha256": "92e072bdcaed126ebb1706c9d93220d86e86e60b185b79f086863e47f4c87b40"
+    },
+    {
+      "name": "assets/claudescreen.js",
+      "bytes": 2700,
+      "packed_bytes": 1245,
+      "method": 8,
+      "sha256": "65e4ffc1640152fd4f3f0fa3593540bf3cb25ec839ba802f38d6702c8277703c"
+    },
+    {
+      "name": "assets/clibehind.js",
+      "bytes": 1303,
+      "packed_bytes": 681,
+      "method": 8,
+      "sha256": "a671676abf1a74c9cb456efe1143bdd487ed61d07f0c9adf9c86ed5c29c0c2b5"
+    },
+    {
+      "name": "assets/codexprojects.js",
+      "bytes": 872,
+      "packed_bytes": 471,
+      "method": 8,
+      "sha256": "fa4480262fcd7ab225e3e2a7eff6277d401da3ff54a33f3d4829314d40f5c6a4"
+    },
+    {
+      "name": "assets/compat.js",
+      "bytes": 1903,
+      "packed_bytes": 833,
+      "method": 8,
+      "sha256": "9e498151c0fab80bd4cf347eb156ccac2e0310f3827a4adaf373a9dd965ac827"
+    },
+    {
+      "name": "assets/context.css",
+      "bytes": 35463,
+      "packed_bytes": 7940,
+      "method": 8,
+      "sha256": "9711cfe3b245ab01cf7e544ca79759fe8b73b235f20b3b4516fff730b775583f"
+    },
+    {
+      "name": "assets/context.js",
+      "bytes": 83693,
+      "packed_bytes": 26613,
+      "method": 8,
+      "sha256": "fc7dd943f1139a52e41e52b2a877bf7ee403844480c9fd7423b1cac57d070a4e"
+    },
+    {
+      "name": "assets/ctxtext.js",
+      "bytes": 11342,
+      "packed_bytes": 3836,
+      "method": 8,
+      "sha256": "5e7b668b7fa27dd23e73419417836b00d3678a3cda965d43539de2bb1021d29c"
+    },
+    {
+      "name": "assets/currencyprefs.js",
+      "bytes": 2135,
+      "packed_bytes": 984,
+      "method": 8,
+      "sha256": "b0e21723274d959466a9aeb8214cd05e93c5878c97eaf8ffe7dd819db5bc65ef"
+    },
+    {
+      "name": "assets/egress.js",
+      "bytes": 6992,
+      "packed_bytes": 2659,
+      "method": 8,
+      "sha256": "0e2783910e12198086cf1a0dec8bc04940201c4d261f4100632d5cb4a51f7883"
+    },
+    {
+      "name": "assets/finder.js",
+      "bytes": 21096,
+      "packed_bytes": 9242,
+      "method": 8,
+      "sha256": "74ce00aa6df38e5a64967862276278de20cc57c77cbc6fec8233fddcd2fd23b6"
+    },
+    {
+      "name": "assets/fonts.js",
+      "bytes": 2815,
+      "packed_bytes": 1393,
+      "method": 8,
+      "sha256": "ea34f0222b561a1fe539bff057f996dbbf3d7e299bff011c9bf14b852ebfa647"
+    },
+    {
+      "name": "assets/forgetask.js",
+      "bytes": 5023,
+      "packed_bytes": 1445,
+      "method": 8,
+      "sha256": "a9faa7c33d7c5ede6f87bf660af5e233ad67ebc1a2fbb0e8dd95a286994b7f29"
+    },
+    {
+      "name": "assets/gatewaymodepref.js",
+      "bytes": 1160,
+      "packed_bytes": 609,
+      "method": 8,
+      "sha256": "d5527b79bfbb7f52d57a96fee52bbe683af0e5675c7b1b67e9f436ff99e67aab"
+    },
+    {
+      "name": "assets/generalmore.js",
+      "bytes": 1854,
+      "packed_bytes": 992,
+      "method": 8,
+      "sha256": "bd46176124bceb0414419215377a3d6698f3546714c4f62149d5d3f1824f2580"
+    },
+    {
+      "name": "assets/guideback.js",
+      "bytes": 1124,
+      "packed_bytes": 606,
+      "method": 8,
+      "sha256": "d37915690f0149659e1ff2814896db11bc598085165b856f26052d953edd84d8"
+    },
+    {
+      "name": "assets/headerpresets.js",
+      "bytes": 3107,
+      "packed_bytes": 1426,
+      "method": 8,
+      "sha256": "9721a33557c581888bc2ba4f91515a2d000bd6ad3791c077e347c6026f98406e"
+    },
+    {
+      "name": "assets/i18n.js",
+      "bytes": 2888080,
+      "packed_bytes": 872451,
+      "method": 8,
+      "sha256": "b0dd0e3c6be29f22284829123e21b30754e4760cd885c5369f8cc2eff16d157e"
+    },
+    {
+      "name": "assets/icons/ai21.svg",
+      "bytes": 1235,
+      "packed_bytes": 702,
+      "method": 8,
+      "sha256": "6c80f2c0d8b11d1bee179666049b00e0ab7f58f5ee8c307ca0dd3327bb49f282"
+    },
+    {
+      "name": "assets/icons/ai302-color.svg",
+      "bytes": 1484,
+      "packed_bytes": 706,
+      "method": 8,
+      "sha256": "35ede625cfc22335fc9b252e96dc7992e4e08a399bb7a714f8570f6779d19e11"
+    },
+    {
+      "name": "assets/icons/ai360-color.svg",
+      "bytes": 3226,
+      "packed_bytes": 1209,
+      "method": 8,
+      "sha256": "59366fe04a4336518b8277b430f4a464a91e7ec944c9cf6f40a945c74002386d"
+    },
+    {
+      "name": "assets/icons/aigocode.png",
+      "bytes": 13617,
+      "packed_bytes": 13617,
+      "method": 0,
+      "sha256": "458b7df78171b6fc7413eab5ed46678a1109e78d61b32f4bff220ecb1eabc7b4"
+    },
+    {
+      "name": "assets/icons/aihubmix-color.svg",
+      "bytes": 1441,
+      "packed_bytes": 720,
+      "method": 8,
+      "sha256": "e0ba11dd4b14fce9df434604cb081749b8f3347392d263d7d6f291b81f113f7f"
+    },
+    {
+      "name": "assets/icons/aionui.svg",
+      "bytes": 425,
+      "packed_bytes": 279,
+      "method": 8,
+      "sha256": "1af43a74298a313c8fd24589e60597a5164c8993724318d8fdedae1d48fc0435"
+    },
+    {
+      "name": "assets/icons/air.svg",
+      "bytes": 19427,
+      "packed_bytes": 5474,
+      "method": 8,
+      "sha256": "0c9b8537c6fa46f17752eecd1897513ca66785e5946189e3c4f7089bda5908db"
+    },
+    {
+      "name": "assets/icons/alibaba-color.svg",
+      "bytes": 1407,
+      "packed_bytes": 759,
+      "method": 8,
+      "sha256": "48ee796c5b1da5f5f11dbd70c5c64a3f7efcb9eeb9022ae687d81fc813e942ee"
+    },
+    {
+      "name": "assets/icons/alibabacloud-color.svg",
+      "bytes": 656,
+      "packed_bytes": 392,
+      "method": 8,
+      "sha256": "73ea97baf919edb3d888a77cd45b21574e190a80124a59e199ea6953a28a959c"
+    },
+    {
+      "name": "assets/icons/alma.png",
+      "bytes": 4573,
+      "packed_bytes": 4573,
+      "method": 0,
+      "sha256": "4cca00f442597907a4eab7cd395b50050f953d22740ab44151580f3b909a23cf"
+    },
+    {
+      "name": "assets/icons/amp-color.svg",
+      "bytes": 520,
+      "packed_bytes": 289,
+      "method": 8,
+      "sha256": "6df4cced9e35703d6263d65968985e8afdff68b61358daf9cc09fa16dd9b2aad"
+    },
+    {
+      "name": "assets/icons/anthropic.svg",
+      "bytes": 368,
+      "packed_bytes": 270,
+      "method": 8,
+      "sha256": "e833fdfa7e7187a86a05b870925067556a506dcd4239089aed73e1e58c9366a3"
+    },
+    {
+      "name": "assets/icons/antigravity-color.svg",
+      "bytes": 11897,
+      "packed_bytes": 1729,
+      "method": 8,
+      "sha256": "ee5651769876a1202a411e05e1eca7a23feed361a872de716f2eac6cad991d38"
+    },
+    {
+      "name": "assets/icons/anyscale-color.svg",
+      "bytes": 627,
+      "packed_bytes": 376,
+      "method": 8,
+      "sha256": "c0d5ba61c5248bee216d12dbbecbfdb9e8ac5a8e4718d4345794d61ae5929917"
+    },
+    {
+      "name": "assets/icons/app-alma.png",
+      "bytes": 4573,
+      "packed_bytes": 4573,
+      "method": 0,
+      "sha256": "4cca00f442597907a4eab7cd395b50050f953d22740ab44151580f3b909a23cf"
+    },
+    {
+      "name": "assets/icons/app-cc-switch.png",
+      "bytes": 5265,
+      "packed_bytes": 5265,
+      "method": 0,
+      "sha256": "dc6f20e8fb90d788c456baab6ee9533b094676545e47d002dc80448a77545f14"
+    },
+    {
+      "name": "assets/icons/apple-touch-icon.png",
+      "bytes": 10157,
+      "packed_bytes": 10157,
+      "method": 0,
+      "sha256": "4132975efe9fe2ff481ab3e5dd9df5d811b9af5095f353ebb391d98c0f95aad4"
+    },
+    {
+      "name": "assets/icons/aside.svg",
+      "bytes": 11092,
+      "packed_bytes": 4167,
+      "method": 8,
+      "sha256": "4ae469ccad9f800880252bb6915c8c9953e59a5f09526739e5b8a3da9e06fc1d"
+    },
+    {
+      "name": "assets/icons/astrbot.svg",
+      "bytes": 922,
+      "packed_bytes": 511,
+      "method": 8,
+      "sha256": "c6581e461286507eeff086fad3485c39c19c014a23b7835a830ac15a1d2fb0e0"
+    },
+    {
+      "name": "assets/icons/atomcode.png",
+      "bytes": 14059,
+      "packed_bytes": 14059,
+      "method": 0,
+      "sha256": "033e3cb2effe16e88e74c0b4b7221e3c742036c2052ae2d9ead17e53022b33b0"
+    },
+    {
+      "name": "assets/icons/avibe.png",
+      "bytes": 4986,
+      "packed_bytes": 4986,
+      "method": 0,
+      "sha256": "8fc4cffc6ae6a9b2ccba5b382f042eb1d1b66d9b2aa02195948c661dfc7aedc5"
+    },
+    {
+      "name": "assets/icons/aws.svg",
+      "bytes": 3234,
+      "packed_bytes": 1556,
+      "method": 8,
+      "sha256": "f73f2506defea5df3b064bcea998339e183c4f979b2bb4af4fcbf42c29ae151c"
+    },
+    {
+      "name": "assets/icons/azure-color.svg",
+      "bytes": 1621,
+      "packed_bytes": 645,
+      "method": 8,
+      "sha256": "abc639d094593943c1b201270f4903c74d02d2e26acf26abf592a29c222c5181"
+    },
+    {
+      "name": "assets/icons/azureai-color.svg",
+      "bytes": 2606,
+      "packed_bytes": 798,
+      "method": 8,
+      "sha256": "89bef85d67f45984dba85f8d7e6a8ed91585f706c43f7236a89590d8f4940fde"
+    },
+    {
+      "name": "assets/icons/baichuan-color.svg",
+      "bytes": 571,
+      "packed_bytes": 368,
+      "method": 8,
+      "sha256": "7d49311206402734850ed9dc112759780429bb363dcee31eccb5a92f428532a6"
+    },
+    {
+      "name": "assets/icons/baidu-color.svg",
+      "bytes": 1384,
+      "packed_bytes": 767,
+      "method": 8,
+      "sha256": "1059750a2069aec6080ff48732931e87a99bd3d22db3e8471cebe255b6014b75"
+    },
+    {
+      "name": "assets/icons/baiducloud-color.svg",
+      "bytes": 717,
+      "packed_bytes": 403,
+      "method": 8,
+      "sha256": "2269f4c82a3a810f42691c82d0d5086961c2b684a2dcc1e7523cd9f8564e2f35"
+    },
+    {
+      "name": "assets/icons/bailian-color.svg",
+      "bytes": 1353,
+      "packed_bytes": 674,
+      "method": 8,
+      "sha256": "5cc26dc961b2ecd0912f4e023c8ce745bcc52ac45b1c4baeadd7201f6b60de25"
+    },
+    {
+      "name": "assets/icons/baseten.svg",
+      "bytes": 559,
+      "packed_bytes": 307,
+      "method": 8,
+      "sha256": "d560883f6df500c1290b2fb2018836d853c72697c1fc252793538fabf53ff28d"
+    },
+    {
+      "name": "assets/icons/bedrock-color.svg",
+      "bytes": 2270,
+      "packed_bytes": 1023,
+      "method": 8,
+      "sha256": "a149a5678ce2b5d821759aabca7b815867027a8231a76723b3673580e8177a60"
+    },
+    {
+      "name": "assets/icons/bob-color.svg",
+      "bytes": 6192,
+      "packed_bytes": 4704,
+      "method": 8,
+      "sha256": "cd3694dc6f3a7838a0f7064ed5ca608f03aeab78339c1e8a31dd377d4565f1e1"
+    },
+    {
+      "name": "assets/icons/bub.svg",
+      "bytes": 1272,
+      "packed_bytes": 489,
+      "method": 8,
+      "sha256": "5708b7d47614ce493f6184a531017ab8cf4a3ec5684e749589576fba44ccf180"
+    },
+    {
+      "name": "assets/icons/burncloud-color.svg",
+      "bytes": 997,
+      "packed_bytes": 578,
+      "method": 8,
+      "sha256": "d51a3c8049a0a6e20fb1b33a249aced927a8682e568b61d4b83d1ccdfc0be01b"
+    },
+    {
+      "name": "assets/icons/bytedance-color.svg",
+      "bytes": 953,
+      "packed_bytes": 508,
+      "method": 8,
+      "sha256": "3d37647be262c79b044e293bb1a4993202537e9f9ffdbd2bbe7e9fc5378d1005"
+    },
+    {
+      "name": "assets/icons/catpaw.png",
+      "bytes": 13838,
+      "packed_bytes": 13838,
+      "method": 0,
+      "sha256": "ea3de05071df8d029aa7f9c86eb545b6ebc66bd14bc47af37858a50867242773"
+    },
+    {
+      "name": "assets/icons/cerebras.svg",
+      "bytes": 1235,
+      "packed_bytes": 650,
+      "method": 8,
+      "sha256": "05af9593eca3fefdb30c5ad042040f008beea2b27e0a6b7315c319492f7a44ff"
+    },
+    {
+      "name": "assets/icons/chatglm-color.svg",
+      "bytes": 2485,
+      "packed_bytes": 1313,
+      "method": 8,
+      "sha256": "6e935f6ccad7a776edef259b33bbbfe5b51d6486318d4a0f423708ffe2a27287"
+    },
+    {
+      "name": "assets/icons/cherryin-color.svg",
+      "bytes": 260,
+      "packed_bytes": 201,
+      "method": 8,
+      "sha256": "821d057bdb2707ab4c48d1372e91c4930403bd4ee5d75452d45b18715af37666"
+    },
+    {
+      "name": "assets/icons/cherrystudio-color.svg",
+      "bytes": 1432,
+      "packed_bytes": 647,
+      "method": 8,
+      "sha256": "498c8aa4500ff30354d26f689fa599014db640b28283c6c860b01c277bff32d0"
+    },
+    {
+      "name": "assets/icons/chutes.svg",
+      "bytes": 772,
+      "packed_bytes": 466,
+      "method": 8,
+      "sha256": "b1827890cee5c1e68caba645e60c1b263e9993b266739100efba6458a980a37f"
+    },
+    {
+      "name": "assets/icons/cindy.png",
+      "bytes": 8102,
+      "packed_bytes": 8102,
+      "method": 0,
+      "sha256": "fd7ad23096a2e968a23d3ea9ad30b954705870c6ffa10a3695dd45820f08b2a1"
+    },
+    {
+      "name": "assets/icons/claude-color.svg",
+      "bytes": 1696,
+      "packed_bytes": 903,
+      "method": 8,
+      "sha256": "a3101f3047a119aa11825ad9369510f0c472428c8c52d420e31bc62db44a8364"
+    },
+    {
+      "name": "assets/icons/claudecode-color.svg",
+      "bytes": 424,
+      "packed_bytes": 281,
+      "method": 8,
+      "sha256": "670b3d8d749d0815ad8f7e62a59d51cb5e2053cb19403f3541a8aed7036a877f"
+    },
+    {
+      "name": "assets/icons/cline.svg",
+      "bytes": 750,
+      "packed_bytes": 387,
+      "method": 8,
+      "sha256": "9003d2cdce82b016147b732abb4def60af55c348ba2cea2ba0b69a3c7d159b19"
+    },
+    {
+      "name": "assets/icons/cloudflare-color.svg",
+      "bytes": 1073,
+      "packed_bytes": 580,
+      "method": 8,
+      "sha256": "cee35d3f0ecb7925ce0a89aeaff8b907cadae7c3fe44a23e4001cc8d5ee57502"
+    },
+    {
+      "name": "assets/icons/codebuddy-color.svg",
+      "bytes": 1589,
+      "packed_bytes": 819,
+      "method": 8,
+      "sha256": "033d5da624460e686046f22b4e242b6b86484ad84ec4877e4efa15a9fb642b97"
+    },
+    {
+      "name": "assets/icons/codex-color.svg",
+      "bytes": 1769,
+      "packed_bytes": 886,
+      "method": 8,
+      "sha256": "4a2f43ce46b5b6e3722c95088f88d26ef91e6a8c2e598e70642a1c54367386e4"
+    },
+    {
+      "name": "assets/icons/cohere-color.svg",
+      "bytes": 769,
+      "packed_bytes": 420,
+      "method": 8,
+      "sha256": "84d0ee3cbe66f030e5a18cb2c86da9166ab2137c7a98781693bb1fbf31e392b9"
+    },
+    {
+      "name": "assets/icons/cometapi-color.svg",
+      "bytes": 1308,
+      "packed_bytes": 692,
+      "method": 8,
+      "sha256": "069903c78f5f468da16bfb82ed1de0f74030904183f764b71deb0c7e94213c23"
+    },
+    {
+      "name": "assets/icons/commandcode.svg",
+      "bytes": 2849,
+      "packed_bytes": 886,
+      "method": 8,
+      "sha256": "472cf8f2f7a62ca5ee79e146aa7cb8ac34b26ae33446e5fd32572d7206540f34"
+    },
+    {
+      "name": "assets/icons/copilot-color.svg",
+      "bytes": 3569,
+      "packed_bytes": 1092,
+      "method": 8,
+      "sha256": "04f15d0556fbac10a4e0f82d1560610db8b33cd04780a4f24ad3b91c4abd278d"
+    },
+    {
+      "name": "assets/icons/coze.svg",
+      "bytes": 866,
+      "packed_bytes": 474,
+      "method": 8,
+      "sha256": "bd0dce025396aecf8091ada8de90a0fbf5f0fa923f5ede9f3320e9bf990bc868"
+    },
+    {
+      "name": "assets/icons/craft-agents-color.svg",
+      "bytes": 345,
+      "packed_bytes": 216,
+      "method": 8,
+      "sha256": "c93a5950600c76a88861dde2ba638b4f537424ea5336391f6d0ab6b1a34dbf9d"
+    },
+    {
+      "name": "assets/icons/crush.png",
+      "bytes": 16519,
+      "packed_bytes": 16519,
+      "method": 0,
+      "sha256": "76167b40452da7da049779bf3b6e6211af406e9a9748c146a1d9bdacfbf7c504"
+    },
+    {
+      "name": "assets/icons/curl.svg",
+      "bytes": 1923,
+      "packed_bytes": 678,
+      "method": 8,
+      "sha256": "c37cfad781cc0b3df5fba385820cba9ca95488cfa5ea04af47c187fc3bd93bad"
+    },
+    {
+      "name": "assets/icons/cursor.svg",
+      "bytes": 547,
+      "packed_bytes": 348,
+      "method": 8,
+      "sha256": "0cb51bddf264ae108926fd554c063ef40fc1aac3c5c921ddb39ad184e4e5d0ef"
+    },
+    {
+      "name": "assets/icons/deepinfra-color.svg",
+      "bytes": 3415,
+      "packed_bytes": 731,
+      "method": 8,
+      "sha256": "bfc78853fe658f6446651d03218f3e809215fd7cb3bce841a6526de383286544"
+    },
+    {
+      "name": "assets/icons/deepmind-color.svg",
+      "bytes": 820,
+      "packed_bytes": 480,
+      "method": 8,
+      "sha256": "f19b4db1fcf8660ab53743416262ee29e84856f5904c640aab1ded9c27e070bc"
+    },
+    {
+      "name": "assets/icons/deepseek-color.svg",
+      "bytes": 2164,
+      "packed_bytes": 1116,
+      "method": 8,
+      "sha256": "deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439"
+    },
+    {
+      "name": "assets/icons/deveco-color.svg",
+      "bytes": 818,
+      "packed_bytes": 444,
+      "method": 8,
+      "sha256": "c2d531fd8fbfacdc034d25f122b117693efdb1695c7eddfa1076a0ae667d36b6"
+    },
+    {
+      "name": "assets/icons/devin.svg",
+      "bytes": 3302,
+      "packed_bytes": 1204,
+      "method": 8,
+      "sha256": "8d197b0c31522517ffa896cd4a1ee65719eb73bff9eb9bbf7edf64db6b1a573d"
+    },
+    {
+      "name": "assets/icons/dim-color.svg",
+      "bytes": 1149,
+      "packed_bytes": 636,
+      "method": 8,
+      "sha256": "8ba0e5daaaf0f45f79d5859b9474a1a9982730b96f7f3dcfe699685414e3e19b"
+    },
+    {
+      "name": "assets/icons/doubao-color.svg",
+      "bytes": 1153,
+      "packed_bytes": 640,
+      "method": 8,
+      "sha256": "3cd31ba03ae44b8c29561597a3b863809efecb13fcdfd08407a086df86a69b55"
+    },
+    {
+      "name": "assets/icons/empryo-color.svg",
+      "bytes": 2925,
+      "packed_bytes": 698,
+      "method": 8,
+      "sha256": "de842ec0c3a379d4a941348cf9ed27ef7b0b5320ec5cc940826aec23e45e81fa"
+    },
+    {
+      "name": "assets/icons/factory.svg",
+      "bytes": 6046,
+      "packed_bytes": 2756,
+      "method": 8,
+      "sha256": "6a502c844029a326e77aff6554210629ee3e735d81ae42d2b98be0eb20c48bf3"
+    },
+    {
+      "name": "assets/icons/favicon.svg",
+      "bytes": 5043,
+      "packed_bytes": 1967,
+      "method": 8,
+      "sha256": "4783af97c8dd94c61b8b499d38c1505e9efeee787e76f21892570553393d33a9"
+    },
+    {
+      "name": "assets/icons/featherless-color.svg",
+      "bytes": 987,
+      "packed_bytes": 581,
+      "method": 8,
+      "sha256": "45efbd887b9cfbef1bcef24c202df762ea2fa71a8fa5d96903cdad72a23a0965"
+    },
+    {
+      "name": "assets/icons/feynman.svg",
+      "bytes": 331,
+      "packed_bytes": 233,
+      "method": 8,
+      "sha256": "5294b669f77fec87110a381c7d82a379620f20e586f93a000294871ec62b887f"
+    },
+    {
+      "name": "assets/icons/fireworks-color.svg",
+      "bytes": 592,
+      "packed_bytes": 361,
+      "method": 8,
+      "sha256": "f1c4782b86bc03a36323fd68ad6cc376c6b2ebe57b701cc958ebd6b8d37effd6"
+    },
+    {
+      "name": "assets/icons/flowdown-color.svg",
+      "bytes": 4376,
+      "packed_bytes": 3341,
+      "method": 8,
+      "sha256": "d4557d28bbbd5b8c636259b93df659594f2ddbb01f136f912b65103b06adcca2"
+    },
+    {
+      "name": "assets/icons/friendli.svg",
+      "bytes": 1473,
+      "packed_bytes": 715,
+      "method": 8,
+      "sha256": "0ea6e5b955988d330951c463ea99babb3292e9859008cf8b66c85bf853d4a4aa"
+    },
+    {
+      "name": "assets/icons/fx.svg",
+      "bytes": 1063,
+      "packed_bytes": 573,
+      "method": 8,
+      "sha256": "1c8fec7bd6cb8931a812e730824e738ca19f211cc956324c9139c95c7858d52c"
+    },
+    {
+      "name": "assets/icons/gemini-color.svg",
+      "bytes": 2836,
+      "packed_bytes": 565,
+      "method": 8,
+      "sha256": "8ab0a9bafec11f7e69bcb9fc4ffd8f1bc927d1ddcbbb6ff36dee5ae8b5a9d602"
+    },
+    {
+      "name": "assets/icons/geminicli-color.svg",
+      "bytes": 921,
+      "packed_bytes": 479,
+      "method": 8,
+      "sha256": "c2f54ebaa4c3b9191c6a07f7b0c66bc78e4abe486003dc564469cf650672663e"
+    },
+    {
+      "name": "assets/icons/gemma-color.svg",
+      "bytes": 2368,
+      "packed_bytes": 1008,
+      "method": 8,
+      "sha256": "8cdc48e35113d2f76f602fc93977ce8b8eebe41bc66a65f532ed9c89f6a68e2d"
+    },
+    {
+      "name": "assets/icons/giteeai.svg",
+      "bytes": 1391,
+      "packed_bytes": 760,
+      "method": 8,
+      "sha256": "bff2da7cbd9839118593bb79b30fa2342425005024e06a8e1d46a4b9a123acda"
+    },
+    {
+      "name": "assets/icons/github.svg",
+      "bytes": 907,
+      "packed_bytes": 519,
+      "method": 8,
+      "sha256": "1bd763b5d53ab1618e0afce72aacffc7e93d1249c395f713b3b055c087526625"
+    },
+    {
+      "name": "assets/icons/githubcopilot.svg",
+      "bytes": 2019,
+      "packed_bytes": 1017,
+      "method": 8,
+      "sha256": "bbc7fddc13448236e5edea8c399d2072dc40aa5da5bca07f7a2f412405c500a3"
+    },
+    {
+      "name": "assets/icons/glama.svg",
+      "bytes": 7901,
+      "packed_bytes": 3630,
+      "method": 8,
+      "sha256": "ab2513d6b0833fbbe7d4106cbdf6ab5c570f312f2172c49363aabee3c57739b2"
+    },
+    {
+      "name": "assets/icons/gmicloud.svg",
+      "bytes": 886,
+      "packed_bytes": 386,
+      "method": 8,
+      "sha256": "22b0d7150d3d04fc8a498ab5de03c130b25127910c356660df913f2f769d4f61"
+    },
+    {
+      "name": "assets/icons/google-color.svg",
+      "bytes": 920,
+      "packed_bytes": 517,
+      "method": 8,
+      "sha256": "4e6aa8892ef15a6b431f40f2c9045979bf7e2357524e7bbb89b353cf4f32a5ac"
+    },
+    {
+      "name": "assets/icons/googlecloud-color.svg",
+      "bytes": 925,
+      "packed_bytes": 513,
+      "method": 8,
+      "sha256": "c0faf37b180dfc1efe12440c039047b0e1c60a3c424cca6616e580f6f219a7dc"
+    },
+    {
+      "name": "assets/icons/goose.svg",
+      "bytes": 1807,
+      "packed_bytes": 941,
+      "method": 8,
+      "sha256": "8779d9a61c5b0be78a3d36cab6843ba5af86218ba2ff1b18eb918c7a8d25bb99"
+    },
+    {
+      "name": "assets/icons/gpustack.png",
+      "bytes": 11982,
+      "packed_bytes": 11982,
+      "method": 0,
+      "sha256": "a341f74e3437ff919c3db056904859fd42c255c71910ad89b769cd2fdcbb1bf1"
+    },
+    {
+      "name": "assets/icons/grok.svg",
+      "bytes": 756,
+      "packed_bytes": 472,
+      "method": 8,
+      "sha256": "9175fc90c22655160231976c849f25a03b888d7cc0e04c5f1b987b659bb07c95"
+    },
+    {
+      "name": "assets/icons/groq.svg",
+      "bytes": 568,
+      "packed_bytes": 374,
+      "method": 8,
+      "sha256": "078d5cf6e7a54905040c15ddacf5ea33c13042fe7739e820cedc2096e4406651"
+    },
+    {
+      "name": "assets/icons/hanako.png",
+      "bytes": 21062,
+      "packed_bytes": 21062,
+      "method": 0,
+      "sha256": "f899034194797adb3f4b266724d922a0b8c60956e9e79d2391efa44ea0b9fe25"
+    },
+    {
+      "name": "assets/icons/hermes.svg",
+      "bytes": 284,
+      "packed_bytes": 217,
+      "method": 8,
+      "sha256": "8250f008f40c5184079cbe6d44b48f83f4e5de4d7318e1d6a906b9b08355229c"
+    },
+    {
+      "name": "assets/icons/hindsight.png",
+      "bytes": 27038,
+      "packed_bytes": 27038,
+      "method": 0,
+      "sha256": "6a9f82908ded489a9b86777e9bde54efb3652384abf87dc299616b45fdc915cb"
+    },
+    {
+      "name": "assets/icons/huawei-color.svg",
+      "bytes": 1481,
+      "packed_bytes": 726,
+      "method": 8,
+      "sha256": "ca9af4229ba3d538811cad7939b5f3f9edc87ec9448eae579506c659cd133d4a"
+    },
+    {
+      "name": "assets/icons/huaweicloud-color.svg",
+      "bytes": 1486,
+      "packed_bytes": 729,
+      "method": 8,
+      "sha256": "8a5e4cb6452046ecaf3a500e3a89955efdf54bfd0bed46a9c364fbd5f13290e4"
+    },
+    {
+      "name": "assets/icons/huggingface-color.svg",
+      "bytes": 3768,
+      "packed_bytes": 1653,
+      "method": 8,
+      "sha256": "5d39d66bb6c9b026d3cb5de7bd9978dad3906570df2aca8f00078a6f8a3d0f5e"
+    },
+    {
+      "name": "assets/icons/hunyuan-color.svg",
+      "bytes": 1115,
+      "packed_bytes": 592,
+      "method": 8,
+      "sha256": "510e7bb438506b5aadfaf8b9551d1606efd5b4171161a64a64204c72a453658a"
+    },
+    {
+      "name": "assets/icons/hyperbolic-color.svg",
+      "bytes": 1272,
+      "packed_bytes": 679,
+      "method": 8,
+      "sha256": "459ebd5a986f2ba3dded01c29b97fb708893064ba64f5aa2131fd9690b32f503"
+    },
+    {
+      "name": "assets/icons/icon-512.png",
+      "bytes": 34716,
+      "packed_bytes": 34716,
+      "method": 0,
+      "sha256": "bbcca85e90510c99959bd69d30d0fffe33b819564ad0706b434d60cbcb167741"
+    },
+    {
+      "name": "assets/icons/iflytekcloud-color.svg",
+      "bytes": 1149,
+      "packed_bytes": 542,
+      "method": 8,
+      "sha256": "0012c7c24cf8d987a9e2fd17e9b555ff8082e4a7369b3e57dc0a827146bb0868"
+    },
+    {
+      "name": "assets/icons/inference.svg",
+      "bytes": 348,
+      "packed_bytes": 234,
+      "method": 8,
+      "sha256": "289a6a94c69929eb55a47ddc5652fbdfa2b60a0914cdddf5ed432f978fbc080c"
+    },
+    {
+      "name": "assets/icons/infinigence-color.svg",
+      "bytes": 314,
+      "packed_bytes": 226,
+      "method": 8,
+      "sha256": "4b9f3e7da2bfa38bfad46906c821520d6dfc36f77886d746a4b40a0cc9b60f84"
+    },
+    {
+      "name": "assets/icons/infinitary-color.svg",
+      "bytes": 7372,
+      "packed_bytes": 5573,
+      "method": 8,
+      "sha256": "c3516cdd16eac6fe8ab81a5af7e20e9921d03e2bdc5f09f8d7a91f7f8eba0716"
+    },
+    {
+      "name": "assets/icons/internlm-color.svg",
+      "bytes": 8151,
+      "packed_bytes": 3619,
+      "method": 8,
+      "sha256": "0e84741d3fb76e65fd86a57d18b6e31f31fa2e6156166c4bfa2487db894221a6"
+    },
+    {
+      "name": "assets/icons/jcode.svg",
+      "bytes": 12514,
+      "packed_bytes": 2100,
+      "method": 8,
+      "sha256": "d4e154f651de391dc06bad01266c547af48ae8ddc436757fa087289f4e5ae3ad"
+    },
+    {
+      "name": "assets/icons/jina.svg",
+      "bytes": 404,
+      "packed_bytes": 270,
+      "method": 8,
+      "sha256": "dbb78d6217774ddde8c57a6f5c94a3294c59e99c4a1e6ec786e409648b9bdb84"
+    },
+    {
+      "name": "assets/icons/kettu-color.svg",
+      "bytes": 9656,
+      "packed_bytes": 7311,
+      "method": 8,
+      "sha256": "ce6617ee4d8b0367655a4a20824032d613aea2eb754d7c6f920edda921e5531b"
+    },
+    {
+      "name": "assets/icons/kigi.svg",
+      "bytes": 440,
+      "packed_bytes": 174,
+      "method": 8,
+      "sha256": "2b8911acd9779b5e044e9be4bfbb2580ad9c09f87830771b8e9de74b927670d1"
+    },
+    {
+      "name": "assets/icons/kilo.svg",
+      "bytes": 642,
+      "packed_bytes": 356,
+      "method": 8,
+      "sha256": "6f9583757427ed6e682edddc28cc02cf1a2b6dbc3681ffe085b505a2ddd4e224"
+    },
+    {
+      "name": "assets/icons/kilocode.svg",
+      "bytes": 652,
+      "packed_bytes": 373,
+      "method": 8,
+      "sha256": "a2aef0e0bb992ebe768bfb8c3a3ab6ff2c2638448b09dd88db27877de1c07a22"
+    },
+    {
+      "name": "assets/icons/kimi-code-desktop.png",
+      "bytes": 8357,
+      "packed_bytes": 8357,
+      "method": 0,
+      "sha256": "faad576b6c72944e63ad4891609542cac2747464365fc5095c390d68b3690283"
+    },
+    {
+      "name": "assets/icons/kimi.svg",
+      "bytes": 786,
+      "packed_bytes": 463,
+      "method": 8,
+      "sha256": "ed08131b46acf70e6e2144eceb775e74098b58ea65fa21eaee04be7b05cfe63b"
+    },
+    {
+      "name": "assets/icons/kiro-color.svg",
+      "bytes": 960,
+      "packed_bytes": 473,
+      "method": 8,
+      "sha256": "4eae4d6e818da7342c32c7d443ab7c97b93c544db9af379d5b5bf7f0a3127d66"
+    },
+    {
+      "name": "assets/icons/kling-color.svg",
+      "bytes": 2245,
+      "packed_bytes": 829,
+      "method": 8,
+      "sha256": "a8aa4def0eb1c3ca0f0528597d28fa495249aa710aa403d3c571c47c81c6150c"
+    },
+    {
+      "name": "assets/icons/kun.png",
+      "bytes": 4373,
+      "packed_bytes": 4373,
+      "method": 0,
+      "sha256": "267b6f37125c9a7c3b6b9c1007e7e9b7a7cb43f53b480e72e63ae043722c0e59"
+    },
+    {
+      "name": "assets/icons/lambda.svg",
+      "bytes": 350,
+      "packed_bytes": 267,
+      "method": 8,
+      "sha256": "0fda3913e9969665646d82752c785189fa07c851c90272ff93f68139d369d3b5"
+    },
+    {
+      "name": "assets/icons/leptonai-color.svg",
+      "bytes": 3221,
+      "packed_bytes": 1102,
+      "method": 8,
+      "sha256": "7e74337360b476dfec2e4cf88d16971d83033d17a1c99169885a3d86672d4111"
+    },
+    {
+      "name": "assets/icons/liquid.svg",
+      "bytes": 524,
+      "packed_bytes": 357,
+      "method": 8,
+      "sha256": "4727b1cbd33bd256aca5be79a7d91a4f2753b2feb0dcfbb7b9fb3f23928c2467"
+    },
+    {
+      "name": "assets/icons/liveagent-color.svg",
+      "bytes": 6928,
+      "packed_bytes": 5256,
+      "method": 8,
+      "sha256": "59522259efd827b16cbfc268dd2534120614f6d31515f76702c52178cb317ce3"
+    },
+    {
+      "name": "assets/icons/llmapi.svg",
+      "bytes": 1368,
+      "packed_bytes": 682,
+      "method": 8,
+      "sha256": "7e622071317ebbacd24cc4068f5ebd2c74fff5b9ba69bb8b4b081ad5eb3a4691"
+    },
+    {
+      "name": "assets/icons/lmstudio.svg",
+      "bytes": 1253,
+      "packed_bytes": 391,
+      "method": 8,
+      "sha256": "4a575e8382b52ce742ac5d21d361a7d2a08cea7c12390ee1bbb755ef7d3cc25b"
+    },
+    {
+      "name": "assets/icons/lobehub-color.svg",
+      "bytes": 7564,
+      "packed_bytes": 2209,
+      "method": 8,
+      "sha256": "af99d519ad36800aa79f7d2d50dc411d7bdf20b09700b2e7ec1a320374aff648"
+    },
+    {
+      "name": "assets/icons/lody.png",
+      "bytes": 6056,
+      "packed_bytes": 6056,
+      "method": 0,
+      "sha256": "e593417b41884ef4a69810ca8ef7894cec727a07052eba893bdf75e89726efdc"
+    },
+    {
+      "name": "assets/icons/longcat.svg",
+      "bytes": 804,
+      "packed_bytes": 456,
+      "method": 8,
+      "sha256": "4f1ff7194ad6752ea48773b73c48b5de4de9d8d6ee265b7d31df8053e519182d"
+    },
+    {
+      "name": "assets/icons/magpie.svg",
+      "bytes": 4956,
+      "packed_bytes": 1886,
+      "method": 8,
+      "sha256": "988d2e57b6b87043776521220c82e6f4cdbff0a7d2785ee9416321a918ec0138"
+    },
+    {
+      "name": "assets/icons/memory.svg",
+      "bytes": 567,
+      "packed_bytes": 325,
+      "method": 8,
+      "sha256": "45a531faa1d22cc5fcc8bcea6a52d505acebb6ef07eaddba9c1d98752819c908"
+    },
+    {
+      "name": "assets/icons/meta-color.svg",
+      "bytes": 2516,
+      "packed_bytes": 1123,
+      "method": 8,
+      "sha256": "096f2bb3aa466dcb40d983967152efb7e173195c025d48a91b5f636df913082d"
+    },
+    {
+      "name": "assets/icons/metaai-color.svg",
+      "bytes": 4546,
+      "packed_bytes": 1614,
+      "method": 8,
+      "sha256": "5a2c8b2c71ddb4d6a44daee712cb6be02a09a29d649d21e0af1454bc331055b5"
+    },
+    {
+      "name": "assets/icons/microsoft-color.svg",
+      "bytes": 399,
+      "packed_bytes": 231,
+      "method": 8,
+      "sha256": "5cfb0ffa3231313c2968b5e3fedfcce8e2e96c61bde4572384c3889a77a80350"
+    },
+    {
+      "name": "assets/icons/mimocode.svg",
+      "bytes": 4572,
+      "packed_bytes": 1321,
+      "method": 8,
+      "sha256": "a1cf318ef84e3bba3d22886150ca45f0865ed339b3d25e858223b51db692e93d"
+    },
+    {
+      "name": "assets/icons/minimax-color.svg",
+      "bytes": 1570,
+      "packed_bytes": 678,
+      "method": 8,
+      "sha256": "7f7187fa6d9b341ac5f22f6c5a970523afb439dc45566d64eb4f4b9b604d6b01"
+    },
+    {
+      "name": "assets/icons/miniq-color.svg",
+      "bytes": 17310,
+      "packed_bytes": 13097,
+      "method": 8,
+      "sha256": "a1321496cc271518931d21bf471220eabdaf7f82143e36f5cc59a412444827fe"
+    },
+    {
+      "name": "assets/icons/mistermorph-color.svg",
+      "bytes": 13465,
+      "packed_bytes": 4325,
+      "method": 8,
+      "sha256": "8133be26416e1750cb4de082e01ad07e6cb43ad23af31acf933145461532e8fd"
+    },
+    {
+      "name": "assets/icons/mistral-color.svg",
+      "bytes": 655,
+      "packed_bytes": 313,
+      "method": 8,
+      "sha256": "722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6"
+    },
+    {
+      "name": "assets/icons/mlx-serve.png",
+      "bytes": 6386,
+      "packed_bytes": 6386,
+      "method": 0,
+      "sha256": "91cad40f57f19541e61867287f3bfd224808f756a7ceae37d8fefc834bb1cf63"
+    },
+    {
+      "name": "assets/icons/modelscope-color.svg",
+      "bytes": 632,
+      "packed_bytes": 302,
+      "method": 8,
+      "sha256": "21841ddba0c560ad44c4def00a66f2a9b31703438ba390ea0b8e01cfbf39b5e4"
+    },
+    {
+      "name": "assets/icons/monica-color.svg",
+      "bytes": 833,
+      "packed_bytes": 469,
+      "method": 8,
+      "sha256": "9e36f56b2691e107773e3c86f8e6a0152886210cf216817e04dcad6964ae97a7"
+    },
+    {
+      "name": "assets/icons/moonshot.svg",
+      "bytes": 4028,
+      "packed_bytes": 1647,
+      "method": 8,
+      "sha256": "435f41b74e6a87639b6bf860e9628f20cbe7d6229bece412d548f4cea3081852"
+    },
+    {
+      "name": "assets/icons/morph-color.svg",
+      "bytes": 1777,
+      "packed_bytes": 780,
+      "method": 8,
+      "sha256": "994eb5b52da00eca9f4fa4d4c11a7fa1c1fa37dd9f58f9a97b951f0ea23a9f59"
+    },
+    {
+      "name": "assets/icons/mothx.png",
+      "bytes": 10545,
+      "packed_bytes": 10545,
+      "method": 0,
+      "sha256": "bb3763301ecb74133619157e83bae5fc3a1348edebcdeea6c50a2fd596285741"
+    },
+    {
+      "name": "assets/icons/mu.svg",
+      "bytes": 390,
+      "packed_bytes": 266,
+      "method": 8,
+      "sha256": "7cfdb6c073565e87e9dfc06707e6d10979da59ab0a69b649c5c7690d17db9279"
+    },
+    {
+      "name": "assets/icons/nanobot-color.svg",
+      "bytes": 4732,
+      "packed_bytes": 1749,
+      "method": 8,
+      "sha256": "feda8b38f42e12ff2485d8561db79b3f6bd055bdb27b3354515687338073b03a"
+    },
+    {
+      "name": "assets/icons/nebius.svg",
+      "bytes": 519,
+      "packed_bytes": 335,
+      "method": 8,
+      "sha256": "4213ea25ec4c782688a7dafdad4bb828096151639077001c4df9c10a315f1af1"
+    },
+    {
+      "name": "assets/icons/newapi-color.svg",
+      "bytes": 2443,
+      "packed_bytes": 1058,
+      "method": 8,
+      "sha256": "b54496a735b49c4e5d7d1b5f00be9f33e0e4ef3f04a7c4c167dc9209dcae334b"
+    },
+    {
+      "name": "assets/icons/nousresearch.svg",
+      "bytes": 19786,
+      "packed_bytes": 8499,
+      "method": 8,
+      "sha256": "4dc3c7cdf13d2f0bdf16b872d76293f048010a00f580df68a85e1f9c4e500e5d"
+    },
+    {
+      "name": "assets/icons/nova-color.svg",
+      "bytes": 2052,
+      "packed_bytes": 906,
+      "method": 8,
+      "sha256": "9dbe0c8d3c82dce1491b783300b27c0ece48f183504344dcdef0244efcde43e7"
+    },
+    {
+      "name": "assets/icons/novita-color.svg",
+      "bytes": 286,
+      "packed_bytes": 210,
+      "method": 8,
+      "sha256": "e41321ff6a421b958c7f402f11ffcf44dbcef9c703c952736bcc92c0fd6624c4"
+    },
+    {
+      "name": "assets/icons/nowledge-mem.png",
+      "bytes": 2308,
+      "packed_bytes": 2308,
+      "method": 0,
+      "sha256": "0d2cf2e3aaf04e0017dc08f88bd63cfc9ddc7ab35a84a83ec1ef830f010bac39"
+    },
+    {
+      "name": "assets/icons/nvidia-color.svg",
+      "bytes": 1025,
+      "packed_bytes": 586,
+      "method": 8,
+      "sha256": "8c941e4eb8b782eccaaea1240c059d20be33ab8eda28d7c9ed9b53ac802fe683"
+    },
+    {
+      "name": "assets/icons/obsidian.svg",
+      "bytes": 1408,
+      "packed_bytes": 778,
+      "method": 8,
+      "sha256": "b47a92604159957b2bc251e123c62b463647a3a11553f4133b1f42667eb15a2f"
+    },
+    {
+      "name": "assets/icons/oi.svg",
+      "bytes": 299,
+      "packed_bytes": 196,
+      "method": 8,
+      "sha256": "3a5a69e6bd9312553aa5b667c5632d4d514e40dc5904ea4dd535d7913f9d95a6"
+    },
+    {
+      "name": "assets/icons/ollama.svg",
+      "bytes": 3290,
+      "packed_bytes": 1580,
+      "method": 8,
+      "sha256": "3a268218fb2e6e81fa31df70f70b51331625047794db81db21d35359428fae7a"
+    },
+    {
+      "name": "assets/icons/omlx.svg",
+      "bytes": 1229,
+      "packed_bytes": 728,
+      "method": 8,
+      "sha256": "01a73d9e908684d754ed7f0fb8d40924e0e434a3a24555b1f4dd0c964c45114a"
+    },
+    {
+      "name": "assets/icons/omo.svg",
+      "bytes": 2942,
+      "packed_bytes": 1437,
+      "method": 8,
+      "sha256": "236a0982bfca0d118f2fcbc7ebf20f2eb18cc6518bb190365c5def40eb420907"
+    },
+    {
+      "name": "assets/icons/omp.svg",
+      "bytes": 240,
+      "packed_bytes": 187,
+      "method": 8,
+      "sha256": "cc1e9fac8bc435b56cc57307872b64ce2793d9664df7c96aea38b0eb74d654e1"
+    },
+    {
+      "name": "assets/icons/open-code-review.svg",
+      "bytes": 2728,
+      "packed_bytes": 1035,
+      "method": 8,
+      "sha256": "da5732388aca5f1b53e88532b6c32341478a1d94fdf179a5d891f11389db7376"
+    },
+    {
+      "name": "assets/icons/openai.svg",
+      "bytes": 1687,
+      "packed_bytes": 878,
+      "method": 8,
+      "sha256": "a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186"
+    },
+    {
+      "name": "assets/icons/openbot.png",
+      "bytes": 6314,
+      "packed_bytes": 6314,
+      "method": 0,
+      "sha256": "447f0ab9d7e0dd3ef40ac955aba7dea8db14a4d9af0f170ac8400a1760b1f4da"
+    },
+    {
+      "name": "assets/icons/openchamber.svg",
+      "bytes": 824,
+      "packed_bytes": 364,
+      "method": 8,
+      "sha256": "c89f9fc59c3aeca07db3eebc281785dc46a1d35a7f2241671842cc1d3e91bd3e"
+    },
+    {
+      "name": "assets/icons/openclaw.svg",
+      "bytes": 642,
+      "packed_bytes": 339,
+      "method": 8,
+      "sha256": "d66797894d1151ca8c8cc00ab2251a73310affa0f72bbeaca68d45d8dd751c92"
+    },
+    {
+      "name": "assets/icons/opencode.svg",
+      "bytes": 235,
+      "packed_bytes": 188,
+      "method": 8,
+      "sha256": "7cfa6e9d6726f7c9fa26c7d9aef0dfec52d20a137380454340f30f12ccbfd302"
+    },
+    {
+      "name": "assets/icons/openmausbot-color.svg",
+      "bytes": 7169,
+      "packed_bytes": 3206,
+      "method": 8,
+      "sha256": "7d01846ba0c87cf626355922fb902b00da301568a2c7188fcd18b5fa6b1bb003"
+    },
+    {
+      "name": "assets/icons/openrouter.svg",
+      "bytes": 382,
+      "packed_bytes": 261,
+      "method": 8,
+      "sha256": "ae671cc83de9bd45db97a47ed5e38a4e1bd9f93a12be495ba4b4f8b284026bca"
+    },
+    {
+      "name": "assets/icons/openwebui.svg",
+      "bytes": 491,
+      "packed_bytes": 313,
+      "method": 8,
+      "sha256": "9cbf7a1105e51029762678e6def27b2e95fb0ec83ff7827b2c75d11aa8c3c4d7"
+    },
+    {
+      "name": "assets/icons/orca.png",
+      "bytes": 4315,
+      "packed_bytes": 4315,
+      "method": 0,
+      "sha256": "2c7dc4729ffbb92c61793f8daff2011e26c68cbeef7adf19111ef102bb364a5f"
+    },
+    {
+      "name": "assets/icons/paimon.svg",
+      "bytes": 390,
+      "packed_bytes": 248,
+      "method": 8,
+      "sha256": "1cb2d1990be0f885098b6ed7aad46b9fc0a22687e75087ec65f795b1635369b3"
+    },
+    {
+      "name": "assets/icons/parasail.svg",
+      "bytes": 444,
+      "packed_bytes": 299,
+      "method": 8,
+      "sha256": "0083857f48835c3c4f83bc4263331cfdbebdb6e4768e200e0279c1d152972231"
+    },
+    {
+      "name": "assets/icons/penguin-color.svg",
+      "bytes": 4639,
+      "packed_bytes": 1999,
+      "method": 8,
+      "sha256": "f7588718ba95267ef0b59788c08613bad06e161580588801c9b95234f44ebc7b"
+    },
+    {
+      "name": "assets/icons/perplexity-color.svg",
+      "bytes": 603,
+      "packed_bytes": 399,
+      "method": 8,
+      "sha256": "8353f3ab20822f1a933224b0ea32cc39f0c32d5740f4af8c254b0f418e0a3a70"
+    },
+    {
+      "name": "assets/icons/phala-color.svg",
+      "bytes": 680,
+      "packed_bytes": 357,
+      "method": 8,
+      "sha256": "9cfa328bd89f4038a137f8327e98a8e248649a10f87a98725a65b80602664f9d"
+    },
+    {
+      "name": "assets/icons/pi-desktop.png",
+      "bytes": 16487,
+      "packed_bytes": 16487,
+      "method": 0,
+      "sha256": "51c0e7cdeb8cbfb6e0eb9311b897acecb728ff709c63e6d49fa277c72ac57954"
+    },
+    {
+      "name": "assets/icons/pi.svg",
+      "bytes": 313,
+      "packed_bytes": 223,
+      "method": 8,
+      "sha256": "d82978781b824273c55473822c1f243a6ed34fc6e8c2dbfe1a90dfc66ae43ee8"
+    },
+    {
+      "name": "assets/icons/pipellm-color.svg",
+      "bytes": 728,
+      "packed_bytes": 430,
+      "method": 8,
+      "sha256": "fdec7951432b5d383096b2e157e36843c884f7cffa8ad42b19579e415c73fd75"
+    },
+    {
+      "name": "assets/icons/poe.svg",
+      "bytes": 1627,
+      "packed_bytes": 692,
+      "method": 8,
+      "sha256": "d427b1abf53b3d52b30e9bf2a5756577a588fbde04640e8e1f9c688ecd4e9b51"
+    },
+    {
+      "name": "assets/icons/popagent.png",
+      "bytes": 12813,
+      "packed_bytes": 12813,
+      "method": 0,
+      "sha256": "816b59f79deca7e4074874bfc59847ea6e27bca098b9937ead0ed0568e7db1c6"
+    },
+    {
+      "name": "assets/icons/ppio-color.svg",
+      "bytes": 808,
+      "packed_bytes": 465,
+      "method": 8,
+      "sha256": "a1735277c456430e099bdc397b29e817c27c3890a7d072926be3125812ce0942"
+    },
+    {
+      "name": "assets/icons/prime-agent.svg",
+      "bytes": 4101,
+      "packed_bytes": 1936,
+      "method": 8,
+      "sha256": "9eed2ee52a4330df5f9740264e2705c0b2d83b55a265ff45fc491a8d015eb90b"
+    },
+    {
+      "name": "assets/icons/proval-color.svg",
+      "bytes": 664,
+      "packed_bytes": 347,
+      "method": 8,
+      "sha256": "cfad76a7e121e09e5e144bd3508ca68c01491adaf32d1e730f405c3899b6b469"
+    },
+    {
+      "name": "assets/icons/qiniu-color.svg",
+      "bytes": 649,
+      "packed_bytes": 405,
+      "method": 8,
+      "sha256": "a3b7b47f1127448d32efee0abc38b495ed183518fb9847905fcad7b05839ba53"
+    },
+    {
+      "name": "assets/icons/qoder.svg",
+      "bytes": 6214,
+      "packed_bytes": 2702,
+      "method": 8,
+      "sha256": "f8503aacc41a58e723430488d082f6730c8a6a9ffecdd0a00c522e6bcdb4abb9"
+    },
+    {
+      "name": "assets/icons/qwen-color.svg",
+      "bytes": 2044,
+      "packed_bytes": 1067,
+      "method": 8,
+      "sha256": "77f5768c66d08ce1d3d14e73373975c1bc0454be88c81523ddd0ffd7e2974029"
+    },
+    {
+      "name": "assets/icons/qwenpaw.svg",
+      "bytes": 6998,
+      "packed_bytes": 2498,
+      "method": 8,
+      "sha256": "6f8dbdbc257d6c87bcfbd0a7d3cda0624df1feda8157402be0802bb80e8adcb4"
+    },
+    {
+      "name": "assets/icons/raycast.svg",
+      "bytes": 617,
+      "packed_bytes": 381,
+      "method": 8,
+      "sha256": "3a3352f28af4df22aa0c76383dfbde6b8d309f5977a802a049da45092ddb459f"
+    },
+    {
+      "name": "assets/icons/reasonix-color.svg",
+      "bytes": 3705,
+      "packed_bytes": 1983,
+      "method": 8,
+      "sha256": "1479f9f6a0d28ded10db176a9f5612061a44000ce307867a7c09ce21be370e2d"
+    },
+    {
+      "name": "assets/icons/reka.svg",
+      "bytes": 2866,
+      "packed_bytes": 1446,
+      "method": 8,
+      "sha256": "533ae212f32db47ffc179c272fb6c7fb0cc71e516a68ad3b58c435b0e8f20063"
+    },
+    {
+      "name": "assets/icons/replicate.svg",
+      "bytes": 313,
+      "packed_bytes": 234,
+      "method": 8,
+      "sha256": "ff02158db5bc4a693d7f690c36cd7d547b8ca3313accba0783b2d3af28dae1e6"
+    },
+    {
+      "name": "assets/icons/roocode.svg",
+      "bytes": 763,
+      "packed_bytes": 454,
+      "method": 8,
+      "sha256": "34904d40bfd976b5c1c7495d2fdfdca1c137cb416bff2000184e0ee27bfb5161"
+    },
+    {
+      "name": "assets/icons/rtk.png",
+      "bytes": 4396,
+      "packed_bytes": 4396,
+      "method": 0,
+      "sha256": "83fad62353224d18ca426d6e00c679132d0faca88c66c13cfe92cf5d0437e22d"
+    },
+    {
+      "name": "assets/icons/sambanova-color.svg",
+      "bytes": 1602,
+      "packed_bytes": 770,
+      "method": 8,
+      "sha256": "411ab881318738b7689e5fc6c4e0879a22913aabb9bc2125e3fc03f24e3214d5"
+    },
+    {
+      "name": "assets/icons/sensenova-color.svg",
+      "bytes": 1559,
+      "packed_bytes": 559,
+      "method": 8,
+      "sha256": "bd2e0f8e310ff6a5edcc56a85560221923262767ba76b660a193f45c40c123fa"
+    },
+    {
+      "name": "assets/icons/shelley-color.svg",
+      "bytes": 376,
+      "packed_bytes": 226,
+      "method": 8,
+      "sha256": "5b99c69a1e38918e4f801e76f90bd4387d69ae5e1b29d49c18805d82cb5b0e7e"
+    },
+    {
+      "name": "assets/icons/siliconcloud-color.svg",
+      "bytes": 520,
+      "packed_bytes": 297,
+      "method": 8,
+      "sha256": "a02d8d7ccb81739fbc720e2e5daaf149013dd5088605dc2dce1b71df0784d424"
+    },
+    {
+      "name": "assets/icons/snow.png",
+      "bytes": 6375,
+      "packed_bytes": 6375,
+      "method": 0,
+      "sha256": "f62d61e2fd399f45f2f12fd82cdc879a08418c18c5177d79440d02e13a3652eb"
+    },
+    {
+      "name": "assets/icons/snowflake-color.svg",
+      "bytes": 2292,
+      "packed_bytes": 1027,
+      "method": 8,
+      "sha256": "f9e4d625d1563a0228fc738e3903c72a200da1aa75d156dac46c31067be0b314"
+    },
+    {
+      "name": "assets/icons/sophnet-color.svg",
+      "bytes": 654,
+      "packed_bytes": 314,
+      "method": 8,
+      "sha256": "ef90bf51bc6c55ca1208973e4e6bdc4690e949c4ee6d71d4c494eeb2372e56d2"
+    },
+    {
+      "name": "assets/icons/spark-color.svg",
+      "bytes": 882,
+      "packed_bytes": 495,
+      "method": 8,
+      "sha256": "4068581452b808e4d9f8c5b43b42d324512d6801de26e57cf848125c28db85bc"
+    },
+    {
+      "name": "assets/icons/stepfun-color.svg",
+      "bytes": 439,
+      "packed_bytes": 270,
+      "method": 8,
+      "sha256": "75ecc1e7734bfe6cb03756f46619ea5f9f0e8956792a1e7cd336373473c3b863"
+    },
+    {
+      "name": "assets/icons/stepfun.svg",
+      "bytes": 447,
+      "packed_bytes": 275,
+      "method": 8,
+      "sha256": "90138fab370e3c0ce3105d38a496d6796ce73d44f9829d8e1045013dc064bcd2"
+    },
+    {
+      "name": "assets/icons/straico-color.svg",
+      "bytes": 224,
+      "packed_bytes": 185,
+      "method": 8,
+      "sha256": "590fc23e586e03b8026c993e1694045044d7c84b3b09261c872c4bd1178c8a2b"
+    },
+    {
+      "name": "assets/icons/submodel-color.svg",
+      "bytes": 2615,
+      "packed_bytes": 1185,
+      "method": 8,
+      "sha256": "de65dab573c676c9ece150bff30f5c8fe01856f6ee5e7f8264d26ee5b3ba9811"
+    },
+    {
+      "name": "assets/icons/synthetic.svg",
+      "bytes": 5303,
+      "packed_bytes": 2144,
+      "method": 8,
+      "sha256": "917c5438e840270c4187f612ad2ca151e3b5999fc50a2d2cb76e0f331e4f8757"
+    },
+    {
+      "name": "assets/icons/t3code.svg",
+      "bytes": 1013,
+      "packed_bytes": 599,
+      "method": 8,
+      "sha256": "e8e6bdbdf374afea551bba40cb78e9a0866426144bd6286fd1e08b767cbdb264"
+    },
+    {
+      "name": "assets/icons/targon-color.svg",
+      "bytes": 1323,
+      "packed_bytes": 686,
+      "method": 8,
+      "sha256": "bf5408cb3d59fc0046db6eb41bdc1cf18058e742a664731d6722bdd3f343d3a7"
+    },
+    {
+      "name": "assets/icons/tencent-color.svg",
+      "bytes": 277,
+      "packed_bytes": 219,
+      "method": 8,
+      "sha256": "7c370ad4b75e3f30d0fa7da71f90466a0ee95a887189479aa9df414079b50eb6"
+    },
+    {
+      "name": "assets/icons/tencentcloud-color.svg",
+      "bytes": 2124,
+      "packed_bytes": 911,
+      "method": 8,
+      "sha256": "f860dae064a3afd24970efd2bc5892f39438526bf52c3a9748f61fc05c1cfd58"
+    },
+    {
+      "name": "assets/icons/tiangong-color.svg",
+      "bytes": 2604,
+      "packed_bytes": 1034,
+      "method": 8,
+      "sha256": "3b0ba724337004a51acbdb5bebd6bf5af58a538edf0c826d90067ac85f71641b"
+    },
+    {
+      "name": "assets/icons/together-color.svg",
+      "bytes": 582,
+      "packed_bytes": 352,
+      "method": 8,
+      "sha256": "27ccaf118a431c386b88418a34a4346afd9638dde10e3f2295db2eec1fa5898a"
+    },
+    {
+      "name": "assets/icons/trae.svg",
+      "bytes": 402,
+      "packed_bytes": 263,
+      "method": 8,
+      "sha256": "59ef6255dfce52d4b1e77aff4e1b4ee3cda71cda735b4fb45575e9874a1c11f6"
+    },
+    {
+      "name": "assets/icons/tuanjie-cowork-color.svg",
+      "bytes": 8787,
+      "packed_bytes": 6551,
+      "method": 8,
+      "sha256": "4e8d837c5d270c6774b00c6f0565c487f3ddcf0890bc1ad145d9d5c340e68934"
+    },
+    {
+      "name": "assets/icons/typesafe.png",
+      "bytes": 8085,
+      "packed_bytes": 8085,
+      "method": 0,
+      "sha256": "86f8c025fc0e0b44de7e3c049d0719e50c81675a104e6ca8e562e89f38a858b8"
+    },
+    {
+      "name": "assets/icons/upstage-color.svg",
+      "bytes": 946,
+      "packed_bytes": 522,
+      "method": 8,
+      "sha256": "206e23f9143cd308998cddae36b674651d7435eebc357c596dacb2b39228a485"
+    },
+    {
+      "name": "assets/icons/venice-color.svg",
+      "bytes": 2683,
+      "packed_bytes": 1078,
+      "method": 8,
+      "sha256": "a4a909b289b05d3b4cc716452d0c744619b23e110d2853bafd81bfba7c8c165f"
+    },
+    {
+      "name": "assets/icons/vercel.svg",
+      "bytes": 225,
+      "packed_bytes": 180,
+      "method": 8,
+      "sha256": "4874d52d8b2ce7c309cbd10c424fee123b2c9483e76d76ad0dca41794483eb24"
+    },
+    {
+      "name": "assets/icons/vertexai-color.svg",
+      "bytes": 2171,
+      "packed_bytes": 652,
+      "method": 8,
+      "sha256": "40f8bb6f7aca8d80ce2b0bd0d976e8e3ddeada3719758d262ea20075c11ad764"
+    },
+    {
+      "name": "assets/icons/vllm-color.svg",
+      "bytes": 286,
+      "packed_bytes": 212,
+      "method": 8,
+      "sha256": "3f837bad8d7f85d19e860a089639289ddd7492e67dc1ac7bd0f129f8f19b8ae6"
+    },
+    {
+      "name": "assets/icons/volcengine-color.svg",
+      "bytes": 858,
+      "packed_bytes": 385,
+      "method": 8,
+      "sha256": "84f9e2cd1da7e73dc6c9a0f2521745d39cae96c008752cdb1baf57a8c94393a1"
+    },
+    {
+      "name": "assets/icons/voyage-color.svg",
+      "bytes": 610,
+      "packed_bytes": 392,
+      "method": 8,
+      "sha256": "96423656ee32fb76eba43b9030612c997889b056912ddbc9b249f960adb2e333"
+    },
+    {
+      "name": "assets/icons/vscode.svg",
+      "bytes": 935,
+      "packed_bytes": 544,
+      "method": 8,
+      "sha256": "01d978e9a8365ae75c91cd9cfb48552d6a4b9ffd3c9c9aa9fdec9db90285c6bd"
+    },
+    {
+      "name": "assets/icons/wenxin-color.svg",
+      "bytes": 1509,
+      "packed_bytes": 796,
+      "method": 8,
+      "sha256": "9fb88d8b6f7be470ddb07f0574ec276b08a35ba96d73ec5f2f3b6fc338da5cb6"
+    },
+    {
+      "name": "assets/icons/windsurf.svg",
+      "bytes": 820,
+      "packed_bytes": 464,
+      "method": 8,
+      "sha256": "e3c836aae05a3741e33d5c5a38d4167aacfbb69e480d098b8b94cad8c90e0d08"
+    },
+    {
+      "name": "assets/icons/workbuddy-color.svg",
+      "bytes": 4478,
+      "packed_bytes": 1590,
+      "method": 8,
+      "sha256": "28347d56385012f918c7d5ca1651dd1782ada6f16af1a941961e83924d2c10af"
+    },
+    {
+      "name": "assets/icons/workersai-color.svg",
+      "bytes": 778,
+      "packed_bytes": 454,
+      "method": 8,
+      "sha256": "22617d11289857c70fe9d626e1622e0eb77f53a875177d866ffc3f95def6ab7e"
+    },
+    {
+      "name": "assets/icons/xai.svg",
+      "bytes": 372,
+      "packed_bytes": 272,
+      "method": 8,
+      "sha256": "89eb7de9f0d02a41cfecd9109e253d7fd3529e27467dee4254faa67f3ac21451"
+    },
+    {
+      "name": "assets/icons/xiaomimimo.svg",
+      "bytes": 2544,
+      "packed_bytes": 1154,
+      "method": 8,
+      "sha256": "b04ad7dad52af2212c4567daf0ee6856f2c4625c92c680a27f9880295d558b71"
+    },
+    {
+      "name": "assets/icons/xinference-color.svg",
+      "bytes": 2594,
+      "packed_bytes": 1105,
+      "method": 8,
+      "sha256": "9fb12f4b6b3451a6295ce66d3596c8b36249077ad24d7b817b70ef0171529007"
+    },
+    {
+      "name": "assets/icons/yi.svg",
+      "bytes": 771,
+      "packed_bytes": 437,
+      "method": 8,
+      "sha256": "c1975458cc94ee44306336215fdf64b1a25f60d7b3f4c01aee5a720eddea0e0a"
+    },
+    {
+      "name": "assets/icons/yuanbao-color.svg",
+      "bytes": 1110,
+      "packed_bytes": 576,
+      "method": 8,
+      "sha256": "522b9c3ee6f4136b3dd2f5e844a2273b6d599ae614329dbcaf96c74375b0fdd5"
+    },
+    {
+      "name": "assets/icons/yylx.svg",
+      "bytes": 27466,
+      "packed_bytes": 12256,
+      "method": 8,
+      "sha256": "d9027766b7df75908eb87a4ce969e223821d75b64ba4722eeb8d94bb62369d00"
+    },
+    {
+      "name": "assets/icons/zai.svg",
+      "bytes": 319,
+      "packed_bytes": 245,
+      "method": 8,
+      "sha256": "e748cb5108ce37b116d7a5ba97d37e0ae97eadf6849b0de11afb248e244a01e1"
+    },
+    {
+      "name": "assets/icons/zcode.png",
+      "bytes": 8170,
+      "packed_bytes": 8170,
+      "method": 0,
+      "sha256": "df3aba17ddb55b9cfb21f1f30d11fde7ea93d3193c40b3d6433cf684af942b99"
+    },
+    {
+      "name": "assets/icons/zed.svg",
+      "bytes": 760,
+      "packed_bytes": 454,
+      "method": 8,
+      "sha256": "f0529485410560c5be58f724330c4f61d84537c4ffc1a5099b3bd58062efd58c"
+    },
+    {
+      "name": "assets/icons/zenmux.svg",
+      "bytes": 2500,
+      "packed_bytes": 1198,
+      "method": 8,
+      "sha256": "1f9fab4e48601ca583e44ff06f22040a8b40f8952bc6bd67e67b065bef00b4b5"
+    },
+    {
+      "name": "assets/icons/zeroone.svg",
+      "bytes": 868,
+      "packed_bytes": 462,
+      "method": 8,
+      "sha256": "548126aabc59e4fcfbb773d40758ace786a8089397bcd1a135cfa6bed03b7d74"
+    },
+    {
+      "name": "assets/icons/zhipu-color.svg",
+      "bytes": 3597,
+      "packed_bytes": 1413,
+      "method": 8,
+      "sha256": "8174e65ff71647d5c705c920c953a82bd723d9e3e42887bdd4ffc9dfe51207a0"
+    },
+    {
+      "name": "assets/icons/zoo-code.png",
+      "bytes": 18982,
+      "packed_bytes": 18982,
+      "method": 0,
+      "sha256": "22e6e76317e1d026ce92f7f678494b4dda1689132634d143be800173db4f7c98"
+    },
+    {
+      "name": "assets/index.html",
+      "bytes": 57843,
+      "packed_bytes": 13140,
+      "method": 8,
+      "sha256": "b19a613d024ca825480f75b1174d0abe7bfb933776b2c6a53034f53778e962bc"
+    },
+    {
+      "name": "assets/instancename.js",
+      "bytes": 1435,
+      "packed_bytes": 772,
+      "method": 8,
+      "sha256": "834212e1dbdd2d2896273d193a72e2490109bd8751d5258dfb865eed885f231b"
+    },
+    {
+      "name": "assets/kernel.js",
+      "bytes": 10755,
+      "packed_bytes": 3742,
+      "method": 8,
+      "sha256": "27229ec6064198964bca0bca66ac0059e09646ef9243adefe8677df402b5fa46"
+    },
+    {
+      "name": "assets/keybalance.js",
+      "bytes": 14125,
+      "packed_bytes": 5084,
+      "method": 8,
+      "sha256": "a1c3f85948952757e8949731a2121892aa03e2c023fd7a900615bfd5fa3463a9"
+    },
+    {
+      "name": "assets/keyedit.js",
+      "bytes": 5599,
+      "packed_bytes": 1925,
+      "method": 8,
+      "sha256": "406c0bbdedf86de65b321b7d54d2a958cfbe4e18435060c9b72c4ebe5514be95"
+    },
+    {
+      "name": "assets/keyeye.js",
+      "bytes": 706,
+      "packed_bytes": 406,
+      "method": 8,
+      "sha256": "843365bd55a0c9ff0af0cdc2966a7aa807068b5b8a1c3191e0bb2270cecdd2c2"
+    },
+    {
+      "name": "assets/keyrates.js",
+      "bytes": 14250,
+      "packed_bytes": 4497,
+      "method": 8,
+      "sha256": "cdc737b9ed91631e1f26f5326d8af55761b766df97c2b0bb99f9d08d58eed142"
+    },
+    {
+      "name": "assets/keyspend.js",
+      "bytes": 16432,
+      "packed_bytes": 5421,
+      "method": 8,
+      "sha256": "350ab8c3dc53023f3bd4879fb8b3fbd252a6a298cc472a5cbf7783c0ef7cb7c9"
+    },
+    {
+      "name": "assets/kimisub.js",
+      "bytes": 5632,
+      "packed_bytes": 2297,
+      "method": 8,
+      "sha256": "d94f1c2ff81361e50f81b6ecea931360b6ce3831d182411003eebba8f355d3a5"
+    },
+    {
+      "name": "assets/layout.js",
+      "bytes": 2733,
+      "packed_bytes": 1272,
+      "method": 8,
+      "sha256": "83cd6ed72ad5efd00cb87433257fe880b8b829f6f5f36a223171a8b2372ec814"
+    },
+    {
+      "name": "assets/limitrest.js",
+      "bytes": 990,
+      "packed_bytes": 534,
+      "method": 8,
+      "sha256": "9ccce1a46cb4e97a6e52e47b6d6a825582ffaa9c6a62e5ab7e901ea0ba892199"
+    },
+    {
+      "name": "assets/manifest.json",
+      "bytes": 356,
+      "packed_bytes": 194,
+      "method": 8,
+      "sha256": "1dc332176a2b99162c07e2f4239bfb5f109317f7a972753d178b6a4db1ab81c7"
+    },
+    {
+      "name": "assets/maximages.js",
+      "bytes": 1928,
+      "packed_bytes": 1041,
+      "method": 8,
+      "sha256": "ba387d9360e3efae843ecbd5a5e10077a5efc4d511a493b9c4fb02389477f339"
+    },
+    {
+      "name": "assets/mirroredit.js",
+      "bytes": 1379,
+      "packed_bytes": 736,
+      "method": 8,
+      "sha256": "b3162e257fba59dd11f64ede2d571b81ea72f5fbf37839fd756340f3140f88d9"
+    },
+    {
+      "name": "assets/mistralsignin.js",
+      "bytes": 2527,
+      "packed_bytes": 1061,
+      "method": 8,
+      "sha256": "5b8d21b46ee4aa3c854713ce5cf2684ed2ad8fe9f94555ec51bdced06c21bc67"
+    },
+    {
+      "name": "assets/modelfind.js",
+      "bytes": 2154,
+      "packed_bytes": 1016,
+      "method": 8,
+      "sha256": "869cabb6ff3765bb97fadf9e2bc7a637629e2ff40bbcdde9a3a712aaed8ec6d6"
+    },
+    {
+      "name": "assets/modellimits.js",
+      "bytes": 12460,
+      "packed_bytes": 4297,
+      "method": 8,
+      "sha256": "11c030afae5d8e38a8b36563741411f498cf51e60f93d12d82021b298d8d31a7"
+    },
+    {
+      "name": "assets/modelorder.js",
+      "bytes": 14272,
+      "packed_bytes": 5664,
+      "method": 8,
+      "sha256": "384c40f4eaa16dde4e58eaf52c9a0aa63d101ddf673646719fa2e30e2d36228e"
+    },
+    {
+      "name": "assets/modelsfresh.js",
+      "bytes": 2590,
+      "packed_bytes": 1176,
+      "method": 8,
+      "sha256": "e69bd423671d555e88b7ddb1fb251fb65d0192469d8cb5b1f2c73718478e9902"
+    },
+    {
+      "name": "assets/moreurls.js",
+      "bytes": 1626,
+      "packed_bytes": 794,
+      "method": 8,
+      "sha256": "0e8e4dca33c45d10c43e5f8b72d2d4342308d6f8936675a09d7d87bde875d859"
+    },
+    {
+      "name": "assets/navicons.js",
+      "bytes": 8292,
+      "packed_bytes": 3733,
+      "method": 8,
+      "sha256": "ee2bc9594d564a5190f07fd26e6a7c7aed26a0ae95ae1a56913e8112bfd88774"
+    },
+    {
+      "name": "assets/navlamp.js",
+      "bytes": 3334,
+      "packed_bytes": 1534,
+      "method": 8,
+      "sha256": "b1b0cea708d842f853accf1affe8e7190a4a9c0a848258539455706257d4fee5"
+    },
+    {
+      "name": "assets/navorder.js",
+      "bytes": 1974,
+      "packed_bytes": 1001,
+      "method": 8,
+      "sha256": "f6b235c96ba8464e3db3d102f56e168fd9469a28ecea4856b216c3cfd5fa4a19"
+    },
+    {
+      "name": "assets/navpages.js",
+      "bytes": 5704,
+      "packed_bytes": 2344,
+      "method": 8,
+      "sha256": "9929eb019b0af6ea16356c3e10a376cf7409d772baf6300c87baeb40a41da32a"
+    },
+    {
+      "name": "assets/notices.js",
+      "bytes": 775,
+      "packed_bytes": 476,
+      "method": 8,
+      "sha256": "d5bbbca8c73018a4f74852f297be77b170a66967a3ac9c9ae7aa15a07105b898"
+    },
+    {
+      "name": "assets/offfor.js",
+      "bytes": 1510,
+      "packed_bytes": 763,
+      "method": 8,
+      "sha256": "99123a0de35794701968616e7edf4368f58289943958719de92a85dd038ac3ed"
+    },
+    {
+      "name": "assets/omarchy.css",
+      "bytes": 5314,
+      "packed_bytes": 1693,
+      "method": 8,
+      "sha256": "8b192c98734eba27d3b33dd6bd02035dcd61d0a879dd4a1aa68d47ace0c2c001"
+    },
+    {
+      "name": "assets/omarchy.js",
+      "bytes": 2072,
+      "packed_bytes": 979,
+      "method": 8,
+      "sha256": "a307137ee3a84e8dbc34dec64f3518f0d0b472681169fa62923a251df2be47e4"
+    },
+    {
+      "name": "assets/ompadvisor.js",
+      "bytes": 2595,
+      "packed_bytes": 1224,
+      "method": 8,
+      "sha256": "dd8409719f07df5b085376c690b6d59599e8aa50b302eff2ab9b5a9082e31138"
+    },
+    {
+      "name": "assets/pageshare.js",
+      "bytes": 3908,
+      "packed_bytes": 1833,
+      "method": 8,
+      "sha256": "13db301e9302d8fbb7dcc99ed32f10d78f1cb0289ebedd3bd240826d7145fef9"
+    },
+    {
+      "name": "assets/panelarrange.js",
+      "bytes": 3931,
+      "packed_bytes": 1574,
+      "method": 8,
+      "sha256": "eab02372acfd5f77a520805521dbf15c67224aaf1a5c8f7b1be602dab10a66a6"
+    },
+    {
+      "name": "assets/panelcompact.js",
+      "bytes": 6834,
+      "packed_bytes": 2888,
+      "method": 8,
+      "sha256": "fca5f8f83f1d97d551ae09fcd7cac7722c9dfe89b2714326a061cad8c7fb6cf5"
+    },
+    {
+      "name": "assets/panelfirst.js",
+      "bytes": 1561,
+      "packed_bytes": 823,
+      "method": 8,
+      "sha256": "b180603ee124ca446532a8dd65c81e360ccfbd2dd0878032b3303ab61d89ae92"
+    },
+    {
+      "name": "assets/passerrors.js",
+      "bytes": 1799,
+      "packed_bytes": 929,
+      "method": 8,
+      "sha256": "d7e1e12566ce0c34e7ca353a0a6bf902b338d945b1452fd784cd92db34653631"
+    },
+    {
+      "name": "assets/passkeys.js",
+      "bytes": 6536,
+      "packed_bytes": 2595,
+      "method": 8,
+      "sha256": "ddd4091e2e8a28151bb10e183be250150e8e5a9ae4fbc9de132d8f6229787ea3"
+    },
+    {
+      "name": "assets/pasteread.js",
+      "bytes": 17380,
+      "packed_bytes": 6925,
+      "method": 8,
+      "sha256": "c6427961b17ba9a23f7a8d8792d33102119eb9b0e155cec7e6907eda2e2d3338"
+    },
+    {
+      "name": "assets/phonetabs.js",
+      "bytes": 9949,
+      "packed_bytes": 3920,
+      "method": 8,
+      "sha256": "9e69053ca32d81376b33b2578d511bfcb891c0bc195c521d1e19a2eee21f4cb7"
+    },
+    {
+      "name": "assets/pipecheck.js",
+      "bytes": 3300,
+      "packed_bytes": 1397,
+      "method": 8,
+      "sha256": "4adce45f9e4152657030714f94196f81603c04b44a438aabc52b030ec6e0e038"
+    },
+    {
+      "name": "assets/pluginchanges.js",
+      "bytes": 3519,
+      "packed_bytes": 1621,
+      "method": 8,
+      "sha256": "ec8d7dc9641af8147da0e245d0ce72a1c150fae94e8304e941cf69b754240a87"
+    },
+    {
+      "name": "assets/plugincounts.js",
+      "bytes": 3355,
+      "packed_bytes": 1446,
+      "method": 8,
+      "sha256": "59e12bd044d9216926a3494908b3d353e2abfdb595f7c700a4de9cb938e98efd"
+    },
+    {
+      "name": "assets/plugindot.js",
+      "bytes": 2662,
+      "packed_bytes": 1317,
+      "method": 8,
+      "sha256": "724732b7c1220585c3ac6c2d5cf9802e9b417619b42d62bf09f2e48684a4b2f0"
+    },
+    {
+      "name": "assets/pluginglide.js",
+      "bytes": 4380,
+      "packed_bytes": 1980,
+      "method": 8,
+      "sha256": "4a1a826af47095010a7562376e8711de521b21387127fbf218ea48b00eefc273"
+    },
+    {
+      "name": "assets/plugingrid.js",
+      "bytes": 5125,
+      "packed_bytes": 2128,
+      "method": 8,
+      "sha256": "da12add71ea9db9617fa8b869fda1d15019cd59dcfb727b2f233e1770d52f0ab"
+    },
+    {
+      "name": "assets/plugininstalled.js",
+      "bytes": 3759,
+      "packed_bytes": 1636,
+      "method": 8,
+      "sha256": "ffb094dfa403ec2b57682df1d5496e22af7e4c17a6ecaa9cd9276234ec43ca48"
+    },
+    {
+      "name": "assets/pluginlink.js",
+      "bytes": 3347,
+      "packed_bytes": 1637,
+      "method": 8,
+      "sha256": "407f29a63fb6d3b0766073ced632d4c65004a478a3373c3bdc23123319c1f245"
+    },
+    {
+      "name": "assets/pluginmd.js",
+      "bytes": 5512,
+      "packed_bytes": 2240,
+      "method": 8,
+      "sha256": "7d6b2c7b2669433b3ca96802c4ac74ff825c0f54b1c84683f10d79d2684b541e"
+    },
+    {
+      "name": "assets/pluginpages.js",
+      "bytes": 19103,
+      "packed_bytes": 6625,
+      "method": 8,
+      "sha256": "19133e4e01420ea5d55ec660b9e3729fbdd4badcb6fc38e93baef15feb0b3120"
+    },
+    {
+      "name": "assets/pluginpartners.js",
+      "bytes": 3622,
+      "packed_bytes": 1661,
+      "method": 8,
+      "sha256": "8a662362561b0c1e44a934a7d18a235f8921a4e5d75753e71a6e4a2fe740ccda"
+    },
+    {
+      "name": "assets/plugins.css",
+      "bytes": 34888,
+      "packed_bytes": 8366,
+      "method": 8,
+      "sha256": "0e8908e19bbd7f3e7297c4be1d24c42f56c987f73d3d654d9c9fe8c4ac945dbf"
+    },
+    {
+      "name": "assets/plugins.js",
+      "bytes": 108308,
+      "packed_bytes": 34590,
+      "method": 8,
+      "sha256": "55e3177403e93378f69b3c2aa0f2957c83380ad034098d1586b476378a443142"
+    },
+    {
+      "name": "assets/plugins/gateway/client.js",
+      "bytes": 74539,
+      "packed_bytes": 23929,
+      "method": 8,
+      "sha256": "41097f9e6a9929bf9a09edc26f8eb2c428cebd62f21c59791e0266cb79bca88d"
+    },
+    {
+      "name": "assets/plugins/gateway/keys.js",
+      "bytes": 88526,
+      "packed_bytes": 23940,
+      "method": 8,
+      "sha256": "d6105fe2cea1ea49e08bcc20d7c653753fc651d2c9aa365aa73dbedb6f30bb02"
+    },
+    {
+      "name": "assets/plugins/gateway/settings.js",
+      "bytes": 51761,
+      "packed_bytes": 15289,
+      "method": 8,
+      "sha256": "5f1e31b0b499cf73b23ecf9a73b883d1d2ffd9f228242c74d32069be35f9b28e"
+    },
+    {
+      "name": "assets/plugins/library/artifacts.js",
+      "bytes": 10311,
+      "packed_bytes": 3954,
+      "method": 8,
+      "sha256": "06c49ba551d64c3c38a5b7a6cf00a1a6dcc4f9a98d4c1250280eb743d8771c81"
+    },
+    {
+      "name": "assets/plugins/library/client.js",
+      "bytes": 670701,
+      "packed_bytes": 183549,
+      "method": 8,
+      "sha256": "9ea0257bbbe64abc8d24898ed4895d4ff499c03caad6fe5345f893369b29b0d2"
+    },
+    {
+      "name": "assets/plugins/library/i18n.js",
+      "bytes": 685239,
+      "packed_bytes": 187295,
+      "method": 8,
+      "sha256": "b792d0a8a3da5f4e9e24e3f2995974ddeb04c28eb8bdc8a15264e87007616c36"
+    },
+    {
+      "name": "assets/plugins/library/library.css",
+      "bytes": 113800,
+      "packed_bytes": 25246,
+      "method": 8,
+      "sha256": "1540174a3f1b84145bdf98c50b15831321081c18ad7dd4649be9ac514cba94d6"
+    },
+    {
+      "name": "assets/plugins/library/memstats.js",
+      "bytes": 15294,
+      "packed_bytes": 5362,
+      "method": 8,
+      "sha256": "2c7a3d1553f9f5a7037426103b549c2838831b443f8ffc6fceb9733849219418"
+    },
+    {
+      "name": "assets/plugins/library/panelart.js",
+      "bytes": 2180,
+      "packed_bytes": 1109,
+      "method": 8,
+      "sha256": "3fdb7fc0a7d83c7e1c8f823ebe6f8fcec2d934ba35539cd581020ca4a9ebddb8"
+    },
+    {
+      "name": "assets/plugins/otel/i18n.js",
+      "bytes": 3728,
+      "packed_bytes": 1188,
+      "method": 8,
+      "sha256": "3351d53ce34a251099a2f3e2099a523d26b36a381a2b8868e4b4cfa41347a255"
+    },
+    {
+      "name": "assets/plugins/otel/page.js",
+      "bytes": 10783,
+      "packed_bytes": 4132,
+      "method": 8,
+      "sha256": "1fcc9c8f8a80601aa09ab7f91a3a22f9b0de737c498d9f3a4d7507aea3283afe"
+    },
+    {
+      "name": "assets/plugins/redact/client.js",
+      "bytes": 1469,
+      "packed_bytes": 750,
+      "method": 8,
+      "sha256": "f18720226de3969b049a0722a7ec92de7986b588058c945acfd0cb24fb9f437f"
+    },
+    {
+      "name": "assets/plugins/redact/demo.js",
+      "bytes": 64,
+      "packed_bytes": 69,
+      "method": 8,
+      "sha256": "5e6d3ab18bc8221300f278a727dc8ea4df6cc1311b15d147d3fdd5484a5a4109"
+    },
+    {
+      "name": "assets/plugins/redact/i18n.js",
+      "bytes": 57138,
+      "packed_bytes": 14128,
+      "method": 8,
+      "sha256": "02bc8bd96143f0fc3f159387c2c511a1a29c4b6af43a4eef09c4ba6d6d826c14"
+    },
+    {
+      "name": "assets/plugins/redact/page.js",
+      "bytes": 56601,
+      "packed_bytes": 18679,
+      "method": 8,
+      "sha256": "f3caf206b7b709aaeb660cacea1cc2e0256bd89caa3bd59717bdff8a6a61e23e"
+    },
+    {
+      "name": "assets/plugins/redact/redact.css",
+      "bytes": 41492,
+      "packed_bytes": 8830,
+      "method": 8,
+      "sha256": "a88dc0b85c269c5f06636616e86cd2d76b97c89ce67d8c034c6bfdf8928afcbb"
+    },
+    {
+      "name": "assets/plugins/redact/settings.js",
+      "bytes": 25746,
+      "packed_bytes": 8079,
+      "method": 8,
+      "sha256": "ce5cf40bec4e0ffbdd3c26be7c8deab8711a7a5625a7ee7876accc7bdcfdf077"
+    },
+    {
+      "name": "assets/plugins/routing/client.js",
+      "bytes": 738477,
+      "packed_bytes": 230073,
+      "method": 8,
+      "sha256": "1c27b1bb0ef1e031ebd912a0c5d1fb32c874e35ec5473e91f8d32394ee9f572c"
+    },
+    {
+      "name": "assets/plugins/routing/i18n.js",
+      "bytes": 604425,
+      "packed_bytes": 168169,
+      "method": 8,
+      "sha256": "b624c66552285ca5c9620b939ba20cd181b96b0cdf3d5c994be5ffc8552114dc"
+    },
+    {
+      "name": "assets/plugins/routing/routing.css",
+      "bytes": 128723,
+      "packed_bytes": 29650,
+      "method": 8,
+      "sha256": "76f6df74a65c1f1450cba9962d9b4cabeb776d23719ecd325db582b3510d97b0"
+    },
+    {
+      "name": "assets/plugins/routing/settings.js",
+      "bytes": 732,
+      "packed_bytes": 444,
+      "method": 8,
+      "sha256": "2787d34823ca572b1a02288ca35565ff1ad80a543b5bfc5e9e322b70b04f5b39"
+    },
+    {
+      "name": "assets/plugins/search/settings.js",
+      "bytes": 35394,
+      "packed_bytes": 11620,
+      "method": 8,
+      "sha256": "c716f9a5582d78dc8fc9ff79e0ece990dc85a3d29951fba7cab3d285b36bba41"
+    },
+    {
+      "name": "assets/plugins/sessions/client.js",
+      "bytes": 113912,
+      "packed_bytes": 33237,
+      "method": 8,
+      "sha256": "a171cd2922576de34a6ed61e8afaf7c007d5e30c8bbfb4f7134eccd81c78458b"
+    },
+    {
+      "name": "assets/plugins/sessions/i18n.js",
+      "bytes": 68318,
+      "packed_bytes": 15272,
+      "method": 8,
+      "sha256": "9b88b35d55ea3982f6ca402fba4e4a238e372ff20eee5eacb05415cab67f7ea4"
+    },
+    {
+      "name": "assets/plugins/sessions/sessions.css",
+      "bytes": 23727,
+      "packed_bytes": 5976,
+      "method": 8,
+      "sha256": "e86da82e59f51f039eb3d89b61b9c027f9229f9fe890c0a7e02451e5fe521bf5"
+    },
+    {
+      "name": "assets/plugins/sessions/settings.js",
+      "bytes": 8172,
+      "packed_bytes": 3046,
+      "method": 8,
+      "sha256": "b3692b569d554f6770d34617cb9624b49d2e13add3a89e961da12c7438dbc97a"
+    },
+    {
+      "name": "assets/plugins/usage/client.js",
+      "bytes": 10784,
+      "packed_bytes": 2889,
+      "method": 8,
+      "sha256": "e9da89760bce84f09f71b4d6082a80e5c08eb84e5b4329e9aa9eab26c156141c"
+    },
+    {
+      "name": "assets/plugins/usage/i18n.js",
+      "bytes": 117847,
+      "packed_bytes": 28739,
+      "method": 8,
+      "sha256": "0a8b9691a90c16f1ff5c0a958a3f69e82ab68acbfa7e0d7cd914d444bd790ecc"
+    },
+    {
+      "name": "assets/plugins/usage/page.js",
+      "bytes": 334123,
+      "packed_bytes": 107827,
+      "method": 8,
+      "sha256": "55b3ae1502ada7b1b4e6a34e846838bd0d0972bb93ef357a4661c11d4983306d"
+    },
+    {
+      "name": "assets/pluginupdates.js",
+      "bytes": 6315,
+      "packed_bytes": 2433,
+      "method": 8,
+      "sha256": "7f8ae9d8b7a0cc43c41e4ce0a54ab8a40e60ecf0285cff414a38c8ff04a18af8"
+    },
+    {
+      "name": "assets/pluginweek.js",
+      "bytes": 1314,
+      "packed_bytes": 556,
+      "method": 8,
+      "sha256": "547dce3ce3141fd961293a1add969c7ae27f16531a90b6763941e90feba142fb"
+    },
+    {
+      "name": "assets/pmfolder.js",
+      "bytes": 2380,
+      "packed_bytes": 1177,
+      "method": 8,
+      "sha256": "d143287449120ac9e8afdaff506c0bada60f707a0b171cf8e2c8b3f5bcee8e69"
+    },
+    {
+      "name": "assets/privacymodel.js",
+      "bytes": 8007,
+      "packed_bytes": 2915,
+      "method": 8,
+      "sha256": "14d3a2dcb0f67674d2ee0e76d9c239a0c6d72b41c10714be4c78dbddc547acd9"
+    },
+    {
+      "name": "assets/profilerename.js",
+      "bytes": 1339,
+      "packed_bytes": 708,
+      "method": 8,
+      "sha256": "263f8c28b03cfd31d14baa3c3e90739ed3ea8fa1fc9ba7af4a859ea146c1a623"
+    },
+    {
+      "name": "assets/provcombo.js",
+      "bytes": 10256,
+      "packed_bytes": 3749,
+      "method": 8,
+      "sha256": "f7277a399521391fe1b6f07d2c6f2efc72afee28ae84038004c92a5750bc7b3f"
+    },
+    {
+      "name": "assets/providericons.js",
+      "bytes": 1623,
+      "packed_bytes": 706,
+      "method": 8,
+      "sha256": "81ba6cc4f7b2493c0b654c824483348e88861664cc8088d19cd55f3abdce8e40"
+    },
+    {
+      "name": "assets/providerkeys.js",
+      "bytes": 4461,
+      "packed_bytes": 1744,
+      "method": 8,
+      "sha256": "9b37568ae9da6718ebed8385696031bee72f3518a8d0f91cfb68d45576394842"
+    },
+    {
+      "name": "assets/provlimits.js",
+      "bytes": 1574,
+      "packed_bytes": 762,
+      "method": 8,
+      "sha256": "a56d9218c1fb30afd0956e0c737d034c5a0da99617953263407f495490372954"
+    },
+    {
+      "name": "assets/provlinks.js",
+      "bytes": 5388,
+      "packed_bytes": 2279,
+      "method": 8,
+      "sha256": "945fc655aa9d9d22bc84357261db9af4602e323fe6c1bb0ef09928cf63dc99d2"
+    },
+    {
+      "name": "assets/proxies.js",
+      "bytes": 10164,
+      "packed_bytes": 3887,
+      "method": 8,
+      "sha256": "c3c4d6c89812a11ca51e35b88a0bfc4251ef0006a39082c03c27b73e529fcbd0"
+    },
+    {
+      "name": "assets/purposes.js",
+      "bytes": 2447,
+      "packed_bytes": 605,
+      "method": 8,
+      "sha256": "e54925ea11237a5f58efc47fc9db8142300952f6bc3c567d8a8f61849abc9538"
+    },
+    {
+      "name": "assets/pvpick.js",
+      "bytes": 7238,
+      "packed_bytes": 2713,
+      "method": 8,
+      "sha256": "9e4b04d442f9a860ba7f5f78f1e5cdc0800cc5396b2f749148036cc6099ba059"
+    },
+    {
+      "name": "assets/qianfanplan.js",
+      "bytes": 1270,
+      "packed_bytes": 649,
+      "method": 8,
+      "sha256": "04ca4ce45c895b34549a6f6e9a0e3a5f073bf34d4f057cf6d21b138190707c59"
+    },
+    {
+      "name": "assets/qianwenplan.js",
+      "bytes": 2844,
+      "packed_bytes": 1050,
+      "method": 8,
+      "sha256": "3c1717e5dcff02f44436b56a808de5b9630ef4b87787caf09b832a0cd6413a9a"
+    },
+    {
+      "name": "assets/quitask.js",
+      "bytes": 3521,
+      "packed_bytes": 1457,
+      "method": 8,
+      "sha256": "444b7d3a83ce73524000dd7ee721250f7a6932402ec0f4fdffaed72cc864f408"
+    },
+    {
+      "name": "assets/quotaall.js",
+      "bytes": 9696,
+      "packed_bytes": 3800,
+      "method": 8,
+      "sha256": "5cbd5b16eb25923c05e8084cd87c47475de32d944dad14ba9f41e897d9eb8ba9"
+    },
+    {
+      "name": "assets/quotagroups.js",
+      "bytes": 8026,
+      "packed_bytes": 3116,
+      "method": 8,
+      "sha256": "a322f8daaf7d5d9d01a65cb4d9f1f66ae8532c7b258d40f3ed36d0612490a4ef"
+    },
+    {
+      "name": "assets/quotatable.js",
+      "bytes": 14102,
+      "packed_bytes": 5199,
+      "method": 8,
+      "sha256": "a24cd94cd98c69b70533e3955118ae7d84a5cd85ba8b46d20cf811cce84f3364"
+    },
+    {
+      "name": "assets/ratewindows.js",
+      "bytes": 6463,
+      "packed_bytes": 2695,
+      "method": 8,
+      "sha256": "7c9fcd10f64f8e8aad4d0e5b7b56e1064b46663f117037b627e4967b35250a70"
+    },
+    {
+      "name": "assets/registry.js",
+      "bytes": 3202,
+      "packed_bytes": 1332,
+      "method": 8,
+      "sha256": "d525d37ef91a3fc80888be93c8d0ed35a557452072c2783a9e6d064e3be5fc32"
+    },
+    {
+      "name": "assets/relaycheck.js",
+      "bytes": 6712,
+      "packed_bytes": 2704,
+      "method": 8,
+      "sha256": "082a10ce0b24633c515c7f8fc95d3334143f837a531eac2bff9144cc20604855"
+    },
+    {
+      "name": "assets/resetask.js",
+      "bytes": 7977,
+      "packed_bytes": 2854,
+      "method": 8,
+      "sha256": "22a9c3748981cf9a3a7b46d2e4b4aee0f10832481dcb36c8b3c35422b86fc16d"
+    },
+    {
+      "name": "assets/retrievalrows.js",
+      "bytes": 1374,
+      "packed_bytes": 697,
+      "method": 8,
+      "sha256": "4d1b5d53e1daa8782e0d1996c242954c56c7fc06a9163b2f88ae4f46c719e84e"
+    },
+    {
+      "name": "assets/rotfig.js",
+      "bytes": 2599,
+      "packed_bytes": 1161,
+      "method": 8,
+      "sha256": "63f0832bd71afdbfc90108727146cafd78529e66873d79eaf3c84733330bf50e"
+    },
+    {
+      "name": "assets/ruleedit.js",
+      "bytes": 2817,
+      "packed_bytes": 1232,
+      "method": 8,
+      "sha256": "ea6ca58dd64f149785ba158092040c68548d3b2da3756803494b1a19edeab8e3"
+    },
+    {
+      "name": "assets/scrollends.js",
+      "bytes": 5406,
+      "packed_bytes": 2304,
+      "method": 8,
+      "sha256": "7062ea86597e4bfb1d92144262b6d76dcaa70bb1489afcd7501e38c3378e58e6"
+    },
+    {
+      "name": "assets/setfeats.js",
+      "bytes": 3078,
+      "packed_bytes": 1411,
+      "method": 8,
+      "sha256": "8fd80321316481039a6e2f8162880d7573a059d0e21d03c9ae249abc1c5748b7"
+    },
+    {
+      "name": "assets/settingshints.js",
+      "bytes": 6846,
+      "packed_bytes": 2998,
+      "method": 8,
+      "sha256": "80e8df247c49e1fe38d97a8109891bb28218efb2ec8fcf3baaa10af4b615bd75"
+    },
+    {
+      "name": "assets/settingsunread.js",
+      "bytes": 1169,
+      "packed_bytes": 615,
+      "method": 8,
+      "sha256": "d112e590d215eba2ddf12203c1ca26e49a1f9642ef3d91c35be4610ea98d5f7c"
+    },
+    {
+      "name": "assets/signsheets.js",
+      "bytes": 7426,
+      "packed_bytes": 2441,
+      "method": 8,
+      "sha256": "dc00d7d9d43ac96d2f78e7e3c99aa0dac11627466686c570e662b81ffadb7d85"
+    },
+    {
+      "name": "assets/socketrow.js",
+      "bytes": 1597,
+      "packed_bytes": 817,
+      "method": 8,
+      "sha256": "25dfda98e0cf0af4eb5f347e174e3a1d81dfe512a7cb49da3972508431b1a79a"
+    },
+    {
+      "name": "assets/start.js",
+      "bytes": 1740,
+      "packed_bytes": 858,
+      "method": 8,
+      "sha256": "55beae623a29dae0dfd2e09f7b9cb0e6017aea184eb966b506f8e714b527f7db"
+    },
+    {
+      "name": "assets/switchticks.js",
+      "bytes": 6730,
+      "packed_bytes": 2315,
+      "method": 8,
+      "sha256": "9d1a5a4f0b7beca9553e655d3d435a7dfad09bed25c29d6ef2ca0a2cdddd8298"
+    },
+    {
+      "name": "assets/syncfiles.js",
+      "bytes": 39791,
+      "packed_bytes": 11459,
+      "method": 8,
+      "sha256": "b907ee8865e33e833d12a3632033dfbe1ef392db35181dd183b617b26a8a3a1b"
+    },
+    {
+      "name": "assets/theme.js",
+      "bytes": 1627,
+      "packed_bytes": 724,
+      "method": 8,
+      "sha256": "aaf9c93e72433778a4cae815d595f8091515c1cee21652c72bc7bf1b99533f6f"
+    },
+    {
+      "name": "assets/timezone.js",
+      "bytes": 2337,
+      "packed_bytes": 1185,
+      "method": 8,
+      "sha256": "766ddd5edadd043a02c2b70d555c2a0c42092d1c6e8cff7129e7f0e15a5a62b0"
+    },
+    {
+      "name": "assets/tlscerts.js",
+      "bytes": 8351,
+      "packed_bytes": 3218,
+      "method": 8,
+      "sha256": "4693597cfe4a4269644b83fc75adb10a57f4d824572d39193c0431f7ee8c2135"
+    },
+    {
+      "name": "assets/traywindows.js",
+      "bytes": 5773,
+      "packed_bytes": 2382,
+      "method": 8,
+      "sha256": "714087b20fdea125c6295292c48abac7b4260d7991270295cad4d4e184afca25"
+    },
+    {
+      "name": "assets/tzshim.js",
+      "bytes": 6618,
+      "packed_bytes": 2556,
+      "method": 8,
+      "sha256": "27162a7ce6629c0b2429be4381b41ab151ae9d2dd6aa9e1cdaf8c073f7cf2a17"
+    },
+    {
+      "name": "assets/unmoved.js",
+      "bytes": 2325,
+      "packed_bytes": 1055,
+      "method": 8,
+      "sha256": "a128bbef26a7db37c943b0df1eea9a0d4c232cddc600d61955c04c4a2b079659"
+    },
+    {
+      "name": "assets/updatehook.js",
+      "bytes": 4882,
+      "packed_bytes": 1970,
+      "method": 8,
+      "sha256": "cfa64ee0990b213e902a357babd60a2f6e23f09bf8c193c78dcba6161cbea064"
+    },
+    {
+      "name": "assets/updatesource.js",
+      "bytes": 5038,
+      "packed_bytes": 2030,
+      "method": 8,
+      "sha256": "cdaddfbfbf8cf218f36578f8da56e2f00d48928020d09a29a1e57eb6d3d5f22c"
+    },
+    {
+      "name": "assets/updatetrust.js",
+      "bytes": 1479,
+      "packed_bytes": 782,
+      "method": 8,
+      "sha256": "a25541c7bdadac688f7d5e4edf6f9a19d114dd65028a94fa96897c9727dba9eb"
+    },
+    {
+      "name": "assets/versionrow.js",
+      "bytes": 2248,
+      "packed_bytes": 1144,
+      "method": 8,
+      "sha256": "f8c2bdd3f282d186ded5c8b432e804a9e1dc68119984d362113f4ebb89c414da"
+    },
+    {
+      "name": "assets/videogen.js",
+      "bytes": 4360,
+      "packed_bytes": 1713,
+      "method": 8,
+      "sha256": "61706da2c944db01336959d90175c2c380b9444424e307052caaf2180ca157b5"
+    },
+    {
+      "name": "assets/webfonts.js",
+      "bytes": 6802,
+      "packed_bytes": 2922,
+      "method": 8,
+      "sha256": "282f9fc2a63355f6982d01123d0ff251cfdacb2fed14faffed864894d3021540"
+    },
+    {
+      "name": "assets/webzoom.js",
+      "bytes": 5715,
+      "packed_bytes": 2320,
+      "method": 8,
+      "sha256": "77f65cdd20bbebe2ddcbc7d4702b4d2ee4ffa90143578bf490d15df2097ec640"
+    },
+    {
+      "name": "assets/whatsnew.js",
+      "bytes": 16036,
+      "packed_bytes": 5924,
+      "method": 8,
+      "sha256": "6ab6e8481aad043c354b6e8901ff184878121b0b7e5fe949b3315c9a4f914944"
+    },
+    {
+      "name": "assets/wincap.js",
+      "bytes": 1638,
+      "packed_bytes": 844,
+      "method": 8,
+      "sha256": "9e0e299d3ef411ca05624245922300df0048fc0cc7171e76d384c50c762be3c8"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/workspace/magpie-lite/dist/magpie-lite-cli",
+      "bytes": 94040226,
+      "sha256": "1e25d08c7bd0588dd6dfffe8df96193ddc99a162c6148d174116fc01e523336d",
+      "go_version": "go1.26.8",
+      "main": {
+        "Path": "github.com/yetone/magpie",
+        "Version": "v0.1.5445-0.20261203021957-eed6e9a5f865+dirty"
+      },
+      "settings": [
+        {
+          "Key": "-buildmode",
+          "Value": "exe"
+        },
+        {
+          "Key": "-compiler",
+          "Value": "gc"
+        },
+        {
+          "Key": "-tags",
+          "Value": "nogui,packedassets,grpcnotrace"
+        },
+        {
+          "Key": "-trimpath",
+          "Value": "true"
+        },
+        {
+          "Key": "CGO_ENABLED",
+          "Value": "0"
+        },
+        {
+          "Key": "GOARCH",
+          "Value": "amd64"
+        },
+        {
+          "Key": "GOOS",
+          "Value": "linux"
+        },
+        {
+          "Key": "GOAMD64",
+          "Value": "v1"
+        },
+        {
+          "Key": "vcs",
+          "Value": "git"
+        },
+        {
+          "Key": "vcs.revision",
+          "Value": "eed6e9a5f865a1e21708116027dff3a2ea588a30"
+        },
+        {
+          "Key": "vcs.time",
+          "Value": "2026-12-03T02:19:57Z"
+        },
+        {
+          "Key": "vcs.modified",
+          "Value": "true"
+        }
+      ],
+      "exact_zip_offsets": []
+    },
+    {
+      "path": "/dev/shm/lite-local-builds/magpie-linux-amd64",
+      "bytes": 104512784,
+      "sha256": "781fed5526df3d79764761f4258888127891f80efeaae36b5162f6fc32c25a94",
+      "go_version": "go1.26.8",
+      "main": {
+        "Path": "github.com/yetone/magpie",
+        "Version": "(devel)"
+      },
+      "settings": [
+        {
+          "Key": "-buildmode",
+          "Value": "exe"
+        },
+        {
+          "Key": "-compiler",
+          "Value": "gc"
+        },
+        {
+          "Key": "-tags",
+          "Value": "production,gtk3,packedassets,grpcnotrace"
+        },
+        {
+          "Key": "-trimpath",
+          "Value": "true"
+        },
+        {
+          "Key": "CGO_ENABLED",
+          "Value": "1"
+        },
+        {
+          "Key": "GOARCH",
+          "Value": "amd64"
+        },
+        {
+          "Key": "GOOS",
+          "Value": "linux"
+        },
+        {
+          "Key": "GOAMD64",
+          "Value": "v1"
+        }
+      ],
+      "exact_zip_offsets": []
+    }
+  ],
+  "bun": {
+    "path": "/workspace/.tools/bun-1.4.2/node_modules/@oven/bun-linux-x64/bin/bun",
+    "bytes": 79500640,
+    "sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "version": "1.4.2",
+    "distribution": "separate on-demand plugin runtime download per internal/plugin/bun.go; not part of the inventoried app binary sizes"
+  }
+}

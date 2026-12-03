@@ -1,0 +1,16 @@
+{"Time":"2026-12-03T16:53:32.294046868+08:00","Action":"start","Package":"github.com/yetone/magpie/build/assetpack"}
+{"Time":"2026-12-03T16:53:32.29597979+08:00","Action":"run","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLiteArchiveKeepsRuntime"}
+{"Time":"2026-12-03T16:53:32.296146977+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLiteArchiveKeepsRuntime","Output":"=== RUN   TestLiteArchiveKeepsRuntime\n"}
+{"Time":"2026-12-03T16:53:32.880285983+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLiteArchiveKeepsRuntime","Output":"--- PASS: TestLiteArchiveKeepsRuntime (0.58s)\n"}
+{"Time":"2026-12-03T16:53:32.880330829+08:00","Action":"pass","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLiteArchiveKeepsRuntime","Elapsed":0.58}
+{"Time":"2026-12-03T16:53:32.880336027+08:00","Action":"run","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackRejectsChangedUpstreamMarkup"}
+{"Time":"2026-12-03T16:53:32.880337589+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackRejectsChangedUpstreamMarkup","Output":"=== RUN   TestLitePackRejectsChangedUpstreamMarkup\n"}
+{"Time":"2026-12-03T16:53:32.88034483+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackRejectsChangedUpstreamMarkup","Output":"--- PASS: TestLitePackRejectsChangedUpstreamMarkup (0.00s)\n"}
+{"Time":"2026-12-03T16:53:32.880346622+08:00","Action":"pass","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackRejectsChangedUpstreamMarkup","Elapsed":0}
+{"Time":"2026-12-03T16:53:32.880348936+08:00","Action":"run","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackKeepsChangedSessionIllustration"}
+{"Time":"2026-12-03T16:53:32.880350448+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackKeepsChangedSessionIllustration","Output":"=== RUN   TestLitePackKeepsChangedSessionIllustration\n"}
+{"Time":"2026-12-03T16:53:32.883135085+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackKeepsChangedSessionIllustration","Output":"--- PASS: TestLitePackKeepsChangedSessionIllustration (0.00s)\n"}
+{"Time":"2026-12-03T16:53:32.883152731+08:00","Action":"pass","Package":"github.com/yetone/magpie/build/assetpack","Test":"TestLitePackKeepsChangedSessionIllustration","Elapsed":0}
+{"Time":"2026-12-03T16:53:32.883155114+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Output":"PASS\n"}
+{"Time":"2026-12-03T16:53:32.884791654+08:00","Action":"output","Package":"github.com/yetone/magpie/build/assetpack","Output":"ok  \tgithub.com/yetone/magpie/build/assetpack\t0.590s\n"}
+{"Time":"2026-12-03T16:53:32.884820406+08:00","Action":"pass","Package":"github.com/yetone/magpie/build/assetpack","Elapsed":0.591}

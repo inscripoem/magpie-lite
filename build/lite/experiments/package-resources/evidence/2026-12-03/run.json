@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "main.go": "e614384f200cde1f71a0fc551148a3fcb56226b88de4901983fcb17d05dfd6e3",
+    "inventory.py": "34ca185ffd5e85c9552893542592c754997f8a54212c43d8e842feb29cce44f0"
+  },
+  "probe_sha256": "17fe23cd7a134f5988047be559cf8e42ce9f7ae0dbca513d9a3978d5251e173b",
+  "go_version": "go version go1.26.8 linux/amd64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 5,
+  "compression_trials": 3,
+  "decode_trials": 12,
+  "slot": "parent assigned after frontend browser tests and catalog cold-preparation measurements ended; released after probe process exited",
+  "argv": [
+    "/workspace/scratch/lite-package-resources-restored.sqXSMh/probe",
+    "-input",
+    "/workspace/scratch/lite-package-resources-restored.sqXSMh/capture/input.zip",
+    "-sha256",
+    "a8f2728b1d3fbf7aba0e639d493cdaa25425e13c17ed357116b3f9f8cd9b8e62",
+    "-out",
+    "/workspace/scratch/lite-package-resources-restored.sqXSMh/results",
+    "-trials",
+    "3",
+    "-decode-trials",
+    "12"
+  ],
+  "limitations": [
+    "Preloaded assets and in-memory ZIP outputs; encoding excludes input read and Go compilation.",
+    "All-assets fixed-size decode with archive/zip, not application startup, a specific page, or peak RSS/PSS.",
+    "Existing inventoried application binaries are older builds, not a matching current-HEAD pair.",
+    "Bun is inventoried separately and is not included in the application binary sizes."
+  ]
+}

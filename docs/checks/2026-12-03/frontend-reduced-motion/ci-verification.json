@@ -1,0 +1,401 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "workflow": ".github/workflows/lite.yml",
+  "run": {
+    "id": 47068672558,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47068672558",
+    "head_sha": "438f283bceb4f714fafa55901163eb5255bf780c",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T08:40:37Z",
+    "updated_at": "2026-12-03T08:55:24Z"
+  },
+  "coverage": {
+    "engines": [
+      "chromium",
+      "webkit"
+    ],
+    "languages": [
+      "en",
+      "zh",
+      "zh-TW",
+      "ja",
+      "de"
+    ],
+    "widths": [
+      1100,
+      420
+    ],
+    "tests_per_engine_and_platform": 23,
+    "node_reported_tests_total": 138,
+    "reported_failures_total": 0,
+    "assertions": [
+      "Static canvas pixels and layout match upstream with OS reduced motion",
+      "No independent drawing loop over 8 frames while next progress reply is held",
+      "Progress width transition remains and user motion preference is unchanged",
+      "Keyboard sidebar switching skips snapshots and progress reaches 33% then 100%",
+      "Masking request details remain accessible without decorative media"
+    ]
+  },
+  "jobs": [
+    {
+      "platform": "windows",
+      "job_id": 144122177108,
+      "name": "package (windows-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47068672558/job/144122177108",
+      "status": "completed",
+      "conclusion": "success",
+      "ui_step": {
+        "number": 15,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 43586.848
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 55894.9925
+        }
+      ],
+      "browser_downloads": [
+        "Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234)",
+        "Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234)",
+        "Downloading WebKit 26.5 (playwright webkit v2336)"
+      ],
+      "artifact": {
+        "id": 15700843840,
+        "name": "lite-verification-Windows",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15700843840",
+        "head_sha": "438f283bceb4f714fafa55901163eb5255bf780c",
+        "size_in_bytes": 422167,
+        "digest": "sha256:d83ed4fbf290ee86776b182b2c0b98dd9d4734a7010e3771ca37022b24e36f5c",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "manual_screenshot_review": {
+        "files_opened": 8,
+        "findings": "Original/Lite wide and narrow screenshots retain the static illustration and layout. Spinner and skeleton animation phases can differ."
+      },
+      "checkout_head_confirmed_in_job_log": true,
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "a0d2ff2a6005e05de9b8b707575c2ffa06ca8e7b976c6e67b7d8e10595430ed1",
+          "size_in_bytes": 90861,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "feb9a5ec266fe54bef6f353f79535bde697cdbde4f27731b6d1423055a785089",
+          "size_in_bytes": 91899,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "68e9764c3c2745530c488df37758ae6b5d255ba65cbdba92fb16d0daa5e5a125",
+          "size_in_bytes": 42615,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "2b505e285ef3eb7eb9fbf6ff75acc1198710d0178a45530268171ffb5657abf6",
+          "size_in_bytes": 43385,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "11da01441e9b7e0ba8bc393d56d0046ff7f5cb69c2d5e19d864353ff9b74294d",
+          "size_in_bytes": 56966,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "d9c0ad39122d87fc43afded09aae65dad62d6adc44cb74889bb7376336740ed2",
+          "size_in_bytes": 57417,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "0497c8838c72095e5521c72747de97f8bba535ac6008cd17801fc1b7e83f3738",
+          "size_in_bytes": 30680,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "c638a961d102ff98c059a9d42d462187f9298c8adbd5d4d7a2f3eb56d16e97a9",
+          "size_in_bytes": 31056,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "job_id": 144122177686,
+      "name": "package (ubuntu-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47068672558/job/144122177686",
+      "status": "completed",
+      "conclusion": "success",
+      "ui_step": {
+        "number": 15,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 43059.888955
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 63578.838369
+        }
+      ],
+      "browser_downloads": [
+        "Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234)",
+        "Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234)",
+        "Downloading WebKit 26.5 (playwright webkit v2336)"
+      ],
+      "artifact": {
+        "id": 15701728564,
+        "name": "lite-verification-Linux",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15701728564",
+        "head_sha": "438f283bceb4f714fafa55901163eb5255bf780c",
+        "size_in_bytes": 1386126,
+        "digest": "sha256:1dd5b81195655221a33707a512142f55365b4942a1e7b13c673924a6fc5babc7",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "manual_screenshot_review": {
+        "files_opened": 8,
+        "findings": "Original/Lite wide and narrow screenshots retain the static illustration and layout. Spinner and skeleton animation phases can differ."
+      },
+      "checkout_head_confirmed_in_job_log": true,
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "b871b41728990361c1f338d9abd58b1056a7b37dca5b69ff323b987b3493318e",
+          "size_in_bytes": 96985,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "10a38f1cd5375da0f7e2cef1ed3b27e730f87b1fd2d7dc3e5d22d14ebcf7583f",
+          "size_in_bytes": 96287,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "0fbac22066f536dcad8221dc175452f335610385a877aa51eca81f34cae51052",
+          "size_in_bytes": 47089,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "b36d05d8dd5aea54b973a8d8ef0a0c31d27ea30e6d654675b4ebc584d562f3f8",
+          "size_in_bytes": 47948,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "d46b6dee4c644466125955abf700ccd30fdac7023065c4f4ee5813385a819c3c",
+          "size_in_bytes": 80904,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "95bf8e050da8a45973a3fdc8d95930141d2375c0f9695aafbf0533e9a42b1c6f",
+          "size_in_bytes": 81264,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "a3c28d4717c7188eb2fb7da33f74d81c6308f6e7618ea835ce01142512fa6a5c",
+          "size_in_bytes": 44154,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "46b08f0dcda12cc8f596fb280e5aa678cea0c6caf90e468cc134be7dec58b458",
+          "size_in_bytes": 44411,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        }
+      ]
+    },
+    {
+      "platform": "macos",
+      "job_id": 144122177993,
+      "name": "package (macos-latest)",
+      "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47068672558/job/144122177993",
+      "status": "completed",
+      "conclusion": "success",
+      "ui_step": {
+        "number": 15,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "browser_results": [
+        {
+          "engine": "chromium",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 46054.835666
+        },
+        {
+          "engine": "webkit",
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "duration_ms": 56436.07375
+        }
+      ],
+      "browser_downloads": [
+        "Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234)",
+        "Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234)",
+        "Downloading WebKit 26.5 (playwright webkit v2336)"
+      ],
+      "artifact": {
+        "id": 15700961735,
+        "name": "lite-verification-macOS",
+        "url": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15700961735",
+        "head_sha": "438f283bceb4f714fafa55901163eb5255bf780c",
+        "size_in_bytes": 591120,
+        "digest": "sha256:e856b10d018d9a5c794e5013f482374a59d992ae10169d3db05d72216eb02603",
+        "zip_size_and_sha256_verified": true,
+        "zip_crc_verified": true
+      },
+      "manual_screenshot_review": {
+        "files_opened": 8,
+        "findings": "Original/Lite wide and narrow screenshots retain the static illustration and layout. Spinner and skeleton animation phases can differ."
+      },
+      "checkout_head_confirmed_in_job_log": true,
+      "screenshots": [
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-lite.png",
+          "sha256": "41be87dd5919c863826d7b36260026110b871e4e13cb467fa49dcbd7a5ef1a3b",
+          "size_in_bytes": 97505,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-en-1100-upstream-reduced.png",
+          "sha256": "e51703cc49d54000980d1830c727db9afba4f74011cc3ed6d8bf416bd335d4e7",
+          "size_in_bytes": 95668,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-lite.png",
+          "sha256": "04bd0e5fbe0d135f48fd1420b8dcb6677535f871cc26f9df4733530f366a04fa",
+          "size_in_bytes": 49258,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/chromium-zh-420-upstream-reduced.png",
+          "sha256": "c4d8c4a56a60e926cfa37a718d75295833d86d6c5bc6c9f9a0fc03d4353eb232",
+          "size_in_bytes": 48760,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-lite.png",
+          "sha256": "46fea44bf99026db5526380358e496e5ce289718f0a4c8b13bb2715f8f8d8c7c",
+          "size_in_bytes": 118190,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-en-1100-upstream-reduced.png",
+          "sha256": "c47b882c548b21cad0d4f47250ce6a43e5c146a5c896dd8dbd76b90a22f8b481",
+          "size_in_bytes": 113839,
+          "width": 1100,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-lite.png",
+          "sha256": "42940561e9e34b641643ff3d9e7a1b03326d9590909840ea8f61a85de5fdfa7c",
+          "size_in_bytes": 58696,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        },
+        {
+          "path_in_artifact": "ui-visual/webkit-zh-420-upstream-reduced.png",
+          "sha256": "8302952a733010f036d44420b7e1f1f0aa9f1cab3d3d874412f49658b9152bb7",
+          "size_in_bytes": 57673,
+          "width": 420,
+          "height": 900,
+          "opened_and_reviewed": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser fixtures mock local APIs and are not full provider/plugin or migration verification.",
+    "Playwright WebKit is not macOS WKWebView or Linux WebKitGTK, and headless Chromium is not Windows WebView2.",
+    "No runtime memory, CPU or package-size claim is inferred from this UI run."
+  ],
+  "tested_source_sha256": {
+    ".github/workflows/lite.yml": "f52c1d4852e4a90fd1bbfc58fbe22dbfba2c3fb920549a6529bc8ef74a2f98f9",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "build/lite/package-browser.test.cjs": "ec5ba5fe48f2a71f9c8e3347a67ec86524e7ce159a8760b3f2b056427783850b",
+    "build/lite/package-lock.json": "eb4b7cce3ac7c24521396c4d0ab54e96499a321c9667c96e71c6f1fcb0661f36"
+  },
+  "artifact_retrieval": "GitHub connector download_workflow_artifact, then Sediment download_file; all archive sizes, SHA-256 digests and CRCs verified before extraction."
+}

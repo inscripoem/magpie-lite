@@ -18,6 +18,8 @@ make -f Makefile.lite GO=go lite-cli
 
 Lite 在生成 `internal/gui/assets.zip` 时移除装饰性演示媒体和播放器，并对导航与会话索引使用小范围的动态效果变换。正式页面复用原版布局、静态插画和控件，会话索引走原版减弱动态的绘图分支，保留进度条等基础过渡。原始资源树保留，变换锚点变化时打包失败并要求重新审查。直接 `go build` 或上游普通配方仍使用原版资源，不能称作已验证的 Lite 发布构建。
 
+Lite ZIP 使用标准 Deflate 的最高压缩级别，在单次构建中复用压缩器。资源名称、顺序、解包字节与媒体存储方法保持一致。[压缩与包体账本](../build/lite/experiments/package-resources/README.md)记录收益、构建 CPU 和完整读回核验。
+
 ## 验证
 
 ```sh

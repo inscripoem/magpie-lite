@@ -1,0 +1,135 @@
+{
+  "main_after_sha256": "b80b092eca3440f80327148841144d0a73eb9ce6c1af0ccf19230b42ecd029ed",
+  "pack_before_sha256": "d2c62dbdca005c9ad137c01096e6da9a9560e451f19b6eff9c21fcda8428408e",
+  "pack_after_sha256": "bd04c8a57a1051442e20ef38e72d3c636e2cfed0b10b41eff626fbb90a517af1",
+  "trials": 3,
+  "order": "before/after, after/before, before/after",
+  "metric": "per-child Linux wait4 resource usage and monotonic wall clock",
+  "scope": "actual production assetpack process, including exec/startup/source reads/Lite transforms/ZIP write; excludes Go compilation, fsync, and application/browser runtime",
+  "rows": [
+    {
+      "trial": 1,
+      "mode": "before",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-before",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-1-before.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a8f2728b1d3fbf7aba0e639d493cdaa25425e13c17ed357116b3f9f8cd9b8e62",
+      "output_bytes": 3574131,
+      "wall_ms": 480.496736,
+      "cpu_ms": 494.84599999999995,
+      "user_cpu_ms": 346.08099999999996,
+      "system_cpu_ms": 148.765,
+      "max_rss_kib": 12928
+    },
+    {
+      "trial": 1,
+      "mode": "after",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-after",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-1-after.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+      "output_bytes": 3546863,
+      "wall_ms": 687.929153,
+      "cpu_ms": 700.08,
+      "user_cpu_ms": 625.521,
+      "system_cpu_ms": 74.559,
+      "max_rss_kib": 13184
+    },
+    {
+      "trial": 2,
+      "mode": "after",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-after",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-2-after.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+      "output_bytes": 3546863,
+      "wall_ms": 622.431065,
+      "cpu_ms": 629.096,
+      "user_cpu_ms": 561.0939999999999,
+      "system_cpu_ms": 68.002,
+      "max_rss_kib": 13184
+    },
+    {
+      "trial": 2,
+      "mode": "before",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-before",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-2-before.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a8f2728b1d3fbf7aba0e639d493cdaa25425e13c17ed357116b3f9f8cd9b8e62",
+      "output_bytes": 3574131,
+      "wall_ms": 346.96483,
+      "cpu_ms": 353.015,
+      "user_cpu_ms": 312.10299999999995,
+      "system_cpu_ms": 40.912,
+      "max_rss_kib": 13184
+    },
+    {
+      "trial": 3,
+      "mode": "before",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-before",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-3-before.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a8f2728b1d3fbf7aba0e639d493cdaa25425e13c17ed357116b3f9f8cd9b8e62",
+      "output_bytes": 3574131,
+      "wall_ms": 319.700409,
+      "cpu_ms": 325.363,
+      "user_cpu_ms": 304.346,
+      "system_cpu_ms": 21.016999999999996,
+      "max_rss_kib": 13184
+    },
+    {
+      "trial": 3,
+      "mode": "after",
+      "argv": [
+        "/workspace/scratch/lite-package-production.bgw0zc/pack-after",
+        "/workspace/magpie-lite/internal/gui/assets",
+        "/workspace/scratch/lite-package-production.bgw0zc/timing-3-after.zip",
+        "--lite"
+      ],
+      "exit_code": 0,
+      "output_sha256": "741af8f9ceaa6070b6304279ab19b40369d2ef52fdac6e82a07fc3316aa9a5d9",
+      "output_bytes": 3546863,
+      "wall_ms": 706.198911,
+      "cpu_ms": 723.0980000000001,
+      "user_cpu_ms": 547.3639999999999,
+      "system_cpu_ms": 175.734,
+      "max_rss_kib": 13184
+    }
+  ],
+  "median": {
+    "before": {
+      "wall_ms": 346.96483,
+      "cpu_ms": 353.015,
+      "max_rss_kib": 13184,
+      "output_bytes": 3574131
+    },
+    "after": {
+      "wall_ms": 687.929153,
+      "cpu_ms": 700.08,
+      "max_rss_kib": 13184,
+      "output_bytes": 3546863
+    }
+  },
+  "delta_cpu_ms": 347.06500000000005,
+  "delta_wall_ms": 340.96432300000004
+}

@@ -1,0 +1,30 @@
+{
+  "input_sha256": "06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26",
+  "input_bytes": 3572521,
+  "entries": 409,
+  "timing_recorded": false,
+  "default_zip_byte_identical": true,
+  "profiles": [
+    {
+      "name": "default",
+      "bytes": 3572521,
+      "sha256": "06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26",
+      "savings_bytes": 0,
+      "every_entry_verified": true
+    },
+    {
+      "name": "best",
+      "bytes": 3545245,
+      "sha256": "a5cb82f2057e959d24efbaa153246d49a19a0bd180ebdbace600c0b4d7d68343",
+      "savings_bytes": 27276,
+      "every_entry_verified": true
+    },
+    {
+      "name": "best-png",
+      "bytes": 3539646,
+      "sha256": "3245a66cf9932cd945e83b0afab95d4e705ad07af69a76ad65175ee2a4d3d635",
+      "savings_bytes": 32875,
+      "every_entry_verified": true
+    }
+  ]
+}

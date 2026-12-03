@@ -1,0 +1,28 @@
+{
+  "main_before_sha256": "f16567b785bef6435500df30a776a1e49f10f07c9f8332bab44d388b7b76a154",
+  "main_after_sha256": "b80b092eca3440f80327148841144d0a73eb9ce6c1af0ccf19230b42ecd029ed",
+  "supporting_sources": {
+    "build/assetpack/lite.go": "2f3cf49b8b79d995e49e88cd319d7b0e218810e3926cad24a8d13f2c272622a0",
+    "build/assetpack/lite_animation.go": "c86181f940900186a0e58dcc2546996412183768860aba5e17254093011485f9",
+    "build/assetpack/lite_test.go": "68a69fedee8aa8c474644a84fe7555440188df478918cbe7a75e09334adb331a"
+  },
+  "go_version": "go version go1.26.8 linux/amd64",
+  "reviewed_standard_library": {
+    "src/archive/zip/writer.go": "ea7d65bc45ab1eb96c72fbbddd31c09c510eed9b9d2ac33b535b7915efed08ca",
+    "src/compress/flate/deflate.go": "4da50a0ab834a5e152ae337f9fea35f3527e29ea415e629dfe84749dfec07388"
+  },
+  "lifecycle": [
+    "packProfile writes each member before requesting the next header.",
+    "Writer.CreateHeader calls prepare, which closes the previous fileWriter.",
+    "fileWriter.close closes the compressor before writing the data descriptor.",
+    "Writer.Close closes the final fileWriter.",
+    "flate.Writer.Reset restores the writer at its existing compression level.",
+    "The compressor is local to one serial zip.Writer, with no global state or added concurrency."
+  ],
+  "actual_after_zip": "/workspace/scratch/lite-package-production.bgw0zc/lite-after.zip",
+  "actual_before_zip": "/workspace/scratch/lite-package-production.bgw0zc/lite-before.zip",
+  "before_binary_sha256": "d2c62dbdca005c9ad137c01096e6da9a9560e451f19b6eff9c21fcda8428408e",
+  "after_binary_sha256": "bd04c8a57a1051442e20ef38e72d3c636e2cfed0b10b41eff626fbb90a517af1",
+  "scope": "Lite-only standard Deflate level change; PNG remains Store and full profile ZIP remains byte-identical",
+  "timing_slot": "parent explicitly confirmed no local performance, GUI, or functional workloads before the six serial pack processes; released after they exited"
+}

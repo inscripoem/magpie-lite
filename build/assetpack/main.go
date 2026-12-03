@@ -6,7 +6,9 @@ package main
 
 import (
 	"archive/zip"
+	"compress/flate"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path"
@@ -65,6 +67,19 @@ func packProfile(dir, out string, lite bool) error {
 		return err
 	}
 	zw := zip.NewWriter(f)
+	if lite {
+		var deflater *flate.Writer
+		zw.RegisterCompressor(zip.Deflate, func(w io.Writer) (io.WriteCloser, error) {
+			if deflater == nil {
+				var err error
+				deflater, err = flate.NewWriter(w, flate.BestCompression)
+				return deflater, err
+			}
+			// CreateHeader closes the previous member before asking for this one.
+			deflater.Reset(w)
+			return deflater, nil
+		})
+	}
 	for _, n := range names {
 		if lite && liteOmit[n] {
 			continue
