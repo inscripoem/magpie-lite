@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import http.client
 import json
+import os
 from pathlib import Path
-import signal
 import socket
 import subprocess
 import sys
@@ -41,7 +41,7 @@ def read_events(response):
                 if content:
                     digest.update(content.encode())
                     events += 1
-    except (http.client.IncompleteRead, ConnectionResetError) as e:
+    except (http.client.IncompleteRead, ConnectionResetError, ConnectionAbortedError) as e:
         disconnect = type(e).__name__
     return {'events': events, 'done': done, 'sha256': digest.hexdigest(),
             'errors': errors, 'disconnect': disconnect}
@@ -54,6 +54,23 @@ def verify_complete(report, expected):
     if (report['events'] != expected or not report['done'] or report['errors'] or report['disconnect']
             or report['sha256'] != digest.hexdigest()):
         raise RuntimeError(f'stream changed: {report}')
+
+
+def stop_gateway(app):
+    if app.poll() is not None:
+        return
+    try:
+        if sys.platform == 'win32':
+            taskkill = Path(os.environ['SystemRoot']) / 'System32' / 'taskkill.exe'
+            subprocess.run([str(taskkill), '/PID', str(app.pid), '/T', '/F'],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8)
+        else:
+            app.terminate()
+        app.wait(timeout=8)
+    except (OSError, subprocess.TimeoutExpired):
+        if app.poll() is None:
+            app.kill()
+        app.wait(timeout=8)
 
 
 def check(binary, bun, root, variant):
@@ -143,13 +160,7 @@ def check(binary, bun, root, variant):
                 print(log.read()[-5000:], file=sys.stderr)
                 raise
             finally:
-                if app.poll() is None:
-                    app.send_signal(signal.SIGTERM)
-                    try:
-                        app.wait(timeout=8)
-                    except subprocess.TimeoutExpired:
-                        app.kill()
-                        app.wait()
+                stop_gateway(app)
         touched = path.read_text().splitlines() if path.exists() else []
         needed = (0, 0) if variant == 'control' else (4, 2)
         seen = touched.count('opened'), touched.count('complete')

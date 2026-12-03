@@ -1,0 +1,93 @@
+name: Lite plugin body contract
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOTOOLCHAIN: local
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Preserve canonical source bytes on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Build the isolated CLI and verify loopback behavior
+        run: |
+          evidence="$RUNNER_TEMP/plugin-body-contract"
+          source="$RUNNER_TEMP/plugin-body-source"
+          overlay_dir="$RUNNER_TEMP/plugin-body-overlay"
+          binary="$RUNNER_TEMP/magpie-body-contract"
+          mkdir -p "$evidence"
+          git worktree add --detach "$source" HEAD
+          cd "$source"
+          exp=build/lite/experiments/plugin-body-transport
+          bun_path=$(python -c 'from pathlib import Path; from shutil import which; print(Path(which("bun")).resolve(strict=True).as_posix())')
+          {
+            printf 'source=%s\n' "$(git rev-parse HEAD)"
+            go version
+            "$bun_path" --version
+          } | tee "$evidence/source.txt"
+
+          python "$exp/prepare.py" "$source" "$overlay_dir"
+          overlay="$overlay_dir/overlay.json"
+          tags='nogui packedassets grpcnotrace'
+          make -f Makefile.lite lite-assets
+          case "$RUNNER_OS" in
+            Windows)
+              make -f Makefile.lite lite-conpty
+              tags="$tags conptypair"
+              binary="$binary.exe"
+              ;;
+            macOS)
+              runtime_overlay="$RUNNER_TEMP/plugin-body-darwin"
+              sh build/darwin/footprint-overlay.sh "$runtime_overlay" >/dev/null
+              python - "$overlay" "$runtime_overlay/overlay.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          target, runtime = map(Path, sys.argv[1:])
+          trial = json.loads(target.read_text(encoding="utf-8"))["Replace"]
+          darwin = json.loads(runtime.read_text(encoding="utf-8"))["Replace"]
+          if trial.keys() & darwin.keys():
+              raise SystemExit("Runtime and transport overlays replace the same source file")
+          target.write_text(json.dumps({"Replace": trial | darwin}) + "\n", encoding="utf-8")
+          PY
+              ;;
+          esac
+          CGO_ENABLED=0 go build -buildvcs=false -trimpath -tags "$tags" \
+            -ldflags '-s -w -X main.version=dev' -overlay "$overlay" -o "$binary" .
+          go version -m "$binary" > "$evidence/build.txt"
+          python "$exp/verify_gateway.py" "$binary" --bun "$bun_path" --out "$evidence/gateway-parity.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugin-body-contract-${{ runner.os }}
+          path: ${{ runner.temp }}/plugin-body-contract
+          if-no-files-found: ignore

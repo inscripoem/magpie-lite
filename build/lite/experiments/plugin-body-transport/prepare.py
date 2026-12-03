@@ -30,7 +30,7 @@ def main():
         path = source / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / name, path)
-    subprocess.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', str(HERE / 'transport.patch')],
+    subprocess.run(['git', 'apply', '--no-index', str(HERE / 'transport.patch')],
                    cwd=source, check=True)
     replacements = {str(root / name): str(source / name) for name in (*checks, ADDED)}
     (out / 'overlay.json').write_text(json.dumps({'Replace': replacements}, indent=2) + '\n')

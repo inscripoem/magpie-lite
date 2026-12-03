@@ -94,7 +94,7 @@ class Vendor(BaseHTTPRequestHandler):
             if work.sse:
                 self.wfile.write(END)
                 work.written += len(END)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             work.failed = True
         finally:
             work.done.set()
