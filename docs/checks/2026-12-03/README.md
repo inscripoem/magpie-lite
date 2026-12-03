@@ -90,3 +90,14 @@ v2 又完成仅托盘、主窗口打开且面板未使用两种状态的真实 B
 工具改进过程中，初版未处理文本接口与未保存离开确认，曾失败；强制禁用所有无障碍缓存的尝试停滞并被终止，未采用、未计作通过。最终使用实际键盘输入、应用自己的 Cancel/Discard 路径、事件处理及已销毁节点识别。X 连接读取失败不能当作窗口关闭：这个检查在放宽错误判定的变体上真实失败（`RuntimeError not raised`），恢复后全部 8 项 Python 工具检查通过。结果目录不可复用旧通过数据，外层会话退出失败会将结果标成失败，并设整轮超时上限。
 
 CI 新增 Linux 原生 en/zh 草稿保留与轻量模式生命周期检查，使用系统 Python 的 pyatspi。工作流已通过 actionlint；新提交的远程执行结果另记，不能沿用此前绿色运行代表新步骤通过。Wayland、真实托盘物理点击、快速重复操作、其他用户设置/插件窗口及 macOS/Windows 原生行为仍未验收，原型继续未启用。
+
+## SSE 缓冲复用隔离实验
+
+[`bare-buffer.patch`](../../../build/lite/experiments/bare-buffer.patch) 未应用到默认源码。通过 Go overlay 加入候选及两个实验测试文件，参考读取器来自当前固定上游的 `sse_bare.go`，仅重命名符号以便同包对照。逐次检查输出、错误和底层读取时机，另检查普通 SSE 的分配次数，以及调用方保留已读完 reader 时的堆保留量。未改解析和裸错误识别，不截断大错误对象。
+
+- [旧实现资源检查](bare-buffer-red.json)：两项真实失败，分别为 327 次分配及约 38.1 MB 的保留堆。
+- [候选检查](bare-buffer-green.json)：336 项通过、零跳过、零失败，包含既有 Antigravity/Gemini 裸错误端到端检查。
+- [候选 race](bare-buffer-race.json)：同样 336 项通过、零跳过、零失败。差分夹具后来将整段 scratch 的逐字节覆写换成相同字节的 `copy`，减少验证开销；产品候选及资源断言未改变。
+- 等这些检查及两侧编译结束后，单独运行三轮 5/30 并发对照，12 轮全部校验通过。[完整资源结果与未采用原因](../../benchmarks/2026-12-03-linux/README.md#sse-输入与输出缓冲复用实验未启用)。
+
+可在独立工作树应用补丁，使用 `verify.py --run '^(TestLiteBareBuffer.*|TestBareError.*|TestAntigravityBareErrorIsTheVendors|TestGeminiRelayBareError)$' ./internal/gateway` 重现候选检查，另加 `--race` 检查竞态。该补丁新增的运行时差异尚未进入 `lite-upstream.json`；保护检查应将其报告为未审查变更，不能用修改摘要来绕过兼容审查。原始测试日志位于 `/workspace/scratch/lite-bare-buffer`。

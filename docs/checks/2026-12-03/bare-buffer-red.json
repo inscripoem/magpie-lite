@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^TestLiteBareBuffer(Allocations|ReleasesLargeReply)$",
+    "-overlay",
+    "/workspace/scratch/lite-bare-buffer/old.json",
+    "./internal/gateway"
+  ],
+  "exit_code": 1,
+  "bun": true,
+  "passed_tests": 0,
+  "skipped_tests": 0,
+  "passed_packages": 0,
+  "failed_packages": 1,
+  "failures": [
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestLiteBareBufferAllocations"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestLiteBareBufferReleasesLargeReply"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": null
+    }
+  ],
+  "skipped": []
+}

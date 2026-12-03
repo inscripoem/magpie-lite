@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestLiteBareBuffer.*|TestBareError.*|TestAntigravityBareErrorIsTheVendors|TestGeminiRelayBareError)$",
+    "-overlay",
+    "/workspace/scratch/lite-bare-buffer/candidate.json",
+    "./internal/gateway"
+  ],
+  "exit_code": 0,
+  "bun": true,
+  "passed_tests": 336,
+  "skipped_tests": 0,
+  "passed_packages": 1,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

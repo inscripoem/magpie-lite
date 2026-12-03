@@ -1,0 +1,463 @@
+diff --git a/internal/gateway/sse_bare.go b/internal/gateway/sse_bare.go
+--- a/internal/gateway/sse_bare.go
++++ b/internal/gateway/sse_bare.go
+@@ -35,10 +35,12 @@
+ }
+
+ type bareErrorReader struct {
+-	r   io.Reader
+-	in  []byte // read and not yet judged: a line not ended
+-	out []byte // judged, to hand on
+-	err error
++	r         io.Reader
++	in        []byte // read and not yet judged: a line not ended
++	out       []byte // judged, to hand on
++	sent      int    // bytes already handed on from out
++	inScratch bool   // in still refers to scratch and must survive its next read
++	err       error
+ 	// mid: what went on last stopped inside a line, whose rest goes on
+ 	// as it comes
+ 	mid bool
+@@ -57,22 +59,39 @@
+ 				b.judge(true)
+ 				continue
+ 			}
++			b.in, b.inScratch = nil, false
+ 			return 0, b.err
+ 		}
+ 		if b.scratch == nil {
+ 			b.scratch = make([]byte, 32<<10)
+ 		}
++		if len(b.in) > 0 && b.inScratch {
++			b.in = bytes.Clone(b.in)
++			b.inScratch = false
++		}
+ 		n, err := b.r.Read(b.scratch)
+-		b.in = append(b.in, b.scratch[:n]...)
++		if len(b.in) == 0 {
++			b.in, b.inScratch = b.scratch[:n], true
++		} else {
++			b.in = append(b.in, b.scratch[:n]...)
++		}
+ 		b.err = err
+ 		if n > 0 {
+ 			b.judge(false)
+ 		}
+ 	}
+-	n := copy(p, b.out)
+-	b.out = b.out[n:]
+-	if len(b.out) == 0 {
+-		b.out = nil
++	n := copy(p, b.out[b.sent:])
++	b.sent += n
++	if b.sent == len(b.out) {
++		b.sent = 0
++		if cap(b.out) <= 64<<10 {
++			b.out = b.out[:0]
++		} else {
++			b.out = nil
++		}
++	}
++	if len(b.in) == 0 {
++		b.in, b.inScratch = nil, false
+ 	}
+ 	return n, nil
+ }
+diff --git a/internal/gateway/lite_bare_buffer_test.go b/internal/gateway/lite_bare_buffer_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_bare_buffer_test.go
+@@ -0,0 +1,170 @@
++package gateway
++
++import (
++	"bytes"
++	"errors"
++	"fmt"
++	"io"
++	"math/rand"
++	"runtime"
++	"strings"
++	"testing"
++)
++
++// Every input Read overwrites its destination, including the unused tail.
++// Holding a slice of that destination across a read must not corrupt JSON.
++var liteInputPoison = bytes.Repeat([]byte{0xa5}, 32<<10)
++
++type liteSplitInput struct {
++	body     []byte
++	step     int
++	reads    int
++	last     error
++	withData bool
++}
++
++func (r *liteSplitInput) Read(p []byte) (int, error) {
++	r.reads++
++	copy(p, liteInputPoison)
++	if len(r.body) == 0 {
++		return 0, r.last
++	}
++	n := min(len(r.body), len(p), r.step)
++	copy(p, r.body[:n])
++	r.body = r.body[n:]
++	if len(r.body) == 0 && r.withData {
++		return n, r.last
++	}
++	return n, nil
++}
++
++func liteCompareReads(t *testing.T, body []byte, step, size int, last error, withData bool) {
++	t.Helper()
++	a := &liteSplitInput{body: bytes.Clone(body), step: step, last: last, withData: withData}
++	b := &liteSplitInput{body: bytes.Clone(body), step: step, last: last, withData: withData}
++	old, candidate := liteOldErrors(a), bareErrors(b)
++	x, y := make([]byte, size), make([]byte, size)
++	for turn := 0; turn < len(body)*2+20; turn++ {
++		// The original may fill its pending output on a zero-length read.
++		// Check the same bytes, errors and underlying-read boundary.
++		px, py := x, y
++		if turn == 0 {
++			px, py = x[:0], y[:0]
++		}
++		nx, ex := old.Read(px)
++		ny, ey := candidate.Read(py)
++		if nx != ny || !bytes.Equal(px[:nx], py[:ny]) || ex != ey || a.reads != b.reads {
++			t.Fatalf("step=%d size=%d turn=%d old=(%d,%v,%d reads,%q) new=(%d,%v,%d reads,%q)",
++				step, size, turn, nx, ex, a.reads, px[:nx], ny, ey, b.reads, py[:ny])
++		}
++		if ex != nil {
++			return
++		}
++	}
++	t.Fatal("reader did not terminate")
++}
++
++func TestLiteBareBufferMatchesPinnedReader(t *testing.T) {
++	cases := []string{
++		"", "data: x", "data: x\r\n\r\n: ping\r\nevent: e\r\ndata: y",
++		agThinking + agBareError, agThinking + agBareError + "\r\n",
++		"{\n \"error\": {\n \"message\": \"北京\\n日本語🐦\"\n }\n}\n",
++		"data: x\n[" + agBareError + "]\n\ndata: after\n\n",
++		"  \r\t{\"type\":\"error\"}", "{\"error\":null}\n",
++		"[{\"error\":1},{\"error\":2}]\n", "{\ninvalid\ndata: next\n\n",
++		"{\"error\":\"\\uD800\"}\n", "{\"error\":\"\xff\"}\n",
++		"{\"error\":1}\n{\"ok\":1}\n{\"error\":2}\n",
++		" \t\r", "\r\n\r\n", "[\ndata: no\n\n", "{\n:\n",
++		"{\nevent: x\n", "{\nid: x\n", "{\nretry: 4\n", "[\n\n",
++	}
++	rng := rand.New(rand.NewSource(7319))
++	parts := []string{"data: {\"x\":\"🐦\"}\r\n", "\n", ": ping\n", "{", "}",
++		"[", "]\n", "\t ", agBareError + "\n", "\xff\x00\r", "event: e\n"}
++	for i := 0; i < 300; i++ {
++		var text strings.Builder
++		for n := rng.Intn(25); n > 0; n-- {
++			text.WriteString(parts[rng.Intn(len(parts))])
++		}
++		cases = append(cases, text.String())
++	}
++	broken := errors.New("fixture upstream disconnected")
++	for i, text := range cases {
++		t.Run(fmt.Sprint(i), func(t *testing.T) {
++			for _, step := range []int{1, 2, 7, 31, 32767, 32768, 32769} {
++				for _, size := range []int{1, 3, 97, 32768} {
++					for _, withData := range []bool{false, true} {
++						liteCompareReads(t, []byte(text), step, size, io.EOF, withData)
++					}
++				}
++			}
++			liteCompareReads(t, []byte(text), 13, 19, broken, true)
++		})
++	}
++}
++
++func TestLiteBareBufferLargeBodies(t *testing.T) {
++	large := strings.Repeat("x", 2<<20)
++	for _, body := range []string{
++		"data: " + large + "\n\n", "{\"error\":\"" + large + "\"}",
++		"{\"ok\":\"" + large + "\"}\n", "{\n" + large + "\n",
++		"{\"error\":\"" + large + "\"}\n" + agBareError,
++	} {
++		for _, step := range []int{32749, 32768} {
++			liteCompareReads(t, []byte(body), step, 4093, io.EOF, true)
++		}
++	}
++}
++
++func TestLiteBareBufferAllocations(t *testing.T) {
++	body := []byte(strings.Repeat("data: "+strings.Repeat("x", 2000)+"\n\n", 512))
++	buf := make([]byte, 16384)
++	allocs := testing.AllocsPerRun(5, func() {
++		r := bareErrors(bytes.NewReader(body))
++		for {
++			_, err := r.Read(buf)
++			if err == io.EOF {
++				break
++			}
++			if err != nil {
++				panic(err)
++			}
++		}
++	})
++	t.Logf("allocations for %d SSE bytes: %.0f", len(body), allocs)
++	if allocs > 20 {
++		t.Fatalf("ordinary SSE keeps allocating per input batch: %.0f allocations", allocs)
++	}
++}
++
++func TestLiteBareBufferReleasesLargeReply(t *testing.T) {
++	// Callers can retain a drained reader. None should retain a large
++	// previous response as unused capacity. Use heap bytes, not field names.
++	body := []byte("{\"error\":\"" + strings.Repeat("x", 2<<20) + "\"}")
++	buf := make([]byte, 16384)
++	runtime.GC()
++	var before, after runtime.MemStats
++	runtime.ReadMemStats(&before)
++	readers := make([]io.Reader, 16)
++	for i := range readers {
++		r := bareErrors(bytes.NewReader(body))
++		for {
++			_, err := r.Read(buf)
++			if err == io.EOF {
++				break
++			}
++			if err != nil {
++				t.Fatal(err)
++			}
++		}
++		readers[i] = r
++	}
++	runtime.GC()
++	runtime.ReadMemStats(&after)
++	retained := int64(after.HeapAlloc) - int64(before.HeapAlloc)
++	runtime.KeepAlive(body)
++	runtime.KeepAlive(readers)
++	t.Logf("heap retained by 16 drained readers: %d bytes", retained)
++	if retained > 3<<20 {
++		t.Fatalf("drained readers retain %d bytes of large replies", retained)
++	}
++}
+diff --git a/internal/gateway/lite_bare_reference_test.go b/internal/gateway/lite_bare_reference_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_bare_reference_test.go
+@@ -0,0 +1,218 @@
++package gateway
++
++import (
++	"bytes"
++	"encoding/json"
++	"io"
++)
++
++// An upstream's event stream can end with its error written as a JSON
++// object on a line of its own, no "data:" before it: Antigravity's Code
++// Assist answered gemini-4-argon-high with a 200 stream, a few thinking
++// events, then
++//
++//	{"error":{"code":400,"message":"Request contains an invalid argument.","status":"INVALID_ARGUMENT"}}
++//
++// and the end of the body (zRain on Discord). SSE has no such field, so
++// every reader skipped the line, and the reply was told as one that
++// "ended before it was complete" instead of the vendor's 400 (a request
++// fault, not the account's). liteOldErrors hands such a line on as the data
++// event it means, for every reader of the stream: the translated routes'
++// decoders, a relayed stream's sniffer and held-stream scan, and the
++// client a stream is relayed to as it came.
++
++// liteOldLimit is how much of a bare JSON value is held while its lines come:
++// past it, it is no error object, and goes on as it came.
++const liteOldLimit = 1 << 20
++
++// liteOldErrors is r with every line that is a JSON error object of its own
++// (liteOldError) written as a data event. Lines that start anything else go
++// on as they come, a line not yet ended included; only a line that may
++// be such an object is held, until it ends (Google writes its errors
++// pretty-printed elsewhere, so the lines after it too, until they parse).
++func liteOldErrors(r io.Reader) io.Reader {
++	return &liteOldReader{r: r, blank: true}
++}
++
++type liteOldReader struct {
++	r   io.Reader
++	in  []byte // read and not yet judged: a line not ended
++	out []byte // judged, to hand on
++	err error
++	// mid: what went on last stopped inside a line, whose rest goes on
++	// as it comes
++	mid bool
++	// bare is a JSON value's lines so far, held until they parse
++	bare []byte
++	// blank: the last line handed on was blank, or none was; an event
++	// written in is set apart from a data line before it otherwise
++	blank   bool
++	scratch []byte
++}
++
++func (b *liteOldReader) Read(p []byte) (int, error) {
++	for len(b.out) == 0 {
++		if b.err != nil {
++			if len(b.in) > 0 || len(b.bare) > 0 {
++				b.judge(true)
++				continue
++			}
++			return 0, b.err
++		}
++		if b.scratch == nil {
++			b.scratch = make([]byte, 32<<10)
++		}
++		n, err := b.r.Read(b.scratch)
++		b.in = append(b.in, b.scratch[:n]...)
++		b.err = err
++		if n > 0 {
++			b.judge(false)
++		}
++	}
++	n := copy(p, b.out)
++	b.out = b.out[n:]
++	if len(b.out) == 0 {
++		b.out = nil
++	}
++	return n, nil
++}
++
++// judge moves what of in can be judged to out; at the body's end
++// (eof) all of it.
++func (b *liteOldReader) judge(eof bool) {
++	for len(b.in) > 0 || eof && len(b.bare) > 0 {
++		i := bytes.IndexByte(b.in, '\n')
++		if b.mid {
++			// the rest of a line that went on already
++			if i < 0 {
++				b.out = append(b.out, b.in...)
++				b.in = b.in[:0]
++				return
++			}
++			b.out = append(b.out, b.in[:i+1]...)
++			b.in = b.in[i+1:]
++			b.mid, b.blank = false, false
++			continue
++		}
++		var line []byte
++		switch {
++		case i >= 0:
++			line, b.in = b.in[:i+1], b.in[i+1:]
++		case eof:
++			line, b.in = b.in, b.in[:0]
++		case b.bare == nil && !liteOldMayBeBare(b.in):
++			// a line under way that can't be one: on now, as it came
++			b.out = append(b.out, b.in...)
++			b.in = b.in[:0]
++			b.mid = true
++			return
++		default:
++			return // held until it ends
++		}
++		t := bytes.TrimSpace(line)
++		if b.bare != nil {
++			if len(t) == 0 || liteOldSSEField(t) {
++				// an event's line: what was held was no JSON of its own
++				b.release()
++			} else {
++				b.bare = append(b.bare, line...)
++				b.settle()
++				continue
++			}
++		}
++		if len(line) == 0 {
++			continue
++		}
++		if len(t) > 0 && (t[0] == '{' || t[0] == '[') {
++			b.bare = append([]byte{}, line...)
++			b.settle()
++			continue
++		}
++		b.out = append(b.out, line...)
++		b.blank = len(t) == 0
++	}
++}
++
++// settle hands on the bare value held once it parses: as a data event
++// when it is an error, as it came when it isn't. One grown past
++// liteOldLimit goes as it came.
++func (b *liteOldReader) settle() {
++	t := bytes.TrimSpace(b.bare)
++	if !json.Valid(t) {
++		if len(b.bare) > liteOldLimit {
++			b.release()
++		}
++		return
++	}
++	data, ok := liteOldError(t)
++	if !ok {
++		b.release()
++		return
++	}
++	if !b.blank {
++		b.out = append(b.out, '\n')
++	}
++	b.out = append(b.out, "data: "...)
++	b.out = append(b.out, data...)
++	b.out = append(b.out, "\n\n"...)
++	b.bare, b.blank = nil, true
++}
++
++func (b *liteOldReader) release() {
++	b.out = append(b.out, b.bare...)
++	b.blank = len(bytes.TrimSpace(b.bare)) == 0
++	b.bare = nil
++}
++
++// liteOldMayBeBare says whether a line begun with start may be a bare JSON
++// value: nothing yet but spaces, or a { or [ first.
++func liteOldMayBeBare(start []byte) bool {
++	t := bytes.TrimLeft(start, " \t\r")
++	return len(t) == 0 || t[0] == '{' || t[0] == '['
++}
++
++// liteOldSSEField says whether a line is one of SSE's own: a field or a comment.
++func liteOldSSEField(t []byte) bool {
++	for _, f := range [][]byte{[]byte("data:"), []byte("event:"), []byte("id:"), []byte("retry:"), []byte(":")} {
++		if bytes.HasPrefix(t, f) {
++			return true
++		}
++	}
++	return false
++}
++
++// liteOldError is the data event a JSON value written on its own in an
++// event stream stands for, when it is an error: Google's
++// {"error":{"code","message","status"}}, OpenAI's {"error":{"message",
++// "type","code"}}, Anthropic's {"type":"error","error":{…}}, or a list
++// of one of them (Google's JSON array stream). On one line, its member
++// order kept. Anything else is no event: SSE ignores it, as before.
++func liteOldError(t []byte) ([]byte, bool) {
++	if len(t) > 0 && t[0] == '[' {
++		var list []json.RawMessage
++		if json.Unmarshal(t, &list) != nil || len(list) != 1 {
++			return nil, false
++		}
++		t = bytes.TrimSpace(list[0])
++	}
++	if len(t) == 0 || t[0] != '{' {
++		return nil, false
++	}
++	var v struct {
++		Type  json.RawMessage `json:"type"`
++		Error json.RawMessage `json:"error"`
++	}
++	if json.Unmarshal(t, &v) != nil {
++		return nil, false
++	}
++	var typ string
++	json.Unmarshal(v.Type, &typ)
++	if !carries(v.Error) && typ != "error" {
++		return nil, false
++	}
++	var one bytes.Buffer
++	if json.Compact(&one, t) != nil {
++		return nil, false
++	}
++	return one.Bytes(), true
++}
