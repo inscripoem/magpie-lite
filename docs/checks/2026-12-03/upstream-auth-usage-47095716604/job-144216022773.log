@@ -1,0 +1,721 @@
+﻿2026-12-03T11:25:08.3917001Z Current runner version: '2.338.2'
+2026-12-03T11:25:08.3937458Z ##[group]Runner Image Provisioner
+2026-12-03T11:25:08.3938192Z Hosted Compute Agent
+2026-12-03T11:25:08.3938696Z Version: 20261111.635
+2026-12-03T11:25:08.3939218Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T11:25:08.3939912Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T11:25:08.3940500Z Worker ID: {469efad4-a7a6-4502-b005-59dc3b84f15a}
+2026-12-03T11:25:08.3941107Z Region: westus3
+2026-12-03T11:25:08.3941567Z Cloud: Azure
+2026-12-03T11:25:08.3942011Z ##[endgroup]
+2026-12-03T11:25:08.3943139Z ##[group]Operating System
+2026-12-03T11:25:08.3943714Z Ubuntu
+2026-12-03T11:25:08.3944192Z 26.04.1
+2026-12-03T11:25:08.3944678Z LTS
+2026-12-03T11:25:08.3945248Z ##[endgroup]
+2026-12-03T11:25:08.3945732Z ##[group]Runner Image
+2026-12-03T11:25:08.3946312Z Image: ubuntu-26.04
+2026-12-03T11:25:08.3946760Z Version: 20261122.9.1
+2026-12-03T11:25:08.3947822Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T11:25:08.3949442Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T11:25:08.3950224Z ##[endgroup]
+2026-12-03T11:25:08.3951118Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T11:25:08.3952895Z Contents: read
+2026-12-03T11:25:08.3953365Z Metadata: read
+2026-12-03T11:25:08.3953928Z ##[endgroup]
+2026-12-03T11:25:08.3955887Z Secret source: Actions
+2026-12-03T11:25:08.3956738Z Cache mode: write
+2026-12-03T11:25:08.3957300Z Prepare workflow directory
+2026-12-03T11:25:08.4304484Z Prepare all required actions
+2026-12-03T11:25:08.4357691Z Getting action download info
+2026-12-03T11:25:08.8579516Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T11:25:09.0472133Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T11:25:09.1357992Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-03T11:25:09.7805628Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-03T11:25:10.3373559Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T11:25:10.5634144Z Complete job name: auth-usage
+2026-12-03T11:25:10.6460371Z ##[group]Run actions/checkout@v4
+2026-12-03T11:25:10.6461437Z with:
+2026-12-03T11:25:10.6462092Z   fetch-depth: 0
+2026-12-03T11:25:10.6462832Z   persist-credentials: false
+2026-12-03T11:25:10.6463691Z   repository: inscripoem/magpie-lite
+2026-12-03T11:25:10.6471165Z   token: ***
+2026-12-03T11:25:10.6471837Z   ssh-strict: true
+2026-12-03T11:25:10.6472530Z   ssh-user: git
+2026-12-03T11:25:10.6473202Z   clean: true
+2026-12-03T11:25:10.6473906Z   sparse-checkout-cone-mode: true
+2026-12-03T11:25:10.6474753Z   fetch-tags: false
+2026-12-03T11:25:10.6475558Z   show-progress: true
+2026-12-03T11:25:10.6476283Z   lfs: false
+2026-12-03T11:25:10.6476937Z   submodules: false
+2026-12-03T11:25:10.6477688Z   set-safe-directory: true
+2026-12-03T11:25:10.6478510Z   allow-unsafe-pr-checkout: false
+2026-12-03T11:25:10.6479509Z env:
+2026-12-03T11:25:10.6480310Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:10.6481425Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:10.6482552Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:10.6483578Z   GOTOOLCHAIN: local
+2026-12-03T11:25:10.6484272Z ##[endgroup]
+2026-12-03T11:25:10.8356178Z Syncing repository: inscripoem/magpie-lite
+2026-12-03T11:25:10.8358827Z ##[group]Getting Git version info
+2026-12-03T11:25:10.8360373Z Working directory is '/home/runner/work/magpie-lite/magpie-lite'
+2026-12-03T11:25:10.8362340Z [command]/usr/bin/git version
+2026-12-03T11:25:10.8363199Z git version 2.56.1
+2026-12-03T11:25:10.8377545Z ##[endgroup]
+2026-12-03T11:25:10.8390016Z Temporarily overriding HOME='/home/runner/work/_temp/41b4b344-3111-4264-8a38-c0170417ad1b' before making global git config changes
+2026-12-03T11:25:10.8393763Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T11:25:10.8396750Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/magpie-lite/magpie-lite
+2026-12-03T11:25:10.8458130Z Deleting the contents of '/home/runner/work/magpie-lite/magpie-lite'
+2026-12-03T11:25:10.8461564Z ##[group]Initializing the repository
+2026-12-03T11:25:10.8465582Z [command]/usr/bin/git init /home/runner/work/magpie-lite/magpie-lite
+2026-12-03T11:25:10.8546505Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T11:25:10.8548483Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T11:25:10.8550214Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T11:25:10.8551543Z hint: call:
+2026-12-03T11:25:10.8552570Z hint:
+2026-12-03T11:25:10.8553683Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T11:25:10.8555655Z hint:
+2026-12-03T11:25:10.8557296Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T11:25:10.8559883Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T11:25:10.8562088Z hint:
+2026-12-03T11:25:10.8563390Z hint: 	git branch -m <name>
+2026-12-03T11:25:10.8565050Z hint:
+2026-12-03T11:25:10.8566782Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T11:25:10.8569448Z Initialized empty Git repository in /home/runner/work/magpie-lite/magpie-lite/.git/
+2026-12-03T11:25:10.8573654Z [command]/usr/bin/git remote add origin https://github.com/inscripoem/magpie-lite
+2026-12-03T11:25:10.8611465Z ##[endgroup]
+2026-12-03T11:25:10.8613160Z ##[group]Disabling automatic garbage collection
+2026-12-03T11:25:10.8614664Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T11:25:10.8643461Z ##[endgroup]
+2026-12-03T11:25:10.8645279Z ##[group]Setting up auth
+2026-12-03T11:25:10.8660043Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T11:25:10.8686989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T11:25:10.9062545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T11:25:10.9202012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T11:25:10.9373334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T11:25:10.9404003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T11:25:10.9635057Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T11:25:10.9670040Z ##[endgroup]
+2026-12-03T11:25:10.9671880Z ##[group]Fetching the repository
+2026-12-03T11:25:10.9679905Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T11:25:29.7075255Z From https://github.com/inscripoem/magpie-lite
+2026-12-03T11:25:29.7075986Z  * [new branch]          work       -> origin/work
+2026-12-03T11:25:29.7087070Z [command]/usr/bin/git branch --list --remote origin/work
+2026-12-03T11:25:29.7112721Z   origin/work
+2026-12-03T11:25:29.7120332Z [command]/usr/bin/git rev-parse refs/remotes/origin/work
+2026-12-03T11:25:29.7140730Z c75cc0f5183a4d83abdd41b62fda013c8e878766
+2026-12-03T11:25:29.7154653Z ##[endgroup]
+2026-12-03T11:25:29.7155463Z ##[group]Determining the checkout info
+2026-12-03T11:25:29.7156045Z ##[endgroup]
+2026-12-03T11:25:29.7156432Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T11:25:29.7208601Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T11:25:29.7225749Z ##[group]Checking out the ref
+2026-12-03T11:25:29.7229423Z [command]/usr/bin/git checkout --progress --force -B work refs/remotes/origin/work
+2026-12-03T11:25:30.7616008Z Updating files:  97% (13414/13787)
+2026-12-03T11:25:30.7989298Z Updating files:  98% (13512/13787)
+2026-12-03T11:25:30.8352505Z Updating files:  99% (13650/13787)
+2026-12-03T11:25:30.8352889Z Updating files: 100% (13787/13787)
+2026-12-03T11:25:30.8471059Z Updating files: 100% (13787/13787), done.
+2026-12-03T11:25:30.8471470Z Switched to a new branch 'work'
+2026-12-03T11:25:30.8477516Z branch 'work' set up to track 'origin/work'.
+2026-12-03T11:25:30.8533020Z ##[endgroup]
+2026-12-03T11:25:30.8578759Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T11:25:30.8609537Z c75cc0f5183a4d83abdd41b62fda013c8e878766
+2026-12-03T11:25:30.8636565Z ##[group]Removing auth
+2026-12-03T11:25:30.8637064Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T11:25:30.8648592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T11:25:30.8908369Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T11:25:30.8929973Z http.https://github.com/.extraheader
+2026-12-03T11:25:30.8936976Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T11:25:30.8968264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T11:25:30.9222246Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T11:25:30.9248259Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T11:25:30.9501138Z ##[endgroup]
+2026-12-03T11:25:30.9720827Z ##[group]Run actions/setup-python@v5
+2026-12-03T11:25:30.9721067Z with:
+2026-12-03T11:25:30.9721236Z   python-version: 3.12
+2026-12-03T11:25:30.9721423Z   check-latest: false
+2026-12-03T11:25:30.9723356Z   token: ***
+2026-12-03T11:25:30.9723533Z   update-environment: true
+2026-12-03T11:25:30.9723733Z   allow-prereleases: false
+2026-12-03T11:25:30.9723929Z   freethreaded: false
+2026-12-03T11:25:30.9724099Z env:
+2026-12-03T11:25:30.9724299Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:30.9724580Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:30.9724975Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:30.9725217Z   GOTOOLCHAIN: local
+2026-12-03T11:25:30.9725391Z ##[endgroup]
+2026-12-03T11:25:31.0782290Z ##[group]Installed versions
+2026-12-03T11:25:31.0924389Z (node:2298) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T11:25:31.0925430Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T11:25:31.0925941Z Successfully set up CPython (3.12.16)
+2026-12-03T11:25:31.0926415Z ##[endgroup]
+2026-12-03T11:25:31.1050033Z ##[group]Run set -euo pipefail
+2026-12-03T11:25:31.1050515Z [36;1mset -euo pipefail[0m
+2026-12-03T11:25:31.1050894Z [36;1mtrial="$RUNNER_TEMP/magpie-auth-usage-trial"[0m
+2026-12-03T11:25:31.1051313Z [36;1mmkdir -p "$trial/report"[0m
+2026-12-03T11:25:31.1051690Z [36;1mprintf 'TRIAL=%s\n' "$trial" >> "$GITHUB_ENV"[0m
+2026-12-03T11:25:31.1052307Z [36;1mpython build/lite/upstream_auth_usage.py manifest > "$trial/report/test-manifest.json"[0m
+2026-12-03T11:25:31.1053148Z [36;1mpython - "$trial/report/test-manifest.json" "$UPSTREAM_SHA" "$LITE_BASE" "$MERGED_TREE" <<'PY'[0m
+2026-12-03T11:25:31.1053748Z [36;1mimport json, sys[0m
+2026-12-03T11:25:31.1054083Z [36;1mmanifest = json.load(open(sys.argv[1]))[0m
+2026-12-03T11:25:31.1056001Z [36;1mexpected = (manifest["upstream"], manifest["lite_base"], manifest["tree"])[0m
+2026-12-03T11:25:31.1056552Z [36;1mif tuple(sys.argv[2:]) != expected:[0m
+2026-12-03T11:25:31.1057105Z [36;1m    raise SystemExit("workflow and checker candidate inputs differ")[0m
+2026-12-03T11:25:31.1057576Z [36;1mPY[0m
+2026-12-03T11:25:31.1057858Z [36;1mgit cat-file -e "$LITE_BASE^{commit}"[0m
+2026-12-03T11:25:31.1058517Z [36;1mgit fetch --no-tags --no-write-fetch-head https://github.com/yetone/magpie.git "$UPSTREAM_SHA"[0m
+2026-12-03T11:25:31.1059204Z [36;1mtest "$(git cat-file -t "$UPSTREAM_SHA")" = commit[0m
+2026-12-03T11:25:31.1059734Z [36;1mtree=$(git merge-tree --write-tree "$LITE_BASE" "$UPSTREAM_SHA")[0m
+2026-12-03T11:25:31.1060218Z [36;1mtest "$tree" = "$MERGED_TREE"[0m
+2026-12-03T11:25:31.1060805Z [36;1mcommit=$(git -c user.name='Magpie compatibility' -c user.email=magpie-tests@example.invalid \[0m
+2026-12-03T11:25:31.1061653Z [36;1m  commit-tree "$tree" -p "$LITE_BASE" -p "$UPSTREAM_SHA" -m 'Isolated offline auth and usage trial')[0m
+2026-12-03T11:25:31.1062334Z [36;1mgit worktree add --detach "$trial/source" "$commit"[0m
+2026-12-03T11:25:31.1062883Z [36;1mgo_version=$(awk '$1 == "go" { print $2; exit }' "$trial/source/go.mod")[0m
+2026-12-03T11:25:31.1063355Z [36;1mtest "$go_version" = 1.26.8[0m
+2026-12-03T11:25:31.1063775Z [36;1mprintf 'go_version=%s\n' "$go_version" >> "$GITHUB_OUTPUT"[0m
+2026-12-03T11:25:31.1064458Z [36;1mpython build/lite/upstream_auth_usage.py source-files > "$trial/report/source-files.txt"[0m
+2026-12-03T11:25:31.1065174Z [36;1m{[0m
+2026-12-03T11:25:31.1065588Z [36;1m  printf 'workflow_head=%s\nlite_base=%s\nupstream=%s\ntree=%s\ncommit=%s\n' \[0m
+2026-12-03T11:25:31.1066233Z [36;1m    "$(git rev-parse HEAD)" "$LITE_BASE" "$UPSTREAM_SHA" "$tree" "$commit"[0m
+2026-12-03T11:25:31.1066938Z [36;1m  sha256sum build/lite/upstream_auth_usage.py build/lite/test_upstream_auth_usage.py \[0m
+2026-12-03T11:25:31.1067543Z [36;1m    "$trial/source/build/lite/verify.py"[0m
+2026-12-03T11:25:31.1067937Z [36;1m  while IFS= read -r path; do[0m
+2026-12-03T11:25:31.1068432Z [36;1m    # A changed test or fixture needs review, even when its name is unchanged.[0m
+2026-12-03T11:25:31.1069074Z [36;1m    candidate_blob=$(git -C "$trial/source" rev-parse "HEAD:$path")[0m
+2026-12-03T11:25:31.1069676Z [36;1m    upstream_blob=$(git -C "$trial/source" rev-parse "$UPSTREAM_SHA:$path")[0m
+2026-12-03T11:25:31.1070208Z [36;1m    test "$candidate_blob" = "$upstream_blob"[0m
+2026-12-03T11:25:31.1070676Z [36;1m    printf 'source_blob=%s %s\n' "$candidate_blob" "$path"[0m
+2026-12-03T11:25:31.1071127Z [36;1m    sha256sum "$trial/source/$path"[0m
+2026-12-03T11:25:31.1071521Z [36;1m  done < "$trial/report/source-files.txt"[0m
+2026-12-03T11:25:31.1071909Z [36;1m} > "$trial/report/sources.txt"[0m
+2026-12-03T11:25:31.1072271Z [36;1mcat "$trial/report/sources.txt"[0m
+2026-12-03T11:25:31.1183653Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T11:25:31.1184094Z env:
+2026-12-03T11:25:31.1184409Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:31.1185004Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:31.1185651Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:31.1186057Z   GOTOOLCHAIN: local
+2026-12-03T11:25:31.1186426Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:31.1186937Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:25:31.1187460Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:31.1187934Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:31.1188434Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:31.1188959Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:25:31.1189352Z ##[endgroup]
+2026-12-03T11:25:34.3422630Z Preparing worktree (detached HEAD 5bee9b7e1)
+2026-12-03T11:25:35.3846959Z Updating files:  97% (13091/13475)
+2026-12-03T11:25:35.4207291Z Updating files:  98% (13206/13475)
+2026-12-03T11:25:35.4623336Z Updating files:  99% (13341/13475)
+2026-12-03T11:25:35.4623698Z Updating files: 100% (13475/13475)
+2026-12-03T11:25:35.4626874Z Updating files: 100% (13475/13475), done.
+2026-12-03T11:25:35.4697876Z HEAD is now at 5bee9b7e1 Isolated offline auth and usage trial
+2026-12-03T11:25:35.6475936Z workflow_head=c75cc0f5183a4d83abdd41b62fda013c8e878766
+2026-12-03T11:25:35.6476455Z lite_base=f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:35.6478192Z upstream=aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:35.6478631Z tree=dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:35.6479053Z commit=5bee9b7e13f90dbdf9d9cbf466726687656be257
+2026-12-03T11:25:35.6479694Z 18c8d5b0f862177b871edfbbd6a209479c743157eb3771f7bd0f1c9eebf6ade5  build/lite/upstream_auth_usage.py
+2026-12-03T11:25:35.6480646Z 3bada4d95c989d661ec58dc4ae87695a557c1440fbc5cfa7fdf43575133899f6  build/lite/test_upstream_auth_usage.py
+2026-12-03T11:25:35.6481792Z 910b7cf56fac0a2ed269916fee1504a90d8eedbefd3f3a2cadb09e6b117f65bf  /home/runner/work/_temp/magpie-auth-usage-trial/source/build/lite/verify.py
+2026-12-03T11:25:35.6482683Z source_blob=e795bd817b52beed12e71094c43f4b6d7f0e94f8 go.mod
+2026-12-03T11:25:35.6483254Z c34ad81e1a45a66ece01583c31a063d4f5aceb90dee9014860c7b0775b14dde4  /home/runner/work/_temp/magpie-auth-usage-trial/source/go.mod
+2026-12-03T11:25:35.6483805Z source_blob=366c60030815821e4b5ff9dc3c0feecc831a4ef7 internal/plugin/bun.go
+2026-12-03T11:25:35.6484396Z af6102a465dd9bd8b65b0b5bcebd689513d08f7e813d5f083a060a8816ec6f99  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/plugin/bun.go
+2026-12-03T11:25:35.6485243Z source_blob=410cba1f02ec090ba9de794af1298e422a430567 internal/plugin/lastloaded_test.go
+2026-12-03T11:25:35.6485897Z c5ca4161b3e6fbaa4526da109eed9736599c00475b8faeffd400bff33702d55e  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/plugin/lastloaded_test.go
+2026-12-03T11:25:35.6486563Z source_blob=671d3a402dd083297e37358ca1214ae493c8ac97 internal/cli/plugin_host_exit_cli_test.go
+2026-12-03T11:25:35.6487275Z 0c1f6229221bdfbe18b4a8cf465ed57968ad549f3a6c620ce99ef0ee9d50a58c  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/cli/plugin_host_exit_cli_test.go
+2026-12-03T11:25:35.6487945Z source_blob=03a5d250a6d91b1a3fb30f60d2ee6f8fc101fe0e internal/cli/plugin_login_cli_test.go
+2026-12-03T11:25:35.6488606Z d0510cda49eb756615585689b85a91af16c68d1fac2354f6186f150703e85d26  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/cli/plugin_login_cli_test.go
+2026-12-03T11:25:35.6489260Z source_blob=1e783d0ea1b497d0714e0fbc9f6bd6970663dcb0 internal/provider/codex_request_test.go
+2026-12-03T11:25:35.6489926Z f344e43ff7402616372342f06a18f07dc052b021bdf0ae91df43199b1206672d  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/provider/codex_request_test.go
+2026-12-03T11:25:35.6490653Z source_blob=21f91b3f378d1f5fa8adced73344be75116bc5f7 internal/provider/claude_auth_test.go
+2026-12-03T11:25:35.6491312Z d8e2994470f7ea4847cbb49b782035435131d8bfeb4ab5c63eb8b2709181da10  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/provider/claude_auth_test.go
+2026-12-03T11:25:35.6492193Z source_blob=dc52c304dbb1eeb46b9a6d62c32677fff7428f82 internal/provider/agy_asked_test.go
+2026-12-03T11:25:35.6492872Z cf2d2e6cbf4d553cc3aefcad09d549da2d449495a20d11b32396e60541fb69c5  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/provider/agy_asked_test.go
+2026-12-03T11:25:35.6493531Z source_blob=9609d09318365364337d6358d8450af5e2bd1ec6 internal/gateway/codex_desktop_client_test.go
+2026-12-03T11:25:35.6494227Z b76ee45b4ee07b0f243f96a9ef82bd98676b414eecbbd4aced53b57697d41471  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/codex_desktop_client_test.go
+2026-12-03T11:25:35.6495355Z source_blob=4ee90584ee0f14e3c07b9113187f6a16f77cb64e internal/gateway/claude_auth_test.go
+2026-12-03T11:25:35.6495998Z a8b1941ebeaf0d7945a600867720e2649f551ecad9b0611430ea22d96ceb4c21  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/claude_auth_test.go
+2026-12-03T11:25:35.6496831Z source_blob=aabb772e48194ab6a22f8f9fd0ebe521eb69c8fd internal/gateway/plugin_told_usage_test.go
+2026-12-03T11:25:35.6497511Z 302a89b37e5e2c29ce049871dc16aabb5b2305753588f7e6b16b5287eeafe632  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/plugin_told_usage_test.go
+2026-12-03T11:25:35.6498134Z source_blob=e5248c8c481e5a69153535c13378768c13410de9 internal/cli/main_test.go
+2026-12-03T11:25:35.6498712Z ad48498d593ee24e477d8b41523686f7f370fc5c1cd2f46dcd91fbe2cb343fed  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/cli/main_test.go
+2026-12-03T11:25:35.6499304Z source_blob=406542375b1e15126450c7502e550672b3541146 internal/cli/agent_args_cli_test.go
+2026-12-03T11:25:35.6499941Z 1e9560d30def029a6a65d81526f6d1ce95ca18b7dfc3ff43537e5cc73c3b9275  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/cli/agent_args_cli_test.go
+2026-12-03T11:25:35.6500565Z source_blob=607dcd42bc74503eba5a2e3e1e3e0675ab6023ed internal/gateway/main_test.go
+2026-12-03T11:25:35.6501173Z db6c21a1b7c6bb148693f52f8e94260e138b58d20e9a8d7982342322ca6ee4f4  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/main_test.go
+2026-12-03T11:25:35.6501807Z source_blob=5e32cd8d2b000e4f5ce9cebbcb6d796db2329622 internal/gateway/claude_made_first_test.go
+2026-12-03T11:25:35.6502482Z 6d18fe21f7bdab41b2628d78dda10673a0bd39eab4cb548757772a3d72d0010c  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/claude_made_first_test.go
+2026-12-03T11:25:35.6503115Z source_blob=c518241358f86e6326cc39cb4eedbe277044a041 internal/gateway/gateway_test.go
+2026-12-03T11:25:35.6503737Z 27db84a78ea8914b05cddc8be935ede9c74d969a6332ead4885ea0eab58bb54c  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/gateway/gateway_test.go
+2026-12-03T11:25:35.6504360Z source_blob=e364c782c2e856b0244ce2890e76e55f75a0d7f5 internal/provider/account_test.go
+2026-12-03T11:25:35.6505142Z d3e1240f4669b7f003b853f624169e41b2d6fbdc1e88fc6c9aa04ad93f4b63db  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/provider/account_test.go
+2026-12-03T11:25:35.6505779Z source_blob=4d64adca4ea21e063e98ad34b3249ea8be4a6fcb internal/provider/kiro_main_test.go
+2026-12-03T11:25:35.6506417Z de25318e7518ac73f7c3fc062f66a701df8c94fab485794e97a7056d123ec82b  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/provider/kiro_main_test.go
+2026-12-03T11:25:35.6507038Z source_blob=3fdbb1f671f7f809a696ed7d6f50b6b85f6d4acd internal/testenv/bun.go
+2026-12-03T11:25:35.6507638Z 6f5f19ca954b0ee99a8765496424ce0181893c5e70c3c41a9f5342927b3f6d5b  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/testenv/bun.go
+2026-12-03T11:25:35.6508232Z source_blob=79d005e52a773dd1fcc693f4a49d61ae66719ee0 internal/testenv/program.go
+2026-12-03T11:25:35.6508834Z 54d71af5ce008d7b0bc9dfef215520a57b36403a4bc6237706ebb278e3c3d8f2  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/testenv/program.go
+2026-12-03T11:25:35.6509424Z source_blob=18185eab36593e035bd4b79ad3d70c3888f68411 internal/testenv/testenv.go
+2026-12-03T11:25:35.6510112Z b78f375f9b683c96a28a1beb37b804f9fb2848811cc29267567c13d5f51a2d48  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/testenv/testenv.go
+2026-12-03T11:25:35.6510748Z source_blob=78117156960d71f945074c574fd3ae98ac8f5874 internal/plugin/testdata/fake/index.js
+2026-12-03T11:25:35.6511410Z 225488c06ea31264e646212a5dedeeb83ba39361ff3f11335e691bc2281b8161  /home/runner/work/_temp/magpie-auth-usage-trial/source/internal/plugin/testdata/fake/index.js
+2026-12-03T11:25:35.6558194Z ##[group]Run set -euo pipefail
+2026-12-03T11:25:35.6558455Z [36;1mset -euo pipefail[0m
+2026-12-03T11:25:35.6558773Z [36;1mpython -m unittest discover -s build/lite -p 'test_upstream_auth_usage.py' \[0m
+2026-12-03T11:25:35.6559159Z [36;1m  2>&1 | tee "$TRIAL/report/checker-unit-tests.txt"[0m
+2026-12-03T11:25:35.6588709Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T11:25:35.6589114Z env:
+2026-12-03T11:25:35.6589321Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:35.6589605Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:35.6589881Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:35.6590127Z   GOTOOLCHAIN: local
+2026-12-03T11:25:35.6590355Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.6590694Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:25:35.6591055Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.6591359Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.6591656Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.6591989Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:25:35.6592297Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:25:35.6592555Z ##[endgroup]
+2026-12-03T11:25:35.9386164Z ..............
+2026-12-03T11:25:35.9386601Z ----------------------------------------------------------------------
+2026-12-03T11:25:35.9387024Z Ran 14 tests in 0.019s
+2026-12-03T11:25:35.9387148Z 
+2026-12-03T11:25:35.9387215Z OK
+2026-12-03T11:25:35.9522645Z ##[group]Run actions/setup-go@v5
+2026-12-03T11:25:35.9522857Z with:
+2026-12-03T11:25:35.9523022Z   go-version: 1.26.8
+2026-12-03T11:25:35.9523204Z   check-latest: false
+2026-12-03T11:25:35.9525465Z   token: ***
+2026-12-03T11:25:35.9525639Z   cache: true
+2026-12-03T11:25:35.9525810Z env:
+2026-12-03T11:25:35.9526016Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:25:35.9526305Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:25:35.9526585Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:25:35.9526827Z   GOTOOLCHAIN: local
+2026-12-03T11:25:35.9527061Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.9527391Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:25:35.9527747Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.9528048Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.9528377Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:25:35.9528672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:25:35.9528981Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:25:35.9529228Z ##[endgroup]
+2026-12-03T11:25:36.0577458Z Setup go version spec 1.26.8
+2026-12-03T11:25:36.0584208Z Attempting to download 1.26.8...
+2026-12-03T11:25:36.0698561Z (node:2405) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T11:25:36.0699397Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T11:25:37.0532078Z matching 1.26.8...
+2026-12-03T11:25:37.0573779Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-linux-x64.tar.gz
+2026-12-03T11:25:37.6119550Z Extracting Go...
+2026-12-03T11:25:37.6225846Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/bd511297-395f-4619-bea2-02bee813fc99 -f /home/runner/work/_temp/2a64466b-4665-4884-842c-e16ee3cf5275
+2026-12-03T11:25:38.5742145Z Successfully extracted go to /home/runner/work/_temp/bd511297-395f-4619-bea2-02bee813fc99
+2026-12-03T11:25:38.5742570Z Adding to the cache ...
+2026-12-03T11:25:42.9845276Z Successfully cached go to /opt/hostedtoolcache/go/1.26.8/x64
+2026-12-03T11:25:42.9847490Z Added go to the path
+2026-12-03T11:25:42.9849665Z Successfully set up Go version 1.26.8
+2026-12-03T11:25:43.0049471Z [command]/opt/hostedtoolcache/go/1.26.8/x64/bin/go env GOMODCACHE
+2026-12-03T11:25:43.0093219Z [command]/opt/hostedtoolcache/go/1.26.8/x64/bin/go env GOCACHE
+2026-12-03T11:25:43.0128783Z /home/runner/go/pkg/mod
+2026-12-03T11:25:43.0147177Z /home/runner/.cache/go-build
+2026-12-03T11:25:43.2353661Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.26.8-961a33fbaa2c608a21cfbe25cddecfca2b0188818c3ec41137376126fb52cea6
+2026-12-03T11:25:43.2441347Z (node:2405) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T11:25:44.4480475Z Received 62914560 of 726001300 (8.7%), 60.0 MBs/sec
+2026-12-03T11:25:45.4505088Z Received 230686720 of 726001300 (31.8%), 109.8 MBs/sec
+2026-12-03T11:25:46.4507946Z Received 402653184 of 726001300 (55.5%), 127.9 MBs/sec
+2026-12-03T11:25:47.4514953Z Received 562036736 of 726001300 (77.4%), 133.9 MBs/sec
+2026-12-03T11:25:48.4511582Z Received 717612692 of 726001300 (98.8%), 136.8 MBs/sec
+2026-12-03T11:25:48.4981999Z Received 726001300 of 726001300 (100.0%), 137.1 MBs/sec
+2026-12-03T11:25:48.4982520Z Cache Size: ~692 MB (726001300 B)
+2026-12-03T11:25:48.5008739Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a7c67591-eb35-414b-8ebb-fe547c1cd58a/cache.tzst -P -C /home/runner/work/magpie-lite/magpie-lite --use-compress-program unzstd
+2026-12-03T11:26:03.8169731Z Cache restored successfully
+2026-12-03T11:26:04.0759458Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.26.8-961a33fbaa2c608a21cfbe25cddecfca2b0188818c3ec41137376126fb52cea6
+2026-12-03T11:26:04.0771747Z go version go1.26.8 linux/amd64
+2026-12-03T11:26:04.0771953Z 
+2026-12-03T11:26:04.0772251Z ##[group]go env
+2026-12-03T11:26:04.1581386Z AR='ar'
+2026-12-03T11:26:04.1581676Z CC='gcc'
+2026-12-03T11:26:04.1581868Z CGO_CFLAGS='-O2 -g'
+2026-12-03T11:26:04.1582085Z CGO_CPPFLAGS=''
+2026-12-03T11:26:04.1582287Z CGO_CXXFLAGS='-O2 -g'
+2026-12-03T11:26:04.1582483Z CGO_ENABLED='1'
+2026-12-03T11:26:04.1582655Z CGO_FFLAGS='-O2 -g'
+2026-12-03T11:26:04.1582838Z CGO_LDFLAGS='-O2 -g'
+2026-12-03T11:26:04.1583029Z CXX='g++'
+2026-12-03T11:26:04.1583196Z GCCGO='gccgo'
+2026-12-03T11:26:04.1583367Z GO111MODULE=''
+2026-12-03T11:26:04.1583565Z GOAMD64='v1'
+2026-12-03T11:26:04.1583738Z GOARCH='amd64'
+2026-12-03T11:26:04.1583902Z GOAUTH='netrc'
+2026-12-03T11:26:04.1584065Z GOBIN=''
+2026-12-03T11:26:04.1584248Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-03T11:26:04.1584482Z GOCACHEPROG=''
+2026-12-03T11:26:04.1584662Z GODEBUG=''
+2026-12-03T11:26:04.1585068Z GOENV='/home/runner/.config/go/env'
+2026-12-03T11:26:04.1585280Z GOEXE=''
+2026-12-03T11:26:04.1585441Z GOEXPERIMENT=''
+2026-12-03T11:26:04.1585622Z GOFIPS140='off'
+2026-12-03T11:26:04.1585787Z GOFLAGS=''
+2026-12-03T11:26:04.1586324Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2201500831=/tmp/go-build -gno-record-gcc-switches'
+2026-12-03T11:26:04.1586819Z GOHOSTARCH='amd64'
+2026-12-03T11:26:04.1587002Z GOHOSTOS='linux'
+2026-12-03T11:26:04.1587172Z GOINSECURE=''
+2026-12-03T11:26:04.1587401Z GOMOD='/home/runner/work/magpie-lite/magpie-lite/go.mod'
+2026-12-03T11:26:04.1587678Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-03T11:26:04.1587902Z GONOPROXY=''
+2026-12-03T11:26:04.1588083Z GONOSUMDB=''
+2026-12-03T11:26:04.1588238Z GOOS='linux'
+2026-12-03T11:26:04.1588408Z GOPATH='/home/runner/go'
+2026-12-03T11:26:04.1588603Z GOPRIVATE=''
+2026-12-03T11:26:04.1589107Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-03T11:26:04.1589625Z GOROOT='/opt/hostedtoolcache/go/1.26.8/x64'
+2026-12-03T11:26:04.1590017Z GOSUMDB='sum.golang.org'
+2026-12-03T11:26:04.1590313Z GOTELEMETRY='local'
+2026-12-03T11:26:04.1590626Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-03T11:26:04.1590982Z GOTMPDIR=''
+2026-12-03T11:26:04.1591247Z GOTOOLCHAIN='local'
+2026-12-03T11:26:04.1591656Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.8/x64/pkg/tool/linux_amd64'
+2026-12-03T11:26:04.1592162Z GOVCS=''
+2026-12-03T11:26:04.1592414Z GOVERSION='go1.26.8'
+2026-12-03T11:26:04.1592739Z GOWORK=''
+2026-12-03T11:26:04.1593010Z PKG_CONFIG='pkg-config'
+2026-12-03T11:26:04.1593207Z 
+2026-12-03T11:26:04.1593761Z ##[endgroup]
+2026-12-03T11:26:04.3617583Z ##[group]Run oven-sh/setup-bun@v2
+2026-12-03T11:26:04.3618122Z with:
+2026-12-03T11:26:04.3618342Z   bun-version: 1.4.2
+2026-12-03T11:26:04.3618582Z   no-cache: false
+2026-12-03T11:26:04.3621861Z   token: ***
+2026-12-03T11:26:04.3622103Z env:
+2026-12-03T11:26:04.3622404Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:26:04.3622848Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:26:04.3623284Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:26:04.3623659Z   GOTOOLCHAIN: local
+2026-12-03T11:26:04.3624006Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:04.3624524Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:26:04.3625193Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:04.3625669Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:04.3626176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:04.3626638Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:26:04.3627117Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:26:04.3627525Z ##[endgroup]
+2026-12-03T11:26:04.7194133Z Cache hit for: bun-gmoqYqdUbaYsI0KujeXt7Zg/p0I=
+2026-12-03T11:26:05.9321560Z Received 31489824 of 35684128 (88.2%), 30.0 MBs/sec
+2026-12-03T11:26:06.9328103Z Received 31489824 of 35684128 (88.2%), 15.0 MBs/sec
+2026-12-03T11:26:07.8966105Z Received 35684128 of 35684128 (100.0%), 11.5 MBs/sec
+2026-12-03T11:26:07.8966573Z Cache Size: ~34 MB (35684128 B)
+2026-12-03T11:26:07.9059532Z [command]/usr/bin/tar -xf /home/runner/work/_temp/67095c68-bb58-401b-910c-081ac9919710/cache.tzst -P -C /home/runner/work/magpie-lite/magpie-lite --use-compress-program unzstd
+2026-12-03T11:26:08.0122682Z Cache restored successfully
+2026-12-03T11:26:08.0143182Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-03T11:26:08.0179631Z 1.4.2+744846f84
+2026-12-03T11:26:08.0186393Z Using a cached version of Bun: 1.4.2+744846f84
+2026-12-03T11:26:08.0646293Z ##[group]Run cd "$TRIAL/source"
+2026-12-03T11:26:08.0646668Z [36;1mcd "$TRIAL/source"[0m
+2026-12-03T11:26:08.0646964Z [36;1mgo mod download[0m
+2026-12-03T11:26:08.0681577Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T11:26:08.0681863Z env:
+2026-12-03T11:26:08.0682088Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:26:08.0682385Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:26:08.0682675Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:26:08.0682929Z   GOTOOLCHAIN: local
+2026-12-03T11:26:08.0683169Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.0683519Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:26:08.0683871Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.0684188Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.0684561Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.0684996Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:26:08.0685319Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:26:08.0685575Z ##[endgroup]
+2026-12-03T11:26:08.3026763Z ##[group]Run set -euo pipefail
+2026-12-03T11:26:08.3027069Z [36;1mset -euo pipefail[0m
+2026-12-03T11:26:08.3027364Z [36;1mchecker="$GITHUB_WORKSPACE/build/lite/upstream_auth_usage.py"[0m
+2026-12-03T11:26:08.3027696Z [36;1mselector=$(python "$checker" selector)[0m
+2026-12-03T11:26:08.3027947Z [36;1mcd "$TRIAL/source"[0m
+2026-12-03T11:26:08.3028204Z [36;1mgo version | tee "$TRIAL/report/go-version.txt"[0m
+2026-12-03T11:26:08.3028489Z [36;1mtest "$(go env GOVERSION)" = go1.26.8[0m
+2026-12-03T11:26:08.3028788Z [36;1mbun --version | tee "$TRIAL/report/bun-version.txt"[0m
+2026-12-03T11:26:08.3029069Z [36;1mtest "$(bun --version)" = 1.4.2[0m
+2026-12-03T11:26:08.3029754Z [36;1mpython -c 'import pathlib,re; text=pathlib.Path("internal/plugin/bun.go").read_text(); match=re.search(r"^const BunVersion = \"([^\"]+)\"$",text,re.M); assert match and match.group(1)=="1.4.2", "candidate Bun version changed"'[0m
+2026-12-03T11:26:08.3030819Z [36;1mpython build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \[0m
+2026-12-03T11:26:08.3031299Z [36;1m  --parallel 1 --count 1 --run "$selector" --report "$TRIAL/report/go" \[0m
+2026-12-03T11:26:08.3031713Z [36;1m  ./internal/plugin ./internal/cli ./internal/provider ./internal/gateway[0m
+2026-12-03T11:26:08.3032098Z [36;1mpython "$checker" check "$TRIAL/report/go/tests.jsonl" \[0m
+2026-12-03T11:26:08.3032401Z [36;1m  | tee "$TRIAL/report/assertions.json"[0m
+2026-12-03T11:26:08.3062837Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T11:26:08.3063125Z env:
+2026-12-03T11:26:08.3063346Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:26:08.3063643Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:26:08.3063932Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:26:08.3064196Z   GOTOOLCHAIN: local
+2026-12-03T11:26:08.3064440Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.3064787Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:26:08.3065229Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.3065548Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.3065856Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:26:08.3066179Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:26:08.3066494Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:26:08.3066751Z   CGO_ENABLED: 0
+2026-12-03T11:26:08.3066935Z   GOPROXY: off
+2026-12-03T11:26:08.3067106Z   GOSUMDB: off
+2026-12-03T11:26:08.3067279Z ##[endgroup]
+2026-12-03T11:26:08.3799523Z go version go1.26.8 linux/amd64
+2026-12-03T11:26:08.3870451Z 1.4.2
+2026-12-03T11:31:18.0637278Z {
+2026-12-03T11:31:18.0639112Z   "exit_code": 0,
+2026-12-03T11:31:18.0639565Z   "bun": true,
+2026-12-03T11:31:18.0639998Z   "passed_tests": 28,
+2026-12-03T11:31:18.0640372Z   "skipped_tests": 0,
+2026-12-03T11:31:18.0640781Z   "passed_packages": 4,
+2026-12-03T11:31:18.0641164Z   "failed_packages": 0,
+2026-12-03T11:31:18.0641453Z   "failures": []
+2026-12-03T11:31:18.0641775Z }
+2026-12-03T11:31:18.0691138Z Complete test logs: /home/runner/work/_temp/magpie-auth-usage-trial/report/go
+2026-12-03T11:31:18.0971506Z {
+2026-12-03T11:31:18.0971914Z   "passed": true,
+2026-12-03T11:31:18.0972282Z   "required_top_level_tests": 19,
+2026-12-03T11:31:18.0972676Z   "required_packages": 4,
+2026-12-03T11:31:18.0973030Z   "test_pass_events": 28,
+2026-12-03T11:31:18.0973345Z   "child_pass_events": 9,
+2026-12-03T11:31:18.0973695Z   "skipped_selected_tests": 0,
+2026-12-03T11:31:18.0974056Z   "packages": [
+2026-12-03T11:31:18.0974431Z     "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0975072Z     "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0975642Z     "github.com/yetone/magpie/internal/plugin",
+2026-12-03T11:31:18.0976148Z     "github.com/yetone/magpie/internal/provider"
+2026-12-03T11:31:18.0976527Z   ],
+2026-12-03T11:31:18.0977077Z   "tests": [
+2026-12-03T11:31:18.0977331Z     {
+2026-12-03T11:31:18.0977743Z       "package": "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0978262Z       "name": "TestOneShotCommandsStartNoPluginHost",
+2026-12-03T11:31:18.0978671Z       "run": 1,
+2026-12-03T11:31:18.0978957Z       "pass": 1
+2026-12-03T11:31:18.0979217Z     },
+2026-12-03T11:31:18.0979441Z     {
+2026-12-03T11:31:18.0979873Z       "package": "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0980403Z       "name": "TestPluginListAsksNoSignIn",
+2026-12-03T11:31:18.0980810Z       "run": 1,
+2026-12-03T11:31:18.0981101Z       "pass": 1
+2026-12-03T11:31:18.0981377Z     },
+2026-12-03T11:31:18.0981622Z     {
+2026-12-03T11:31:18.0982055Z       "package": "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0982819Z       "name": "TestPluginLoginReadsUsageAfresh",
+2026-12-03T11:31:18.0983218Z       "run": 1,
+2026-12-03T11:31:18.0983492Z       "pass": 1
+2026-12-03T11:31:18.0983730Z     },
+2026-12-03T11:31:18.0983941Z     {
+2026-12-03T11:31:18.0984365Z       "package": "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0985049Z       "name": "TestPluginLoginTakesTheLapseOff",
+2026-12-03T11:31:18.0985473Z       "run": 1,
+2026-12-03T11:31:18.0985767Z       "pass": 1
+2026-12-03T11:31:18.0986027Z     },
+2026-12-03T11:31:18.0986280Z     {
+2026-12-03T11:31:18.0986701Z       "package": "github.com/yetone/magpie/internal/cli",
+2026-12-03T11:31:18.0987167Z       "name": "TestPluginLoginToAnAccount",
+2026-12-03T11:31:18.0987514Z       "run": 1,
+2026-12-03T11:31:18.0987785Z       "pass": 1
+2026-12-03T11:31:18.0988031Z     },
+2026-12-03T11:31:18.0988265Z     {
+2026-12-03T11:31:18.0988693Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0989282Z       "name": "TestClaudeAllRefusedSaysSignInAgain",
+2026-12-03T11:31:18.0989706Z       "run": 1,
+2026-12-03T11:31:18.0989984Z       "pass": 1
+2026-12-03T11:31:18.0990243Z     },
+2026-12-03T11:31:18.0990465Z     {
+2026-12-03T11:31:18.0990910Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0991615Z       "name": "TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin",
+2026-12-03T11:31:18.0992121Z       "run": 1,
+2026-12-03T11:31:18.0992407Z       "pass": 1
+2026-12-03T11:31:18.0992657Z     },
+2026-12-03T11:31:18.0992882Z     {
+2026-12-03T11:31:18.0993326Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0993918Z       "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain",
+2026-12-03T11:31:18.0994351Z       "run": 1,
+2026-12-03T11:31:18.0994649Z       "pass": 1
+2026-12-03T11:31:18.0995028Z     },
+2026-12-03T11:31:18.0995259Z     {
+2026-12-03T11:31:18.0995693Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0996553Z       "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Login_expired_\u00b7_Please_run_/login",
+2026-12-03T11:31:18.0997210Z       "run": 1,
+2026-12-03T11:31:18.0997480Z       "pass": 1
+2026-12-03T11:31:18.0997723Z     },
+2026-12-03T11:31:18.0997961Z     {
+2026-12-03T11:31:18.0998394Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.0999268Z       "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Not_logged_in_\u00b7_Please_run_/login",
+2026-12-03T11:31:18.0999866Z       "run": 1,
+2026-12-03T11:31:18.1000148Z       "pass": 1
+2026-12-03T11:31:18.1000404Z     },
+2026-12-03T11:31:18.1000628Z     {
+2026-12-03T11:31:18.1001055Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1001917Z       "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Words_a_later_Claude_Code_says_of_a_sign-in",
+2026-12-03T11:31:18.1002538Z       "run": 1,
+2026-12-03T11:31:18.1002813Z       "pass": 1
+2026-12-03T11:31:18.1003061Z     },
+2026-12-03T11:31:18.1003293Z     {
+2026-12-03T11:31:18.1003737Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1004363Z       "name": "TestClaudeCodeTemporaryAuthErrorIsAskedAgain",
+2026-12-03T11:31:18.1004961Z       "run": 1,
+2026-12-03T11:31:18.1005476Z       "pass": 1
+2026-12-03T11:31:18.1005724Z     },
+2026-12-03T11:31:18.1005933Z     {
+2026-12-03T11:31:18.1006330Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1006912Z       "name": "TestCodexAppTurnSaysTheAppOnEveryAccount",
+2026-12-03T11:31:18.1007331Z       "run": 1,
+2026-12-03T11:31:18.1007589Z       "pass": 1
+2026-12-03T11:31:18.1007838Z     },
+2026-12-03T11:31:18.1008054Z     {
+2026-12-03T11:31:18.1008446Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1008940Z       "name": "TestEstimatedCacheComesOff",
+2026-12-03T11:31:18.1009291Z       "run": 1,
+2026-12-03T11:31:18.1009548Z       "pass": 1
+2026-12-03T11:31:18.1009790Z     },
+2026-12-03T11:31:18.1009998Z     {
+2026-12-03T11:31:18.1010540Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1011076Z       "name": "TestPluginToldUsageBooksEachCallOnce",
+2026-12-03T11:31:18.1011463Z       "run": 1,
+2026-12-03T11:31:18.1011727Z       "pass": 1
+2026-12-03T11:31:18.1011983Z     },
+2026-12-03T11:31:18.1012210Z     {
+2026-12-03T11:31:18.1012638Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1013334Z       "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_streamed",
+2026-12-03T11:31:18.1013849Z       "run": 1,
+2026-12-03T11:31:18.1014112Z       "pass": 1
+2026-12-03T11:31:18.1014331Z     },
+2026-12-03T11:31:18.1014546Z     {
+2026-12-03T11:31:18.1015064Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1015527Z       "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_whole",
+2026-12-03T11:31:18.1015845Z       "run": 1,
+2026-12-03T11:31:18.1016034Z       "pass": 1
+2026-12-03T11:31:18.1016207Z     },
+2026-12-03T11:31:18.1016362Z     {
+2026-12-03T11:31:18.1016644Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1017073Z       "name": "TestPluginToldUsageBooksEachCallOnce/translated,_streamed",
+2026-12-03T11:31:18.1017532Z       "run": 1,
+2026-12-03T11:31:18.1017729Z       "pass": 1
+2026-12-03T11:31:18.1017899Z     },
+2026-12-03T11:31:18.1018056Z     {
+2026-12-03T11:31:18.1018318Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1018773Z       "name": "TestPluginToldUsageBooksEachCallOnce/translated_for_a_Chat_client",
+2026-12-03T11:31:18.1019105Z       "run": 1,
+2026-12-03T11:31:18.1019292Z       "pass": 1
+2026-12-03T11:31:18.1019462Z     },
+2026-12-03T11:31:18.1019617Z     {
+2026-12-03T11:31:18.1019887Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1020263Z       "name": "TestPluginToldUsageWithoutMarksBooksAsTold",
+2026-12-03T11:31:18.1020537Z       "run": 1,
+2026-12-03T11:31:18.1020720Z       "pass": 1
+2026-12-03T11:31:18.1020939Z     },
+2026-12-03T11:31:18.1021238Z     {
+2026-12-03T11:31:18.1021665Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1022236Z       "name": "TestSignInWordsFromAnotherVendorRest",
+2026-12-03T11:31:18.1022656Z       "run": 1,
+2026-12-03T11:31:18.1022854Z       "pass": 1
+2026-12-03T11:31:18.1023027Z     },
+2026-12-03T11:31:18.1023188Z     {
+2026-12-03T11:31:18.1023454Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1023949Z       "name": "TestSignInWordsFromAnotherVendorRest/Not_logged_in_\u00b7_Please_run_/login",
+2026-12-03T11:31:18.1024314Z       "run": 1,
+2026-12-03T11:31:18.1024498Z       "pass": 1
+2026-12-03T11:31:18.1024667Z     },
+2026-12-03T11:31:18.1025239Z     {
+2026-12-03T11:31:18.1025686Z       "package": "github.com/yetone/magpie/internal/gateway",
+2026-12-03T11:31:18.1026369Z       "name": "TestSignInWordsFromAnotherVendorRest/OAuth_access_token_has_been_revoked",
+2026-12-03T11:31:18.1026732Z       "run": 1,
+2026-12-03T11:31:18.1026938Z       "pass": 1
+2026-12-03T11:31:18.1027107Z     },
+2026-12-03T11:31:18.1027264Z     {
+2026-12-03T11:31:18.1027538Z       "package": "github.com/yetone/magpie/internal/plugin",
+2026-12-03T11:31:18.1028006Z       "name": "TestLastLoadedIsTheListsOwn",
+2026-12-03T11:31:18.1028258Z       "run": 1,
+2026-12-03T11:31:18.1028438Z       "pass": 1
+2026-12-03T11:31:18.1028600Z     },
+2026-12-03T11:31:18.1028764Z     {
+2026-12-03T11:31:18.1029045Z       "package": "github.com/yetone/magpie/internal/provider",
+2026-12-03T11:31:18.1029391Z       "name": "TestAgyRefreshTellsItIsAsked",
+2026-12-03T11:31:18.1029635Z       "run": 1,
+2026-12-03T11:31:18.1029818Z       "pass": 1
+2026-12-03T11:31:18.1029994Z     },
+2026-12-03T11:31:18.1030143Z     {
+2026-12-03T11:31:18.1030412Z       "package": "github.com/yetone/magpie/internal/provider",
+2026-12-03T11:31:18.1030746Z       "name": "TestClaudeCodeSignInLostByKind",
+2026-12-03T11:31:18.1030992Z       "run": 1,
+2026-12-03T11:31:18.1031180Z       "pass": 1
+2026-12-03T11:31:18.1031449Z     },
+2026-12-03T11:31:18.1031603Z     {
+2026-12-03T11:31:18.1031873Z       "package": "github.com/yetone/magpie/internal/provider",
+2026-12-03T11:31:18.1032295Z       "name": "TestClaudeSignInRequiredDoesNotBlameTemporaryFailures",
+2026-12-03T11:31:18.1032620Z       "run": 1,
+2026-12-03T11:31:18.1032819Z       "pass": 1
+2026-12-03T11:31:18.1032989Z     },
+2026-12-03T11:31:18.1033144Z     {
+2026-12-03T11:31:18.1033421Z       "package": "github.com/yetone/magpie/internal/provider",
+2026-12-03T11:31:18.1033763Z       "name": "TestCodexSignKeepsTheClientsName",
+2026-12-03T11:31:18.1034024Z       "run": 1,
+2026-12-03T11:31:18.1034202Z       "pass": 1
+2026-12-03T11:31:18.1034362Z     }
+2026-12-03T11:31:18.1034520Z   ]
+2026-12-03T11:31:18.1034673Z }
+2026-12-03T11:31:18.1092263Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T11:31:18.1092509Z with:
+2026-12-03T11:31:18.1092702Z   name: lite-upstream-auth-usage
+2026-12-03T11:31:18.1092985Z   path: /home/runner/work/_temp/magpie-auth-usage-trial/report
+2026-12-03T11:31:18.1093292Z   if-no-files-found: ignore
+2026-12-03T11:31:18.1093503Z   compression-level: 6
+2026-12-03T11:31:18.1093696Z   overwrite: false
+2026-12-03T11:31:18.1093896Z   include-hidden-files: false
+2026-12-03T11:31:18.1094095Z env:
+2026-12-03T11:31:18.1094318Z   UPSTREAM_SHA: aacffe670990772e0373f37ab3cb0e19df685fc8
+2026-12-03T11:31:18.1094609Z   LITE_BASE: f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0
+2026-12-03T11:31:18.1095094Z   MERGED_TREE: dcf7117cb0030184fff35c359f2bb70d77789f74
+2026-12-03T11:31:18.1095357Z   GOTOOLCHAIN: local
+2026-12-03T11:31:18.1095596Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:31:18.1095937Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T11:31:18.1096312Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:31:18.1096616Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:31:18.1096923Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T11:31:18.1097244Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T11:31:18.1097559Z   TRIAL: /home/runner/work/_temp/magpie-auth-usage-trial
+2026-12-03T11:31:18.1097816Z ##[endgroup]
+2026-12-03T11:31:18.2415919Z (node:4566) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T11:31:18.2416643Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T11:31:18.2483293Z With the provided path, there will be 10 files uploaded
+2026-12-03T11:31:18.2488326Z Artifact name is valid!
+2026-12-03T11:31:18.2488917Z Root directory input is valid!
+2026-12-03T11:31:18.5947028Z Beginning upload of artifact content to blob storage
+2026-12-03T11:31:18.6201595Z (node:4566) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T11:31:18.8472136Z Uploaded bytes 9604
+2026-12-03T11:31:18.9149518Z Finished uploading artifact content to blob storage!
+2026-12-03T11:31:18.9150425Z SHA256 digest of uploaded artifact zip is 3f08bda52c903d1cb51684492574a8a7704f4c3cf551a09f538e729a5b3e6627
+2026-12-03T11:31:18.9151490Z Finalizing artifact upload
+2026-12-03T11:31:19.3041931Z Artifact lite-upstream-auth-usage.zip successfully finalized. Artifact ID 15712724837
+2026-12-03T11:31:19.3042895Z Artifact lite-upstream-auth-usage has been successfully uploaded! Final size is 9604 bytes. Artifact ID is 15712724837
+2026-12-03T11:31:19.3047845Z Artifact download URL: https://github.com/inscripoem/magpie-lite/actions/runs/47095716604/artifacts/15712724837
+2026-12-03T11:31:19.3232289Z Post job cleanup.
+2026-12-03T11:31:19.4609102Z Post job cleanup.
+2026-12-03T11:31:19.5689847Z (node:4586) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T11:31:19.5690987Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T11:31:19.5753516Z [command]/opt/hostedtoolcache/go/1.26.8/x64/bin/go env GOMODCACHE
+2026-12-03T11:31:19.5793874Z [command]/opt/hostedtoolcache/go/1.26.8/x64/bin/go env GOCACHE
+2026-12-03T11:31:19.5818676Z /home/runner/go/pkg/mod
+2026-12-03T11:31:19.5855443Z /home/runner/.cache/go-build
+2026-12-03T11:31:19.5860498Z Cache hit occurred on the primary key setup-go-Linux-x64-ubuntu26-go-1.26.8-961a33fbaa2c608a21cfbe25cddecfca2b0188818c3ec41137376126fb52cea6, not saving cache.
+2026-12-03T11:31:19.5991366Z Post job cleanup.
+2026-12-03T11:31:19.6991457Z (node:4608) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T11:31:19.6992069Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T11:31:19.7108729Z Post job cleanup.
+2026-12-03T11:31:19.7929331Z [command]/usr/bin/git version
+2026-12-03T11:31:19.8002845Z git version 2.56.1
+2026-12-03T11:31:19.8056199Z Temporarily overriding HOME='/home/runner/work/_temp/8a98155f-a86e-48e1-a100-1ff4eeb6cf64' before making global git config changes
+2026-12-03T11:31:19.8057183Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T11:31:19.8057994Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/magpie-lite/magpie-lite
+2026-12-03T11:31:19.8092427Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T11:31:19.8132770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T11:31:19.8563267Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T11:31:19.8603124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T11:31:19.8893955Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T11:31:19.8923258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T11:31:19.9302065Z Cleaning up orphan processes
+2026-12-03T11:31:19.9601833Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

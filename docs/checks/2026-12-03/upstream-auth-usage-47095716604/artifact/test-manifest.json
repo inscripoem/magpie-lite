@@ -1,0 +1,64 @@
+{
+  "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+  "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+  "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+  "runner": "ubuntu-latest",
+  "go_version": "1.26.8",
+  "bun_version": "1.4.2",
+  "required_top_level_tests": 19,
+  "required_packages": 4,
+  "expected_child_pass_events": 9,
+  "required_tests": {
+    "internal/plugin": [
+      "TestLastLoadedIsTheListsOwn"
+    ],
+    "internal/cli": [
+      "TestOneShotCommandsStartNoPluginHost",
+      "TestPluginListAsksNoSignIn",
+      "TestPluginLoginToAnAccount",
+      "TestPluginLoginTakesTheLapseOff",
+      "TestPluginLoginReadsUsageAfresh"
+    ],
+    "internal/provider": [
+      "TestCodexSignKeepsTheClientsName",
+      "TestClaudeSignInRequiredDoesNotBlameTemporaryFailures",
+      "TestClaudeCodeSignInLostByKind",
+      "TestAgyRefreshTellsItIsAsked"
+    ],
+    "internal/gateway": [
+      "TestCodexAppTurnSaysTheAppOnEveryAccount",
+      "TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin",
+      "TestClaudeAllRefusedSaysSignInAgain",
+      "TestClaudeCodeNotLoggedInIsNotAskedAgain",
+      "TestClaudeCodeTemporaryAuthErrorIsAskedAgain",
+      "TestSignInWordsFromAnotherVendorRest",
+      "TestPluginToldUsageBooksEachCallOnce",
+      "TestPluginToldUsageWithoutMarksBooksAsTold",
+      "TestEstimatedCacheComesOff"
+    ]
+  },
+  "source_files": [
+    "go.mod",
+    "internal/plugin/bun.go",
+    "internal/plugin/lastloaded_test.go",
+    "internal/cli/plugin_host_exit_cli_test.go",
+    "internal/cli/plugin_login_cli_test.go",
+    "internal/provider/codex_request_test.go",
+    "internal/provider/claude_auth_test.go",
+    "internal/provider/agy_asked_test.go",
+    "internal/gateway/codex_desktop_client_test.go",
+    "internal/gateway/claude_auth_test.go",
+    "internal/gateway/plugin_told_usage_test.go",
+    "internal/cli/main_test.go",
+    "internal/cli/agent_args_cli_test.go",
+    "internal/gateway/main_test.go",
+    "internal/gateway/claude_made_first_test.go",
+    "internal/gateway/gateway_test.go",
+    "internal/provider/account_test.go",
+    "internal/provider/kiro_main_test.go",
+    "internal/testenv/bun.go",
+    "internal/testenv/program.go",
+    "internal/testenv/testenv.go",
+    "internal/plugin/testdata/fake/index.js"
+  ]
+}

@@ -76,6 +76,8 @@ Go 网关的裸错误输出缓冲复用虽减少局部分配，但在原 Go/Bun 
 
 另一个 Linux 候选连接上游 B6 的已安装插件，严格保留 Go 原始公开账号 ID 和 pin，并核对模型完整字段、显式刷新、模型别名与错误路由。单个已安装插件、两个账号的 30 并发无窗配对使用同一 Rust 二进制，原目录峰值 PSS 中位数为 108.29 MB，按提供商读取目录后为 84.73 MB，最高 91.53 MB，首字节 P95 增加约 217 ms。两组 180 条流的正文、事件和实际凭证均通过校验，索引生成位于负载采样外。[已安装插件与原版 ID](benchmarks/2026-12-03-linux/rust-installed-provider/README.md) · [目录索引的资源与功能对照](benchmarks/2026-12-03-linux/rust-installed-provider/indexed/README.md)
 
+后续受限 Rust 候选让原样上游测试插件 FakeCo 与 RenewCo 共用一个 Bun 宿主，并对四个原版账号、模型列表和真实 OAuth 刷新做 Go 差分。续期被拒绝时发现缺失账号失效标记及错误消息修饰；新候选修复了这两个具体差异，并重跑分帧和套接字成功场景。该版本尚未进行 30 并发资源测试，也没有完成全部插件、错误路径或迁移兼容。[双插件对照](checks/2026-12-03/rust-multiple-installed/README.md) · [拒绝路径红绿测试](checks/2026-12-03/rust-rejected-signin/README.md)
+
 macOS 的两个仓库插件、四个合成账号与可见 Python/Tk 名单窗口已完成独立的原目录/索引目录配对。30 并发的采样 footprint 峰值中位数为 125.65 → 124.15 MB，Bun 闲时降低约 13 MB，短暂负载峰值仍未达到稳定 100 MB。该窗口用于拆分运行时成本，完整原版前端另需合测；footprint 与 Linux PSS 含义不同。[原始配对、时钟校验与尖峰定位](checks/2026-12-03/rust-macos-native30-catalog-pair/README.md)
 
 账号键的 Unicode 差分发现 Go 与 Rust 工具链的大小写表不同。独立校正覆盖层通过全部标量、原版 ID 查找及已安装插件的三种功能路径。新二进制随后在 Linux 单个已安装插件的无窗 30 并发中测得峰值 PSS 中位 87.71 MB、最高 91.10 MB；同组分配器对照的立即 purge 反而增加峰值，保留原设置。已有 84.73 MB 结果继续绑定原测量版本，两次差值不归因于 Unicode 修正。[校正及证据](checks/2026-12-03/account-key-unicode/README.md) · [新二进制资源与分配器对照](../build/lite/experiments/bun-allocator/README.md)
@@ -116,7 +118,7 @@ python3 build/lite/upstream_trial.py upstream/main > upstream-trial.json
 
 本机试合并 `d85a496253179dba639ebea091469b3cf5cc8987` 与 `e2e385c8fc3b7579e024654fcbbc7347b16fa113` 得到候选树 `2267ec91de76138fced97a15f9e0f867a5736cdd`。上游 9 个提交涉及 24 个运行时契约文件和 25 个其他文件。唯一两侧都改过的文件是插件文档，合并后仍保留插件宿主已审查的 `host.go` 修改。上游还改了账号与便携备份语义，升版前需用候选构建重新跑对应的插件和双向同步验证。本次记录仅覆盖 Git 合并及摘要检查。
 
-试合并最新盘点的 `aacffe670` 得到树 `dcf7117c`。该候选已通过 10 个 Library 迁移和同步场景、macOS 与 Windows 的原生窗口检查，以及 11 项选定的上游新增行为测试。三个传输补丁的上下文可套用，但旧的严格源码摘要不匹配；完整插件、页面、三平台及资源回归仍待验收，因此没有提升兼容锁。[变更与实测范围](checks/2026-12-03/upstream-aacffe670/README.md)
+试合并最新盘点的 `aacffe670` 得到树 `dcf7117c`。该候选已通过 10 个 Library 迁移和同步场景、macOS 与 Windows 的原生窗口检查，以及 11 项选定的上游新增行为测试；另有 19 项插件登录、认证和用量测试通过。三个传输补丁的上下文可套用，但旧的严格源码摘要不匹配；完整插件、页面、三平台及资源回归仍待验收，因此没有提升兼容锁。[变更与实测范围](checks/2026-12-03/upstream-aacffe670/README.md) · [认证与用量测试](checks/2026-12-03/upstream-auth-usage-47095716604/README.md)
 
 当前锁定 `18ce2cf158a380e46b0d6f941343f9bf4b4901fb`，保留六项审查过的源码差异。该版本的实际二进制通过新旧 v1 备份、同版 v2 部分备份和三个同步后端的交互。旧版只能读 v1，完整 v1 导出已通过回退检查。源码锁覆盖 2,921 个运行时、持久化与资源文件。[迁移实测](checks/2026-12-03/library-migration-47018137404.json)
 

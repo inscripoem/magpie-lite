@@ -1,0 +1,638 @@
+{
+  "independent_verification_passed": true,
+  "source": {
+    "workflow_head": "c75cc0f5183a4d83abdd41b62fda013c8e878766",
+    "lite_base": "f4fe9511b3a4408d0632f73e6ab58edcfc9ea9a0",
+    "upstream": "aacffe670990772e0373f37ab3cb0e19df685fc8",
+    "tree": "dcf7117cb0030184fff35c359f2bb70d77789f74",
+    "commit": "5bee9b7e13f90dbdf9d9cbf466726687656be257"
+  },
+  "candidate_tree_merge_resolution": "CI executed merge-tree on the two frozen commits and enforced the expected tree; local review checked immutable tree blobs, without rerunning merge-tree or fetching the ephemeral CI commit.",
+  "versions": {
+    "go": "go version go1.26.8 linux/amd64",
+    "bun": "1.4.2",
+    "runner_image": "ubuntu-26.04",
+    "runner_image_version": "20261122.9.1"
+  },
+  "go_json": {
+    "nonempty_json_lines": 187,
+    "action_counts_including_package_events": {
+      "start": 4,
+      "run": 28,
+      "output": 123,
+      "pass": 32
+    },
+    "top_level_tests": 19,
+    "child_tests": 9,
+    "test_run_events": 28,
+    "test_pass_events": 28,
+    "package_start_events": 4,
+    "package_pass_events": 4,
+    "fail_events": 0,
+    "skip_events": 0,
+    "every_test_exactly_once_run_before_pass": true,
+    "all_children_nested_inside_parent_lifecycle": true,
+    "every_package_exactly_once_start_before_pass": true,
+    "top_level_results": [
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "name": "TestOneShotCommandsStartNoPluginHost",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "name": "TestPluginListAsksNoSignIn",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "name": "TestPluginLoginReadsUsageAfresh",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "name": "TestPluginLoginTakesTheLapseOff",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "name": "TestPluginLoginToAnAccount",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeAllRefusedSaysSignInAgain",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeCodeTemporaryAuthErrorIsAskedAgain",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestCodexAppTurnSaysTheAppOnEveryAccount",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestEstimatedCacheComesOff",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageBooksEachCallOnce",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageWithoutMarksBooksAsTold",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestSignInWordsFromAnotherVendorRest",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "name": "TestLastLoadedIsTheListsOwn",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "name": "TestAgyRefreshTellsItIsAsked",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "name": "TestClaudeCodeSignInLostByKind",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "name": "TestClaudeSignInRequiredDoesNotBlameTemporaryFailures",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "name": "TestCodexSignKeepsTheClientsName",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      }
+    ],
+    "child_results": [
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Login_expired_·_Please_run_/login",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Not_logged_in_·_Please_run_/login",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Words_a_later_Claude_Code_says_of_a_sign-in",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_streamed",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_whole",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageBooksEachCallOnce/translated,_streamed",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestPluginToldUsageBooksEachCallOnce/translated_for_a_Chat_client",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestSignInWordsFromAnotherVendorRest/Not_logged_in_·_Please_run_/login",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "name": "TestSignInWordsFromAnotherVendorRest/OAuth_access_token_has_been_revoked",
+        "run": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      }
+    ],
+    "package_results": [
+      {
+        "package": "github.com/yetone/magpie/internal/cli",
+        "start": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/gateway",
+        "start": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/plugin",
+        "start": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      },
+      {
+        "package": "github.com/yetone/magpie/internal/provider",
+        "start": 1,
+        "pass": 1,
+        "skip": 0,
+        "fail": 0
+      }
+    ]
+  },
+  "actual_command": [
+    "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestLastLoadedIsTheListsOwn|TestOneShotCommandsStartNoPluginHost|TestPluginListAsksNoSignIn|TestPluginLoginToAnAccount|TestPluginLoginTakesTheLapseOff|TestPluginLoginReadsUsageAfresh|TestCodexSignKeepsTheClientsName|TestClaudeSignInRequiredDoesNotBlameTemporaryFailures|TestClaudeCodeSignInLostByKind|TestAgyRefreshTellsItIsAsked|TestCodexAppTurnSaysTheAppOnEveryAccount|TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin|TestClaudeAllRefusedSaysSignInAgain|TestClaudeCodeNotLoggedInIsNotAskedAgain|TestClaudeCodeTemporaryAuthErrorIsAskedAgain|TestSignInWordsFromAnotherVendorRest|TestPluginToldUsageBooksEachCallOnce|TestPluginToldUsageWithoutMarksBooksAsTold|TestEstimatedCacheComesOff)$",
+    "./internal/plugin",
+    "./internal/cli",
+    "./internal/provider",
+    "./internal/gateway"
+  ],
+  "actual_command_canonical_json_sha256": "543f74e32d78ca0eb641e486beb07e52f4886259bd6de27f17b122b48d336d9d",
+  "subprocess_exit_code": 0,
+  "bun_enabled": true,
+  "checker_unit_tests": {
+    "tests": 14,
+    "passed": true
+  },
+  "verified_source_files": [
+    {
+      "path": "go.mod",
+      "candidate_and_upstream_blob": "e795bd817b52beed12e71094c43f4b6d7f0e94f8",
+      "sha256": "c34ad81e1a45a66ece01583c31a063d4f5aceb90dee9014860c7b0775b14dde4"
+    },
+    {
+      "path": "internal/plugin/bun.go",
+      "candidate_and_upstream_blob": "366c60030815821e4b5ff9dc3c0feecc831a4ef7",
+      "sha256": "af6102a465dd9bd8b65b0b5bcebd689513d08f7e813d5f083a060a8816ec6f99"
+    },
+    {
+      "path": "internal/plugin/lastloaded_test.go",
+      "candidate_and_upstream_blob": "410cba1f02ec090ba9de794af1298e422a430567",
+      "sha256": "c5ca4161b3e6fbaa4526da109eed9736599c00475b8faeffd400bff33702d55e"
+    },
+    {
+      "path": "internal/cli/plugin_host_exit_cli_test.go",
+      "candidate_and_upstream_blob": "671d3a402dd083297e37358ca1214ae493c8ac97",
+      "sha256": "0c1f6229221bdfbe18b4a8cf465ed57968ad549f3a6c620ce99ef0ee9d50a58c"
+    },
+    {
+      "path": "internal/cli/plugin_login_cli_test.go",
+      "candidate_and_upstream_blob": "03a5d250a6d91b1a3fb30f60d2ee6f8fc101fe0e",
+      "sha256": "d0510cda49eb756615585689b85a91af16c68d1fac2354f6186f150703e85d26"
+    },
+    {
+      "path": "internal/provider/codex_request_test.go",
+      "candidate_and_upstream_blob": "1e783d0ea1b497d0714e0fbc9f6bd6970663dcb0",
+      "sha256": "f344e43ff7402616372342f06a18f07dc052b021bdf0ae91df43199b1206672d"
+    },
+    {
+      "path": "internal/provider/claude_auth_test.go",
+      "candidate_and_upstream_blob": "21f91b3f378d1f5fa8adced73344be75116bc5f7",
+      "sha256": "d8e2994470f7ea4847cbb49b782035435131d8bfeb4ab5c63eb8b2709181da10"
+    },
+    {
+      "path": "internal/provider/agy_asked_test.go",
+      "candidate_and_upstream_blob": "dc52c304dbb1eeb46b9a6d62c32677fff7428f82",
+      "sha256": "cf2d2e6cbf4d553cc3aefcad09d549da2d449495a20d11b32396e60541fb69c5"
+    },
+    {
+      "path": "internal/gateway/codex_desktop_client_test.go",
+      "candidate_and_upstream_blob": "9609d09318365364337d6358d8450af5e2bd1ec6",
+      "sha256": "b76ee45b4ee07b0f243f96a9ef82bd98676b414eecbbd4aced53b57697d41471"
+    },
+    {
+      "path": "internal/gateway/claude_auth_test.go",
+      "candidate_and_upstream_blob": "4ee90584ee0f14e3c07b9113187f6a16f77cb64e",
+      "sha256": "a8b1941ebeaf0d7945a600867720e2649f551ecad9b0611430ea22d96ceb4c21"
+    },
+    {
+      "path": "internal/gateway/plugin_told_usage_test.go",
+      "candidate_and_upstream_blob": "aabb772e48194ab6a22f8f9fd0ebe521eb69c8fd",
+      "sha256": "302a89b37e5e2c29ce049871dc16aabb5b2305753588f7e6b16b5287eeafe632"
+    },
+    {
+      "path": "internal/cli/main_test.go",
+      "candidate_and_upstream_blob": "e5248c8c481e5a69153535c13378768c13410de9",
+      "sha256": "ad48498d593ee24e477d8b41523686f7f370fc5c1cd2f46dcd91fbe2cb343fed"
+    },
+    {
+      "path": "internal/cli/agent_args_cli_test.go",
+      "candidate_and_upstream_blob": "406542375b1e15126450c7502e550672b3541146",
+      "sha256": "1e9560d30def029a6a65d81526f6d1ce95ca18b7dfc3ff43537e5cc73c3b9275"
+    },
+    {
+      "path": "internal/gateway/main_test.go",
+      "candidate_and_upstream_blob": "607dcd42bc74503eba5a2e3e1e3e0675ab6023ed",
+      "sha256": "db6c21a1b7c6bb148693f52f8e94260e138b58d20e9a8d7982342322ca6ee4f4"
+    },
+    {
+      "path": "internal/gateway/claude_made_first_test.go",
+      "candidate_and_upstream_blob": "5e32cd8d2b000e4f5ce9cebbcb6d796db2329622",
+      "sha256": "6d18fe21f7bdab41b2628d78dda10673a0bd39eab4cb548757772a3d72d0010c"
+    },
+    {
+      "path": "internal/gateway/gateway_test.go",
+      "candidate_and_upstream_blob": "c518241358f86e6326cc39cb4eedbe277044a041",
+      "sha256": "27db84a78ea8914b05cddc8be935ede9c74d969a6332ead4885ea0eab58bb54c"
+    },
+    {
+      "path": "internal/provider/account_test.go",
+      "candidate_and_upstream_blob": "e364c782c2e856b0244ce2890e76e55f75a0d7f5",
+      "sha256": "d3e1240f4669b7f003b853f624169e41b2d6fbdc1e88fc6c9aa04ad93f4b63db"
+    },
+    {
+      "path": "internal/provider/kiro_main_test.go",
+      "candidate_and_upstream_blob": "4d64adca4ea21e063e98ad34b3249ea8be4a6fcb",
+      "sha256": "de25318e7518ac73f7c3fc062f66a701df8c94fab485794e97a7056d123ec82b"
+    },
+    {
+      "path": "internal/testenv/bun.go",
+      "candidate_and_upstream_blob": "3fdbb1f671f7f809a696ed7d6f50b6b85f6d4acd",
+      "sha256": "6f5f19ca954b0ee99a8765496424ce0181893c5e70c3c41a9f5342927b3f6d5b"
+    },
+    {
+      "path": "internal/testenv/program.go",
+      "candidate_and_upstream_blob": "79d005e52a773dd1fcc693f4a49d61ae66719ee0",
+      "sha256": "54d71af5ce008d7b0bc9dfef215520a57b36403a4bc6237706ebb278e3c3d8f2"
+    },
+    {
+      "path": "internal/testenv/testenv.go",
+      "candidate_and_upstream_blob": "18185eab36593e035bd4b79ad3d70c3888f68411",
+      "sha256": "b78f375f9b683c96a28a1beb37b804f9fb2848811cc29267567c13d5f51a2d48"
+    },
+    {
+      "path": "internal/plugin/testdata/fake/index.js",
+      "candidate_and_upstream_blob": "78117156960d71f945074c574fd3ae98ac8f5874",
+      "sha256": "225488c06ea31264e646212a5dedeeb83ba39361ff3f11335e691bc2281b8161"
+    }
+  ],
+  "verified_harness_sha256": {
+    "build/lite/upstream_auth_usage.py": "18c8d5b0f862177b871edfbbd6a209479c743157eb3771f7bd0f1c9eebf6ade5",
+    "build/lite/test_upstream_auth_usage.py": "3bada4d95c989d661ec58dc4ae87695a557c1440fbc5cfa7fdf43575133899f6",
+    "candidate/build/lite/verify.py": "910b7cf56fac0a2ed269916fee1504a90d8eedbefd3f3a2cadb09e6b117f65bf"
+  },
+  "workflow_sha256": "428a5ea13d65d0d322fbd59088fa4c75f1c5fb1320be5f4878f3f4066a489a57",
+  "frozen_plan_sha256": "04f66e3c1e47c7407f2d1afbcd688aad39cfa6236220d369e97660c233e9ddd3",
+  "artifact": {
+    "id": 15712724837,
+    "name": "lite-upstream-auth-usage",
+    "size_in_bytes": 9604,
+    "sha256": "3f08bda52c903d1cb51684492574a8a7704f4c3cf551a09f538e729a5b3e6627",
+    "testzip_bad_member": null,
+    "crc_all_members_passed": true,
+    "entries": [
+      {
+        "path": "bun-version.txt",
+        "size_in_bytes": 6,
+        "crc32": "402a5dbd",
+        "sha256": "b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee"
+      },
+      {
+        "path": "checker-unit-tests.txt",
+        "size_in_bytes": 113,
+        "crc32": "dc9c5a87",
+        "sha256": "bd39be70bbe6f872fa41f467482f6920c2f78894aaff1fd5efd2dbc13c45543d"
+      },
+      {
+        "path": "assertions.json",
+        "size_in_bytes": 5172,
+        "crc32": "58f94dfe",
+        "sha256": "2df692997362b426bdc574d4e3dfec94f797ad9a10cffff1e2133acdbb0b69dd"
+      },
+      {
+        "path": "go/result.json",
+        "size_in_bytes": 1165,
+        "crc32": "85668f08",
+        "sha256": "c84b05a2a8c8f3a183d4766985ae09d6afcb562257a02de9896dc87aeb88494c"
+      },
+      {
+        "path": "go/stderr.log",
+        "size_in_bytes": 0,
+        "crc32": "00000000",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "go-version.txt",
+        "size_in_bytes": 32,
+        "crc32": "407300c0",
+        "sha256": "7e35a947feee25f89c2649aa041942db786be35c3d6c484ab2ba2da849e3dc00"
+      },
+      {
+        "path": "go/tests.jsonl",
+        "size_in_bytes": 43784,
+        "crc32": "159f4112",
+        "sha256": "255df7cece03b79a2a07bb9e7b5f81a22e9ccb3192f251302655bddef2383bd6"
+      },
+      {
+        "path": "source-files.txt",
+        "size_in_bytes": 742,
+        "crc32": "eeeaff43",
+        "sha256": "4eef99f2296e8cc10dc59869ff8452a74879fc3dafc0b04826a8d53194d151f4"
+      },
+      {
+        "path": "sources.txt",
+        "size_in_bytes": 5909,
+        "crc32": "0ef855e7",
+        "sha256": "f3a142da8a89b37911336f275c73dd2d7c29af64b61bc2302aaa121b9519dcaa"
+      },
+      {
+        "path": "test-manifest.json",
+        "size_in_bytes": 2282,
+        "crc32": "26b3c867",
+        "sha256": "4722711a96550c0c396bd6f18fe3cf15d3d834a5ae0651eae43a5d2a6a871c41"
+      }
+    ]
+  },
+  "raw_job_log_sha256": "7c1cf47c376717aa0ffa6c4c999356363a03f30c5eb8e95adb689685df955997",
+  "repository": "inscripoem/magpie-lite",
+  "run": {
+    "id": 47095716604,
+    "html_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47095716604",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "c75cc0f5183a4d83abdd41b62fda013c8e878766",
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-03T11:25:03Z",
+    "updated_at": "2026-12-03T11:31:25Z"
+  },
+  "job": {
+    "id": 144216022773,
+    "name": "auth-usage",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47095716604,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Resolve the frozen candidate and upstream test sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Unit-check the independent Go JSON validator",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run oven-sh/setup-bun@v2",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Prepare the locked Go dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Exercise the offline login and usage cases",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run oven-sh/setup-bun@v2",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "scope": "Only the 19 frozen upstream offline authentication, CLI login/list/LastLoaded and told/estimated usage tests, on the fixed f4fe9511b + aacffe670 candidate tree. This is not a full compatibility or resource-budget verdict.",
+  "local_verification_actions": [
+    "Downloaded the actual completed-run artifact through the GitHub connector and Sediment relay.",
+    "Checked all ZIP bytes, SHA-256, member CRCs and extracted bytes.",
+    "Parsed all raw Go JSON independently of the CI checker; compared exact test/package identities and run/pass nesting.",
+    "Compared 22 recorded source file blobs and SHA-256 with immutable candidate-tree and upstream Git objects, plus orchestrator and candidate harness digests.",
+    "Read actual job/step metadata and decoded logs; did not run local Go/Bun, recalculate merge-tree, change production code or dispatch another CI run."
+  ],
+  "coverage_limits": [
+    "Local FakeCo JavaScript, shell stand-ins, synthetic credentials and loopback HTTP fixtures; no real OAuth/device login, vendor refresh, system Keychain or private credentials.",
+    "LastLoaded missing/valid/list-changed/explicit-empty states are covered; corrupt or unreadable caches are not.",
+    "This is an Ubuntu job; Windows/macOS authentication flows and excluded CLI installer/browser/process cases are not covered.",
+    "Selected asked/told/estimated/deferred accounting cases do not establish complete plugin, migration, synchronization, transport, GUI or 30-concurrency resource compatibility.",
+    "The compatibility lock and runtime remain unchanged; candidate GUI and strict transport source-guard review remain separate upgrade requirements."
+  ]
+}

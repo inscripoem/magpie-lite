@@ -1,0 +1,86 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All evidence directory files except this manifest itself",
+  "files": [
+    {
+      "path": "README.md",
+      "size_in_bytes": 4458,
+      "sha256": "ca2ddb3ce7327ce15399b2e713db2ea2bec8946a177e0f2a968775087ca486fa"
+    },
+    {
+      "path": "artifact/assertions.json",
+      "size_in_bytes": 5172,
+      "sha256": "2df692997362b426bdc574d4e3dfec94f797ad9a10cffff1e2133acdbb0b69dd"
+    },
+    {
+      "path": "artifact/bun-version.txt",
+      "size_in_bytes": 6,
+      "sha256": "b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee"
+    },
+    {
+      "path": "artifact/checker-unit-tests.txt",
+      "size_in_bytes": 113,
+      "sha256": "bd39be70bbe6f872fa41f467482f6920c2f78894aaff1fd5efd2dbc13c45543d"
+    },
+    {
+      "path": "artifact/go/result.json",
+      "size_in_bytes": 1165,
+      "sha256": "c84b05a2a8c8f3a183d4766985ae09d6afcb562257a02de9896dc87aeb88494c"
+    },
+    {
+      "path": "artifact/go/stderr.log",
+      "size_in_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifact/go/tests.jsonl",
+      "size_in_bytes": 43784,
+      "sha256": "255df7cece03b79a2a07bb9e7b5f81a22e9ccb3192f251302655bddef2383bd6"
+    },
+    {
+      "path": "artifact/go-version.txt",
+      "size_in_bytes": 32,
+      "sha256": "7e35a947feee25f89c2649aa041942db786be35c3d6c484ab2ba2da849e3dc00"
+    },
+    {
+      "path": "artifact/source-files.txt",
+      "size_in_bytes": 742,
+      "sha256": "4eef99f2296e8cc10dc59869ff8452a74879fc3dafc0b04826a8d53194d151f4"
+    },
+    {
+      "path": "artifact/sources.txt",
+      "size_in_bytes": 5909,
+      "sha256": "f3a142da8a89b37911336f275c73dd2d7c29af64b61bc2302aaa121b9519dcaa"
+    },
+    {
+      "path": "artifact/test-manifest.json",
+      "size_in_bytes": 2282,
+      "sha256": "4722711a96550c0c396bd6f18fe3cf15d3d834a5ae0651eae43a5d2a6a871c41"
+    },
+    {
+      "path": "artifact.zip",
+      "size_in_bytes": 9604,
+      "sha256": "3f08bda52c903d1cb51684492574a8a7704f4c3cf551a09f538e729a5b3e6627"
+    },
+    {
+      "path": "github-metadata.json",
+      "size_in_bytes": 17696,
+      "sha256": "c15ea39a6873b9a9c9ca286cdf0ad5a790a2ec539a64180a066d0e5927feff2f"
+    },
+    {
+      "path": "job-144216022773.log",
+      "size_in_bytes": 56040,
+      "sha256": "7c1cf47c376717aa0ffa6c4c999356363a03f30c5eb8e95adb689685df955997"
+    },
+    {
+      "path": "verification.json",
+      "size_in_bytes": 21921,
+      "sha256": "21b1c5c3b24e303cafb6880fb5716e98cc498bc5ade391bf19948e995667a622"
+    },
+    {
+      "path": "verify-artifact.py",
+      "size_in_bytes": 14075,
+      "sha256": "9b31286bb9fe62c3c806a3c49ff3a0908c81a2e54fe1af7b01495a528cc1ed91"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/opt/hostedtoolcache/go/1.26.8/x64/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^(TestLastLoadedIsTheListsOwn|TestOneShotCommandsStartNoPluginHost|TestPluginListAsksNoSignIn|TestPluginLoginToAnAccount|TestPluginLoginTakesTheLapseOff|TestPluginLoginReadsUsageAfresh|TestCodexSignKeepsTheClientsName|TestClaudeSignInRequiredDoesNotBlameTemporaryFailures|TestClaudeCodeSignInLostByKind|TestAgyRefreshTellsItIsAsked|TestCodexAppTurnSaysTheAppOnEveryAccount|TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin|TestClaudeAllRefusedSaysSignInAgain|TestClaudeCodeNotLoggedInIsNotAskedAgain|TestClaudeCodeTemporaryAuthErrorIsAskedAgain|TestSignInWordsFromAnotherVendorRest|TestPluginToldUsageBooksEachCallOnce|TestPluginToldUsageWithoutMarksBooksAsTold|TestEstimatedCacheComesOff)$",
+    "./internal/plugin",
+    "./internal/cli",
+    "./internal/provider",
+    "./internal/gateway"
+  ],
+  "exit_code": 0,
+  "bun": true,
+  "passed_tests": 28,
+  "skipped_tests": 0,
+  "passed_packages": 4,
+  "failed_packages": 0,
+  "failures": [],
+  "skipped": []
+}

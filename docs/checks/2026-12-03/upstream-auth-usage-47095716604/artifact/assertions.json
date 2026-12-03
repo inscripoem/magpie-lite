@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "required_top_level_tests": 19,
+  "required_packages": 4,
+  "test_pass_events": 28,
+  "child_pass_events": 9,
+  "skipped_selected_tests": 0,
+  "packages": [
+    "github.com/yetone/magpie/internal/cli",
+    "github.com/yetone/magpie/internal/gateway",
+    "github.com/yetone/magpie/internal/plugin",
+    "github.com/yetone/magpie/internal/provider"
+  ],
+  "tests": [
+    {
+      "package": "github.com/yetone/magpie/internal/cli",
+      "name": "TestOneShotCommandsStartNoPluginHost",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/cli",
+      "name": "TestPluginListAsksNoSignIn",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/cli",
+      "name": "TestPluginLoginReadsUsageAfresh",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/cli",
+      "name": "TestPluginLoginTakesTheLapseOff",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/cli",
+      "name": "TestPluginLoginToAnAccount",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeAllRefusedSaysSignInAgain",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeAuthFailureFallsBackWithoutRetryingTheLogin",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Login_expired_\u00b7_Please_run_/login",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Not_logged_in_\u00b7_Please_run_/login",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeCodeNotLoggedInIsNotAskedAgain/Words_a_later_Claude_Code_says_of_a_sign-in",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestClaudeCodeTemporaryAuthErrorIsAskedAgain",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestCodexAppTurnSaysTheAppOnEveryAccount",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestEstimatedCacheComesOff",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageBooksEachCallOnce",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_streamed",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageBooksEachCallOnce/Claude_Code,_whole",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageBooksEachCallOnce/translated,_streamed",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageBooksEachCallOnce/translated_for_a_Chat_client",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestPluginToldUsageWithoutMarksBooksAsTold",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestSignInWordsFromAnotherVendorRest",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestSignInWordsFromAnotherVendorRest/Not_logged_in_\u00b7_Please_run_/login",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "name": "TestSignInWordsFromAnotherVendorRest/OAuth_access_token_has_been_revoked",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/plugin",
+      "name": "TestLastLoadedIsTheListsOwn",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestAgyRefreshTellsItIsAsked",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestClaudeCodeSignInLostByKind",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestClaudeSignInRequiredDoesNotBlameTemporaryFailures",
+      "run": 1,
+      "pass": 1
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/provider",
+      "name": "TestCodexSignKeepsTheClientsName",
+      "run": 1,
+      "pass": 1
+    }
+  ]
+}
