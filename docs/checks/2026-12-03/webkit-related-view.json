@@ -1,0 +1,2016 @@
+[
+  {
+    "variant": "separate",
+    "first": "panel",
+    "phases": {
+      "one_window": {
+        "median_pss_bytes": 220049408.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 220114944,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102311936
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220135424,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102344704
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220135424,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102344704
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220102656,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102324224
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220049408,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220049408,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220016640,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220016640,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220016640,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220016640,
+            "renderers": [
+              {
+                "pid": 46,
+                "pss_bytes": 102320128
+              }
+            ]
+          }
+        ]
+      },
+      "two_windows": {
+        "median_pss_bytes": 252976128.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 253066240,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74870784
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253037568,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74870784
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253037568,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74870784
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252988416,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74850304
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252984320,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252967936,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252967936,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252967936,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252967936,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 252967936,
+            "renderers": [
+              {
+                "pid": 86,
+                "pss_bytes": 74846208
+              },
+              {
+                "pid": 46,
+                "pss_bytes": 76607488
+              }
+            ]
+          }
+        ]
+      },
+      "recreated_window": {
+        "median_pss_bytes": 254082048.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 254254080,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77033472
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75594752
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254139392,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77033472
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254110720,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77033472
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254086144,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254082048,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254082048,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254065664,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254065664,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254065664,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254065664,
+            "renderers": [
+              {
+                "pid": 98,
+                "pss_bytes": 77008896
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 75492352
+              }
+            ]
+          }
+        ]
+      },
+      "separate_remote_window": {
+        "median_pss_bytes": 285092864.0,
+        "renderer_counts": [
+          3
+        ],
+        "samples": [
+          {
+            "pss_bytes": 285162496,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64124928
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285162496,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64124928
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285162496,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64124928
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285121536,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64104448
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285101056,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64100352
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285068288,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64100352
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285068288,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64100352
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64184320
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64134144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285084672,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64089088
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64174080
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64122880
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285084672,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64086016
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64169984
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64119808
+              }
+            ]
+          },
+          {
+            "pss_bytes": 285084672,
+            "renderers": [
+              {
+                "pid": 109,
+                "pss_bytes": 64086016
+              },
+              {
+                "pid": 98,
+                "pss_bytes": 64169984
+              },
+              {
+                "pid": 86,
+                "pss_bytes": 64119808
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "terminated_windows": [
+      "terminated panel 2 2"
+    ],
+    "main_terminated_with_panel": false,
+    "webkit": "2.50.6"
+  },
+  {
+    "variant": "related",
+    "first": "panel",
+    "phases": {
+      "one_window": {
+        "median_pss_bytes": 220233728.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 220430336,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102255616
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220389376,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102247424
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220381184,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102247424
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220327936,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102226944
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220250112,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220217344,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220217344,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220217344,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220217344,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220217344,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102222848
+              }
+            ]
+          }
+        ]
+      },
+      "two_windows": {
+        "median_pss_bytes": 221089792.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 221216768,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102616064
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221204480,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102599680
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221204480,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102599680
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221204480,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102599680
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221089792,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 102525952
+              }
+            ]
+          }
+        ]
+      },
+      "recreated_window": {
+        "median_pss_bytes": 222322688.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 222326784,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103558144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222330880,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103558144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222330880,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103558144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222330880,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103558144
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222322688,
+            "renderers": [
+              {
+                "pid": 135,
+                "pss_bytes": 103554048
+              }
+            ]
+          }
+        ]
+      },
+      "separate_remote_window": {
+        "median_pss_bytes": 256961536.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 257022976,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76783616
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 257014784,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76783616
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 257014784,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76783616
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256990208,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76763136
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256977920,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256945152,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256945152,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256945152,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256945152,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          },
+          {
+            "pss_bytes": 256945152,
+            "renderers": [
+              {
+                "pid": 171,
+                "pss_bytes": 76759040
+              },
+              {
+                "pid": 135,
+                "pss_bytes": 77759488
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "terminated_windows": [
+      "terminated main 1 2",
+      "terminated panel 2 2"
+    ],
+    "main_terminated_with_panel": true,
+    "webkit": "2.50.6"
+  },
+  {
+    "variant": "related",
+    "first": "main",
+    "phases": {
+      "one_window": {
+        "median_pss_bytes": 220544000.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 220703744,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102052864
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220675072,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102020096
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220666880,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102020096
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220589056,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102016000
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220560384,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220527616,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220527616,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220527616,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220527616,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220527616,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 101995520
+              }
+            ]
+          }
+        ]
+      },
+      "two_windows": {
+        "median_pss_bytes": 221334528.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 221461504,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102396928
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221461504,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102396928
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221461504,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102396928
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221461504,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102396928
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          },
+          {
+            "pss_bytes": 221334528,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 102323200
+              }
+            ]
+          }
+        ]
+      },
+      "recreated_window": {
+        "median_pss_bytes": 222433280.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 222505984,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103257088
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222481408,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103257088
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222477312,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103257088
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222477312,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103257088
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222436352,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222430208,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222413824,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222413824,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222413824,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          },
+          {
+            "pss_bytes": 222413824,
+            "renderers": [
+              {
+                "pid": 196,
+                "pss_bytes": 103244800
+              }
+            ]
+          }
+        ]
+      },
+      "separate_remote_window": {
+        "median_pss_bytes": 254949376.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 255002624,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72664064
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78502912
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254978048,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72664064
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78502912
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254973952,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72664064
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78502912
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254953472,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72643584
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78502912
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254945280,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72639488
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78502912
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254961664,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72617984
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78480384
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254944256,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72611840
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78475264
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254944256,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72611840
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78475264
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254944256,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72611840
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78475264
+              }
+            ]
+          },
+          {
+            "pss_bytes": 254944256,
+            "renderers": [
+              {
+                "pid": 232,
+                "pss_bytes": 72611840
+              },
+              {
+                "pid": 196,
+                "pss_bytes": 78475264
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "terminated_windows": [
+      "terminated panel 1 2",
+      "terminated main 2 2"
+    ],
+    "main_terminated_with_panel": true,
+    "webkit": "2.50.6"
+  },
+  {
+    "variant": "separate",
+    "first": "main",
+    "phases": {
+      "one_window": {
+        "median_pss_bytes": 220416000.0,
+        "renderer_counts": [
+          1
+        ],
+        "samples": [
+          {
+            "pss_bytes": 220592128,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102397952
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220563456,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102365184
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220555264,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102365184
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220526592,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102365184
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          },
+          {
+            "pss_bytes": 220416000,
+            "renderers": [
+              {
+                "pid": 257,
+                "pss_bytes": 102340608
+              }
+            ]
+          }
+        ]
+      },
+      "two_windows": {
+        "median_pss_bytes": 255844352.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 255959040,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77170688
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255889408,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77150208
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255881216,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77150208
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255856640,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255852544,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255836160,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255819776,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255819776,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255819776,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          },
+          {
+            "pss_bytes": 255819776,
+            "renderers": [
+              {
+                "pid": 293,
+                "pss_bytes": 77125632
+              },
+              {
+                "pid": 257,
+                "pss_bytes": 77065216
+              }
+            ]
+          }
+        ]
+      },
+      "recreated_window": {
+        "median_pss_bytes": 253401088.0,
+        "renderer_counts": [
+          2
+        ],
+        "samples": [
+          {
+            "pss_bytes": 253470720,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75439104
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253433856,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75439104
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253433856,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75439104
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253405184,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75418624
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          },
+          {
+            "pss_bytes": 253401088,
+            "renderers": [
+              {
+                "pid": 305,
+                "pss_bytes": 75414528
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 76177408
+              }
+            ]
+          }
+        ]
+      },
+      "separate_remote_window": {
+        "median_pss_bytes": 286978048.0,
+        "renderer_counts": [
+          3
+        ],
+        "samples": [
+          {
+            "pss_bytes": 287047680,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65685504
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 287014912,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65656832
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 287014912,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65656832
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286994432,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65636352
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286978048,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65632256
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286978048,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65632256
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286961664,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65632256
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64152576
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64662528
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286976000,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65624064
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64144384
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64654336
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286976000,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65624064
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64144384
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64654336
+              }
+            ]
+          },
+          {
+            "pss_bytes": 286976000,
+            "renderers": [
+              {
+                "pid": 316,
+                "pss_bytes": 65624064
+              },
+              {
+                "pid": 305,
+                "pss_bytes": 64144384
+              },
+              {
+                "pid": 293,
+                "pss_bytes": 64654336
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "terminated_windows": [
+      "terminated panel 1 2"
+    ],
+    "main_terminated_with_panel": false,
+    "webkit": "2.50.6"
+  }
+]
