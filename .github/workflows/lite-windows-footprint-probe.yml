@@ -1,0 +1,113 @@
+name: Lite Windows footprint probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      comparison:
+        description: Compare with pinned upstream or smoke-test two launches of the Lite build
+        type: choice
+        options: [pinned-upstream, same-binary]
+        default: pinned-upstream
+      mode:
+        description: Open the Providers window or start only from the tray
+        type: choice
+        options: [app, tray]
+        default: app
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOTOOLCHAIN: local
+      PYTHONDONTWRITEBYTECODE: '1'
+      PROBE_COMPARISON: ${{ inputs.comparison }}
+      PROBE_MODE: ${{ inputs.mode }}
+    steps:
+      - name: Preserve canonical source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Check the process-group fixture
+        run: python -m unittest discover -s build/lite/experiments/windows-footprint -p 'test_*.py'
+      - name: Build native Windows samples and record provenance
+        run: |
+          set -euo pipefail
+          evidence=dist/checks/windows-footprint
+          mkdir -p "$evidence"
+          pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json", encoding="utf-8"))["commit"], end="")')
+          go mod download
+          python build/lite/compat.py check
+          make -f Makefile.lite LITE_VERSION=dev lite-desktop
+          lite="$PWD/dist/magpie-windows-amd64.exe"
+          if [ "$PROBE_COMPARISON" = pinned-upstream ]; then
+            upstream_tree="$RUNNER_TEMP/magpie-footprint-baseline"
+            git worktree add --detach "$upstream_tree" "$pinned"
+            (cd "$upstream_tree" && go mod download && make release-windows VERSION=dev)
+            upstream="$upstream_tree/dist/magpie-windows-amd64.exe"
+            upstream_source=$(git -C "$upstream_tree" rev-parse HEAD)
+            upstream_assets="$upstream_tree/internal/gui/assets.zip"
+            upstream_recipe='make release-windows VERSION=dev'
+          else
+            upstream="$lite"
+            upstream_source=$(git rev-parse HEAD)
+            upstream_assets="internal/gui/assets.zip"
+            upstream_recipe='same executable as Lite'
+          fi
+          bun_bin=$(python -c 'import pathlib, shutil; print(pathlib.Path(shutil.which("bun")).as_posix(), end="")')
+          {
+            printf 'runner=%s/%s image=%s %s\n' "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            printf 'run=%s attempt=%s mode=%s comparison=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PROBE_MODE" "$PROBE_COMPARISON"
+            printf 'upstream=%s lite=%s pinned=%s\n' "$upstream_source" "$(git rev-parse HEAD)" "$pinned"
+            printf 'upstream_build=%s\n' "$upstream_recipe"
+            printf 'lite_build=make -f Makefile.lite LITE_VERSION=dev lite-desktop\n'
+            go version
+            python --version
+            bun --version
+            go version -m "$upstream" "$lite"
+            sha256sum "$upstream" "$lite" "$upstream_assets" internal/gui/assets.zip "$bun_bin"
+            sha256sum build/lite/benchmark.py build/lite/sandbox.py build/lite/experiments/windows-footprint/*.py
+          } | tee "$evidence/build.txt"
+          python -c 'import json, pathlib, sys; pathlib.Path(sys.argv[1]).write_text(json.dumps(sys.argv[2:]), encoding="utf-8")' \
+            "$evidence/paths.json" "$upstream" "$lite" "$bun_bin"
+      - name: Measure both samples at five concurrent requests
+        timeout-minutes: 9
+        run: |
+          set -euo pipefail
+          evidence=dist/checks/windows-footprint
+          mapfile -t paths < <(python -c 'import json, sys; paths = json.load(open("dist/checks/windows-footprint/paths.json", encoding="utf-8")); sys.stdout.buffer.write(("\n".join(paths) + "\n").encode("utf-8"))')
+          if ! python build/lite/experiments/windows-footprint/win_resources.py \
+              --repo . --upstream "${paths[0]}" --lite "${paths[1]}" --bun "${paths[2]}" \
+              --out "$evidence/smoke" --comparison "$PROBE_COMPARISON" --mode "$PROBE_MODE" \
+              --trials 1 --concurrency 5 --post-idle 0; then
+            for log in "$evidence"/smoke/*/app.log; do
+              if [ -f "$log" ]; then
+                printf 'Fixture log %s\n' "$log"
+                tail -n 60 "$log"
+              fi
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-footprint-evidence
+          path: dist/checks/windows-footprint
+          if-no-files-found: warn
