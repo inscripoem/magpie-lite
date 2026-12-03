@@ -114,9 +114,10 @@ jobs:
           fi
 
           gzip -dc "$repo/internal/catalog/bundled/api.json.gz" > "$work/catalog.json"
-          MAGPIE_LITE_RUST_REPO="$repo" rustup run "$RUST_VERSION" rustc --edition=2024 -C opt-level=2 \
-            -C codegen-units=1 -C strip=symbols --cfg portable_static_json \
-            -L "native=$work/json-c/lib" "${system_link[@]}" "$gateway_source/main.rs" -o "$binary"
+          rust_flags=(--edition=2024 -C opt-level=2 -C codegen-units=1 -C strip=symbols
+            --cfg portable_static_json -L "native=$work/json-c/lib" "${system_link[@]}")
+          MAGPIE_LITE_RUST_REPO="$repo" rustup run "$RUST_VERSION" rustc "${rust_flags[@]}" \
+            "$gateway_source/main.rs" -o "$binary"
           smoke=(--repo "$repo" --binary "$binary" --bun "$bun_path" --catalog "$work/catalog.json")
           status=0
           python "$portable/smoke.py" "${smoke[@]}" --out "$work/report/socket" || status=1
@@ -125,6 +126,19 @@ jobs:
             reference="$repo/docs/benchmarks/2026-12-03-linux/rust-native-roster/persistence-paired/chat-differential.json"
             python "$compound/smoke.py" "${smoke[@]}" --go-reference "$reference" --out "$work/report/compound-socket" || status=1
             python "$compound/smoke.py" "${smoke[@]}" --go-reference "$reference" --out "$work/report/compound-framed" --framed || status=1
+
+            probe_source="$work/store-probe-src"
+            probe_binary="$work/store-probe"
+            if [ "$RUNNER_OS" = Windows ]; then probe_binary="$probe_binary.exe"; fi
+            mkdir -p "$probe_source"
+            cp "$gateway_source/json.rs" "$gateway_source/store.rs" "$probe_source/"
+            cp "$compound/store-probe.rs" "$probe_source/main.rs"
+            if rustup run "$RUST_VERSION" rustc "${rust_flags[@]}" -A dead_code \
+                "$probe_source/main.rs" -o "$probe_binary"; then
+              python "$compound/store-probe.py" "$probe_binary" --out "$work/report/account-locks.json" || status=1
+            else
+              status=1
+            fi
           fi
           exit "$status"
       - name: Preserve plugin stream and shutdown evidence

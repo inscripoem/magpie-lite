@@ -6,6 +6,8 @@
 
 每个平台、每种传输各跑两组检查。原验收继续验证 300 ms 消费暂停下的截断、取消回收、恢复流、账号切换和正常退出。新增验收把两个正例与已存档的实际 Go 输出相比，另外验证四种非流式错误、默认会话选择和启用持久化后的重启、备份及覆盖。持久化场景使用隔离的 Go 格式合成记录，各次插件派发均由实际 Bun 和环回供应商验证。[原版与夹具的账号往返](../rust-account-selection/README.md)
 
+- `composed` 还用相同的 Rust 和静态 json-c 编译账号存储探针。探针用临时合成文件验证跨进程互锁、持锁重读、原样备份、重启和损坏输入。Windows 另验字节 0 与相邻锁区的隔离，以及有读取者时的文件替换重试。结果写入 `account-locks.json`。[探针驱动](store-probe.rs) · [测试场景](store-probe.py)
+
 ## 复现
 
 按[既有工作流](../../../../.github/workflows/lite-rust-platform-fixture.yml)的生成步骤创建 `$work/graceful-rust`、`$work/roster/gateway`、`$work/portable` 与 `$work/measured`。以下命令使用生成的目录。将 `$binary` 设置为本机编译输出，并在目标系统沿用工作流中的 json-c 链接参数。
