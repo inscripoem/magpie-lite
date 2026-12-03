@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/workspace/.tools/go/bin/go",
+    "test",
+    "-json",
+    "-p",
+    "4",
+    "-tags",
+    "nogui",
+    "-count",
+    "1",
+    "-timeout",
+    "45m",
+    "-run",
+    "^Test(LiteScan|LiteLoop|Sniff|LoopGuard|LoopEnds|LoopCut|ReasoningLoop|ToolScan|PassthroughStream(Ends|Cut)|FirstTokenKinds|GroupFirstToken|ProviderFirstToken|UsageKeepsTimeToFirstToken|CodexBackendTimesFirstToken)",
+    "-overlay",
+    "/workspace/scratch/lite-gateway-next/combined-tests.json",
+    "./internal/gateway"
+  ],
+  "exit_code": 1,
+  "bun": true,
+  "passed_tests": 164,
+  "skipped_tests": 0,
+  "passed_packages": 0,
+  "failed_packages": 1,
+  "failures": [
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": "TestFirstTokenKinds"
+    },
+    {
+      "package": "github.com/yetone/magpie/internal/gateway",
+      "test": null
+    }
+  ],
+  "skipped": []
+}

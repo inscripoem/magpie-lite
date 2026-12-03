@@ -1,0 +1,1179 @@
+diff --git a/internal/gateway/fallback.go b/internal/gateway/fallback.go
+--- a/internal/gateway/fallback.go
++++ b/internal/gateway/fallback.go
+@@ -3414,17 +3414,18 @@
+ 	if h.ended || h.ctx != nil && h.ctx.Err() != nil {
+ 		return
+ 	}
+-	buf := append(h.tail, b...)
+-	if len(h.tail) == 0 {
+-		buf = append([]byte{'\n'}, b...) // the stream starts a line
+-	}
++	tail := h.tail
++	if len(tail) == 0 {
++		tail = append(tail, '\n') // the stream starts a line
++	}
++	buf := append(tail, b...)
+ 	for _, m := range streamEnds {
+ 		if bodyHasBytes(buf, m) {
+ 			h.ended = true
+ 			return
+ 		}
+ 	}
+-	h.tail = append(h.tail[:0], buf[max(len(buf)-32, 0):]...)
++	h.tail = keepScanTail(buf, buf[max(len(buf)-32, 0):])
+ }
+
+ // holdLongest is the longest a stream is held waiting for its first
+diff --git a/internal/gateway/loop_guard.go b/internal/gateway/loop_guard.go
+--- a/internal/gateway/loop_guard.go
++++ b/internal/gateway/loop_guard.go
+@@ -59,8 +59,8 @@
+
+ // unitRun is one channel's units: its reasoning's, or its text's.
+ type unitRun struct {
+-	cur  strings.Builder // the unit being written
+-	stop bool            // cur ends in a sentence's stop: a space after it ends the unit
++	cur  []byte // the unit being written, reused for the next one
++	stop bool   // cur ends in a sentence's stop: a space after it ends the unit
+ 	// lettered: cur has a letter in it, for a stop after it to end a
+ 	// sentence
+ 	lettered bool
+@@ -92,15 +92,21 @@
+
+ // feed reads b, the next of the reply as the agent is sent it.
+ func (g *loopGuard) feed(b []byte) (loopTrip, bool) {
+-	g.pending = append(g.pending, b...)
++	pending := b
++	if len(g.pending) > 0 {
++		g.pending = append(g.pending, b...)
++		pending = g.pending
++	}
++	// letGoLoop also uses this suffix's length when a loop was found.
++	defer func() { g.pending = keepScanTail(g.pending, pending) }()
+ 	for {
+-		end := eventEnd(g.pending)
++		end := eventEnd(pending)
+ 		if end < 0 {
+ 			break
+ 		}
+-		ev := g.pending[:end]
++		ev := pending[:end]
+ 		think, text := eventWords(ev)
+-		g.pending = g.pending[end:]
++		pending = pending[end:]
+ 		if think != "" {
+ 			if t, ok := g.think.add(think); ok {
+ 				t.reasoning = true
+@@ -117,10 +123,9 @@
+ 			}
+ 		}
+ 	}
+-	if len(g.pending) == 0 {
++	if len(pending) > pendingMost {
+ 		g.pending = nil
+-	} else if len(g.pending) > pendingMost {
+-		g.pending = nil
++		pending = nil
+ 	}
+ 	return loopTrip{}, false
+ }
+@@ -131,12 +136,28 @@
+ 	if !bodyHas(ev, `delta`) && !bodyHas(ev, `candidates`) {
+ 		return "", "" // most events that aren't content, without reading them
+ 	}
+-	var data []byte
+-	for _, ln := range bytes.Split(ev, []byte("\n")) {
++	var data, joined []byte
++	for len(ev) > 0 {
++		var ln []byte
++		ln, ev, _ = bytes.Cut(ev, []byte{'\n'})
+ 		ln = bytes.TrimRight(ln, "\r")
+ 		if bytes.HasPrefix(ln, []byte("data:")) {
+-			data = append(data, bytes.TrimSpace(ln[5:])...)
+-		}
++			rest := bytes.TrimSpace(ln[5:])
++			if len(rest) == 0 {
++				continue
++			}
++			if data == nil {
++				data = rest
++				continue
++			}
++			if joined == nil {
++				joined = bytes.Clone(data)
++			}
++			joined = append(joined, rest...)
++		}
++	}
++	if joined != nil {
++		data = joined
+ 	}
+ 	if len(data) == 0 || data[0] != '{' {
+ 		return "", ""
+@@ -195,6 +216,10 @@
+ 	default:
+ 		return "", ""
+ 	}
++	if len(v.Choices) == 1 && len(v.Candidates) == 0 {
++		c := v.Choices[0].Delta
++		return cmpStr(cmpStr(str(c.ReasoningContent), str(c.Reasoning)), str(c.ReasoningText)), str(c.Content)
++	}
+ 	var th, tx strings.Builder
+ 	for _, c := range v.Choices { // Chat Completions
+ 		th.WriteString(cmpStr(cmpStr(str(c.Delta.ReasoningContent), str(c.Delta.Reasoning)), str(c.Delta.ReasoningText)))
+@@ -236,7 +261,7 @@
+ 			}
+ 			continue
+ 		}
+-		r.cur.WriteRune(c)
++		r.cur = utf8.AppendRune(r.cur, c)
+ 		switch c {
+ 		case '.', '!', '?':
+ 			// a sentence's stop, not a list's number (1.) or a decimal
+@@ -250,12 +275,16 @@
+ 			r.stop = false
+ 			r.lettered = r.lettered || unicode.IsLetter(c)
+ 		}
+-		if r.cur.Len() >= unitMost {
++		if len(r.cur) >= unitMost {
+ 			// a unit this long has had no break: a loop with none in it
+ 			// ("mcp mcp mcp …", #1489) is never 256 of them before the
+ 			// reply's limit, so it is read on its own
+-			if words, ok := runOnWords(r.cur.String()); ok {
++			if words, ok := runOnWords(bytesStr(r.cur)); ok {
+ 				if r.runOn++; r.runOn >= runOnUnits {
++					// The reported words can outlive this scratch buffer.
++					for i, word := range words {
++						words[i] = strings.Clone(word)
++					}
+ 					return loopTrip{units: words, window: r.runOn * unitMost, runOn: true}, true
+ 				}
+ 			} else {
+@@ -273,8 +302,9 @@
+ // end takes the unit written so far, and says whether the window has
+ // become a loop with it.
+ func (r *unitRun) end() (loopTrip, bool) {
+-	raw := r.cur.String()
+-	if r.cur.Len() < unitMost {
++	// raw is borrowed until add starts the next unit.
++	raw := bytesStr(r.cur)
++	if len(r.cur) < unitMost {
+ 		// a break; a long unit before it that still runs on keeps the count
+ 		// (a loop broken into lines longer than unitMost)
+ 		if len(raw) < unitMost/8 {
+@@ -283,7 +313,7 @@
+ 			r.runOn = 0
+ 		}
+ 	}
+-	r.cur.Reset()
++	r.cur = r.cur[:0]
+ 	r.stop, r.lettered = false, false
+ 	key, ok := unitKey(raw)
+ 	r.cycle.add(raw, ok)
+@@ -308,11 +338,7 @@
+ 	r.ring[slot] = sum
+ 	c := r.counts[sum]
+ 	if c == nil {
+-		text := strings.TrimSpace(raw)
+-		if utf8.RuneCountInString(text) > 40 {
+-			text = string([]rune(text)[:40]) + "…"
+-		}
+-		c = &unitCount{text: text, at: r.n}
++		c = &unitCount{text: loopQuote(raw), at: r.n}
+ 		r.counts[sum] = c
+ 	}
+ 	c.n++
+@@ -341,6 +367,19 @@
+ 		t.units = append(t.units, c.text)
+ 	}
+ 	return t, true
++}
++
++// loopQuote owns the text that the error may quote after the unit is gone.
++func loopQuote(raw string) string {
++	text := strings.TrimSpace(raw)
++	runes := 0
++	for i := range text {
++		if runes == 40 {
++			return text[:i] + "…"
++		}
++		runes++
++	}
++	return strings.Clone(text)
+ }
+
+ // unitCycle keeps full, case-sensitive units for an exact repeating
+@@ -471,7 +510,7 @@
+ // in it (Now, Writing, 好), not 0x00, v2 or a hash.
+ func hasWord(s string) bool {
+ 	letters, digits := false, false
+-	for _, c := range s + " " {
++	for _, c := range s {
+ 		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
+ 			letters = letters || unicode.IsLetter(c)
+ 			digits = digits || unicode.IsDigit(c)
+@@ -482,5 +521,5 @@
+ 		}
+ 		letters, digits = false, false
+ 	}
+-	return false
+-}
++	return letters && !digits
++}
+diff --git a/internal/gateway/sniff.go b/internal/gateway/sniff.go
+--- a/internal/gateway/sniff.go
++++ b/internal/gateway/sniff.go
+@@ -57,6 +57,21 @@
+ 	return &usageSniffer{proto: proto, sse: strings.HasPrefix(contentType, "text/event-stream")}
+ }
+
++// keepScanTail copies the unread suffix into the scanner's own storage. A
++// complete chunk can be scanned out of the caller's bytes, and a partial
++// chunk can reuse its buffer. Overlapping tails are safe to copy with append.
++func keepScanTail(owned, tail []byte) []byte {
++	if len(tail) == 0 {
++		return nil
++	}
++	if cap(owned) > 64<<10 && cap(owned)/2 > len(tail) {
++		// A large chunk must not leave a mostly empty allocation attached
++		// to the scanner until the reply ends.
++		owned = nil
++	}
++	return append(owned[:0], tail...)
++}
++
+ func (s *usageSniffer) write(b []byte) {
+ 	if !s.sse {
+ 		if len(s.buf)+len(b) > 8<<20 {
+@@ -66,21 +81,27 @@
+ 		s.buf = append(s.buf, b...)
+ 		return
+ 	}
+-	s.buf = append(s.buf, b...)
++	pending := b
++	if len(s.buf) > 0 {
++		s.buf = append(s.buf, b...)
++		pending = s.buf
++	}
+ 	for {
+-		i := bytes.IndexByte(s.buf, '\n')
++		i := bytes.IndexByte(pending, '\n')
+ 		if i < 0 {
+ 			break
+ 		}
+-		s.line(bytes.TrimSuffix(s.buf[:i], []byte{'\r'}))
+-		s.buf = s.buf[i+1:]
+-	}
+-	if len(s.buf) > 1<<20 { // a runaway line is not one we can use
++		s.line(bytes.TrimSuffix(pending[:i], []byte{'\r'}))
++		pending = pending[i+1:]
++	}
++	if len(pending) > 1<<20 { // a runaway line is not one we can use
+ 		if s.probe != nil {
+ 			s.probe.invalid = true
+ 		}
+ 		s.buf = nil
+ 		s.data = nil
++	} else {
++		s.buf = keepScanTail(s.buf, pending)
+ 	}
+ }
+
+@@ -108,9 +129,17 @@
+ 			s.data = nil // never let an unbounded event accumulate
+ 			return
+ 		}
+-		if len(s.data) > 0 {
+-			s.data = append(s.data, '\n')
+-		}
++		if len(s.data) == 0 {
++			// A complete single-line event can be read while this line
++			// is available. Only incomplete data needs owning storage.
++			if data := bytes.TrimSpace(rest); json.Valid(data) {
++				s.parse(data)
++			} else {
++				s.data = append(s.data, rest...)
++			}
++			return
++		}
++		s.data = append(s.data, '\n')
+ 		s.data = append(s.data, rest...)
+ 		// Relays also send one JSON event per data line without blank separators.
+ 		// Parse a complete value now, but keep incomplete multiline JSON.
+diff --git a/internal/gateway/ttft.go b/internal/gateway/ttft.go
+--- a/internal/gateway/ttft.go
++++ b/internal/gateway/ttft.go
+@@ -107,15 +107,19 @@
+ 		f.off, f.pend = true, nil
+ 		return
+ 	}
+-	f.pend = append(f.pend, b...)
++	pending := b
++	if len(f.pend) > 0 {
++		f.pend = append(f.pend, b...)
++		pending = f.pend
++	}
+ 	d := max(time.Since(f.start), time.Millisecond)
+ 	for !f.off {
+-		end := eventEnd(f.pend)
++		end := eventEnd(pending)
+ 		if end < 0 {
+ 			break
+ 		}
+-		ev := f.pend[:end]
+-		f.pend = f.pend[end:]
++		ev := pending[:end]
++		pending = pending[end:]
+ 		if f.text > 0 {
+ 			// the first text is known: what is left to tell is when the
+ 			// rest came, which a quicker look tells, and whether the reply
+@@ -171,8 +175,8 @@
+ 			f.text = d
+ 		}
+ 	}
+-	if len(f.pend) == 0 {
+-		f.pend = nil
++	if !f.off {
++		f.pend = keepScanTail(f.pend, pending)
+ 	}
+ }
+
+diff --git a/internal/gateway/turndone.go b/internal/gateway/turndone.go
+--- a/internal/gateway/turndone.go
++++ b/internal/gateway/turndone.go
+@@ -220,7 +220,11 @@
+ 	if s == nil || len(p) == 0 || s.saw && s.cut {
+ 		return
+ 	}
+-	b := append(s.tail, p...)
++	b := p
++	if len(s.tail) > 0 {
++		s.tail = append(s.tail, p...)
++		b = s.tail
++	}
+ 	s.saw = s.saw || toolIn(b) || marked(b, clientTool)
+ 	if !s.cut {
+ 		for _, m := range cutMarks {
+@@ -241,7 +245,7 @@
+ 			bodyHas(b, "event: message_stop") || bodyHas(b, "event:message_stop")
+ 	}
+ 	keep := min(len(b), 64) // longer than any value with its colon and spaces
+-	s.tail = append(s.tail[:0:0], b[len(b)-keep:]...)
++	s.tail = keepScanTail(s.tail, b[len(b)-keep:])
+ }
+
+ // marked reports whether b holds m's key, a colon and a value starting as
+diff --git a/internal/gateway/lite_legacy_scan_test.go b/internal/gateway/lite_legacy_scan_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_legacy_scan_test.go
+@@ -0,0 +1,335 @@
++package gateway
++
++// The pinned stream observers, with their method names changed for comparison.
++// Parsing and protocol decisions are shared. The fixture checks changes in
++// chunk ownership and when each observer receives a complete line or event.
++import (
++	"bytes"
++	"encoding/json"
++	"strings"
++	"time"
++)
++
++func pinnedLoopFeed(g *loopGuard, b []byte) (loopTrip, bool) {
++	g.pending = append(g.pending, b...)
++	for {
++		end := eventEnd(g.pending)
++		if end < 0 {
++			break
++		}
++		ev := g.pending[:end]
++		think, text := pinnedEventWords(ev)
++		g.pending = g.pending[end:]
++		if think != "" {
++			if t, ok := g.think.add(think); ok {
++				t.reasoning = true
++				return t, true
++			}
++		}
++		if !g.spoke {
++			content, said, reasoning, _ := timingKind(ev)
++			g.spoke = said || content && !reasoning
++		}
++		if text != "" {
++			if t, ok := g.text.add(text); ok {
++				return t, true
++			}
++		}
++	}
++	if len(g.pending) == 0 {
++		g.pending = nil
++	} else if len(g.pending) > pendingMost {
++		g.pending = nil
++	}
++	return loopTrip{}, false
++}
++
++func pinnedEventWords(ev []byte) (think, text string) {
++	if !bodyHas(ev, `delta`) && !bodyHas(ev, `candidates`) {
++		return "", "" // most events that aren't content, without reading them
++	}
++	var data []byte
++	for _, ln := range bytes.Split(ev, []byte("\n")) {
++		ln = bytes.TrimRight(ln, "\r")
++		if bytes.HasPrefix(ln, []byte("data:")) {
++			data = append(data, bytes.TrimSpace(ln[5:])...)
++		}
++	}
++	if len(data) == 0 || data[0] != '{' {
++		return "", ""
++	}
++	var v struct {
++		Type    string          `json:"type"`
++		Delta   json.RawMessage `json:"delta"`
++		Choices []struct {
++			Delta struct {
++				Content          json.RawMessage `json:"content"`
++				ReasoningContent json.RawMessage `json:"reasoning_content"`
++				Reasoning        json.RawMessage `json:"reasoning"`
++				ReasoningText    json.RawMessage `json:"reasoning_text"`
++			} `json:"delta"`
++		} `json:"choices"`
++		Candidates []struct {
++			Content struct {
++				Parts []struct {
++					Text    string `json:"text"`
++					Thought bool   `json:"thought"`
++				} `json:"parts"`
++			} `json:"content"`
++		} `json:"candidates"`
++	}
++	if json.Unmarshal(data, &v) != nil {
++		return "", ""
++	}
++	str := func(raw json.RawMessage) string {
++		var s string
++		if len(raw) > 0 && raw[0] == '"' && json.Unmarshal(raw, &s) == nil {
++			return s
++		}
++		return ""
++	}
++	switch v.Type {
++	case "content_block_delta": // Anthropic
++		var d struct {
++			Type     string `json:"type"`
++			Text     string `json:"text"`
++			Thinking string `json:"thinking"`
++		}
++		if json.Unmarshal(v.Delta, &d) == nil {
++			switch d.Type {
++			case "text_delta":
++				return "", d.Text
++			case "thinking_delta":
++				return d.Thinking, ""
++			}
++		}
++		return "", ""
++	case "response.output_text.delta": // Responses
++		return "", str(v.Delta)
++	case "response.reasoning_text.delta", "response.reasoning_summary_text.delta":
++		return str(v.Delta), ""
++	case "":
++	default:
++		return "", ""
++	}
++	var th, tx strings.Builder
++	for _, c := range v.Choices { // Chat Completions
++		th.WriteString(cmpStr(cmpStr(str(c.Delta.ReasoningContent), str(c.Delta.Reasoning)), str(c.Delta.ReasoningText)))
++		tx.WriteString(str(c.Delta.Content))
++	}
++	for _, c := range v.Candidates { // Gemini
++		for _, p := range c.Content.Parts {
++			if p.Thought {
++				th.WriteString(p.Text)
++			} else {
++				tx.WriteString(p.Text)
++			}
++		}
++	}
++	return th.String(), tx.String()
++}
++
++func pinnedFirstSee(f *firstToken, b []byte) {
++	if f.off || len(b) == 0 {
++		return
++	}
++	if !f.began {
++		// a JSON reply is no stream
++		if t := bytes.TrimLeft(b, " \t\r\n"); len(t) == 0 {
++			return
++		} else if t[0] == '{' || t[0] == '[' {
++			f.off = true
++			return
++		}
++		f.began = true
++	}
++	if f.read += len(b); f.read > firstMost {
++		f.off, f.pend = true, nil
++		return
++	}
++	f.pend = append(f.pend, b...)
++	d := max(time.Since(f.start), time.Millisecond)
++	for !f.off {
++		end := eventEnd(f.pend)
++		if end < 0 {
++			break
++		}
++		ev := f.pend[:end]
++		f.pend = f.pend[end:]
++		if f.text > 0 {
++			// the first text is known: what is left to tell is when the
++			// rest came, which a quicker look tells, and whether the reply
++			// reasoned again after it (again)
++			if mayReason(ev) {
++				_, _, reasoning, hidden, said := timingParts(ev)
++				f.hidden, f.shown = f.hidden || hidden, f.shown+said
++				if reasoning || hidden || reasoningItem(ev) || thinkingBlock(ev) {
++					f.again, f.lastReasoning = true, d
++					if !reasoning || hidden || !summaryPart(ev) {
++						f.sealed = f.sealed || f.think == 0 && hidden
++						f.thought(d, hidden || !reasoning)
++					}
++					if flowContent(ev) {
++						f.mark(d, len(ev))
++					}
++					continue
++				}
++			}
++			if flowContent(ev) {
++				f.mark(d, len(ev))
++				if f.again {
++					f.text, f.again = d, false
++				}
++			}
++			continue
++		}
++		content, text, reasoning, hidden, said := timingParts(ev)
++		f.hidden, f.shown = f.hidden || hidden, f.shown+said
++		if hidden || mayReason(ev) && (reasoningItem(ev) || thinkingBlock(ev)) {
++			f.sealed = f.sealed || f.think == 0 && hidden
++			f.thought(d, true)
++		} else if reasoning && !summaryPart(ev) {
++			f.thought(d, false)
++		}
++		if reasoning {
++			if f.reasoning == 0 {
++				f.reasoning = d
++			}
++			f.lastReasoning = d
++		}
++		if !content && !text {
++			continue
++		}
++		if f.first == 0 {
++			f.first = d
++			if f.onFirst != nil {
++				f.onFirst(d.Milliseconds())
++			}
++		}
++		f.mark(d, len(ev))
++		if text {
++			f.text = d
++		}
++	}
++	if len(f.pend) == 0 {
++		f.pend = nil
++	}
++}
++
++func pinnedSniffWrite(s *usageSniffer, b []byte) {
++	if !s.sse {
++		if len(s.buf)+len(b) > 8<<20 {
++			s.over = true
++			return
++		}
++		s.buf = append(s.buf, b...)
++		return
++	}
++	s.buf = append(s.buf, b...)
++	for {
++		i := bytes.IndexByte(s.buf, '\n')
++		if i < 0 {
++			break
++		}
++		pinnedSniffLine(s, bytes.TrimSuffix(s.buf[:i], []byte{'\r'}))
++		s.buf = s.buf[i+1:]
++	}
++	if len(s.buf) > 1<<20 { // a runaway line is not one we can use
++		if s.probe != nil {
++			s.probe.invalid = true
++		}
++		s.buf = nil
++		s.data = nil
++	}
++}
++
++func pinnedSniffLine(s *usageSniffer, line []byte) {
++	if len(line) == 0 {
++		s.flushEvent()
++		return
++	}
++	if s.probe != nil && bytes.HasPrefix(line, []byte("event:")) {
++		s.probe.named = true
++	}
++	if rest, ok := bytes.CutPrefix(line, []byte("event:")); ok && lastEvent(string(bytes.TrimSpace(rest))) {
++		s.ended = true // the name says so even when the data is too big to read
++		switch string(bytes.TrimSpace(rest)) {
++		case "error", "response.failed":
++			s.failed = "upstream stream failed"
++		}
++	}
++	if rest, ok := bytes.CutPrefix(line, []byte("data:")); ok {
++		rest = bytes.TrimPrefix(rest, []byte{' '})
++		if len(s.data)+len(rest)+1 > 1<<20 {
++			if s.probe != nil {
++				s.probe.invalid = true
++			}
++			s.data = nil // never let an unbounded event accumulate
++			return
++		}
++		if len(s.data) > 0 {
++			s.data = append(s.data, '\n')
++		}
++		s.data = append(s.data, rest...)
++		// Relays also send one JSON event per data line without blank separators.
++		// Parse a complete value now, but keep incomplete multiline JSON.
++		if json.Valid(bytes.TrimSpace(s.data)) {
++			s.flushEvent()
++		}
++	}
++}
++
++func pinnedSniffDrain(s *usageSniffer) {
++	if s.sse {
++		if len(s.buf) > 0 {
++			pinnedSniffLine(s, bytes.TrimSuffix(s.buf, []byte{'\r'}))
++			s.buf = nil
++		}
++		s.flushEvent()
++	}
++}
++
++func pinnedHoldSee(h *holdWriter, b []byte) {
++	if h.ended || h.ctx != nil && h.ctx.Err() != nil {
++		return
++	}
++	buf := append(h.tail, b...)
++	if len(h.tail) == 0 {
++		buf = append([]byte{'\n'}, b...) // the stream starts a line
++	}
++	for _, m := range streamEnds {
++		if bodyHasBytes(buf, m) {
++			h.ended = true
++			return
++		}
++	}
++	h.tail = append(h.tail[:0], buf[max(len(buf)-32, 0):]...)
++}
++
++func pinnedToolAdd(s *toolScan, p []byte) {
++	if s == nil || len(p) == 0 || s.saw && s.cut {
++		return
++	}
++	b := append(s.tail, p...)
++	s.saw = s.saw || toolIn(b) || marked(b, clientTool)
++	if !s.cut {
++		for _, m := range cutMarks {
++			if marked(b, m) {
++				s.cut, s.ended = true, true
++				break
++			}
++		}
++	}
++	if !s.ended {
++		for _, m := range endMarks {
++			if marked(b, m) {
++				s.ended = true
++				break
++			}
++		}
++		s.ended = s.ended || bodyHas(b, "data: [DONE]") || bodyHas(b, "data:[DONE]") ||
++			bodyHas(b, "event: message_stop") || bodyHas(b, "event:message_stop")
++	}
++	keep := min(len(b), 64) // longer than any value with its colon and spaces
++	s.tail = append(s.tail[:0:0], b[len(b)-keep:]...)
++}
+diff --git a/internal/gateway/lite_scan_tail_test.go b/internal/gateway/lite_scan_tail_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_scan_tail_test.go
+@@ -0,0 +1,165 @@
++package gateway
++
++import (
++	"bytes"
++	"fmt"
++	"math/rand"
++	"reflect"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/yetone/magpie/internal/provider"
++)
++
++func TestLiteScanObserversMatchPinned(t *testing.T) {
++	for _, fixture := range []struct {
++		name  string
++		wire  string
++		proto provider.Protocol
++	}{
++		{"chat", "data: {\"id\":\"abc\",\"choices\":[{\"delta\":{\"reasoning_content\":\"\",\"reasoning\":\"鸟试飞\",\"content\":\"hello 猫\"}}]}\r\n\r\n" +
++			"data: {\"choices\":[{\"delta\":{\"content\":{}},\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":65,\"completion_tokens\":7}}\r\n\r\n" +
++			"data: [DONE]\r\n\r\n", provider.Chat},
++		{"messages", "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m\",\"usage\":{\"input_tokens\":12}}}\n\n" +
++			"event: content_block_start\ndata: {\"type\":\"content_block_start\",\"content_block\":{\"type\":\"thinking\"}}\n\n" +
++			"event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"look\"}}\n\n" +
++			"event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"here!\"}}\n\n" +
++			"data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\"},\"usage\":{\"output_tokens\":9}}\nevent: message_stop\n\n", provider.Anthropic},
++		{"responses", "data: {\"type\":\"response.output_text.delta\",\"delta\":\"first\"}\n\n" +
++			"data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"then\"}\n\n" +
++			"data: {\"type\":\"response.output_item.added\",\"item\":{\"type\":\"function_call\"}}\n\n" +
++			"event: response.completed\ndata: {\"type\":\"response.completed\",\ndata: \"response\":{\"usage\":{\"input_tokens\":7,\"output_tokens\":3}}}", provider.Responses},
++		{"gemini", "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"look\",\"thought\":true},{\"text\":\"here\"}]}}]}\n\n" +
++			"data: {\"candidates\":[{\"content\":{\"parts\":[{\"functionCall\":{\"name\":\"list\",\"args\":{}}}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":22,\"candidatesTokenCount\":4}}\n\n", provider.Gemini},
++		{"comments and malformed multiline", ": ping\r\n\r\ndata:\n\ndata: {\"choices\":[{\"delta\":\n" +
++			"data: {\"content\":\"hi\\uD83D\\uDC1F\"}}]}\n\ndata: {oops\n\n" +
++			"data: {\"choices\":[{\"delta\":{\"content\":\"escaped \\\"tool_use\\\"\"}},{\"delta\":{\"content\":\"again\"}}]}\n\ndata: [DONE]", provider.Chat},
++		{"reasoning loop and bytes after it", strings.Repeat("data: {\"choices\":[{\"delta\":{\"reasoning\":\"Now. Writing again.\\n\"}}]}\n\n", 140) +
++			"data: {\"choices\":[{\"delta\":{\"content\":\"must preserve the suffix for retry\"}}]}\n\ndata: [DONE]", provider.Chat},
++	} {
++		for _, step := range []int{1, 7, 29, 4096, 1 << 20} {
++			t.Run(fmt.Sprintf("%s/%d", fixture.name, step), func(t *testing.T) {
++				compareLiteObservers(t, fixture.wire, fixture.proto, step)
++			})
++		}
++	}
++}
++
++func compareLiteObservers(t *testing.T, wire string, protocol provider.Protocol, step int) {
++	t.Helper()
++	rng := rand.New(rand.NewSource(40))
++	var hold, pinnedHold holdWriter
++	var tools, pinnedTools toolScan
++	var loop, pinnedLoop loopGuard
++	// All chunks land at the minimum nonzero tick. This compares timing
++	// state and flow counts without comparing unrelated test wall clocks.
++	start := time.Now().Add(time.Hour)
++	timing, pinnedTiming := firstToken{start: start}, firstToken{start: start}
++	usage, pinnedUsage := newSniffer(protocol, "text/event-stream"), newSniffer(protocol, "text/event-stream")
++	if protocol == provider.Responses {
++		usage.probe, pinnedUsage.probe = &probeTail{}, &probeTail{}
++	}
++	var looped bool
++	for pos := 0; pos < len(wire); {
++		end := min(pos+1+rng.Intn(step), len(wire))
++		input := []byte(wire[pos:end])
++		pinnedHoldSee(&pinnedHold, input)
++		pinnedToolAdd(&pinnedTools, input)
++		pinnedFirstSee(&pinnedTiming, input)
++		pinnedSniffWrite(pinnedUsage, input)
++		hold.see(input)
++		tools.add(input)
++		timing.see(input)
++		usage.write(input)
++		if !looped {
++			oldTrip, oldLooped := pinnedLoopFeed(&pinnedLoop, input)
++			trip, found := loop.feed(input)
++			if oldLooped != found || !reflect.DeepEqual(oldTrip, trip) {
++				t.Fatalf("at byte %d loop stop changed from %t %+v to %t %+v", pos, oldLooped, oldTrip, found, trip)
++			}
++			looped = found
++		}
++		if string(input) != wire[pos:end] {
++			t.Fatalf("observer changed input at %d", pos)
++		}
++		// The upstream reader can overwrite a previously delivered read
++		// before it sends more bytes. Compare after doing exactly that.
++		clear(input)
++		if !bytes.Equal(hold.tail, pinnedHold.tail) || hold.ended != pinnedHold.ended {
++			t.Fatalf("at byte %d reply completion changed", pos)
++		}
++		if !bytes.Equal(tools.tail, pinnedTools.tail) || tools.saw != pinnedTools.saw || tools.cut != pinnedTools.cut || tools.ended != pinnedTools.ended {
++			t.Fatalf("at byte %d tool or completion classification changed", pos)
++		}
++		if !bytes.Equal(loop.pending, pinnedLoop.pending) || loop.spoke != pinnedLoop.spoke {
++			t.Fatalf("at byte %d loop suffix or retry eligibility changed", pos)
++		}
++		if !bytes.Equal(timing.pend, pinnedTiming.pend) {
++			t.Fatalf("at byte %d timing suffix changed", pos)
++		}
++		current, previous := timing, pinnedTiming
++		current.pend, previous.pend = nil, nil
++		if !reflect.DeepEqual(current, previous) {
++			t.Fatalf("at byte %d text, reasoning or flow timing changed", pos)
++		}
++		if !bytes.Equal(usage.buf, pinnedUsage.buf) || !bytes.Equal(usage.data, pinnedUsage.data) {
++			t.Fatalf("at byte %d incomplete usage line or event changed", pos)
++		}
++		pos = end
++	}
++	pinnedSniffDrain(pinnedUsage)
++	if got, want := usage.usage(), pinnedUsage.usage(); got != want {
++		t.Fatalf("usage changed from %+v to %+v", want, got)
++	}
++	if usage.ended != pinnedUsage.ended || usage.failed != pinnedUsage.failed || usage.failedNamed != pinnedUsage.failedNamed ||
++		!reflect.DeepEqual(usage.probe, pinnedUsage.probe) {
++		t.Fatal("terminal usage or probe state changed")
++	}
++}
++
++func TestLiteScanKeepsOversizeAndDiscardBoundaries(t *testing.T) {
++	const large = 1<<20 + 3
++	// An overlong line is discarded only if it hasn't ended yet, and a
++	// single huge complete line must not hide the following usage count.
++	for _, ending := range []string{"", "\r\n\r\n"} {
++		wire := "data: " + strings.Repeat("9", large) + ending + "\ndata: {\"usage\":{\"completion_tokens\":23}}\n\n"
++		compareLiteObservers(t, wire, provider.Chat, 1<<21)
++	}
++}
++
++func TestLiteScanTerminalObserversReuseStorage(t *testing.T) {
++	chunk := []byte("data: {\"choices\":[{\"delta\":{\"content\":\"" + strings.Repeat("0123456789abcdef", 256) + "\"}}]}\n\n")
++	allocs := testing.AllocsPerRun(3, func() {
++		var h holdWriter
++		var tools toolScan
++		for range 256 {
++			h.see(chunk)
++			tools.add(chunk)
++		}
++	})
++	t.Logf("allocations for both terminal observers over 256 chunks: %.0f", allocs)
++	if allocs > 20 {
++		t.Fatalf("terminal observers still allocate full copies per chunk: %.0f allocations", allocs)
++	}
++}
++
++func BenchmarkLiteScanObservers(b *testing.B) {
++	chunk := []byte("data: {\"choices\":[{\"delta\":{\"content\":\"" + strings.Repeat("0123456789abcdef", 256) + "\"}}]}\n\n")
++	b.SetBytes(int64(len(chunk) * 256))
++	b.ReportAllocs()
++	for range b.N {
++		var h holdWriter
++		var loop loopGuard
++		var tools toolScan
++		timing := firstToken{start: time.Now().Add(time.Hour)}
++		usage := newSniffer(provider.Chat, "text/event-stream")
++		for range 256 {
++			h.see(chunk)
++			loop.feed(chunk)
++			tools.add(chunk)
++			timing.see(chunk)
++			usage.write(chunk)
++		}
++	}
++}
+diff --git a/internal/gateway/lite_reuse_test.go b/internal/gateway/lite_reuse_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_reuse_test.go
+@@ -0,0 +1,73 @@
++package gateway
++
++import (
++	"fmt"
++	"math/rand"
++	"reflect"
++	"strings"
++	"testing"
++)
++
++func TestLiteLoopUnitsMatchPinned(t *testing.T) {
++	var progression strings.Builder
++	for i := range 270 {
++		fmt.Fprintf(&progression, "Trace started. Result for test_%d depends on row %d. 下一步！\n", i, i)
++	}
++	for caseID, text := range []string{
++		progression.String(),
++		strings.Repeat("Normally I would continue with the next step and retain the progress in my output.\n", 280),
++		strings.Repeat("先读文件。好的！继续计算。\xff\x00\n", 270),
++		strings.Repeat("mcp", 3000),
++		strings.Repeat("01a2bcde", 2100) + "\n" + progression.String(),
++		strings.Repeat("🐦➜ガあ", 1550) + "\n" + strings.Repeat("\x00 \xff ,", 128),
++	} {
++		for _, size := range []int{1, 19, 1024, 8192} {
++			t.Run(fmt.Sprintf("%d/%d", caseID, size), func(t *testing.T) {
++				var got unitRun
++				var want pinnedUnitRun
++				rng := rand.New(rand.NewSource(873))
++				for pos := 0; pos < len(text); {
++					end := min(pos+1+rng.Intn(size), len(text))
++					gt, gok := got.add(text[pos:end])
++					wt, wok := want.add(text[pos:end])
++					if gok != wok || !reflect.DeepEqual(gt, wt) || got.n != want.n || got.cycle != want.cycle ||
++						got.runOn != want.runOn || !reflect.DeepEqual(got.counts, want.counts) {
++						t.Fatalf("at %d bytes got %+v/%t, pinned %+v/%t", pos, gt, gok, wt, wok)
++					}
++					if gok {
++						break
++					}
++					pos = end
++				}
++			})
++		}
++	}
++}
++
++func TestLiteLoopTripOwnsItsWords(t *testing.T) {
++	var run unitRun
++	first, ok := run.add(strings.Repeat("mcp", 3000))
++	if !ok || !first.runOn || len(first.units) == 0 {
++		t.Fatalf("expected a run-on loop, got %+v", first)
++	}
++	word := strings.Clone(first.units[0])
++	run.end()
++	run.add(strings.Repeat("z", 9000))
++	if first.units[0] != word {
++		t.Fatalf("a later scan changed previously reported words from %q to %q", word, first.units[0])
++	}
++}
++
++func TestLiteLoopUnitStorageAllocations(t *testing.T) {
++	input := strings.Repeat("0123456789abcdef", 256*128)
++	allocs := testing.AllocsPerRun(3, func() {
++		var r unitRun
++		if trip, ok := r.add(input); ok {
++			t.Fatalf("hex chunk was incorrectly stopped: %+v", trip)
++		}
++	})
++	t.Logf("allocations for 128 full hex units: %.0f", allocs)
++	if allocs > 20 {
++		t.Fatalf("loop detector is still allocating a fresh buffer per unit: %.0f allocations", allocs)
++	}
++}
+diff --git a/internal/gateway/lite_legacy_unit_test.go b/internal/gateway/lite_legacy_unit_test.go
+new file mode 100644
+--- /dev/null
++++ b/internal/gateway/lite_legacy_unit_test.go
+@@ -0,0 +1,220 @@
++package gateway
++
++// The pinned detector's unit storage and logic, for comparison with reusable
++// storage. The hash window and error messages themselves are unchanged.
++import (
++	"hash/fnv"
++	"sort"
++	"strings"
++	"unicode"
++	"unicode/utf8"
++)
++
++type pinnedUnitRun struct {
++	cur  strings.Builder // the unit being written
++	stop bool            // cur ends in a sentence's stop: a space after it ends the unit
++	// lettered: cur has a letter in it, for a stop after it to end a
++	// sentence
++	lettered bool
++	ring     [loopWindow]uint64
++	n        int // units seen
++	counts   map[uint64]*unitCount
++	cycle    unitCycle
++	// runOn is how many units in a row were cut at unitMost, with no break
++	// in them, as the same few words over and over (runOnWords)
++	runOn int
++}
++
++func (r *pinnedUnitRun) add(s string) (loopTrip, bool) {
++	for _, c := range s {
++		switch {
++		case c == '\n':
++			if t, ok := r.end(); ok {
++				return t, true
++			}
++			continue
++		case r.stop && unicode.IsSpace(c):
++			if t, ok := r.end(); ok {
++				return t, true
++			}
++			continue
++		}
++		r.cur.WriteRune(c)
++		switch c {
++		case '.', '!', '?':
++			// a sentence's stop, not a list's number (1.) or a decimal
++			r.stop = r.lettered
++		case '。', '！', '？':
++			if t, ok := r.end(); ok {
++				return t, true
++			}
++			continue
++		default:
++			r.stop = false
++			r.lettered = r.lettered || unicode.IsLetter(c)
++		}
++		if r.cur.Len() >= unitMost {
++			// a unit this long has had no break: a loop with none in it
++			// ("mcp mcp mcp …", #1489) is never 256 of them before the
++			// reply's limit, so it is read on its own
++			if words, ok := pinnedRunOnWords(r.cur.String()); ok {
++				if r.runOn++; r.runOn >= runOnUnits {
++					return loopTrip{units: words, window: r.runOn * unitMost, runOn: true}, true
++				}
++			} else {
++				r.runOn = 0
++			}
++			if t, ok := r.end(); ok {
++				return t, true
++			}
++			continue
++		}
++	}
++	return loopTrip{}, false
++}
++
++func (r *pinnedUnitRun) end() (loopTrip, bool) {
++	raw := r.cur.String()
++	if r.cur.Len() < unitMost {
++		// a break; a long unit before it that still runs on keeps the count
++		// (a loop broken into lines longer than unitMost)
++		if len(raw) < unitMost/8 {
++			r.runOn = 0
++		} else if _, ok := pinnedRunOnWords(raw); !ok {
++			r.runOn = 0
++		}
++	}
++	r.cur.Reset()
++	r.stop, r.lettered = false, false
++	key, ok := pinnedUnitKey(raw)
++	r.cycle.add(raw, ok)
++	if !ok {
++		return loopTrip{}, false
++	}
++	h := fnv.New64a()
++	h.Write([]byte(key))
++	sum := h.Sum64()
++	if r.counts == nil {
++		r.counts = map[uint64]*unitCount{}
++	}
++	slot := r.n % loopWindow
++	if r.n >= loopWindow {
++		old := r.ring[slot]
++		if c := r.counts[old]; c != nil {
++			if c.n--; c.n == 0 {
++				delete(r.counts, old)
++			}
++		}
++	}
++	r.ring[slot] = sum
++	c := r.counts[sum]
++	if c == nil {
++		text := strings.TrimSpace(raw)
++		if utf8.RuneCountInString(text) > 40 {
++			text = string([]rune(text)[:40]) + "…"
++		}
++		c = &unitCount{text: text, at: r.n}
++		r.counts[sum] = c
++	}
++	c.n++
++	r.n++
++	if len(r.counts) > loopDistinct {
++		if period, window := r.cycle.period(); period != 0 {
++			return loopTrip{window: window, cycle: period}, true
++		}
++		return loopTrip{}, false
++	}
++	if r.n < loopWindow {
++		return loopTrip{}, false
++	}
++	all := make([]*unitCount, 0, len(r.counts))
++	for _, c := range r.counts {
++		all = append(all, c)
++	}
++	sort.Slice(all, func(i, j int) bool {
++		if all[i].n != all[j].n {
++			return all[i].n > all[j].n
++		}
++		return all[i].at < all[j].at
++	})
++	t := loopTrip{window: loopWindow}
++	for _, c := range all {
++		t.units = append(t.units, c.text)
++	}
++	return t, true
++}
++
++func pinnedRunOnWords(s string) ([]string, bool) {
++	if !pinnedHasWord(s) {
++		return nil, false
++	}
++	// one piece repeated, a word or a few with no space between
++	for p := 1; p <= 64 && 4*p <= len(s); p++ {
++		i := p
++		for i < len(s) && s[i] == s[i-p] {
++			i++
++		}
++		if i == len(s) {
++			start := 0
++			for start < p && !utf8.RuneStart(s[start]) {
++				start++
++			}
++			// a few rounds of it, which a word cut anywhere is whole in
++			end := min(start+3*p, len(s))
++			for end < len(s) && !utf8.RuneStart(s[end]) {
++				end++
++			}
++			return []string{strings.TrimSpace(s[start:end])}, true
++		}
++	}
++	counts := map[string]int{}
++	var order []string
++	words := 0
++	for _, w := range strings.FieldsFunc(strings.ToLower(s), func(c rune) bool {
++		return !unicode.IsLetter(c) && !unicode.IsDigit(c) && c != '_'
++	}) {
++		words++
++		if counts[w]++; counts[w] == 1 {
++			order = append(order, w)
++		}
++		if len(counts) > runOnDistinct {
++			return nil, false
++		}
++	}
++	if words*32 < len(s) {
++		return nil, false // a few long words: not read as a loop
++	}
++	sort.SliceStable(order, func(i, j int) bool { return counts[order[i]] > counts[order[j]] })
++	return order, true
++}
++
++func pinnedUnitKey(raw string) (string, bool) {
++	s := strings.TrimSpace(raw)
++	s = strings.TrimRightFunc(s, func(c rune) bool {
++		return strings.ContainsRune(".!?。！？,，;；:：…", c) || unicode.IsSpace(c)
++	})
++	if !pinnedHasWord(s) {
++		return "", false
++	}
++	s = strings.ToLower(s)
++	if len(s) > unitKept {
++		s = s[:unitKept]
++	}
++	return s, true
++}
++
++func pinnedHasWord(s string) bool {
++	letters, digits := false, false
++	for _, c := range s + " " {
++		if unicode.IsLetter(c) || unicode.IsDigit(c) || c == '_' {
++			letters = letters || unicode.IsLetter(c)
++			digits = digits || unicode.IsDigit(c)
++			continue
++		}
++		if letters && !digits {
++			return true
++		}
++		letters, digits = false, false
++	}
++	return false
++}
