@@ -1,0 +1,50 @@
+=== RUN   TestArchiveWholeBodies
+=== RUN   TestArchiveWholeBodies/stream=false
+=== RUN   TestArchiveWholeBodies/stream=true
+--- PASS: TestArchiveWholeBodies (2.00s)
+    --- PASS: TestArchiveWholeBodies/stream=false (1.06s)
+    --- PASS: TestArchiveWholeBodies/stream=true (0.94s)
+=== RUN   TestObserverPoint
+=== RUN   TestObserverPoint/unwatched
+=== RUN   TestObserverPoint/no_bodies
+=== RUN   TestObserverPoint/captured
+=== RUN   TestObserverPoint/whole
+=== RUN   TestObserverPoint/whole_streamed
+--- PASS: TestObserverPoint (3.47s)
+    --- PASS: TestObserverPoint/unwatched (1.16s)
+    --- PASS: TestObserverPoint/no_bodies (0.30s)
+    --- PASS: TestObserverPoint/captured (0.95s)
+    --- PASS: TestObserverPoint/whole (0.25s)
+    --- PASS: TestObserverPoint/whole_streamed (0.81s)
+=== RUN   TestRecentCallReleasesDeferredObserverMask
+--- PASS: TestRecentCallReleasesDeferredObserverMask (1.40s)
+=== RUN   TestCanceledRecordReleasesDeferredObserverMask
+2026/12/03 11:35:18 gateway: a client's call to (no model) on (none) failed: 499 after 0s: the agent canceled the request
+--- PASS: TestCanceledRecordReleasesDeferredObserverMask (0.00s)
+=== RUN   TestOTelExportsGatewayUsageWithoutContent
+--- PASS: TestOTelExportsGatewayUsageWithoutContent (0.02s)
+=== RUN   TestOTelExportsBodiesWhenOn
+=== RUN   TestOTelExportsBodiesWhenOn/off
+=== RUN   TestOTelExportsBodiesWhenOn/on
+=== RUN   TestOTelExportsBodiesWhenOn/on,_streamed
+--- PASS: TestOTelExportsBodiesWhenOn (0.06s)
+    --- PASS: TestOTelExportsBodiesWhenOn/off (0.02s)
+    --- PASS: TestOTelExportsBodiesWhenOn/on (0.02s)
+    --- PASS: TestOTelExportsBodiesWhenOn/on,_streamed (0.02s)
+=== RUN   TestOTelExportsWholeBodiesWhenOn
+=== RUN   TestOTelExportsWholeBodiesWhenOn/cut
+=== RUN   TestOTelExportsWholeBodiesWhenOn/whole
+=== RUN   TestOTelExportsWholeBodiesWhenOn/cut_streamed
+=== RUN   TestOTelExportsWholeBodiesWhenOn/whole_streamed
+--- PASS: TestOTelExportsWholeBodiesWhenOn (1.86s)
+    --- PASS: TestOTelExportsWholeBodiesWhenOn/cut (0.90s)
+    --- PASS: TestOTelExportsWholeBodiesWhenOn/whole (0.34s)
+    --- PASS: TestOTelExportsWholeBodiesWhenOn/cut_streamed (0.31s)
+    --- PASS: TestOTelExportsWholeBodiesWhenOn/whole_streamed (0.32s)
+=== RUN   TestHiddenRequestTextStillArchived
+--- PASS: TestHiddenRequestTextStillArchived (0.02s)
+=== RUN   TestCanceledRequestRestsNobody
+2026/12/03 11:35:20 gateway: other's call to group/g on a failed: 499 after 6ms: the agent canceled the request
+--- PASS: TestCanceledRequestRestsNobody (0.03s)
+PASS
+ok  	github.com/yetone/magpie/internal/gateway	10.106s

@@ -51,7 +51,9 @@ jobs:
           python -m unittest discover -s build/lite -p 'test_*.py'
       - name: Buffer, archive and window policy regressions
         run: |
-          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" --run '^(TestReplyQueueRetainsOnePayload|TestLite.*|TestMainOnFirstOpen)$' --report dist/checks/lite ./internal/plugin ./build/assetpack ./internal/gui
+          python build/lite/verify.py --go "$(command -v go)" --bun "$(command -v bun)" \
+            --run '^(TestReplyQueueRetainsOnePayload|TestLite.*|TestMainOnFirstOpen|TestRecentCallReleasesDeferredObserverMask|TestCanceledRecordReleasesDeferredObserverMask)$' \
+            --report dist/checks/lite ./internal/plugin ./build/assetpack ./internal/gui ./internal/gateway
       - name: Build equivalent CLI profiles
         run: |
           pinned=$(python -c 'import json; print(json.load(open("lite-upstream.json"))["commit"])')

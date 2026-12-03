@@ -803,9 +803,11 @@ func (s *Server) RecentCall(id uint64) (Call, bool) {
 }
 
 func (s *Server) record(c Call) {
-	// Whole bodies belong only to the export, never to the Recent-calls ring.
-	// This is a copy: the serving call still needs them for withBodies.
+	// Keep the whole bodies and the deferred mask with the serving call for
+	// withBodies. The Recent-calls ring and archive only need this copy's
+	// previews and archive metadata.
 	c.wholeIn, c.wholeOut = nil, nil
+	c.maskIn = nil
 	c.Canceled = usage.CanceledBy(c.Status, c.Error)
 	if c.wire != nil {
 		c.Archive = c.wire.name

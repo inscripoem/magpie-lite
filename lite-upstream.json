@@ -49,6 +49,14 @@
         "linux-panel-startup/run_checks.sh",
         "windows-main-startup/run_windows.sh"
       ]
+    },
+    "internal/gateway/gateway.go": {
+      "sha256": "e54de56620251530668c9e14a6e269f6db258a9ad60e1a2682a8cd60a582066e",
+      "reason": "Release the deferred export mask from recent and archived call copies while preserving request previews, export bodies and archive data.",
+      "tests": [
+        "TestRecentCallReleasesDeferredObserverMask",
+        "TestCanceledRecordReleasesDeferredObserverMask"
+      ]
     }
   }
 }

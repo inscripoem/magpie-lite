@@ -1,0 +1,10 @@
+=== RUN   TestRecentCallReleasesDeferredObserverMask
+    observer_lifetime_test.go:71: Recent calls retained an observer-only body
+--- FAIL: TestRecentCallReleasesDeferredObserverMask (0.11s)
+=== RUN   TestCanceledRecordReleasesDeferredObserverMask
+2026/12/03 11:32:59 gateway: a client's call to (no model) on (none) failed: 499 after 0s: the agent canceled the request
+    observer_lifetime_test.go:113: the canceled call retained the deferred masker or changed its preview
+--- FAIL: TestCanceledRecordReleasesDeferredObserverMask (0.00s)
+FAIL
+FAIL	github.com/yetone/magpie/internal/gateway	0.152s
+FAIL
