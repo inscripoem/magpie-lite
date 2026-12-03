@@ -1,0 +1,392 @@
+{
+  "run": "https://github.com/inscripoem/magpie-lite/actions/runs/47022165123",
+  "job": "https://github.com/inscripoem/magpie-lite/actions/runs/47022165123/job/143966349215",
+  "workflow_commit": "a20e87d1639f4def20052691369c09310fb6b238",
+  "scope": "paired",
+  "conclusion": "success",
+  "lite_source": "04c0875ce2db9d10924c069a2933e594d3607c6a",
+  "upstream": "18ce2cf158a380e46b0d6f941343f9bf4b4901fb",
+  "runner": "Windows/X64 win25-vs2026 20261123.321.1",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "go": "1.26.8",
+  "bun": "1.4.2",
+  "webview2": "157.0.4341.60",
+  "sha256": {
+    "control": "7be166e933bdaccfaa60a0893d9bf444b90fff8fd97613d6bceca3920e8a720e",
+    "candidate": "2dafca4656c0bb86b0fb0a18adc0567e90d7c10820abc28dc94c30a7e15308f9",
+    "packed_assets": "06958e28c82c826a76bfc6269e203ad79d973476ec17be48ada2a20ac407ca26",
+    "bun": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4"
+  },
+  "native_go_passed": 11,
+  "native_go_skipped": 0,
+  "lifecycle_cases_per_side": 6,
+  "native_lifecycle_timings": {
+    "control": {
+      "first_panel_content_ms_since_click": 172,
+      "first_providers_content_ms_since_handoff": 750,
+      "before_first_open_checkpoint_ms_since_resume": 2938,
+      "first_panel_checkpoint_ms_since_resume": 3266,
+      "renderers_before_first_open": 2
+    },
+    "candidate": {
+      "first_panel_content_ms_since_click": 1219,
+      "first_providers_content_ms_since_handoff": 1235,
+      "before_first_open_checkpoint_ms_since_resume": 797,
+      "first_panel_checkpoint_ms_since_resume": 2485,
+      "renderers_before_first_open": 1
+    }
+  },
+  "timing_scope": "One lifecycle trial per side on this runner. The control waited for its eager main page before the panel click. Startup checkpoint timings begin after resuming the fixture process, and include page polling. The Providers checkpoint in the raw report is after editing the draft.",
+  "resource_trials": 24,
+  "validated_streams": 420,
+  "resource_scope": "Same Lite source and packaged assets. Rows use three paired trials per mode and concurrency. Private working set is the resident primary measure. CPU is estimated from first and last load samples of each process. A request median is computed per trial before comparing the sides.",
+  "artifact": {
+    "id": 15680787137,
+    "size_bytes": 294780,
+    "sha256": "8d9ed60dc19bc4989b8167e9b27b58d85d7532fd55b3b84cee24950ca63087fe"
+  },
+  "groups": {
+    "tray-5": {
+      "pairs": 3,
+      "idle_median_private_ws_mib": {
+        "control_median": 219.15,
+        "candidate_median": 170.82,
+        "paired_deltas": [-57.7, -32.44, -48.33]
+      },
+      "load_median_private_ws_mib": {
+        "control_median": 246.23,
+        "candidate_median": 204.0,
+        "paired_deltas": [-41.07, -53.43, -37.09]
+      },
+      "load_peak_private_ws_mib": {
+        "control_median": 249.48,
+        "candidate_median": 210.2,
+        "paired_deltas": [-35.43, -54.79, -38.71]
+      },
+      "post_idle_median_private_ws_mib": {
+        "control_median": 216.41,
+        "candidate_median": 174.55,
+        "paired_deltas": [-23.86, -52.45, -44.23]
+      },
+      "load_peak_private_commit_mib": {
+        "control_median": 571.19,
+        "candidate_median": 483.24,
+        "paired_deltas": [-90.81, -98.47, -75.44]
+      },
+      "load_peak_summed_ws_mib": {
+        "control_median": 553.92,
+        "candidate_median": 477.8,
+        "paired_deltas": [-70.08, -94.7, -75.88]
+      },
+      "load_sampled_cpu_s": {
+        "control_median": 3.27,
+        "candidate_median": 2.98,
+        "paired_deltas": [0.06, -0.28, -0.27]
+      },
+      "load_peak_webview_renderer_mib": {
+        "control_median": 58.19,
+        "candidate_median": 25.92,
+        "paired_deltas": [-31.73, -33.14, -33.11]
+      },
+      "webview_at_total_peak_mib": {
+        "control_median": 113.58,
+        "candidate_median": 73.32,
+        "paired_deltas": [-35.33, -44.37, -40.26]
+      },
+      "max_idle_renderers": {
+        "control_median": 2,
+        "candidate_median": 1,
+        "paired_deltas": [-1, -1, -1]
+      },
+      "request_median_first_byte_ms": {
+        "control_median": 31.0,
+        "candidate_median": 46.0,
+        "paired_deltas": [30.0, -0.0, 16.0]
+      },
+      "request_median_total_ms": {
+        "control_median": 1531.0,
+        "candidate_median": 1531.0,
+        "paired_deltas": [15.0, -31.0, 1.0]
+      },
+      "request_max_total_ms": {
+        "control_median": 1531.0,
+        "candidate_median": 1563.0,
+        "paired_deltas": [78.0, 1.0, 32.0]
+      },
+      "startup_to_models_and_processes_ms": {
+        "control_median": 2062.0,
+        "candidate_median": 1969.0,
+        "paired_deltas": [-281.0, 313.0, -93.0]
+      }
+    },
+    "tray-30": {
+      "pairs": 3,
+      "idle_median_private_ws_mib": {
+        "control_median": 202.92,
+        "candidate_median": 169.79,
+        "paired_deltas": [-50.88, -31.21, -31.08]
+      },
+      "load_median_private_ws_mib": {
+        "control_median": 327.82,
+        "candidate_median": 291.42,
+        "paired_deltas": [-52.42, -36.4, -30.03]
+      },
+      "load_peak_private_ws_mib": {
+        "control_median": 355.97,
+        "candidate_median": 321.5,
+        "paired_deltas": [-41.44, -37.68, -33.41]
+      },
+      "post_idle_median_private_ws_mib": {
+        "control_median": 232.25,
+        "candidate_median": 227.36,
+        "paired_deltas": [-36.39, -0.89, -32.49]
+      },
+      "load_peak_private_commit_mib": {
+        "control_median": 653.89,
+        "candidate_median": 569.39,
+        "paired_deltas": [-85.19, -91.71, -75.39]
+      },
+      "load_peak_summed_ws_mib": {
+        "control_median": 661.41,
+        "candidate_median": 592.03,
+        "paired_deltas": [-76.7, -70.35, -68.24]
+      },
+      "load_sampled_cpu_s": {
+        "control_median": 20.88,
+        "candidate_median": 20.78,
+        "paired_deltas": [-0.09, -0.05, -0.42]
+      },
+      "load_peak_webview_renderer_mib": {
+        "control_median": 54.03,
+        "candidate_median": 25.79,
+        "paired_deltas": [-33.36, -26.71, -28.24]
+      },
+      "webview_at_total_peak_mib": {
+        "control_median": 105.68,
+        "candidate_median": 69.93,
+        "paired_deltas": [-40.6, -34.27, -35.85]
+      },
+      "max_idle_renderers": {
+        "control_median": 2,
+        "candidate_median": 1,
+        "paired_deltas": [-1, -1, -1]
+      },
+      "request_median_first_byte_ms": {
+        "control_median": 500.0,
+        "candidate_median": 398.5,
+        "paired_deltas": [-109.0, -62.0, 15.5]
+      },
+      "request_median_total_ms": {
+        "control_median": 6586.0,
+        "candidate_median": 6266.0,
+        "paired_deltas": [328.5, -320.0, -140.5]
+      },
+      "request_max_total_ms": {
+        "control_median": 7187.0,
+        "candidate_median": 6844.0,
+        "paired_deltas": [406.0, -343.0, 1.0]
+      },
+      "startup_to_models_and_processes_ms": {
+        "control_median": 2031.0,
+        "candidate_median": 2172.0,
+        "paired_deltas": [141.0, 47.0, -157.0]
+      }
+    },
+    "app-5": {
+      "pairs": 3,
+      "idle_median_private_ws_mib": {
+        "control_median": 254.2,
+        "candidate_median": 250.21,
+        "paired_deltas": [-4.98, 4.55, -10.02]
+      },
+      "load_median_private_ws_mib": {
+        "control_median": 286.96,
+        "candidate_median": 290.05,
+        "paired_deltas": [5.3, -4.8, 3.64]
+      },
+      "load_peak_private_ws_mib": {
+        "control_median": 297.03,
+        "candidate_median": 296.97,
+        "paired_deltas": [7.57, 1.04, -0.06]
+      },
+      "post_idle_median_private_ws_mib": {
+        "control_median": 265.31,
+        "candidate_median": 262.31,
+        "paired_deltas": [2.16, -4.17, 10.95]
+      },
+      "load_peak_private_commit_mib": {
+        "control_median": 589.98,
+        "candidate_median": 594.46,
+        "paired_deltas": [6.71, 12.57, -1.9]
+      },
+      "load_peak_summed_ws_mib": {
+        "control_median": 623.67,
+        "candidate_median": 623.18,
+        "paired_deltas": [8.09, -3.84, 3.68]
+      },
+      "load_sampled_cpu_s": {
+        "control_median": 3.28,
+        "candidate_median": 3.41,
+        "paired_deltas": [0.02, 0.25, 0.12]
+      },
+      "load_peak_webview_renderer_mib": {
+        "control_median": 97.8,
+        "candidate_median": 99.16,
+        "paired_deltas": [-3.51, 2.38, 1.98]
+      },
+      "webview_at_total_peak_mib": {
+        "control_median": 153.55,
+        "candidate_median": 153.0,
+        "paired_deltas": [-2.87, -0.22, 0.62]
+      },
+      "max_idle_renderers": {
+        "control_median": 2,
+        "candidate_median": 2,
+        "paired_deltas": [0, 0, 0]
+      },
+      "request_median_first_byte_ms": {
+        "control_median": 32.0,
+        "candidate_median": 31.0,
+        "paired_deltas": [30.0, -1.0, 0.0]
+      },
+      "request_median_total_ms": {
+        "control_median": 1531.0,
+        "candidate_median": 1531.0,
+        "paired_deltas": [62.0, -1.0, 0.0]
+      },
+      "request_max_total_ms": {
+        "control_median": 1547.0,
+        "candidate_median": 1547.0,
+        "paired_deltas": [62.0, -0.0, 0.0]
+      },
+      "startup_to_models_and_processes_ms": {
+        "control_median": 2000.0,
+        "candidate_median": 2078.0,
+        "paired_deltas": [78.0, 484.0, -110.0]
+      }
+    },
+    "app-30": {
+      "pairs": 3,
+      "idle_median_private_ws_mib": {
+        "control_median": 250.16,
+        "candidate_median": 254.93,
+        "paired_deltas": [4.78, 1.03, 3.88]
+      },
+      "load_median_private_ws_mib": {
+        "control_median": 391.19,
+        "candidate_median": 383.03,
+        "paired_deltas": [10.38, -11.0, -9.68]
+      },
+      "load_peak_private_ws_mib": {
+        "control_median": 406.92,
+        "candidate_median": 407.04,
+        "paired_deltas": [6.11, 2.95, -11.02]
+      },
+      "post_idle_median_private_ws_mib": {
+        "control_median": 313.06,
+        "candidate_median": 282.93,
+        "paired_deltas": [-4.14, -40.91, 0.68]
+      },
+      "load_peak_private_commit_mib": {
+        "control_median": 672.76,
+        "candidate_median": 692.31,
+        "paired_deltas": [22.58, 5.08, 20.0]
+      },
+      "load_peak_summed_ws_mib": {
+        "control_median": 737.43,
+        "candidate_median": 736.62,
+        "paired_deltas": [10.88, -0.8, -29.04]
+      },
+      "load_sampled_cpu_s": {
+        "control_median": 20.42,
+        "candidate_median": 20.77,
+        "paired_deltas": [0.58, 0.34, -0.61]
+      },
+      "load_peak_webview_renderer_mib": {
+        "control_median": 101.44,
+        "candidate_median": 100.88,
+        "paired_deltas": [0.39, -0.56, -9.97]
+      },
+      "webview_at_total_peak_mib": {
+        "control_median": 154.7,
+        "candidate_median": 154.25,
+        "paired_deltas": [-0.27, -0.21, -10.87]
+      },
+      "max_idle_renderers": {
+        "control_median": 2,
+        "candidate_median": 2,
+        "paired_deltas": [0, 0, 0]
+      },
+      "request_median_first_byte_ms": {
+        "control_median": 289.5,
+        "candidate_median": 305.5,
+        "paired_deltas": [211.0, 102.5, -39.5]
+      },
+      "request_median_total_ms": {
+        "control_median": 6413.5,
+        "candidate_median": 6734.5,
+        "paired_deltas": [336.0, 0.5, -23.0]
+      },
+      "request_max_total_ms": {
+        "control_median": 7078.0,
+        "candidate_median": 7172.0,
+        "paired_deltas": [656.0, -249.0, -328.0]
+      },
+      "startup_to_models_and_processes_ms": {
+        "control_median": 1984.0,
+        "candidate_median": 1984.0,
+        "paired_deltas": [-563.0, 282.0, 328.0]
+      }
+    }
+  },
+  "trial_columns": [
+    "mode",
+    "concurrency",
+    "trial",
+    "variant",
+    "streams",
+    "idle_samples",
+    "load_samples",
+    "post_idle_samples",
+    "idle_median_private_ws_mib",
+    "load_median_private_ws_mib",
+    "load_peak_private_ws_mib",
+    "post_idle_median_private_ws_mib",
+    "load_peak_private_commit_mib",
+    "load_peak_summed_ws_mib",
+    "load_sampled_cpu_s",
+    "load_peak_webview_renderer_mib",
+    "webview_at_total_peak_mib",
+    "max_idle_renderers",
+    "request_median_first_byte_ms",
+    "request_median_total_ms",
+    "request_max_total_ms",
+    "startup_to_models_and_processes_ms"
+  ],
+  "trials": [
+    ["tray", 5, 1, "control", 5, 19, 14, 95, 219.57, 246.23, 249.48, 208.03, 574.05, 553.92, 3.27, 57.66, 108.77, 2, 16.0, 1516.0, 1531.0, 2094.0],
+    ["tray", 5, 1, "candidate", 5, 20, 15, 93, 161.87, 205.16, 214.05, 184.17, 483.24, 483.84, 3.33, 25.93, 73.43, 1, 46.0, 1531.0, 1609.0, 1813.0],
+    ["tray", 5, 2, "candidate", 5, 20, 15, 97, 172.64, 199.38, 203.27, 174.55, 472.72, 474.32, 2.98, 25.05, 69.26, 1, 31.0, 1500.0, 1563.0, 2125.0],
+    ["tray", 5, 2, "control", 5, 19, 15, 95, 205.07, 252.8, 258.05, 227.0, 571.19, 569.02, 3.27, 58.19, 113.63, 2, 31.0, 1531.0, 1562.0, 1812.0],
+    ["tray", 5, 3, "control", 5, 18, 15, 97, 219.15, 241.09, 248.91, 216.41, 560.8, 553.68, 3.23, 59.04, 113.58, 2, 31.0, 1531.0, 1531.0, 2062.0],
+    ["tray", 5, 3, "candidate", 5, 20, 14, 98, 170.82, 204.0, 210.2, 172.19, 485.36, 477.8, 2.97, 25.92, 73.32, 1, 47.0, 1532.0, 1563.0, 1969.0],
+    ["tray", 30, 1, "control", 30, 20, 56, 94, 219.28, 342.99, 362.94, 264.6, 658.63, 668.73, 20.88, 59.11, 110.53, 2, 507.5, 5890.0, 6328.0, 2031.0],
+    ["tray", 30, 1, "candidate", 30, 20, 59, 98, 168.41, 290.57, 321.5, 228.21, 573.44, 592.03, 20.78, 25.74, 69.93, 1, 398.5, 6218.5, 6734.0, 2172.0],
+    ["tray", 30, 2, "candidate", 30, 19, 62, 98, 169.79, 291.42, 312.49, 227.36, 562.18, 583.89, 20.61, 26.63, 70.77, 1, 438.0, 6266.0, 6844.0, 2203.0],
+    ["tray", 30, 2, "control", 30, 19, 65, 98, 201.0, 327.82, 350.17, 228.25, 653.89, 654.24, 20.66, 53.34, 105.04, 2, 500.0, 6586.0, 7187.0, 2156.0],
+    ["tray", 30, 3, "control", 30, 20, 66, 98, 202.92, 326.56, 355.97, 232.25, 644.79, 661.41, 21.55, 54.03, 105.68, 2, 250.0, 6820.5, 7328.0, 1985.0],
+    ["tray", 30, 3, "candidate", 30, 20, 64, 96, 171.84, 296.53, 322.56, 199.76, 569.39, 593.17, 21.12, 25.79, 69.84, 1, 265.5, 6680.0, 7329.0, 1828.0],
+    ["app", 5, 1, "control", 5, 20, 15, 96, 254.2, 290.48, 298.0, 270.65, 589.98, 623.77, 3.47, 100.92, 155.18, 2, 32.0, 1516.0, 1547.0, 2000.0],
+    ["app", 5, 1, "candidate", 5, 19, 15, 98, 249.22, 295.78, 305.57, 272.81, 596.7, 631.86, 3.48, 97.41, 152.31, 2, 62.0, 1578.0, 1609.0, 2078.0],
+    ["app", 5, 2, "candidate", 5, 19, 14, 97, 250.21, 282.16, 296.18, 261.14, 592.55, 619.83, 3.27, 99.16, 153.0, 2, 31.0, 1531.0, 1547.0, 2500.0],
+    ["app", 5, 2, "control", 5, 20, 15, 98, 245.66, 286.96, 295.14, 265.31, 579.98, 623.67, 3.02, 96.79, 153.22, 2, 32.0, 1532.0, 1547.0, 2016.0],
+    ["app", 5, 3, "control", 5, 20, 15, 98, 262.19, 286.41, 297.03, 251.36, 596.36, 619.5, 3.28, 97.8, 153.55, 2, 31.0, 1531.0, 1547.0, 1797.0],
+    ["app", 5, 3, "candidate", 5, 20, 15, 96, 252.17, 290.05, 296.97, 262.31, 594.46, 623.18, 3.41, 99.77, 154.17, 2, 31.0, 1531.0, 1547.0, 1687.0],
+    ["app", 30, 1, "control", 30, 20, 58, 98, 250.16, 376.0, 400.93, 287.08, 669.73, 730.93, 20.42, 99.85, 153.94, 2, 320.5, 6398.5, 6516.0, 2360.0],
+    ["app", 30, 1, "candidate", 30, 20, 64, 95, 254.93, 386.38, 407.04, 282.93, 692.31, 741.81, 21.0, 100.24, 153.67, 2, 531.5, 6734.5, 7172.0, 1797.0],
+    ["app", 30, 2, "candidate", 30, 20, 63, 98, 249.03, 380.19, 409.87, 272.14, 686.55, 736.62, 20.77, 100.88, 154.49, 2, 305.5, 6969.0, 7235.0, 2266.0],
+    ["app", 30, 2, "control", 30, 20, 66, 98, 248.0, 391.19, 406.92, 313.06, 681.46, 737.43, 20.42, 101.44, 154.7, 2, 203.0, 6968.5, 7484.0, 1984.0],
+    ["app", 30, 3, "control", 30, 19, 63, 98, 260.09, 392.7, 411.84, 314.78, 672.76, 762.83, 21.27, 111.25, 165.12, 2, 289.5, 6413.5, 7078.0, 1656.0],
+    ["app", 30, 3, "candidate", 30, 19, 62, 96, 263.97, 383.03, 400.82, 315.45, 692.77, 733.79, 20.66, 101.27, 154.25, 2, 250.0, 6390.5, 6750.0, 1984.0]
+  ]
+}
