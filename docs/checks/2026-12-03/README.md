@@ -99,6 +99,12 @@ CI 新增 Linux 原生 en/zh 草稿保留与轻量模式生命周期检查，使
 
 这些原生交互结果只来自 Linux；macOS/Windows 的通过范围仍是构建、备份与打包浏览器等检查。首次创建窗口和 SSE 缓冲复用仍是未应用的实验，不能将本轮绿色 CI 用作它们的跨平台验收。
 
+## 原版与 Lite 实际 WebDAV 双向交换
+
+Linux 上用 Go 1.26.8 的固定上游、Lite 两个 CLI 二进制与本机 rclone v1.60.1-DEV，分别让原版、Lite 在独立的临时 WebDAV 目录创建加密备份。两组都完成初次加入、向对侧同步语言与 Unicode 供应商名称、反向写入并取回。真实 CLI 验证多 key、模型、headers、Unicode 插件选项、OAuth 凭据以及两端不同的 Lightweight 偏好，检查远端更新的文件不含合成凭据明文。`python3 -O` 运行退出 0，同批两方向本地加密备份往返也通过。[复现命令](../../lite-development.md#验证)。
+
+测试使用回环、Basic 认证、rclone ETag 和临时 HOME，覆盖 WebDAV 设置、提供商与所选登录数据。全部历史格式、同步库和使用记录、S3 与 GitHub 跨二进制互通属于后续验证。
+
 ## SSE 缓冲复用隔离实验
 
 [`bare-buffer.patch`](../../../build/lite/experiments/bare-buffer.patch) 未应用到默认源码。通过 Go overlay 加入候选及两个实验测试文件，参考读取器来自当前固定上游的 `sse_bare.go`，仅重命名符号以便同包对照。逐次检查输出、错误和底层读取时机，另检查普通 SSE 的分配次数，以及调用方保留已读完 reader 时的堆保留量。未改解析和裸错误识别，不截断大错误对象。

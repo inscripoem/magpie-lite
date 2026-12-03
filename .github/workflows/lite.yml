@@ -91,7 +91,12 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev rclone
+      - name: Exchange encrypted changes over WebDAV
+        if: runner.os == 'Linux'
+        run: |
+          rclone version
+          python build/lite/webdav_roundtrip.py ../magpie-lite-baseline.exe dist/magpie-lite-cli
       - name: Build native Lite using upstream platform recipes
         run: make -f Makefile.lite LITE_VERSION=dev lite-desktop
       - name: Check native Linux windows and retained drafts

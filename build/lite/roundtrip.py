@@ -13,8 +13,8 @@ def env(home):
     return environment(home)
 
 
-def run(binary, e, *args):
-    result = subprocess.run([str(binary), *map(str, args)], input="fixture-passphrase\n",
+def run(binary, e, *args, input_text="fixture-passphrase\n"):
+    result = subprocess.run([str(binary), *map(str, args)], input=input_text,
                             text=True, encoding="utf-8", capture_output=True, env=e, timeout=120)
     if result.returncode:
         raise RuntimeError(f"{binary.name} {args}: {result.stdout}\n{result.stderr}")
@@ -38,17 +38,17 @@ def seed(e):
         "type": "oauth", "access": "synthetic-access", "refresh": "synthetic-refresh", "expires": 4102444800000}}), encoding="utf-8")
 
 
-def verify(e):
+def verify(e, *, lang="zh", name="Fixture 北京 日本語 🐦"):
     d = Path(e["XDG_CONFIG_HOME"]) / "magpie"
     providers = json.loads((d / "providers.json").read_text(encoding="utf-8"))["providers"]
     p = next(p for p in providers if p["id"] == "fixture")
-    require(p["name"] == "Fixture 北京 日本語 🐦", "Unicode provider name changed")
+    require(p["name"] == name, "Unicode provider name changed")
     require(p["key"] == "synthetic-primary", "primary credential changed")
     require(p["keys"][0]["key"] == "synthetic-second", "second credential changed")
     require(p["headers"]["X-Fixture"] == "kept", "provider headers changed")
     require(p["models"] == ["fixture-model"], "model selection changed")
     s = json.loads((d / "settings.json").read_text(encoding="utf-8"))
-    require(s["theme"] == "dark" and s["lang"] == "zh", "settings changed")
+    require(s["theme"] == "dark" and s["lang"] == lang, "settings changed")
     require(s["pluginOptions"]["fixture-provider"]["testOption"] is True, "plugin options changed")
     require(s["pluginOptions"]["fixture-provider"]["迁移テスト"] is True, "Unicode plugin option changed")
     auth = json.loads((d / "plugin-auth.json").read_text(encoding="utf-8"))["fixture-provider"]
