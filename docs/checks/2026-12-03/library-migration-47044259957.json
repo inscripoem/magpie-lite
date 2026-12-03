@@ -1,0 +1,143 @@
+{
+  "run": {
+    "id": 47044259957,
+    "job_id": 144040012428,
+    "workflow_dispatch_head": "a012f859372061cab172899d63b4fec0545bc464",
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044259957",
+    "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044259957/job/144040012428",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "artifact": {
+    "id": 15690206668,
+    "size_bytes": 21524,
+    "sha256": "24318275a2deae3c36262f6509aa9cdf1c1104679c91ec7f85b71c57e963de8a",
+    "github_digest_matched": true,
+    "zip_crc_verified": true,
+    "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47044259957/artifacts/15690206668",
+    "file_sha256": {
+      "binaries.txt": "38ab145acd4b66c96e9693fc99140f52fe9e21580cc38b1056415275ecd0a0fd",
+      "go/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "go/tests.jsonl": "87e3d0ab417255d8324a1462b9894a95b7806168de2a134ae4c4c269d42c8ec5",
+      "go/result.json": "7701c252102af1c46e993946ba084612ef4465a50e6077b962d9bef42c190883",
+      "legacy.go.txt": "57f9b74e3acbc5f41650c4d4a4091e0741e62a037babda8b0b751a41033b1ef2",
+      "lite.go.txt": "413c5c49de357ae633af79bc3c5ef3873c26e0d746aab4f80d0215d168c0b5f3",
+      "sources.txt": "f4b7861bae7ae6c86185b7553ce29f11b6a4887311fae403166e3b9dd934aa3c",
+      "upstream.go.txt": "6177e3deb6258b5615d7dbbfa8fc8d08a8e5208f9ac042ca36b2a8123005c2e4"
+    }
+  },
+  "sources": {
+    "legacy": "f2bc054267f7e2ea024f1b327b09e99059d20f5c",
+    "upstream": "fae42d47866a76838da0d00612fd50c4b6bd77d3",
+    "lite_base": "8df8f4521a06f4738a63a2aad6d92f737fc9c8a1",
+    "lite_merge": "9487860f2e638aa95f45a025b7b7932f33d5dd57",
+    "lite_tree": "62b71fc4009891f197c5109bb35c9baf709a5a44",
+    "roundtrip_script": "build/lite/library_version_roundtrip.py",
+    "roundtrip_script_sha256": "43afb61e3d3b2a5dff7631ae43fbbc8fc4c694d689727517aba7c3a95a770aa0",
+    "local_merge_tree_replayed": true
+  },
+  "runtime": {
+    "platform": "linux/amd64",
+    "go": "1.26.8",
+    "cgo_enabled": false,
+    "binary_tags": [
+      "nogui",
+      "packedassets",
+      "grpcnotrace"
+    ]
+  },
+  "binary_rounds": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "binary_sha256": {
+      "legacy": "f30abf552ce436c8b9216cd93896ae3d02bb8e7bc93c3f62c960ce424af74ebc",
+      "upstream": "1a96de644b6747457dec2fb832f893efbdc3837256ea8618b50e4f6348b019c7",
+      "lite": "b91a2cf610c244c3b2c2bb32b1b838ba3d0c67721f7d7f967bdb9d22b975e3ca"
+    },
+    "legacy_v1_full_imports": 2,
+    "directional_backup_rounds": 2,
+    "directional_sync_rounds": 6,
+    "sync_rounds_by_backend": {
+      "webdav": 2,
+      "s3": 2,
+      "github": 2
+    },
+    "cases": [
+      "backup upstream: legacy v1 full import",
+      "backup lite: legacy v1 full import",
+      "backup upstream-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "webdav upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "s3 upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "github upstream-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "backup lite-first: v1 full/empty/no Library, v2 three scopes, filters, refusal and v1 rollback",
+      "webdav lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "s3 lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1",
+      "github lite-first: existing v1 retention and join, new v2 fail-closed, full peer returns remote to v1"
+    ]
+  },
+  "go_packages": {
+    "passed_packages": 4,
+    "failed_packages": 0,
+    "passed_test_events": 25,
+    "passed_top_level_tests": 17,
+    "passed_subtests": 8,
+    "skipped_tests": 0,
+    "tests_per_package": {
+      "backup": 2,
+      "cli": 1,
+      "davsync": 11,
+      "library": 11
+    },
+    "bun_in_go_fixture": false,
+    "stderr_bytes": 0
+  },
+  "saved_proxy_checks": {
+    "source": "internal/davsync/saved_proxies_test.go",
+    "source_sha256": "952ebd1e05400929614e3e94c95f25c1afe6e1177cb27707cf2a4ae21b8a173a",
+    "passed_top_level_tests": 3,
+    "passed_subtests": 4,
+    "cases": {
+      "TestSyncBringsSavedProxies": {
+        "status": "passed",
+        "elapsed_seconds": 0.14,
+        "subtests": {
+          "keys": {
+            "status": "passed",
+            "elapsed_seconds": 0.06
+          },
+          "keyless": {
+            "status": "passed",
+            "elapsed_seconds": 0.08
+          }
+        }
+      },
+      "TestSyncPutsInProxiesOlderSyncsLeftOut": {
+        "status": "passed",
+        "elapsed_seconds": 0.15,
+        "subtests": {
+          "read": {
+            "status": "passed",
+            "elapsed_seconds": 0.07
+          },
+          "not-modified": {
+            "status": "passed",
+            "elapsed_seconds": 0.08
+          }
+        }
+      },
+      "TestRestoreBringsSavedProxies": {
+        "status": "passed",
+        "elapsed_seconds": 0.05,
+        "subtests": {}
+      }
+    }
+  },
+  "scope": [
+    "The migration binary and targeted package tests used the exact disposable Lite merge source.",
+    "Actual packed Linux Go CLIs tested encrypted backups and loopback rclone WebDAV, S3 and GitHub backends.",
+    "The Library binary rounds isolated Library sync and left provider settings disabled. Separate WebDAV package tests exercised provider proxy sync with and without keys, healing older state through read and not-modified paths, and restoring proxies from the server.",
+    "The Linux library test package simulated Linux and Windows path portability."
+  ]
+}
