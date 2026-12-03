@@ -1,0 +1,412 @@
+{
+  "repository": "inscripoem/magpie-lite",
+  "run_id": 47042817335,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335",
+  "source_commit": "c752991f39bac3338d55ee149db878ec3181b7b7",
+  "conclusion": "success",
+  "scope": "Native headless Rust executable and actual Bun transport on each runner. Two original fixture plugins, four synthetic accounts and isolated IPv4 loopback. Desktop UI, 30-request platform memory, broader routing and migration have separate gates.",
+  "json_c_source": {
+    "version": "0.18",
+    "tar_sha256": "3112c1f25d39eca661fe3fc663431e130cc6e2f900c081738317fba49d29e298",
+    "linkage": "static"
+  },
+  "platforms": {
+    "Linux": {
+      "job_id": 144035173162,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/job/144035173162",
+      "conclusion": "success",
+      "modes": {
+        "socket": {
+          "complete": true,
+          "os": "Linux",
+          "architecture": "x86_64",
+          "framed": false,
+          "bun_version": "1.4.2",
+          "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+          "binary_sha256": "8f616bf17c2e86c58d67d886be7f510776ccd80c72c87c49693f0fd3bc7d7fdc",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 2
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 3541,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          },
+          "socket_events": [
+            "opened",
+            "source-cut",
+            "opened",
+            "opened",
+            "complete",
+            "opened",
+            "complete",
+            "opened",
+            "complete"
+          ]
+        },
+        "framed": {
+          "complete": true,
+          "os": "Linux",
+          "architecture": "x86_64",
+          "framed": true,
+          "bun_version": "1.4.2",
+          "bun_sha256": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+          "binary_sha256": "8f616bf17c2e86c58d67d886be7f510776ccd80c72c87c49693f0fd3bc7d7fdc",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 2
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 3578,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          }
+        }
+      },
+      "artifact": {
+        "id": 15689142651,
+        "archive_bytes": 3236,
+        "archive_sha256": "ddb6eb7b4184cb6d87b5100472d04fed3612c8886c1a5e581cc20459e2c42f2d",
+        "archive_crc_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/artifacts/15689142651",
+        "files": {
+          "framed/gateway.log": "dc1ac2501623f1a5fffed8ac770c602fe1b1c412aa2638703f569cbe18e568ad",
+          "framed/result.json": "39aafe3a3cf020d4055b20d8e33023b48cbcff23bfb1e86fa87fd398e9c14258",
+          "socket/gateway.log": "884aa92ff557e581e4790c3c76a8da54b6bfc96b11fecd4a9cd10bff068d42fd",
+          "socket/result.json": "b9a6d62e5fb8ea670b1ac7d9cb688e4a44724176885244de3ae3e869fe8dcb9c",
+          "socket/uploads.txt": "6aed95b6211d4384cce6c0dad2532d7f50ff53a7fa52028b5b05cca46a4e59af",
+          "source-inputs.json": "31f8674b32a862c8a1ae12b2df65973615e5dc7b77dd1f8c336705f4dbaf3df8",
+          "versions.txt": "69956a7b390f8622eba4912231120a5829e0712dd87e94e6d658e2cae4e3558b"
+        }
+      },
+      "rust_toolchain": {
+        "binary": "rustc",
+        "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+        "commit-date": "2026-11-25",
+        "host": "x86_64-unknown-linux-gnu",
+        "release": "1.100.1",
+        "LLVM version": "23.1.5"
+      },
+      "bun_version": "1.4.2",
+      "source_manifest_matches_commit": true,
+      "runner": {
+        "os": "Ubuntu 26.04.1",
+        "image": "ubuntu-26.04",
+        "image_version": "20261122.9.1",
+        "json_c_compiler": "GNU 15.2.0"
+      }
+    },
+    "macOS": {
+      "job_id": 144035172830,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/job/144035172830",
+      "conclusion": "success",
+      "modes": {
+        "socket": {
+          "complete": true,
+          "os": "Darwin",
+          "architecture": "arm64",
+          "framed": false,
+          "bun_version": "1.4.2",
+          "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+          "binary_sha256": "dbe9f64c9c4614d4e103e39d4d920f0defd332f79dd3eb525098fdf92d3c4e01",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 3
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 9459,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          },
+          "socket_events": [
+            "opened",
+            "source-cut",
+            "opened",
+            "opened",
+            "complete",
+            "opened",
+            "complete",
+            "opened",
+            "complete"
+          ]
+        },
+        "framed": {
+          "complete": true,
+          "os": "Darwin",
+          "architecture": "arm64",
+          "framed": true,
+          "bun_version": "1.4.2",
+          "bun_sha256": "35d20dd0263e5c950194434b925454fdfa9ba6e4467da960410fa05b08a7a5b5",
+          "binary_sha256": "dbe9f64c9c4614d4e103e39d4d920f0defd332f79dd3eb525098fdf92d3c4e01",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 3
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 10170,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          }
+        }
+      },
+      "artifact": {
+        "id": 15689580707,
+        "archive_bytes": 3225,
+        "archive_sha256": "3c10b16f92a308806eafaf107099f934569a10e9ff2fcfec6f9077c44140d839",
+        "archive_crc_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/artifacts/15689580707",
+        "files": {
+          "framed/result.json": "7279d7c4242805173d40286577bf168ceb4bcf59ccaf5772ab6f4de4d0442dfb",
+          "socket/result.json": "adde516e8dfdb86f22fda54e7645628b246394793d0260d9acb449fcf99363d2",
+          "socket/gateway.log": "621af670c239b61f61629fd47339e13a85830291f721ba013b6ae27d494f332f",
+          "framed/gateway.log": "b19abc416c146f9405a78776d2b148b5fff1310ceabd646f6eb07e50c1df0c96",
+          "socket/uploads.txt": "6aed95b6211d4384cce6c0dad2532d7f50ff53a7fa52028b5b05cca46a4e59af",
+          "source-inputs.json": "31f8674b32a862c8a1ae12b2df65973615e5dc7b77dd1f8c336705f4dbaf3df8",
+          "versions.txt": "87453133e8648769c514ab80594498d0efe5d27704d74892b57e3556467139e5"
+        }
+      },
+      "rust_toolchain": {
+        "binary": "rustc",
+        "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+        "commit-date": "2026-11-25",
+        "host": "aarch64-apple-darwin",
+        "release": "1.100.1",
+        "LLVM version": "23.1.5"
+      },
+      "bun_version": "1.4.2",
+      "source_manifest_matches_commit": true,
+      "runner": {
+        "os": "macOS 26.7.2",
+        "image": "macos-26-arm64",
+        "image_version": "20261123.0526.1",
+        "json_c_compiler": "AppleClang 21.0.0.21000101"
+      }
+    },
+    "Windows": {
+      "job_id": 144035173219,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/job/144035173219",
+      "conclusion": "success",
+      "modes": {
+        "socket": {
+          "complete": true,
+          "os": "Windows",
+          "architecture": "AMD64",
+          "framed": false,
+          "bun_version": "1.4.2",
+          "bun_sha256": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4",
+          "binary_sha256": "ff9309587a101a0f21abadd6d6ea5158a32f5f1c3f12155eb04433aa38bb5637",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 2
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 1268,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          },
+          "socket_events": [
+            "opened",
+            "source-cut",
+            "opened",
+            "opened",
+            "complete",
+            "opened",
+            "complete",
+            "opened",
+            "complete"
+          ]
+        },
+        "framed": {
+          "complete": true,
+          "os": "Windows",
+          "architecture": "AMD64",
+          "framed": true,
+          "bun_version": "1.4.2",
+          "bun_sha256": "15277c59ccd6c6c20f8dc9716c2b59c1776320d606b6a8658f70be8799519ca4",
+          "binary_sha256": "ff9309587a101a0f21abadd6d6ea5158a32f5f1c3f12155eb04433aa38bb5637",
+          "cut": {
+            "consumer_pause_ms": 300,
+            "complete_events": 3,
+            "ending_events": 1,
+            "api_error": {
+              "type": "api_error",
+              "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+            },
+            "body_sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba"
+          },
+          "cancel": {
+            "vendor_observed": true,
+            "origin_frames_before_abort": 2
+          },
+          "recovery_verified_4mib_responses": 2,
+          "switch": {
+            "labels": [
+              "API key …-key",
+              "API key …cond"
+            ],
+            "subsequent_vendor_slot": "fakeco#second"
+          },
+          "shutdown": {
+            "bun_pid": 1904,
+            "rust_exit": 0,
+            "bun_exit_success": true,
+            "forced": false
+          }
+        }
+      },
+      "artifact": {
+        "id": 15689941563,
+        "archive_bytes": 3304,
+        "archive_sha256": "963e18e025b88ff90f13d2cddc554c26d6ee266d876ff8fa4b7477006da9ff28",
+        "archive_crc_verified": true,
+        "url": "https://github.com/inscripoem/magpie-lite/actions/runs/47042817335/artifacts/15689941563",
+        "files": {
+          "framed/gateway.log": "48009418d05c2961d2b2d1ff0fbe18f3534cc9854cb1b1467c476a34bd7a7c1d",
+          "socket/gateway.log": "a51130b8a9fdb5137e6e58687986700d499eecee2e1393939b439c4c51317bb1",
+          "framed/result.json": "e8f189ee0afe2263019e8a8e0b81681b22262a36dcbf781c9defb03d02d12caf",
+          "socket/result.json": "14ea9e05fbe57aea4be1bd5f445ce72ed452382e4fb8e8855498ba72cd7461ca",
+          "socket/uploads.txt": "6aed95b6211d4384cce6c0dad2532d7f50ff53a7fa52028b5b05cca46a4e59af",
+          "source-inputs.json": "31f8674b32a862c8a1ae12b2df65973615e5dc7b77dd1f8c336705f4dbaf3df8",
+          "versions.txt": "2df9d249e1a71a91b178e7933dc193efcdaf576ee805f9833de25305b4c71379"
+        }
+      },
+      "rust_toolchain": {
+        "binary": "rustc",
+        "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+        "commit-date": "2026-11-25",
+        "host": "x86_64-pc-windows-msvc",
+        "release": "1.100.1",
+        "LLVM version": "23.1.5"
+      },
+      "bun_version": "1.4.2",
+      "source_manifest_matches_commit": true,
+      "runner": {
+        "os": "Microsoft Windows Server 2025",
+        "image": "windows-2025-vs2026",
+        "image_version": "20261123.321.1",
+        "json_c_compiler": "MSVC 19.52.37029.0"
+      }
+    }
+  },
+  "previous_runs": [
+    {
+      "run": 47040852936,
+      "commit": "d20612114",
+      "Windows": "CMake pinned unavailable VS 17; runner provided VS 18.",
+      "macOS": "Built and ran, then inherited nonblocking sockets yielded EAGAIN 35."
+    },
+    {
+      "run": 47041037465,
+      "commit": "8d5a25c91",
+      "Windows": "MSVC compiled and linked; mixed slash canonical guard rejected the synthetic settings directory.",
+      "macOS": "3 complete cut frames with no termination in socket mode; framed complete response disconnected mid-chunk."
+    },
+    {
+      "run": 47042296798,
+      "commit": "67d40f06d",
+      "Windows": "Both actual Bun hosts reached readiness; inherited nonblocking sockets returned WSAEWOULDBLOCK 10035.",
+      "macOS": "EAGAIN 35 persisted before explicitly setting accepted streams blocking."
+    }
+  ],
+  "socket_reference_sources": [
+    "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/uipc_syscalls.c#L618-L650",
+    "https://github.com/MicrosoftDocs/sdk-api/blob/docs/sdk-api-src/content/winsock2/nf-winsock2-accept.md"
+  ],
+  "previous_macos_runner_context": "The two initial macOS failures were on image 20261130.0538.1. The final macOS job used image 20261123.0526.1 with the same macOS 26.7.2 and AppleClang 21.0.0."
+}
