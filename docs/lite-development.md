@@ -69,6 +69,8 @@ Windows 从托盘启动时只预备面板，收到打开请求才建立主窗口
 
 合入 Windows 主窗口按需创建的 `ad728fb3` 已通过三平台打包验证和 AppKit、WebView2 窗口检查。三平台均通过加密备份与本地 S3 交换。Linux 另外覆盖 WebDAV、GitHub fixture 及中英文原生窗口。原生检查和保留的上游套件各有独立报告。[打包回归](checks/2026-12-03/default-runtime-47024700761.json) · [原生窗口](checks/2026-12-03/native-platform-47024734246.json)
 
+`ad728fb3` 的继承套件 8 个任务全部通过。加入正文引用释放的 `15f6a7bc6` 也通过了三平台打包与兼容验证。[继承套件](https://github.com/inscripoem/magpie-lite/actions/runs/47024700713) · [正文引用修复的三平台运行](https://github.com/inscripoem/magpie-lite/actions/runs/47028833616)
+
 ## 跟进上游
 
 ```sh

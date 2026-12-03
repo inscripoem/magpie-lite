@@ -1,0 +1,80 @@
+{
+  "control": {
+    "cancel": {
+      "stalled_at": 12435500,
+      "sent_before_disconnect": 12435500,
+      "advertised_bytes": 104860408,
+      "upstream_stopped": true
+    },
+    "truncated": {
+      "events": 3,
+      "done": true,
+      "sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+      "errors": [
+        {
+          "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+          "type": "api_error"
+        }
+      ],
+      "disconnect": null,
+      "upstream_declared": 1061326,
+      "gateway_failure": "(The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+    },
+    "complete": {
+      "events": 24673,
+      "done": true,
+      "sha256": "d47b2b26eda5d8eb49f46fb53d8571d79c4d5d10ae6dad67e158d3035550926f",
+      "errors": [],
+      "disconnect": null,
+      "upstream_bytes": 104860408
+    },
+    "recovered": {
+      "events": 2,
+      "done": true,
+      "sha256": "d281ea21d2bc15d0f737288a081f5982ad6e08d836af73ca013ab00e469cf27f",
+      "errors": [],
+      "disconnect": null
+    },
+    "upload_opens": 0,
+    "complete_uploads": 0
+  },
+  "iterator": {
+    "cancel": {
+      "stalled_at": 12282500,
+      "sent_before_disconnect": 12282500,
+      "advertised_bytes": 104860408,
+      "upstream_stopped": true
+    },
+    "truncated": {
+      "events": 3,
+      "done": true,
+      "sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+      "errors": [
+        {
+          "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+          "type": "api_error"
+        }
+      ],
+      "disconnect": null,
+      "upstream_declared": 1061326,
+      "gateway_failure": "(The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())"
+    },
+    "complete": {
+      "events": 24673,
+      "done": true,
+      "sha256": "d47b2b26eda5d8eb49f46fb53d8571d79c4d5d10ae6dad67e158d3035550926f",
+      "errors": [],
+      "disconnect": null,
+      "upstream_bytes": 104860408
+    },
+    "recovered": {
+      "events": 2,
+      "done": true,
+      "sha256": "d281ea21d2bc15d0f737288a081f5982ad6e08d836af73ca013ab00e469cf27f",
+      "errors": [],
+      "disconnect": null
+    },
+    "upload_opens": 4,
+    "complete_uploads": 2
+  }
+}

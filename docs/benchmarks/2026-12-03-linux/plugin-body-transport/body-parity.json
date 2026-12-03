@@ -1,0 +1,146 @@
+{
+  "retain": [
+    {
+      "variant": "control",
+      "native_uploads": 0,
+      "all_streams_verified": true,
+      "retained_responses": [
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        }
+      ]
+    },
+    {
+      "variant": "iterator",
+      "native_uploads": 7,
+      "all_streams_verified": true,
+      "retained_responses": [
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        }
+      ]
+    }
+  ],
+  "retain-native": [
+    {
+      "variant": "native",
+      "native_uploads": 7,
+      "all_streams_verified": true,
+      "retained_responses": [
+        {
+          "locked": true,
+          "used": true,
+          "canRead": false
+        },
+        {
+          "locked": true,
+          "used": true,
+          "canRead": false
+        },
+        {
+          "locked": true,
+          "used": true,
+          "canRead": false
+        }
+      ]
+    }
+  ],
+  "clone": [
+    {
+      "variant": "iterator",
+      "native_uploads": 4,
+      "all_streams_verified": true
+    }
+  ],
+  "repack": [
+    {
+      "variant": "iterator",
+      "native_uploads": 4,
+      "all_streams_verified": true
+    }
+  ],
+  "stock-retain": [
+    {
+      "variant": "control",
+      "native_uploads": 0,
+      "all_streams_verified": true,
+      "retained_responses": [
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        }
+      ]
+    },
+    {
+      "variant": "iterator",
+      "native_uploads": 7,
+      "all_streams_verified": true,
+      "retained_responses": [
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        },
+        {
+          "locked": false,
+          "used": true,
+          "canRead": true
+        }
+      ]
+    }
+  ],
+  "stock-clone": [
+    {
+      "variant": "iterator",
+      "native_uploads": 4,
+      "all_streams_verified": true
+    }
+  ],
+  "stock-repack": [
+    {
+      "variant": "iterator",
+      "native_uploads": 4,
+      "all_streams_verified": true
+    }
+  ]
+}

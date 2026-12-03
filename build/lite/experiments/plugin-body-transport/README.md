@@ -1,0 +1,23 @@
+# 插件正文传输试验
+
+Go 继续使用原版的供应商路由和 Bun 插件宿主。Bun 发出原版响应头，再将未消费的原始响应流通过内部二进制连接送给网关。请求的账号、插件回调、HTTP 供应商连接仍由原 Bun 宿主执行。连接限数值环回夹具，并以每次请求的一次性令牌关联。标准构建沿用原传输路径。
+
+`iterator` 模式沿原版异步迭代器读取，上传端锁住试验创建的独立流。宿主拿到已经读取、克隆、重新包装或自定义读取的响应时，仍用原来的宿主协议。另有 `native` 模式，把原流交给 Bun 的原生上传。该方向的负载数据和锁状态差分单独保留。[实测记录](../../../../docs/benchmarks/2026-12-03-linux/plugin-body-transport/README.md)
+
+在 Linux 仓库根目录用 Go 1.26.8、Bun 1.4.2 构建。`prepare.py` 核对原宿主文件并生成精确 overlay，实验复用同一个真实 Lite CLI 来做对照。
+
+```sh
+work=$(mktemp -d)
+exp="$PWD/build/lite/experiments/plugin-body-transport"
+python3 "$exp/prepare.py" "$PWD" "$work/overlay"
+make -f Makefile.lite lite-assets
+CGO_ENABLED=0 go build -buildvcs=false -trimpath \
+  -tags 'nogui packedassets grpcnotrace' -ldflags '-s -w -X main.version=dev' \
+  -overlay "$work/overlay/overlay.json" -o "$work/magpie" .
+python3 "$exp/verify_gateway.py" "$work/magpie" --bun /absolute/bun \
+  --out "$work/gateway-parity.json"
+python3 "$exp/measure.py" "$work/magpie" --bun /absolute/bun \
+  --concurrency 30 5 --trials 3 --out "$work/paired.json"
+```
+
+`--mode retain --settle 3 --concurrency 5 --trials 1` 验证插件在请求完成后观察的状态。`--mode clone` 和 `--mode repack` 验证另一插件继续走原来的正文传输。`--go-limit 48MiB --concurrency 30` 将同一个 `iterator` 模式在默认 Go 设置与软上限下配对。
