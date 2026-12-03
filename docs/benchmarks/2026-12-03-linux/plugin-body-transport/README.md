@@ -14,7 +14,7 @@
 
 最后版在实际网关上通过了慢读时供应商确实暂停、客户端断开停止上游、104,860,408 字节完整 SSE、供应商截断和其后请求恢复。两条完整流的正文摘要与对照相同。截断回复保留原版的三个完整事件、错误文本和结束形态。[网关行为原始数据](gateway-parity.json)
 
-试验启动开关限合成环回提供商。同一份 CLI 传输试验已在 Linux、macOS、Windows 上通过背压、取消、长流、截断和恢复检查。生产传输还需验证实际供应商 TLS、代理、压缩、原生安装及完整插件生态。[三平台运行](https://github.com/inscripoem/magpie-lite/actions/runs/47034324550) · [战略与原生基线](../../../lite-strategy.md)
+试验启动开关限合成环回提供商。同一份 CLI 传输试验已在 Linux、macOS、Windows 上通过背压、取消、长流、截断和恢复检查。生产传输还需验证实际供应商 TLS、代理、压缩、原生安装及完整插件生态。[三平台运行](https://github.com/inscripoem/magpie-lite/actions/runs/47034324550) · [逐架构产物核验](../../../checks/2026-12-03/plugin-body-contract-47034324550.json) · [战略与原生基线](../../../lite-strategy.md)
 
 ## 与原生 Providers 列表合测
 
@@ -37,3 +37,16 @@ Linux 上保留可见的 Tk Providers 列表，账号和模型来自同一实际
 最薄入口的三次整树峰值里，Bun 当时分别占 137.14、105.17 和 114.61 MiB。该入口省略正常启动和后台职责，供拆分开支时参考。
 
 另一次原 `serve` 的峰值样本中，Go 占 190.65 MiB，其中 PSS 分类为匿名页 128.18 MiB、共享内存页 62.47 MiB。Bun 占 123.58 MiB，其中匿名页 91.75 MiB、文件页 31.84 MiB。Go 可执行文件位于 tmpfs，记录保留了内核分类，具体映射的归属需看 `smaps`。[同一峰值样本的页分类](pss-attribution.json)
+
+## SSE 缓冲复用
+
+两种网关都使用 `serve` 和同一迭代器传输，两档并发各三组交替配对。每轮使用新进程，响应大小、慢读、账号和插件相同。210 条负载流和 24 条预热流的内容及结束事件全部验证。候选让同步过滤器借用完整的 SSE 行，复用写入和扫描缓冲，保留部分行的所有权。32 KiB 及以上的事件继续使用原 JSON 解码。分配数据为同轮负载结束后的 Go profile 估算值。[逐轮数据](sse-buffers/paired.json) · [复现](../../../../build/lite/experiments/plugin-body-transport/README.md#sse-缓冲复用)
+
+| 并发 | 峰值整树 PSS | 采样 CPU | 首字节 P95 | 完成 P95 |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 212.19 → 189.41 MiB | 2.22 → 1.36 秒 | 71 → 60 ms | 1,650 → 1,536 ms |
+| 30 | 290.38 → 269.09 MiB | 14.69 → 11.19 秒 | 1,572 → 2,061 ms | 4,899 → 4,407 ms |
+
+30 并发的每一对都降低了整树峰值。Go 自身峰值中位数从 185.25 降至 148.50 MiB，同组 Bun 自身峰值从 124.25 升至 130.75 MiB，两种进程可能在不同时刻达到各自峰值。30 并发的累计 Go 分配从约 4.50 GiB 降至 454.92 MiB，主要差额来自防循环、错误判定、成员命名和行复制。GC 后活堆为 18.97 → 19.22 MiB。首字节 P95 在三轮分别从 1,500、1,625、1,542 ms 变为 2,015、2,306、1,699 ms。候选保留为独立试验。[分配账目](sse-buffers/allocation-ledger.json) · [第二轮原始堆剖析](sse-buffers/heaps/paired-2-30-baseline.pb.gz) · [同轮候选剖析](sse-buffers/heaps/paired-2-30-candidate.pb.gz)
+
+候选通过 48 个定向顶层测试和 920 个子项，包括 JSON/SSE 慢读、40 MiB 长流和阻塞客户端隔离。真实 CLI 另通过 104,860,408 字节长流、取消、回压、截断和恢复的行为对照。整树数字仍限 Linux 无窗夹具。正式候选还需通过竞态、完整兼容和原生场景测量。[定向测试](sse-buffers/ordinary-tests.json) · [长流行为](sse-buffers/gateway-parity.json)

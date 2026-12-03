@@ -1,0 +1,35 @@
+{
+  "patch_sha256": "1021cca4199adf18df89fa6fa76c014aef19f72e21fc04845bb0d2d6f917fc40",
+  "manifest_sha256": "27b3605c7d43ea789bc6d2c084e9f2d5c52e2eb3a8f660f1c2e023c262b0c6f4",
+  "actions": {
+    "run": 968,
+    "pass": 968
+  },
+  "top_level": {
+    "run": 48,
+    "pass": 48
+  },
+  "package": [
+    {
+      "Action": "pass",
+      "Package": "github.com/yetone/magpie/internal/gateway",
+      "Elapsed": 52.034
+    }
+  ],
+  "key_cases": {
+    "TestLiteSSEOwnershipKeepsFilterBatches/chat": 0,
+    "TestLiteSSEOwnershipKeepsFilterBatches/numbers": 0,
+    "TestLiteSSEOwnershipKeepsFilterBatches/signatures": 0,
+    "TestLiteSSEOwnershipKeepsFilterBatches": 0,
+    "TestLiteSSEOwnershipBorrowsAndCapsStorage": 0,
+    "TestLiteSSEOwnershipKeepsModelNamingAndWriteFailure": 0,
+    "TestLiteSSEReadOnlyDecodingMatchesPinned": 0,
+    "TestPluginStreamLargeReplies/JSON_fast": 1.25,
+    "TestPluginStreamLargeReplies/JSON_throttled": 10.09,
+    "TestPluginStreamLargeReplies/SSE_fast": 1.59,
+    "TestPluginStreamLargeReplies/SSE_throttled": 8.23,
+    "TestPluginStreamLargeReplies": 21.16,
+    "TestPluginStreamLongActiveReader": 16.37,
+    "TestPluginStreamStalledClientKeepsOtherRequestsMoving": 0.36
+  }
+}

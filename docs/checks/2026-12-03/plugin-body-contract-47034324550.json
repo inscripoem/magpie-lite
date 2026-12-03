@@ -1,0 +1,198 @@
+{
+  "run_id": 47034324550,
+  "run_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550",
+  "run_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/runs/47034324550",
+  "status": "success",
+  "source_commit": "b339a4abd16a9797b15b059986c166dfc97273a3",
+  "completed_at": "2026-12-03T04:23:05Z",
+  "jobs_passed": 3,
+  "scope": "Isolated headless Lite CLI with one synthetic plugin and loopback HTTP vendor. Covers default versus iterator behavior in this fixture.",
+  "unmeasured": [
+    "memory under the repository standard 30-request workload",
+    "external vendors",
+    "native desktop UI"
+  ],
+  "overlay_source_sha256": {
+    "internal/plugin/host.go": "56b77bff4cbc9558ee9a3306dd820b93f27e1006ff2314f9c7be336eac54bc39",
+    "internal/plugin/host.js": "4c085e3d048aec12e2355ab3ef209105d11fd77cd87eb10297b5663e3e0d2420"
+  },
+  "transport_patch_sha256": "009b3ad3ec8169483366b28932fbde2f320d43f8ca1009e0776b357866c7dc41",
+  "common_verified": {
+    "complete": {
+      "events": 24673,
+      "done": true,
+      "sha256": "d47b2b26eda5d8eb49f46fb53d8571d79c4d5d10ae6dad67e158d3035550926f",
+      "errors": [],
+      "disconnect": null,
+      "upstream_bytes": 104860408,
+      "decoded_content_bytes": 101060608
+    },
+    "truncated": {
+      "events": 3,
+      "done": true,
+      "sha256": "559edcd1017d3a30c4e8d793df7c982e041e10fa4d70fafb7ba395660bd72aba",
+      "errors": [
+        {
+          "message": "Lite benchmark fixture: connection lost mid-reply (The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+          "type": "api_error"
+        }
+      ],
+      "disconnect": null,
+      "upstream_declared": 1061326,
+      "gateway_failure": "(The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch())",
+      "upstream_body_bytes_sent": 12750,
+      "decoded_content_bytes": 12288
+    },
+    "recovery": {
+      "events": 2,
+      "done": true,
+      "sha256": "d281ea21d2bc15d0f737288a081f5982ad6e08d836af73ca013ab00e469cf27f",
+      "errors": [],
+      "disconnect": null,
+      "decoded_content_bytes": 8192
+    },
+    "control": {
+      "upload_opens": 0,
+      "complete_uploads": 0
+    },
+    "iterator": {
+      "upload_opens": 4,
+      "complete_uploads": 2
+    }
+  },
+  "platforms": {
+    "linux": {
+      "job_id": 144006628293,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/job/144006628293",
+      "job_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/jobs/144006628293",
+      "artifact_id": 15686086366,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/artifacts/15686086366",
+      "artifact_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15686086366",
+      "artifact_state": "downloaded_and_verified",
+      "artifact_size_bytes": 8375,
+      "artifact_sha256": "18be163fe9fbcb1c2d8753d9985f25a2e1c84a4f7ed3180b8a6b7b16dfdb7424",
+      "file_sha256": {
+        "build.txt": "8485de299c7b3111c4b9d0d65cf7da5f5442b420e09f1626d183edf9bcb92968",
+        "control.app.log": "947d1641b8a02bab8859bd1d29999888d0f5ff9ec02e53428002d7ab3a6154ff",
+        "gateway-parity.json": "60a878119d6e76f1c4a44f8ac510bf79a35bf12865fc91fff97ddb9e38f7c2c0",
+        "iterator.app.log": "a09f5886a7f6c9083283f39d9a763f76b06bd19a017a47eb20d989e0cac72016",
+        "iterator.route.log": "1da3d3161f427e51de72ab9993f66d45af83e7a2bf063fffa1ee684128f19f48",
+        "source.txt": "8663a15488b4f0c4dbe2add8555066d91d91f294cc5490c0bb0ed0850b64c027"
+      },
+      "source_commit": "b339a4abd16a9797b15b059986c166dfc97273a3",
+      "go_version": "1.26.8",
+      "bun_version": "1.4.2",
+      "goos": "linux",
+      "goarch": "amd64",
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace"
+      ],
+      "cgo_enabled": false,
+      "cancel": {
+        "control": {
+          "stalled_at": 8827250,
+          "sent_before_disconnect": 8827250,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        },
+        "iterator": {
+          "stalled_at": 11011750,
+          "sent_before_disconnect": 11011750,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        }
+      }
+    },
+    "windows": {
+      "job_id": 144006628656,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/job/144006628656",
+      "job_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/jobs/144006628656",
+      "artifact_id": 15685726414,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/artifacts/15685726414",
+      "artifact_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15685726414",
+      "artifact_state": "downloaded_and_verified",
+      "artifact_size_bytes": 8642,
+      "artifact_sha256": "dd9fa8c218665f203d7989b6cf0ddee75d91961129a70e2b81c2804024dd0f47",
+      "file_sha256": {
+        "build.txt": "ab6e5db49d15c85b0375bf4da9057f1b2514dfad15da6c2cb0ed9527345fe40f",
+        "control.app.log": "bc8a8146c9cf7dd6f59f27a6e80bd283d463c98b62e6fe7851e7d86b93de98f9",
+        "gateway-parity.json": "1400c141053d0034a50ac29dd9b768c19f389f5319dd6df00f054f0cd976f3b7",
+        "iterator.app.log": "bfcc94e51707a24bdba122435639eb7929ecbe8e583bc45060de85290e3e1c3c",
+        "iterator.route.log": "1da3d3161f427e51de72ab9993f66d45af83e7a2bf063fffa1ee684128f19f48",
+        "source.txt": "5c139a259d0c45ef25416da1bba907f077ee43c9b135acbc3021da9f3a4b7767"
+      },
+      "source_commit": "b339a4abd16a9797b15b059986c166dfc97273a3",
+      "go_version": "1.26.8",
+      "bun_version": "1.4.2",
+      "goos": "windows",
+      "goarch": "amd64",
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace",
+        "conptypair"
+      ],
+      "cgo_enabled": false,
+      "cancel": {
+        "control": {
+          "stalled_at": 1032750,
+          "sent_before_disconnect": 1049750,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        },
+        "iterator": {
+          "stalled_at": 1878500,
+          "sent_before_disconnect": 1882750,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        }
+      }
+    },
+    "macos": {
+      "job_id": 144006628693,
+      "job_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/job/144006628693",
+      "job_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/jobs/144006628693",
+      "artifact_id": 15684318305,
+      "artifact_url": "https://github.com/inscripoem/magpie-lite/actions/runs/47034324550/artifacts/15684318305",
+      "artifact_api": "https://api.github.com/repos/inscripoem/magpie-lite/actions/artifacts/15684318305",
+      "artifact_state": "downloaded_and_verified",
+      "artifact_size_bytes": 8347,
+      "artifact_sha256": "cd50545dcc8c5bd801da874abd3081028cdac78cb34825a1ff04666db2e348fd",
+      "file_sha256": {
+        "build.txt": "8f8d4d7ead412ec56e7387e24cee91f48ddb4c85b17ac222a3b18f40a1232cfd",
+        "control.app.log": "21c37808cac56a166e1d90cbda6b79ddf324a63b6a0799d3766bd03380c4b3ea",
+        "gateway-parity.json": "5aca015a678ee01585622fabc4ce1782264ee586deaaf1da35e8820e60792b0d",
+        "iterator.app.log": "d2f47d77d7c5133421e5e259f99a127995bffa97a8ce7acfbae9e83e1b6c11b0",
+        "iterator.route.log": "1da3d3161f427e51de72ab9993f66d45af83e7a2bf063fffa1ee684128f19f48",
+        "source.txt": "056c2a2c5b5a32a72f474fef5147ab866047a6d794f84c43f9f1495c0898f6fa"
+      },
+      "source_commit": "b339a4abd16a9797b15b059986c166dfc97273a3",
+      "go_version": "1.26.8",
+      "bun_version": "1.4.2",
+      "goos": "darwin",
+      "goarch": "arm64",
+      "build_tags": [
+        "nogui",
+        "packedassets",
+        "grpcnotrace"
+      ],
+      "cgo_enabled": false,
+      "cancel": {
+        "control": {
+          "stalled_at": 3251250,
+          "sent_before_disconnect": 3251250,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        },
+        "iterator": {
+          "stalled_at": 3115250,
+          "sent_before_disconnect": 3115250,
+          "advertised_bytes": 104860408,
+          "upstream_stopped": true
+        }
+      }
+    }
+  }
+}

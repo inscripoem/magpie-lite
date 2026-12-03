@@ -39,7 +39,7 @@ Linux 的独立试验让新配置的托盘按需创建两个窗口。零 WebKit 
 
 网关的活堆样本约 19 MiB，30 并发运行累计分配约 4.49 GiB。进一步压缩 Go 开支需要减少 SSE 响应链上的重复临时分配，并实测既有网关逻辑与后台启动职责的驻留成本。48 MiB 软上限在同一新通路上节约约 48 MiB 峰值 PSS，CPU 却从 13.00 增至 35.93 秒。独立的双源转发探针给出 Go 4.13 MiB 与 Rust 1.59 MiB 的转发进程峰值预算，完整网关和插件运行时另有成本。[堆剖析](benchmarks/2026-12-03-linux/plugin-body-transport/stock-30.heap.pb.gz) · [软上限数据](benchmarks/2026-12-03-linux/plugin-body-transport/go-memory-limit.json) · [独立转发对照](benchmarks/2026-12-03-linux/plugin-body-transport/relay-budget.json)
 
-保持真实网关和迭代器传输，逐级精简 Go 启动后，无原生窗口的三轮峰值中位数为 309.38、287.55、268.03 MiB。最薄入口省略了部分正式启动职责，峰值时的 Bun 仍占 105–137 MiB。下一轮分别测量 SSE 缓冲复用及 Rust 启动同一个真实 Bun 宿主的开支。[精简入口对照](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#网关入口与驻留页)
+保持真实网关和迭代器传输，逐级精简 Go 启动后，无原生窗口的三轮峰值中位数为 309.38、287.55、268.03 MiB。最薄入口省略了部分正式启动职责，峰值时的 Bun 仍占 105–137 MiB。保留正式 `serve` 的 SSE 缓冲复用在另一组配对中把峰值从 290.38 降至 269.09 MiB，同时首字节 P95 上升。继续比较直接写入内部连接的 Bun 宿主和 Rust 启动这一宿主的开支，两路都沿用现有负载。[精简入口对照](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#网关入口与驻留页) · [SSE 缓冲复用](benchmarks/2026-12-03-linux/plugin-body-transport/README.md#sse-缓冲复用)
 
 ## 参考项目与可借鉴范围
 
