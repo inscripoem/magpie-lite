@@ -1,5 +1,7 @@
 # 可见窗口下的百兆原型
 
+同一 Linux 负载已在加入账号持久化和 Chat 差分修正的 Rust 候选上复测。开启持久化时，三轮整树峰值 PSS 中位数为 99.38 MiB（104.21 MB）。[新版成对实测](persistence-paired/README.md)
+
 Linux amd64 上，Rust 网关、Bun 1.4.2 和 C/Tk Providers 窗口同时运行。两组使用相同的网关二进制、插件宿主、Bun、窗口和目录。每组跑三轮 30 并发，每请求约 4 MiB SSE，每读 16 KiB 暂停 5 ms。两份真实夹具插件各处理一半请求。两组分别运行原整份 JSON 解析和按提供商读取。[可复建源码](../../../../build/lite/experiments/rust-native-roster/README.md) · [逐轮数据](catalog-paired-shortspan/summary.json) · [核验记录](catalog-paired-shortspan-verified.json)
 
 | Linux 可见窗口 | 三轮应用峰值 PSS | 峰值中位数 | 负载 CPU 中位数 | 完成 P95 |

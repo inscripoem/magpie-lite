@@ -27,3 +27,5 @@
 使用修正后的 Bun 写半关闭和同一 Rust SSE 候选，在默认 Bun 下重复三组 30 并发。峰值整树从帧协议的 151.73 降至套接字的 **100.79 MiB**，约 105.7 MB。套接字三轮为 100.79、98.90、112.27 MiB，中位峰值样本中 Rust 2.83 MiB、Bun 97.95 MiB。采样 CPU 中位数从 1.63 降至 0.99 秒，首字节 P95 为 1,488 → 1,491 ms，完成 P95 为 3,128 → 3,159 ms。全部 180 条负载流和 12 条预热流验证通过，仍是 Linux 无窗夹具。[逐轮数据](half-close-paired.json) · [源文件摘要](half-close-source-sha256.json)
 
 两种传输均通过真实 Bun 截断差分。客户端停读 300 ms，上游送出三个完整 SSE 事件和 25 字节半事件，候选保留原摘要、原 `api_error` 和一个 `[DONE]`，恢复请求正常。套接字另外通过 100 MiB 完整文本及取消后宿主回收。此处验证的是夹具的 Chat SSE 中途错误，项目完整的重试、多协议、持久化和窗口行为仍需在正式候选上验收。[原帧截断](half-close-sse-framed.json) · [套接字截断与长流](half-close-sse-socket.json) · [取消回收](half-close-cancellation.json)
+
+后续功能差分覆盖成功 SSE 的公开响应头、常见非流式 Chat 聚合，以及 Rust 和 Go 依次重启后读取并使用对方选择的普通插件 API 账号。两份实验都有独立的构建输入、夹具及实测结果。[Chat 差分](chat-contract/README.md) · [账号双向验证](../../../../build/lite/experiments/rust-account-selection/README.md)

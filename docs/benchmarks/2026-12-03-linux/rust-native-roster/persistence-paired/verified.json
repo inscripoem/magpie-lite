@@ -1,0 +1,272 @@
+{
+  "status": "passed",
+  "scope": "visible C/Tk Providers window plus Rust and Bun on Linux",
+  "measurement": "PSS sum excludes fixture Xvfb; process reads are sequential",
+  "workload": "3 alternating pairs, 30 verified simultaneous fixture streams per trial",
+  "hashes": {
+    "gateway": "2d38dee24d81d445e1c3ac3cc1c62ff7e068fc2ac11358fab56bf9c960934abf",
+    "bun": "a83d263767d839e4d2649ca8e35d07159c7afc99afdc96d731ced29e056dda0c",
+    "bun_launcher": "cb2b37125c3fc8606183e648f9f9c2f6b42dff884ed006168ce3b3119e34561c",
+    "Bun_host": "3b4ded79b8a0debd63d8d8315062ea4bf8d4e62598d39f83334127d146b7e812",
+    "catalog": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+    "native_launcher": "d28b1cc38b49c603957cba4ccd6045455343967bde6477984092e2ea48fb637f",
+    "native_extension": "a6893b31c0e5be9be0eea4a4c0b54e875a5fc49b1ff9ad433cb7fe933809791c",
+    "native_layout": "663b3ff6657294562180f309c8b6b59a638fa93edbb032821a5b3cd247e9100e",
+    "fakeco": "24380e0acd7e564a8ee1dedd324a17c516535244ea73e70cca3dd407c0845152",
+    "alternate_provider": "ebf3c8f92d5a0f75bc75794f0ae54654518371bfa7410df7e0dc5e85d2282d98",
+    "go_account_seeder": "74eff5a7984c89b8858e84a998a5d3a202cba3478c54c10b8fd2d4e90d4faa44",
+    "patched_Bun_host": "aeca6e9a4a54407627cb679c3018a7af13f68e888ab8c41a6ab543dab9a4f0e5",
+    "catalog_manifest": "f8450d59d9b758d6637e4640ce6e4fc6c57dcd24122e222fe777133254012aea"
+  },
+  "verified_loaded_streams": 180,
+  "modes": {
+    "indexed": {
+      "trials": 3,
+      "peak_median_pss_mib": 99.111328125,
+      "peak_min_pss_mib": 94.6484375,
+      "peak_max_pss_mib": 102.8427734375,
+      "idle_median_pss_mib": 67.5068359375,
+      "per_trial_median_first_byte_ms": [
+        1293.1573675014079,
+        1040.6847550038947,
+        1245.5250724997313
+      ],
+      "peak_read_span_ms": [
+        2.975114,
+        4.187702,
+        5.221519
+      ],
+      "peak_display_read_span_ms": [
+        1.063118,
+        0.811089,
+        0.826061
+      ],
+      "maximum_load_read_span_ms": [
+        3.894228,
+        6.145146,
+        19.548467
+      ],
+      "median_role_pss_mib_at_selected_total_peaks": {
+        "rust": 3.138671875,
+        "bun": 80.3115234375,
+        "tk": 15.6767578125
+      }
+    },
+    "persisted": {
+      "trials": 3,
+      "peak_median_pss_mib": 99.380859375,
+      "peak_min_pss_mib": 88.205078125,
+      "peak_max_pss_mib": 108.423828125,
+      "idle_median_pss_mib": 68.85546875,
+      "per_trial_median_first_byte_ms": [
+        1074.9828690022696,
+        1047.3936435009819,
+        1038.3802655014733
+      ],
+      "peak_read_span_ms": [
+        3.494296,
+        3.771977,
+        2.885905
+      ],
+      "peak_display_read_span_ms": [
+        0.690982,
+        1.220866,
+        0.963154
+      ],
+      "maximum_load_read_span_ms": [
+        3.559246,
+        7.639557,
+        3.949587
+      ],
+      "median_role_pss_mib_at_selected_total_peaks": {
+        "rust": 3.2490234375,
+        "bun": 80.623046875,
+        "tk": 15.5869140625
+      }
+    }
+  },
+  "paired_peak_reductions_mib": [
+    -13.775390625,
+    3.4619140625,
+    10.90625
+  ],
+  "median_paired_reduction_mib": 3.4619140625,
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "indexed",
+      "bun_pid": 328024,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 70786048.0,
+      "peak_pss_bytes": 99246080,
+      "peak_rss_bytes": 102199296,
+      "peak_read_span_ms": 2.975114,
+      "peak_display_read_span_ms": 1.063118,
+      "maximum_read_span_ms": 3.894228,
+      "peak_roles_pss_bytes": {
+        "rust": 3291136,
+        "bun": 79375360,
+        "tk": 16579584
+      },
+      "median_first_byte_ms": 1293.1573675014079,
+      "median_total_ms": 2992.452381498879,
+      "cpu_s": 1.6800000000000002
+    },
+    {
+      "trial": 1,
+      "mode": "persisted",
+      "bun_pid": 328156,
+      "visible": true,
+      "verified_requests": 30,
+      "persisted_selection": {
+        "go_seed_backup": true,
+        "slot": "fakeco#second"
+      },
+      "idle_median_pss_bytes": 73015296.0,
+      "peak_pss_bytes": 113690624,
+      "peak_rss_bytes": 116772864,
+      "peak_read_span_ms": 3.494296,
+      "peak_display_read_span_ms": 0.690982,
+      "maximum_read_span_ms": 3.559246,
+      "peak_roles_pss_bytes": {
+        "rust": 3406848,
+        "bun": 93820928,
+        "tk": 16462848
+      },
+      "median_first_byte_ms": 1074.9828690022696,
+      "median_total_ms": 2854.966199502087,
+      "cpu_s": 1.48
+    },
+    {
+      "trial": 2,
+      "mode": "persisted",
+      "bun_pid": 328350,
+      "visible": true,
+      "verified_requests": 30,
+      "persisted_selection": {
+        "go_seed_backup": true,
+        "slot": "fakeco#second"
+      },
+      "idle_median_pss_bytes": 69617664,
+      "peak_pss_bytes": 104208384,
+      "peak_rss_bytes": 107290624,
+      "peak_read_span_ms": 3.771977,
+      "peak_display_read_span_ms": 1.220866,
+      "maximum_read_span_ms": 7.639557,
+      "peak_roles_pss_bytes": {
+        "rust": 3324928,
+        "bun": 84539392,
+        "tk": 16344064
+      },
+      "median_first_byte_ms": 1047.3936435009819,
+      "median_total_ms": 2705.1475230036885,
+      "cpu_s": 1.2
+    },
+    {
+      "trial": 2,
+      "mode": "indexed",
+      "bun_pid": 328522,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 70571008,
+      "peak_pss_bytes": 107838464,
+      "peak_rss_bytes": 110977024,
+      "peak_read_span_ms": 4.187702,
+      "peak_display_read_span_ms": 0.811089,
+      "maximum_read_span_ms": 6.145146,
+      "peak_roles_pss_bytes": {
+        "rust": 3710976,
+        "bun": 87728128,
+        "tk": 16399360
+      },
+      "median_first_byte_ms": 1040.6847550038947,
+      "median_total_ms": 2636.6588415003207,
+      "cpu_s": 1.03
+    },
+    {
+      "trial": 3,
+      "mode": "indexed",
+      "bun_pid": 328675,
+      "visible": true,
+      "verified_requests": 30,
+      "idle_median_pss_bytes": 72221696.0,
+      "peak_pss_bytes": 103925760,
+      "peak_rss_bytes": 107003904,
+      "peak_read_span_ms": 5.221519,
+      "peak_display_read_span_ms": 0.826061,
+      "maximum_read_span_ms": 19.548467,
+      "peak_roles_pss_bytes": {
+        "rust": 3274752,
+        "bun": 84212736,
+        "tk": 16438272
+      },
+      "median_first_byte_ms": 1245.5250724997313,
+      "median_total_ms": 2904.5257399993716,
+      "cpu_s": 1.77
+    },
+    {
+      "trial": 3,
+      "mode": "persisted",
+      "bun_pid": 328808,
+      "visible": true,
+      "verified_requests": 30,
+      "persisted_selection": {
+        "go_seed_backup": true,
+        "slot": "fakeco#second"
+      },
+      "idle_median_pss_bytes": 72200192,
+      "peak_pss_bytes": 92489728,
+      "peak_rss_bytes": 95571968,
+      "peak_read_span_ms": 2.885905,
+      "peak_display_read_span_ms": 0.963154,
+      "maximum_read_span_ms": 3.949587,
+      "peak_roles_pss_bytes": {
+        "rust": 3451904,
+        "bun": 72693760,
+        "tk": 16344064
+      },
+      "median_first_byte_ms": 1038.3802655014733,
+      "median_total_ms": 2640.101342502021,
+      "cpu_s": 1.0100000000000002
+    }
+  ],
+  "acceptance_trace": [
+    {
+      "pid": 328024,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 328156,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 328350,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 328522,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 328675,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    },
+    {
+      "pid": 328808,
+      "indexed": true,
+      "sha256": "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91",
+      "entries": 326
+    }
+  ]
+}

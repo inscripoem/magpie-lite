@@ -149,6 +149,53 @@ def fixture_environment(home, vendor, args, uploads, key, nonce, *, indexed):
     return address, env
 
 
+def active_fakeco(logins):
+    active, = (row["home"] for row in json.loads(logins)
+               if row["agent"] == "plugin:fakeco" and row.get("first"))
+    return active
+
+
+def seed_logins(args):
+    vendor = ThreadingHTTPServer(("127.0.0.1", 0), benchmark.Vendor)
+    vendor.account_requests = None
+    thread = threading.Thread(target=vendor.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temp:
+            home = Path(temp).resolve()
+            key = secrets.token_hex(16)
+            address, env = fixture_environment(home, vendor, args, home / "uploads", key, "", indexed=False)
+            web = benchmark.free_address()
+            while web == address:
+                web = benchmark.free_address()
+            env.update(MAGPIE_BUN=str(args.bun_exe), MAGPIE_WEB_KEY=key,
+                       MAGPIE_PLUGIN_CATALOG="off", DO_NOT_TRACK="1")
+            api = window.WebAPI(web)
+            with (args.out / "go-account-seeder.log").open("w") as log:
+                process = subprocess.Popen([str(args.account_seed_go), "web", "--addr", web, "--no-open"],
+                                           env=env, stdout=log, stderr=log, start_new_session=True)
+                try:
+                    benchmark.ready(process, "http://" + address, ["fake-1", "lite-fixture-alt-1"])
+                    window.wait("Go account seeder session", lambda: api.read("/?k=" + key))
+                    initial = window.providers(api.call("/api/providers?wait=1"))
+                    ensure(set(initial) == {"fakeco", "lite-fixture-alt"}, "Go did not load both plugins")
+                    api.call("/api/login/switch", {"agent": "plugin:fakeco", "user": "API key …-key"})
+                    config = Path(env["XDG_CONFIG_HOME"]) / "magpie"
+                    logins = (config / "logins.json").read_bytes()
+                    ensure({(row["agent"], row["home"]) for row in json.loads(logins)} == {
+                        ("plugin:fakeco", "fakeco"), ("plugin:fakeco", "fakeco#second"),
+                        ("plugin:fakeco", "fakeco#third"), ("plugin:lite-fixture-alt", "lite-fixture-alt"),
+                    }, "Go did not write all four plugin accounts")
+                    ensure(active_fakeco(logins) == "fakeco", "Go did not save the initial active account")
+                    return logins
+                finally:
+                    window.stop_magpie(process)
+    finally:
+        vendor.shutdown()
+        vendor.server_close()
+        thread.join()
+
+
 def inspect_window(args, name, auth, ready):
     result = subprocess.run([str(args.xwininfo), "-display", name, "-id", str(ready["xid"])],
                             env={"XAUTHORITY": str(auth), "LC_ALL": "C"},
@@ -175,7 +222,7 @@ def try_forbidden(addr, key):
     return api
 
 
-def run_one(args, mode, out):
+def run_one(args, mode, out, logins):
     out.mkdir()
     key = secrets.token_hex(16)
     nonce = secrets.token_hex(16)
@@ -191,7 +238,11 @@ def run_one(args, mode, out):
         with tempfile.TemporaryDirectory(prefix="magpie-lite-bench-") as temp:
             home = Path(temp).resolve()
             address, child_env = fixture_environment(home, vendor, args, report, key, nonce,
-                                                     indexed=(mode == "indexed"))
+                                                     indexed=(mode != "control"))
+            if mode == "persisted":
+                child_env["MAGPIE_LITE_RUST_PERSIST_ACCOUNTS"] = "1"
+                config = Path(child_env["XDG_CONFIG_HOME"]) / "magpie"
+                (config / "logins.json").write_bytes(logins)
             origin = "http://" + address
             with (out / "gateway.log").open("w") as log:
                 start = time.monotonic()
@@ -255,6 +306,12 @@ def run_one(args, mode, out):
                         checks["after_switch_flow"] = {"vendor_accounts": accounts, **latency}
                         checks["after_switch_uploads"] = check_uploads(report, args.concurrency + 3)
                         checks["visible_after_switch"] = inspect_window(args, name, auth, ready)
+                        if mode == "persisted":
+                            ensure((config / "logins.json.bak").read_bytes() == logins,
+                                   "the Go seed was not retained as the previous generation")
+                            selected = active_fakeco((config / "logins.json").read_bytes())
+                            ensure(selected == "fakeco#second", "the native switch was not persisted")
+                            checks["persisted_selection"] = {"go_seed_backup": True, "slot": selected}
                         ensure(app.poll() is None, "native roster exited")
 
                     display_probe = window.load_display_probe(HERE / "ui/display")
@@ -280,8 +337,9 @@ def main():
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--xwininfo", type=Path, default=Path("/usr/bin/xwininfo"))
     parser.add_argument("--bun-exe", type=Path, help="actual Bun executable for an exec-only launcher")
+    parser.add_argument("--account-seed-go", type=Path, help="Go binary to seed the persisted trial's logins")
     parser.add_argument("--trials", type=int, default=3)
-    parser.add_argument("--mode", choices=("control", "indexed"), action="append")
+    parser.add_argument("--mode", choices=("control", "indexed", "persisted"), action="append")
     parser.add_argument("--smoke", action="store_true", help="one visible trial with two full test streams")
     args = parser.parse_args()
     ensure(args.trials >= 1, "a positive trial count is required")
@@ -295,8 +353,11 @@ def main():
     global window, benchmark
     import rust_window as window
     benchmark = window.benchmark
-    args.out.mkdir(parents=True)
     modes = args.mode or ["control"]
+    if ("persisted" in modes) != bool(args.account_seed_go):
+        parser.error("--mode persisted and --account-seed-go must be used together")
+    args.out.mkdir(parents=True)
+    logins = seed_logins(args) if args.account_seed_go else None
     hashes = {
         name: benchmark.digest_file(path) for name, path in {
             "gateway": args.binary, "bun": args.bun_exe, "bun_launcher": args.bun,
@@ -306,13 +367,15 @@ def main():
             "fakeco": benchmark.FAKE_PLUGIN, "alternate_provider": benchmark.SECOND_PLUGIN,
         }.items()
     }
+    if args.account_seed_go:
+        hashes["go_account_seeder"] = benchmark.digest_file(args.account_seed_go)
     summary = {"complete": False, "hashes": hashes, "repo": str(args.repo),
                "concurrency": args.concurrency, "runs": []}
     try:
         for trial in range(1, (1 if args.smoke else args.trials) + 1):
             for mode in modes if trial % 2 else reversed(modes):
                 out = args.out / f"{trial:02d}-{mode}"
-                row = run_one(args, mode, out)
+                row = run_one(args, mode, out, logins)
                 load = row["checks"]["memory"]["load"]
                 summary["runs"].append({"trial": trial, "result": f"{out.name}/result.json",
                                         "mode": mode, **load})

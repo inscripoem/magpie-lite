@@ -7,7 +7,6 @@ import statistics as stats
 
 HERE = Path(__file__).resolve().parent
 CATALOG = "39bc367138d954d64ee61dafa3d591a8a7d638a28a84f58b9e160b1bd9da4f91"
-MODES = ("control", "indexed")
 
 
 def read_json(path):
@@ -34,10 +33,13 @@ def check_row(row, folder, accepted):
     gateway, = [p for p in roles["gateway"] if p["pid"] != bun["pid"]]
     roster, = roles["roster"]
     assert peak["pss_bytes"] == row["peak_pss_bytes"] == sum(p["pss_bytes"] for p in (gateway, bun, roster))
-    assert (bun["pid"] in accepted) == (row["mode"] == "indexed")
+    assert (bun["pid"] in accepted) == (row["mode"] != "control")
+    if row["mode"] == "persisted":
+        assert checks["persisted_selection"] == {"go_seed_backup": True, "slot": "fakeco#second"}
     return {
         "trial": row["trial"], "mode": row["mode"], "bun_pid": bun["pid"], "visible": True,
         "verified_requests": len(checks["load_flows"]),
+        **({"persisted_selection": checks["persisted_selection"]} if row["mode"] == "persisted" else {}),
         "idle_median_pss_bytes": checks["memory"]["idle"]["median_pss_bytes"],
         "peak_pss_bytes": row["peak_pss_bytes"],
         "peak_rss_bytes": row["peak_rss_bytes"],
@@ -59,7 +61,9 @@ def main():
     p.add_argument("--adapter", type=Path, default=HERE / "adapter-half-close")
     p.add_argument("--trace-offset-file", type=Path, default=HERE / "visible-pairs.trace-offset")
     p.add_argument("--trace-file", type=Path, help="Exact saved acceptance JSONL for this trial set")
+    p.add_argument("--compare-persistence", action="store_true", help="Both sides use indexed catalog reads")
     a = p.parse_args()
+    modes = ("indexed", "persisted") if a.compare_persistence else ("control", "indexed")
     source = read_json(a.run / "summary.json")
     assert source["complete"] and source["concurrency"] == 30 and len(source["runs"]) == 6
     assert source["hashes"]["catalog"] == CATALOG
@@ -73,19 +77,21 @@ def main():
                 for p in row["peak_sample"]["processes"]["gateway"] if p["name"].startswith("bun")}
     trace = [record for line in raw_trace.splitlines()
              if (record := json.loads(line))["pid"] in run_pids]
-    assert len(trace) == 3 and all(t["indexed"] and t["sha256"] == CATALOG and t["entries"] == 326 for t in trace)
+    indexed_trials = 6 if a.compare_persistence else 3
+    assert len(trace) == indexed_trials
+    assert all(t["indexed"] and t["sha256"] == CATALOG and t["entries"] == 326 for t in trace)
     accepted = {t["pid"] for t in trace}
-    assert len(accepted) == 3
+    assert len(accepted) == indexed_trials
     rows = [check_row(row, a.run, accepted) for row in source["runs"]]
-    assert accepted == {row["bun_pid"] for row in rows if row["mode"] == "indexed"}
+    assert accepted == {row["bun_pid"] for row in rows if row["mode"] != "control"}
     by_trial = {}
     for row in rows:
         pair = by_trial.setdefault(row["trial"], {})
         assert row["mode"] not in pair
         pair[row["mode"]] = row
-    assert set(by_trial) == {1, 2, 3} and all(set(pair) == set(MODES) for pair in by_trial.values())
+    assert set(by_trial) == {1, 2, 3} and all(set(pair) == set(modes) for pair in by_trial.values())
     groups = {}
-    for mode in MODES:
+    for mode in modes:
         group = [row for row in rows if row["mode"] == mode]
         groups[mode] = {
             "trials": len(group),
@@ -102,7 +108,8 @@ def main():
                 for role in ("rust", "bun", "tk")
             },
         }
-    diffs = [mib(pair["control"]["peak_pss_bytes"] - pair["indexed"]["peak_pss_bytes"])
+    previous, candidate = modes
+    diffs = [mib(pair[previous]["peak_pss_bytes"] - pair[candidate]["peak_pss_bytes"])
              for pair in by_trial.values()]
     result = {
         "status": "passed", "scope": "visible C/Tk Providers window plus Rust and Bun on Linux",

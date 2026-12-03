@@ -59,12 +59,12 @@
      def collect(self):
          try:
              while not self.stop.is_set():
--                start = time.monotonic_ns()
 +                discovery_start = time.monotonic_ns()
 +                states, children = discover_processes()
-                 phase = self.phase
++                phase = self.phase
+                 start = time.monotonic_ns()
+-                phase = self.phase
 -                processes = {role: stat_tree(pid, born) for role, (pid, born) in self.roots.items()}
-+                start = time.monotonic_ns()
 +                processes = {"gateway": stat_tree(*self.roots["gateway"], states, children)}
 +                after_gateway = time.monotonic_ns()
 +                processes["roster"] = stat_tree(*self.roots["roster"], states, children)
@@ -88,9 +88,9 @@
                      **{metric: sum(row[metric] for row in app) for metric in ("pss_bytes", "rss_bytes")},
                  })
                  self.stop.wait(.1)
-@@ -307,6 +355,7 @@
-         }.items()
-     }
+@@ -370,6 +418,7 @@
+     if args.account_seed_go:
+         hashes["go_account_seeder"] = benchmark.digest_file(args.account_seed_go)
      summary = {"complete": False, "hashes": hashes, "repo": str(args.repo),
 +               "sample_schema": "one shared process scan, app read span without Xvfb",
                 "concurrency": args.concurrency, "runs": []}

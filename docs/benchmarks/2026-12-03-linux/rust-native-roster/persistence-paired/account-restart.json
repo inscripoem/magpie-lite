@@ -1,0 +1,34 @@
+{
+  "goBinary": "/dev/shm/lite-go-catalog-parity/magpie",
+  "goSha256": "74eff5a7984c89b8858e84a998a5d3a202cba3478c54c10b8fd2d4e90d4faa44",
+  "rustSha256": "2d38dee24d81d445e1c3ac3cc1c62ff7e068fc2ac11358fab56bf9c960934abf",
+  "stages": {
+    "go_switch_and_actual_route": {
+      "slot": "fakeco#third",
+      "selectedButStoredOff": true
+    },
+    "rust_after_go_restart_and_actual_route": {
+      "slot": "fakeco#third"
+    },
+    "rust_switch_and_actual_route": {
+      "slot": "fakeco#second",
+      "oldOn": true,
+      "sameLock": true,
+      "readAfterLock": true,
+      "rawFieldsPreserved": true,
+      "lastGoodBackup": true
+    },
+    "rust_restart_and_actual_route": {
+      "slot": "fakeco#second"
+    },
+    "go_after_rust_restart_and_actual_route": {
+      "slot": "fakeco#second"
+    }
+  },
+  "untouchedFiles": [
+    "settings.json",
+    "plugin-auth.json",
+    "plugins.json"
+  ],
+  "passed": true
+}
